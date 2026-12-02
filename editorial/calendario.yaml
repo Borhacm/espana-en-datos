@@ -216,6 +216,15 @@ piezas:
     estado: hecha
 
   # Después de las elecciones
+  - id: an02
+    tipo: analisis
+    fecha: 2026-12-02
+    tema: elecciones
+    mirada: tiempo
+    titulo: "¿Acertaron las encuestas del 29N?"
+    idea: todas las encuestas (serie cerrada) frente al resultado provisional; error por partido y empresa, comparación con 2023, escaños y veda. Hecha fuera de la rutina, a petición de Borja.
+    estado: hecha
+
   - id: n08
     tipo: nota
     fecha: 2026-11-30

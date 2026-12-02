@@ -16,7 +16,7 @@ const EU_STATS = {
 const TXT = {
   es: {
     inOffice: "en el cargo", series: "Serie",
-    poll: "Encuesta", avgAt: "Media a", election2023: "Elecciones del 23 de julio de 2023",
+    poll: "Encuesta", avgAt: "Media a", election2023: "Elecciones del 23 de julio de 2023", election2026: "Resultado del 29 de noviembre de 2026 (provisional)",
     presidency: "Presidencia", party: "Partido", from: "Desde", to: "Hasta", acting: " (en funciones)",
     vote: { si: "A favor", no: "En contra", abst: "Abstención" } as Record<string, string>,
     decree: "Decreto-ley", government: "Gobierno",
@@ -24,7 +24,7 @@ const TXT = {
   },
   en: {
     inOffice: "in office", series: "Series",
-    poll: "Poll", avgAt: "Average on", election2023: "Election of 23 July 2023",
+    poll: "Poll", avgAt: "Average on", election2023: "Election of 23 July 2023", election2026: "Result of 29 November 2026 (provisional)",
     presidency: "Presidency", party: "Party", from: "From", to: "To", acting: " (acting)",
     vote: { si: "Yes", no: "No", abst: "Abstention" } as Record<string, string>,
     decree: "Decree-law", government: "Government",
@@ -59,10 +59,12 @@ const CUSTOM: Record<string, (chart: ChartData, lang: Lang) => Pivot> = {
     const recent = [...byPoll.values()].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30);
     const mean = Object.fromEntries(avg.filter((r) => r.date === lastDay).map((r) => [r.party, r.value]));
     const res = Object.fromEntries(chart.results_2023.map((r: any) => [r.party, r.value]));
+    const res26 = Object.fromEntries((chart.results_2026 ?? []).map((r: any) => [r.party, r.value]));
     return {
       rowHeader: T.poll,
       cols: parties.map((p) => ({ key: p, label: p })),
       rows: [
+        ...(chart.results_2026 ? [{ key: "2026", label: T.election2026, cells: parties.map((p) => n(res26[p])) }] : []),
         { key: "avg", label: `${T.avgAt} ${day(lastDay)}`, cells: parties.map((p) => n(mean[p])) },
         ...recent.map((r) => ({
           key: `${r.date}${r.who}`,

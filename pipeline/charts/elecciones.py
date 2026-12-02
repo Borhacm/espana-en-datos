@@ -8,7 +8,7 @@ import json
 import math
 import shutil
 
-from datasets import elecciones, encuestas, gobiernos
+from datasets import elecciones, encuestas, gobiernos, resultados_29n
 from lib import geo
 from lib.http import fetch
 from lib.output import DATA_DIR, THEMES, chart
@@ -18,6 +18,9 @@ from .common import bi, dec
 THEMES["elecciones"] = {"code": "EL", "title": "Elecciones generales del 29N"}
 
 ELECTION_2023 = "2023-07-23"
+ELECTION_2026 = "2026-11-29"
+# Último día en que se podían publicar encuestas (LOREG, art. 69.7): la media termina aquí
+LAST_PUBLISHABLE = "2026-11-23"
 
 
 def _base(name: str, build):
@@ -31,6 +34,23 @@ def _base(name: str, build):
 
 def _results_2023() -> dict:
     return _base("congreso-202307", lambda: elecciones.build("202307"))
+
+
+def _results_2026() -> dict:
+    return _base("resultados-29n", resultados_29n.build)
+
+
+def d1(v: float, lang: str = "es") -> str:
+    """Un decimal redondeando los empates hacia arriba, como el navegador (2,15 -> 2,2)."""
+    from decimal import ROUND_HALF_UP, Decimal
+
+    s = str(Decimal(str(round(v, 6))).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+    return s.replace(".", ",") if lang == "es" else s
+
+
+# Cómo se nombra cada serie en una frase
+PARTY_ES = {"PP": "el PP", "PSOE": "el PSOE", "Vox": "Vox", "Sumar": "Sumar/FA", "Podemos": "Podemos", "SALF": "SALF"}
+PARTY_EN = {"PP": "the PP", "PSOE": "the PSOE", "Vox": "Vox", "Sumar": "Sumar/FA", "Podemos": "Podemos", "SALF": "SALF"}
 # Partidos con serie propia en el seguimiento; el resto no tiene datos en todas las encuestas
 TRACKED = ["PP", "PSOE", "Vox", "Sumar", "Podemos", "SALF"]
 
@@ -52,7 +72,8 @@ def _weight(days_ago: int, sample: int | None) -> float:
 def _usable(polls: list[dict]) -> list[dict]:
     out = []
     for p in polls:
-        if p["panel"] or p["partisan"] or p["reestimate"]:
+        # Las encuestas hechas en la veda o el día de la votación no se podían publicar en España: no entran en la media
+        if p["panel"] or p["partisan"] or p["reestimate"] or p.get("veda"):
             continue
         out.append({**p, "_d": dt.date.fromisoformat(p["date"])})
     return out
@@ -131,7 +152,8 @@ def poll_average(polls: list[dict], start: dt.date, end: dt.date, step: int = 7)
 def tracker():
     base = encuestas.build()
     polls = base["rows"]
-    last = max(dt.date.fromisoformat(p["date"]) for p in polls)
+    # La media termina el último día en que se podían publicar encuestas; las de la veda se ven como puntos huecos
+    last = min(max(dt.date.fromisoformat(p["date"]) for p in polls), dt.date.fromisoformat(LAST_PUBLISHABLE))
     avg, house = poll_average(polls, dt.date(2023, 9, 1), last)
 
     rows = []
@@ -141,7 +163,8 @@ def tracker():
                 rows.append({
                     "date": p["date"], "party": party, "value": p["values"][party], "series": "poll",
                     "pollster": p["pollster"], "commissioner": p["commissioner"], "sample": p["sample"],
-                    "kind": "panel" if p["panel"] else "partisan" if p["partisan"] else "reestimate" if p["reestimate"] else "poll",
+                    "kind": "panel" if p["panel"] else "partisan" if p["partisan"] else "reestimate" if p["reestimate"]
+                    else "veda" if p.get("veda") else "poll",
                     "url": p["url"],
                 })
     result = _results_2023()
@@ -150,19 +173,27 @@ def tracker():
     results_2023 = [{"party": k, "value": round(100 * v / valid, 1)} for k, v in nat["votes"].items() if k in TRACKED]
 
     latest = {r["party"]: r["value"] for r in avg if r["date"] == avg[-1]["date"]}
-    lead = sorted(latest.items(), key=lambda x: -x[1])
+    share_2026 = _results_2026()["share"]
+    results_2026 = [{"party": k, "value": round(share_2026[k], 1)} for k in TRACKED]
+    # Título: dónde más se quedó corta la media final y dónde más se pasó
+    err = {k: latest[k] - share_2026[k] for k in TRACKED if k in latest}
+    under = min(err, key=err.get)
+    over = max(err, key=err.get)
     return chart(
         id="el1-encuestas",
         lens="tiempo", theme="elecciones",
-        title=bi(f"El {lead[0][0]} lidera la media de encuestas con un {str(lead[0][1]).replace('.', ',')} %, "
-                 f"{str(round(lead[0][1] - lead[1][1], 1)).replace('.', ',')} puntos por delante del {lead[1][0]}",
-                 f"The {lead[0][0]} leads the poll average with {lead[0][1]}%, "
-                 f"{round(lead[0][1] - lead[1][1], 1)} points ahead of the {lead[1][0]}"),
-        subtitle=bi("Intención de voto al Congreso, en % sobre voto válido. Cada punto es una encuesta; la línea, la media.",
-                    "Voting intention for Congress, as % of valid votes. Each dot is a poll; the line, the average."),
+        title=bi(f"La última media de encuestas se quedó {d1(-err[under])} puntos corta con {PARTY_ES[under]} "
+                 f"y se pasó {d1(err[over])} con {PARTY_ES[over]}",
+                 f"The final poll average fell {d1(-err[under], 'en')} points short for {PARTY_EN[under]} "
+                 f"and overshot {PARTY_EN[over]} by {d1(err[over], 'en')}"),
+        subtitle=bi("Intención de voto al Congreso, en % sobre voto válido. Cada punto es una encuesta; la línea, la media; "
+                    "los rombos de la derecha, el resultado del 29N.",
+                    "Voting intention for Congress, as % of valid votes. Each dot is a poll; the line, the average; "
+                    "the diamonds on the right, the 29 November result."),
         unit=bi("% del voto válido", "% of valid votes"),
         source={**encuestas.SOURCE, "dataset": "Encuestas recopiladas con su enlace original",
-                "also": [{"name": "Resultados de 2023: Ministerio del Interior", "url": elecciones.SOURCE["url"]}]},
+                "also": [{"name": "Resultados de 2023: Ministerio del Interior", "url": elecciones.SOURCE["url"]},
+                         {"name": "Resultados del 29N: Ministerio del Interior (provisionales)", "url": resultados_29n.SOURCE["url"]}]},
         notes={"es": [
             f"Media semanal suavizada: para cada fecha, las encuestas de {WINDOW_DAYS} días antes y después, ponderadas por distancia "
             f"(núcleo gaussiano de {BANDWIDTH_DAYS} días) y por la raíz del tamaño muestral (tope de 3.000 entrevistas). En el último "
@@ -178,7 +209,12 @@ def tracker():
             "Valenciana), igual que Sumar incluía a Compromís en 2023. Por eso, desde ese cambio, Podemos no incluye su voto en la "
             "Comunidad Valenciana. El resultado de 2023 es el de Sumar.",
             "Resultados de 2023: % sobre voto válido (candidaturas + blanco), con voto exterior.",
-            "Por ley (LOREG, art. 69.7), las encuestas no se pueden publicar del 24 al 28 de noviembre. Esos días este gráfico se oculta.",
+            "Resultados del 29N: provisionales del Ministerio del Interior, % sobre voto válido, sin el voto exterior. PP incluye a UPN "
+            "en Navarra y Sumar/FA, a Unidad del Pueblo Canario y Compromís–Front Valencià, como en las encuestas.",
+            "Por ley (LOREG, art. 69.7), las encuestas no se pudieron publicar del 24 al 28 de noviembre. La media termina el 23, el "
+            "último día permitido. Las encuestas hechas después (publicadas fuera de España o al cerrar los colegios) aparecen como "
+            "puntos huecos y no entran en la media.",
+            "Serie cerrada el 2 de diciembre de 2026: no se añadirán más encuestas. Qué acertaron y qué no, en el análisis AN02.",
         ], "en": [
             f"Smoothed weekly average: for each date, the polls from {WINDOW_DAYS} days before and after, weighted by distance "
             f"(a {BANDWIDTH_DAYS}-day Gaussian kernel) and by the square root of the sample size (capped at 3,000 interviews). In the final "
@@ -194,7 +230,13 @@ def tracker():
             "Valencian Community), just as Sumar included Compromís in 2023. So since that change, Podemos does not include its vote "
             "in the Valencian Community. The 2023 result is Sumar's.",
             "2023 results: % of valid votes (parties + blank), including votes from abroad.",
-            "By law (LOREG, art. 69.7), polls cannot be published from 24 to 28 November. On those days this chart is hidden.",
+            "29 November results: provisional figures from the Ministry of the Interior, % of valid votes, excluding votes from "
+            "abroad. PP includes UPN in Navarre and Sumar/FA includes Unidad del Pueblo Canario and Compromís–Front Valencià, as "
+            "in the polls.",
+            "By law (LOREG, art. 69.7), polls could not be published from 24 to 28 November. The average ends on the 23rd, the "
+            "last day allowed. Polls conducted later (published outside Spain or when polling stations closed) appear as hollow "
+            "dots and do not enter the average.",
+            "Series closed on 2 December 2026: no more polls will be added. What they got right and wrong, in analysis AN02.",
         ]},
         rows=sorted(rows + avg, key=lambda r: (r["series"], r["party"], r["date"])),
         extra={
@@ -202,6 +244,9 @@ def tracker():
             "election_2023": ELECTION_2023,
             "results_2023": results_2023,
             "last_poll": last.isoformat(),
+            "election_2026": ELECTION_2026,
+            "results_2026": results_2026,
+            "closed": True,
             "veda": {"from": "2026-11-24", "to": "2026-11-29T21:00:00+01:00"},
             "house_effects": [{"pollster": k[0], "party": k[1], "value": round(v, 1)} for k, v in sorted(house.items())],
         },

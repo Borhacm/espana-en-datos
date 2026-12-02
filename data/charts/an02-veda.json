@@ -1,0 +1,250 @@
+{
+ "id": "an02-veda",
+ "lens": "tiempo",
+ "theme": "elecciones",
+ "title": {
+  "es": "Tres de las cuatro empresas que siguieron preguntando durante la veda vieron bajar a Vox más de un punto y subir al PP",
+  "en": "Three of the four pollsters that kept asking during the ban saw Vox fall by more than a point and the PP rise"
+ },
+ "subtitle": {
+  "es": "PP y Vox en la última encuesta publicable de cada empresa (hasta el 23 de noviembre) y en la que hizo durante la veda (del 24 al 28). Resultado: PP 33,0 %, Vox 16,1 %",
+  "en": "PP and Vox in each pollster's last publishable poll (up to 23 November) and in the one it conducted during the ban (24 to 28 November). Result: PP 33.0%, Vox 16.1%"
+ },
+ "unit": {
+  "es": "% del voto válido",
+  "en": "% of valid votes"
+ },
+ "source": {
+  "name": "Wikipedia, Opinion polling for the 2026 Spanish general election",
+  "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2026_Spanish_general_election",
+  "license": "CC BY-SA 4.0",
+  "dataset": "Encuestas recopiladas con su enlace original",
+  "also": [
+   {
+    "name": "Resultados del 29N: Ministerio del Interior (provisionales)",
+    "url": "https://resultados.29neleccionesgenerales.es/escrutinio/congreso"
+   }
+  ]
+ },
+ "notes": {
+  "es": [
+   "Las encuestas de la veda no se podían publicar en España: se difundieron desde medios extranjeros o al cerrar los colegios. Wikipedia las marca aparte.",
+   "Solo las empresas con una encuesta en cada periodo. Sin encuestas de partidos, paneles online ni sondeos del día de la votación. Si una empresa hizo varias en la veda, la última.",
+   "Algunas encuestas de la veda empezaron su trabajo de campo antes del 24 y SW Demoscopia acumula entrevistas desde el 26 de octubre: en parte miden los mismos días que la encuesta anterior."
+  ],
+  "en": [
+   "Polls from the ban period could not be published in Spain: they were released through foreign outlets or when polling stations closed. Wikipedia lists them separately.",
+   "Only pollsters with a poll in each period. Excluding party polls, online panels and election-day polls. If a pollster conducted several during the ban, the last one.",
+   "Some ban-period polls started fieldwork before the 24th, and SW Demoscopia pools interviews from 26 October: in part they measure the same days as the previous poll."
+  ]
+ },
+ "retrieved": "2026-12-02",
+ "geos": {
+  "GESOP|PP": {
+   "es": "GESOP: PP",
+   "en": "GESOP: PP",
+   "rank": true,
+   "party": "PP"
+  },
+  "GESOP|Vox": {
+   "es": "GESOP: Vox",
+   "en": "GESOP: Vox",
+   "rank": true,
+   "party": "Vox"
+  },
+  "SW Demoscopia|PP": {
+   "es": "SW Demoscopia: PP",
+   "en": "SW Demoscopia: PP",
+   "rank": true,
+   "party": "PP"
+  },
+  "SW Demoscopia|Vox": {
+   "es": "SW Demoscopia: Vox",
+   "en": "SW Demoscopia: Vox",
+   "rank": true,
+   "party": "Vox"
+  },
+  "Sigma Dos|PP": {
+   "es": "Sigma Dos: PP",
+   "en": "Sigma Dos: PP",
+   "rank": true,
+   "party": "PP"
+  },
+  "Sigma Dos|Vox": {
+   "es": "Sigma Dos: Vox",
+   "en": "Sigma Dos: Vox",
+   "rank": true,
+   "party": "Vox"
+  },
+  "SocioMétrica|PP": {
+   "es": "SocioMétrica: PP",
+   "en": "SocioMétrica: PP",
+   "rank": true,
+   "party": "PP"
+  },
+  "SocioMétrica|Vox": {
+   "es": "SocioMétrica: Vox",
+   "en": "SocioMétrica: Vox",
+   "rank": true,
+   "party": "Vox"
+  }
+ },
+ "dimensions": {
+  "time": {
+   "0-antes": {
+    "es": "Hasta el 23 de noviembre",
+    "en": "Up to 23 November"
+   },
+   "1-veda": {
+    "es": "Durante la veda",
+    "en": "During the ban"
+   }
+  }
+ },
+ "detail": {
+  "GESOP": {
+   "before": {
+    "date": "2026-11-23",
+    "PP": 31.9,
+    "Vox": 18.3
+   },
+   "during": {
+    "date": "2026-11-28",
+    "fieldwork": "18–28 Nov",
+    "commissioner": "Prensa Ibérica",
+    "PP": 33.0,
+    "Vox": 15.7
+   }
+  },
+  "SW Demoscopia": {
+   "before": {
+    "date": "2026-11-23",
+    "PP": 30.3,
+    "Vox": 15.3
+   },
+   "during": {
+    "date": "2026-11-28",
+    "fieldwork": "26 Oct–28 Nov",
+    "commissioner": "La Séptima",
+    "PP": 30.4,
+    "Vox": 15.3
+   }
+  },
+  "Sigma Dos": {
+   "before": {
+    "date": "2026-11-23",
+    "PP": 31.9,
+    "Vox": 17.8
+   },
+   "during": {
+    "date": "2026-11-28",
+    "fieldwork": "13–28 Nov",
+    "commissioner": "El Mundo",
+    "PP": 32.6,
+    "Vox": 16.2
+   }
+  },
+  "SocioMétrica": {
+   "before": {
+    "date": "2026-11-23",
+    "PP": 32.4,
+    "Vox": 18.1
+   },
+   "during": {
+    "date": "2026-11-28",
+    "fieldwork": "1 Sep–28 Nov",
+    "commissioner": "El Español",
+    "PP": 33.6,
+    "Vox": 16.9
+   }
+  }
+ },
+ "moved": [
+  "GESOP",
+  "Sigma Dos",
+  "SocioMétrica"
+ ],
+ "firms": 4,
+ "rows": [
+  {
+   "geo": "GESOP|PP",
+   "time": "0-antes",
+   "value": 31.9
+  },
+  {
+   "geo": "GESOP|PP",
+   "time": "1-veda",
+   "value": 33.0
+  },
+  {
+   "geo": "GESOP|Vox",
+   "time": "0-antes",
+   "value": 18.3
+  },
+  {
+   "geo": "GESOP|Vox",
+   "time": "1-veda",
+   "value": 15.7
+  },
+  {
+   "geo": "SW Demoscopia|PP",
+   "time": "0-antes",
+   "value": 30.3
+  },
+  {
+   "geo": "SW Demoscopia|PP",
+   "time": "1-veda",
+   "value": 30.4
+  },
+  {
+   "geo": "SW Demoscopia|Vox",
+   "time": "0-antes",
+   "value": 15.3
+  },
+  {
+   "geo": "SW Demoscopia|Vox",
+   "time": "1-veda",
+   "value": 15.3
+  },
+  {
+   "geo": "Sigma Dos|PP",
+   "time": "0-antes",
+   "value": 31.9
+  },
+  {
+   "geo": "Sigma Dos|PP",
+   "time": "1-veda",
+   "value": 32.6
+  },
+  {
+   "geo": "Sigma Dos|Vox",
+   "time": "0-antes",
+   "value": 17.8
+  },
+  {
+   "geo": "Sigma Dos|Vox",
+   "time": "1-veda",
+   "value": 16.2
+  },
+  {
+   "geo": "SocioMétrica|PP",
+   "time": "0-antes",
+   "value": 32.4
+  },
+  {
+   "geo": "SocioMétrica|PP",
+   "time": "1-veda",
+   "value": 33.6
+  },
+  {
+   "geo": "SocioMétrica|Vox",
+   "time": "0-antes",
+   "value": 18.1
+  },
+  {
+   "geo": "SocioMétrica|Vox",
+   "time": "1-veda",
+   "value": 16.9
+  }
+ ]
+}

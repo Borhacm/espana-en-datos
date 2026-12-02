@@ -9,7 +9,7 @@ Procedimiento para preparar y publicar una **nota** o un **artículo** del [cale
 1. **Cada cifra y cada afirmación de un título o de un texto sale de un JSON generado o de una fuente citada.** Cuenta, ordena y divide antes de escribir "casi todos", "más que nunca", "el doble" o "uno de cada tres". Si la historia prevista no se sostiene, cuenta la que dicen los datos.
 2. **Neutralidad política.** Mismo formato y misma exigencia para todos los partidos. Describimos, no atribuimos: que una comunidad gobernada por un partido tenga un dato mejor o peor no prueba que sea por ese partido (influyen la renta, la demografía, el ciclo y quién tiene la competencia). Nunca pidas el voto ni califiques a un partido. Si valoras una política, compárala con un grupo de control y cita evaluaciones independientes (AIReF, Banco de España, Fedea, EsadeEcPol, IVIE, artículos académicos), y di cuándo la evidencia no es concluyente.
 3. **Veda electoral (LOREG, art. 69.7): del 24 al 28 de noviembre de 2026**, ninguna pieza muestra, cita ni resume encuestas de intención de voto, y no se actualizan las encuestas (paso 2). El sábado **28 de noviembre (jornada de reflexión) no se publica nada**.
-4. Nunca regeneres datos ajenos a tu pieza: ejecuta el pipeline siempre con `--only`. Solo usa `--refresh` en el paso 2 (encuestas).
+4. Nunca regeneres datos ajenos a tu pieza: ejecuta el pipeline siempre con `--only`. No uses `--refresh` con datos de otras piezas; las encuestas están cerradas (paso 2).
 5. No cambies la configuración de GitHub Pages ni el dominio. No borres archivos ajenos a tu pieza.
 6. Español de España. **Nunca uses la raya (—)**: usa punto, coma o dos puntos. Coma decimal y espacio antes de %: "12,5 %". Títulos en frase normal que afirman el hallazgo.
 7. **La web es bilingüe: cada pieza se publica a la vez en español y en inglés** (español en la raíz, `/vivienda/`; inglés bajo `/en/`, `/en/housing/`). Primero se escribe y se verifica el español; el inglés es su traducción fiel: mismas cifras, mismos matices y mismas cautelas, sin añadir ni quitar nada. Inglés británico, punto decimal y % pegado ("12.5%"), nombres de comunidades como en `CCAA_EN` (`pipeline/lib/geo.py`), siglas de partidos sin traducir, y una aclaración breve la primera vez que sale una institución española ("INE, Spain's statistics office"; "AIReF, Spain's independent fiscal authority"). Tampoco en inglés se usa la raya. Si falta un texto en inglés, el pipeline o el build fallan: no lo esquives, tradúcelo.
@@ -24,15 +24,9 @@ git checkout main && git pull --ff-only
 
 El repositorio está en GitHub (`Borhacm/espana-en-datos`, rama `main`). **GitHub Pages publica la web automáticamente cada vez que llega un commit a `main`** (workflow `.github/workflows/pages.yml`, como Europa en datos). Por eso nada que no haya pasado las comprobaciones puede llegar a `main`.
 
-## 2. Actualizar las encuestas (cada ejecución, salvo en veda)
+## 2. Encuestas: serie cerrada (desde el 2 de diciembre de 2026)
 
-Si la fecha y hora actuales **no** están entre el 24 de noviembre de 2026 a las 00.00 y el 29 de noviembre a las 21.00:
-
-```bash
-cd pipeline
-uv run run.py --refresh --only encuestas
-uv run run.py --only charts.elecciones
-```
+Las elecciones del 29N ya se celebraron y el seguimiento de encuestas está cerrado: la media termina el 23 de noviembre y el gráfico EL-1 muestra el resultado. **No ejecutes `--refresh --only encuestas` ni regeneres `charts.elecciones`**: cambiaría encuestas ya cerradas si Wikipedia edita sus tablas. El análisis de las encuestas frente al resultado es AN02 (`pipeline/charts/notas/an02_encuestas.py`). Ninguna pieza nueva presenta encuestas de intención de voto como actualidad.
 
 Los lunes, actualiza también las votaciones del Congreso (solo descarga los plenos nuevos) y su sección:
 
@@ -43,11 +37,9 @@ uv run run.py --only charts.congreso
 
 Si hay votaciones nuevas, revisa que los textos de `web/src/content/themes/congreso.ts` siguen cuadrando con los JSON (porcentajes y número de decretos derogados) y corrígelos. Si un decreto que figuraba en `LATE_DECREES` (`pipeline/charts/congreso.py`) ya aparece en los datos abiertos, quítalo de esa lista para no contarlo dos veces.
 
-Comprueba que `data/base/encuestas.json` no ha perdido encuestas (el número de filas no baja) y que el título de `data/charts/el1-encuestas.json` tiene sentido. Si la página de Wikipedia ha cambiado de formato y el lector falla, no toques las encuestas en esta ejecución y dilo en el resumen.
-
 ## 3. Elegir la entrada
 
-Lee `editorial/calendario.yaml` y toma la **primera** entrada con `estado` distinto de `hecha` cuya `fecha` sea **hoy o anterior**. Si hoy es 28 de noviembre, no publiques. Si no queda ninguna entrada para hoy, publica solo la actualización de encuestas (pasos 8 a 10) y termina.
+Lee `editorial/calendario.yaml` y toma la **primera** entrada con `estado` distinto de `hecha` cuya `fecha` sea **hoy o anterior**. Si hoy es 28 de noviembre, no publiques. Si no queda ninguna entrada para hoy, no publiques nada y dilo en el resumen.
 
 ## 3b. Guion antes de los datos (artículos)
 
@@ -113,7 +105,7 @@ Abre los JSON y calcula todo lo que vas a escribir. Para cada número del texto,
 cd web && npm run build && npm run check
 ```
 
-`npm run check` dibuja todos los gráficos en un navegador sin interfaz y prueba el simulador. Tiene que terminar sin errores. Lee también la versión inglesa de tu pieza en `web/dist/en/` (o con `npm run preview`): que no quede texto en español, que las cifras coincidan con las del español y que los enlaces apunten a páginas `/en/`. `git status` solo debe mostrar archivos de tu pieza, los datos de encuestas del paso 2 y el calendario. Si falta el navegador de Playwright, instálalo con `npx playwright install chromium-headless-shell` (desde `web/`).
+`npm run check` dibuja todos los gráficos en un navegador sin interfaz y prueba el simulador. Tiene que terminar sin errores. Lee también la versión inglesa de tu pieza en `web/dist/en/` (o con `npm run preview`): que no quede texto en español, que las cifras coincidan con las del español y que los enlaces apunten a páginas `/en/`. `git status` solo debe mostrar archivos de tu pieza, los datos del Congreso del paso 2 (los lunes) y el calendario. Si falta el navegador de Playwright, instálalo con `npx playwright install chromium-headless-shell` (desde `web/`).
 
 ## 8b. Autoevaluación (artículos)
 
@@ -128,12 +120,12 @@ Antes de publicar, rellena al final de `editorial/registro/<id>.md` esta lista y
 - [ ] Un lector que sigue la prensa aprende al menos tres cosas que no sabía.
 - [ ] La versión inglesa dice lo mismo que la española, con las mismas cifras y cautelas.
 
-Si alguna casilla queda sin marcar y no se puede resolver en esta ejecución, **no publiques el artículo**: publica solo la actualización de encuestas, deja la pieza en una rama `borrador/<id>` y explica en el resumen qué falta.
+Si alguna casilla queda sin marcar y no se puede resolver en esta ejecución, **no publiques el artículo**: deja la pieza en una rama `borrador/<id>` y explica en el resumen qué falta.
 
 ## 9. Publicar
 
 1. Marca la entrada como `estado: hecha` en `editorial/calendario.yaml`.
-2. Commit en `main`: `git add -A && git commit -m "<Nota|Artículo> <id>: <título>"` y, en una línea aparte al final del mensaje, `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Si solo has actualizado encuestas: `Encuestas: actualización del <fecha>`.
+2. Commit en `main`: `git add -A && git commit -m "<Nota|Artículo> <id>: <título>"` y, en una línea aparte al final del mensaje, `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 3. Publica: `git pull --rebase origin main && git push origin main`. Al llegar a `main`, GitHub Actions compila la web desde `web/` (el build copia `../data`) y la publica. Si el push falla, no se publica nada: dilo en el resumen.
 4. Comprueba que el despliegue termina bien: `gh run list --repo Borhacm/espana-en-datos --workflow pages.yml --branch main --limit 1 --json headSha,status,conclusion` debe mostrar el SHA de tu commit con `conclusion` `success` (espera y repite unos minutos si `status` no es `completed`). Si da `failure`, la web sigue con la versión anterior: revisa el error con `gh run view --log-failed`, corrígelo con otro commit y vuelve a comprobar.
 
@@ -145,4 +137,4 @@ Si alguna casilla queda sin marcar y no se puede resolver en esta ejecución, **
 
 ## 11. Terminar
 
-Resumen breve en español: qué has publicado, el enlace, si se actualizaron las encuestas (y el nuevo titular de la media) y cualquier límite o duda que Borja deba conocer. Si no has publicado, di por qué y en qué paso te detuviste.
+Resumen breve en español: qué has publicado, el enlace y cualquier límite o duda que Borja deba conocer. Si no has publicado, di por qué y en qué paso te detuviste.

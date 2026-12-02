@@ -1,0 +1,134 @@
+{
+ "id": "resultados-29n",
+ "title": "Elecciones al Congreso del 29 de noviembre de 2026: resultados provisionales nacionales",
+ "source": {
+  "name": "Ministerio del Interior, resultados provisionales del 29N (Congreso)",
+  "url": "https://resultados.29neleccionesgenerales.es/escrutinio/congreso",
+  "license": "Información pública (Ley 37/2007 de reutilización)"
+ },
+ "election": "2026-11-29",
+ "notes": [
+  "Porcentaje sobre voto válido (candidaturas + en blanco), el mismo denominador que usan las encuestas.",
+  "Resultados provisionales: sin el voto de los residentes en el extranjero (CERA).",
+  "PP incluye UPN en Navarra. Sumar es la serie de Frente Amplio, con Unidad del Pueblo Canario y Compromís–Front Valencià, como en las encuestas."
+ ],
+ "valid": 28290539,
+ "blank": 359232,
+ "null": 303309,
+ "voters": 28593848,
+ "census": 35957796,
+ "turnout": 79.52,
+ "share": {
+  "PP": 32.95,
+  "PSOE": 28.88,
+  "Vox": 16.1,
+  "Sumar": 6.74,
+  "ERC": 3.0,
+  "Junts": 1.52,
+  "EH Bildu": 1.82,
+  "PNV": 0.91,
+  "BNG": 1.01,
+  "CC": 0.46,
+  "AA": 1.91,
+  "Podemos": 0.32,
+  "SALF": 1.64
+ },
+ "seats": {
+  "PP": 134,
+  "PSOE": 116,
+  "Vox": 52,
+  "Sumar": 13,
+  "ERC": 11,
+  "Junts": 5,
+  "EH Bildu": 7,
+  "PNV": 3,
+  "BNG": 3,
+  "CC": 2,
+  "AA": 4,
+  "Podemos": 0,
+  "SALF": 0
+ },
+ "candidacies": {
+  "PP": {
+   "votes": 9203551,
+   "seats": 132
+  },
+  "UPN-PP": {
+   "votes": 118540,
+   "seats": 2
+  },
+  "PSOE": {
+   "votes": 8168941,
+   "seats": 116
+  },
+  "VOX": {
+   "votes": 4555225,
+   "seats": 52
+  },
+  "FA": {
+   "votes": 1434767,
+   "seats": 10
+  },
+  "NC-BC, PODEMOS, IU, SUMAR": {
+   "votes": 77357,
+   "seats": 0
+  },
+  "COMPROMIS-EUPV-PODEM-ERPV": {
+   "votes": 395727,
+   "seats": 3
+  },
+  "ERC": {
+   "votes": 849520,
+   "seats": 11
+  },
+  "ADELANTE ANDALUCÍA": {
+   "votes": 541427,
+   "seats": 4
+  },
+  "EH BILDU": {
+   "votes": 514281,
+   "seats": 7
+  },
+  "SALF": {
+   "votes": 462618,
+   "seats": 0
+  },
+  "JXCAT": {
+   "votes": 428895,
+   "seats": 5
+  },
+  "BNG": {
+   "votes": 287072,
+   "seats": 3
+  },
+  "EAJ-PNV": {
+   "votes": 257067,
+   "seats": 3
+  },
+  "CCA-1ºCAN": {
+   "votes": 129066,
+   "seats": 2
+  },
+  "PODEMOS": {
+   "votes": 91891,
+   "seats": 0
+  },
+  "FO": {
+   "votes": 89676,
+   "seats": 0
+  },
+  "PACMA": {
+   "votes": 83764,
+   "seats": 0
+  },
+  "ALHORA": {
+   "votes": 54128,
+   "seats": 0
+  },
+  "D21": {
+   "votes": 53262,
+   "seats": 0
+  }
+ },
+ "retrieved": "2026-12-02"
+}

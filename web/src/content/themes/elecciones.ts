@@ -11,16 +11,19 @@ const theme: Theme = {
   status: "published",
   hub: true,
   dek: {
-    es: "Encuestas, resultados de 2023 y quién gobierna en cada comunidad, actualizados hasta el día de la votación. Con la metodología a la vista.",
-    en: "Polls, the 2023 results and who governs each region, updated until election day. With the methodology in plain sight.",
+    es: "Todas las encuestas hasta el día de la votación y cómo se compararon con el resultado, los resultados de 2023 y quién gobierna en cada comunidad. Con la metodología a la vista.",
+    en: "Every poll up to election day and how they compared with the result, the 2023 results and who governs each region. With the methodology in plain sight.",
   },
   published: "2026-10-11",
+  updated: "2026-12-02",
   lenses: {
     tiempo: {
-      lede: { es: "Cómo ha cambiado la intención de voto desde las elecciones de julio de 2023.", en: "How voting intention has changed since the July 2023 election." },
+      lede: { es: "Cómo cambió la intención de voto desde las elecciones de julio de 2023 y cuánto se acercaron las encuestas al resultado del 29N.", en: "How voting intention changed after the July 2023 election and how close the polls came to the 29 November result." },
       body: [
         p("Cada punto es una encuesta publicada; la línea es nuestra media. La media da más peso a las encuestas recientes y a las de muestra grande, y cuenta cada empresa una sola vez por semana para que las que publican más a menudo no dominen. Los paneles online sin muestreo probabilístico y las encuestas encargadas por partidos aparecen, pero no entran en la media.", "Each dot is a published poll; the line is our average. The average gives more weight to recent polls and to those with large samples, and counts each pollster only once a week so that those that publish more often do not dominate. Online panels without probability sampling and polls commissioned by parties are shown, but they do not enter the average."),
         { fig: "el1-encuestas", code: "1" },
+        p("El seguimiento terminó con las elecciones: la serie se cerró el 2 de diciembre y no se añadirán más encuestas. La media acaba el 23 de noviembre, el último día en que se podían publicar. Los rombos de la derecha son el resultado provisional del 29N. Qué acertaron las encuestas y qué no, empresa por empresa y frente a 2023, está en el análisis «¿Acertaron las encuestas del 29N?».", "The tracker ended with the election: the series was closed on 2 December and no more polls will be added. The average ends on 23 November, the last day polls could be published. The diamonds on the right are the provisional 29 November result. What the polls got right and wrong, pollster by pollster and compared with 2023, is in the analysis «Did the polls get 29 November right?»."),
+        { see: { es: "¿Acertaron las encuestas del 29N?", en: "Did the polls get 29 November right?" }, href: "/notas/acertaron-las-encuestas-del-29n/" },
         p("Una encuesta no es una predicción. Mide la intención declarada en unos días concretos, con un margen de error de entre dos y tres puntos para una muestra de mil entrevistas, y cada empresa corrige sus datos con su propio método. Por eso las encuestas difieren entre sí y por eso conviene mirar la media antes que una cifra suelta.", "A poll is not a forecast. It measures stated intention over a few specific days, with a margin of error of two to three points for a sample of a thousand interviews, and each pollster adjusts its data with its own method. That is why polls differ from one another and why it is better to look at the average than at a single figure."),
       ],
     },

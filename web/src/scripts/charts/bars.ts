@@ -51,7 +51,8 @@ export function renderRank(ctx: RenderContext) {
   // Si hay valores negativos, el eje empieza justo antes del mínimo (no en el tick redondo anterior)
   const min = Math.min(0, ...rows.map((r) => r.value));
   const domMin = min < 0 ? min - (max - min) * 0.03 : 0;
-  const ticks = niceTicks(max, 0, width < 520 ? 3 : 5).filter((t) => t >= domMin);
+  // Con negativos, también hay marcas a la izquierda del cero
+  const ticks = niceTicks(max, min, width < 520 ? 3 : 5).filter((t) => t >= domMin);
   const x = scaleLinear().domain([domMin, Math.max(ticks[ticks.length - 1], max)]).range([left, width - m.right]);
 
   const root = svg("svg", { width, height, viewBox: `0 0 ${width} ${height}`, class: "chart-svg" });
@@ -163,8 +164,10 @@ export function renderDumbbell(ctx: RenderContext) {
   const m = { top: 28, right: 44, bottom: 8 };
   const height = m.top + data.length * ROW + m.bottom;
   const max = Math.max(...data.map((d) => d.b), ...data.map((d) => d.a));
-  const ticks = niceTicks(max, 0, width < 520 ? 3 : 5);
-  const x = scaleLinear().domain([0, Math.max(ticks[ticks.length - 1], max)]).range([left, width - m.right]);
+  // Valores negativos (p. ej. errores con signo): el eje empieza en la marca anterior al mínimo y el cero se resalta
+  const min = Math.min(0, ...data.map((d) => d.b), ...data.map((d) => d.a));
+  const ticks = niceTicks(Math.max(max, 0), min, width < 520 ? 3 : 5);
+  const x = scaleLinear().domain([Math.min(ticks[0], min), Math.max(ticks[ticks.length - 1], max)]).range([left, width - m.right]);
 
   const root = svg("svg", { width, height, viewBox: `0 0 ${width} ${height}`, class: "chart-svg" });
   plot.appendChild(root);
@@ -177,8 +180,11 @@ export function renderDumbbell(ctx: RenderContext) {
   const paper = cssVar("--paper");
   data.forEach((d, i) => {
     const cy = m.top + i * ROW + ROW / 2;
-    const hl = d.g === "EU27" || d.g === "ES" || d.g === "ESP" || d.g === focus;
-    const color = colorFor(d.g, focus);
+    // Filas de partidos: con su color. `party` es true (la clave es el partido) o el nombre del partido
+    const party = ctx.chart.geos[d.g]?.party;
+    const pk = typeof party === "string" ? party : party ? d.g : null;
+    const hl = d.g === "EU27" || d.g === "ES" || d.g === "ESP" || d.g === focus || pk !== null;
+    const color = pk ? partyColor(pk) : colorFor(d.g, focus);
     const g = svg("g", { class: `bar-row${hl ? " hl" : ""}`, tabindex: 0 }, root);
     svg("rect", { x: 0, y: cy - ROW / 2, width, height: ROW, fill: "transparent" }, g);
     const name = svg("text", { x: left - 10, y: cy + 5, class: `row-name${hl ? " strong" : ""}`, "text-anchor": "end" }, g);

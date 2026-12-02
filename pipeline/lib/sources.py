@@ -64,11 +64,15 @@ def worldbank(indicator: str, countries: list[str], start: int, end: int) -> lis
 
 
 
+WIKI_UA = "espana-en-datos/0.2 (datos abiertos; https://espanaendatos.bocal.online)"
+
+
 def wikipedia(page: str, lang: str = "es", prop: str = "wikitext") -> str:
     """Wikitexto (o HTML con prop='text') de una página de Wikipedia (CC BY-SA 4.0)."""
     params = {"action": "parse", "page": page, "prop": prop, "format": "json", "formatversion": "2", "redirects": "1"}
     url = f"{WIKI_API.format(lang=lang)}?{urllib.parse.urlencode(params)}"
-    d = json.loads(fetch(url, ".json").read_text())
+    # Wikimedia rechaza (429) los clientes que se presentan como navegador: pide un agente propio que identifique la herramienta
+    d = json.loads(fetch(url, ".json", headers={"User-Agent": WIKI_UA}).read_text())
     if "error" in d:
         raise RuntimeError(f"Wikipedia {page}: {d['error']}")
     return d["parse"][prop]

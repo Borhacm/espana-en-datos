@@ -1,0 +1,412 @@
+{
+ "id": "an02-escanos",
+ "lens": "tiempo",
+ "theme": "elecciones",
+ "title": {
+  "es": "PP y Vox sacaron 186 escaños: 19 de 20 empresas les daban mayoría absoluta y 15, más escaños de los que obtuvieron",
+  "en": "PP and Vox won 186 seats: 19 of 20 pollsters gave them an absolute majority and 15 gave them more seats than they won"
+ },
+ "subtitle": {
+  "es": "Escaños de PP y Vox en la última encuesta de cada empresa antes de la veda, menos los 186 que obtuvieron. La mayoría absoluta está en 176",
+  "en": "PP and Vox seats in each pollster's last poll before the ban, minus the 186 they won. An absolute majority is 176"
+ },
+ "unit": {
+  "es": "escaños",
+  "en": "seats"
+ },
+ "source": {
+  "name": "Wikipedia, Opinion polling for the 2026 Spanish general election",
+  "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2026_Spanish_general_election",
+  "license": "CC BY-SA 4.0",
+  "dataset": "Encuestas recopiladas con su enlace original",
+  "also": [
+   {
+    "name": "Resultados del 29N: Ministerio del Interior (provisionales)",
+    "url": "https://resultados.29neleccionesgenerales.es/escrutinio/congreso"
+   }
+  ]
+ },
+ "notes": {
+  "es": [
+   "Si la empresa da un rango, se usa el punto medio. PP incluye a UPN, como en la mayoría de las empresas.",
+   "Última encuesta de cada empresa con trabajo de campo terminado entre el 10 y el 23 de noviembre que publicó escaños. Sin encuestas de partidos ni reestimaciones. El panel de Electomanía se muestra, pero no cuenta en el título.",
+   "Escaños: resultados provisionales del Ministerio del Interior."
+  ],
+  "en": [
+   "Where the pollster gives a range, the midpoint is used. PP includes UPN, as with most pollsters.",
+   "Each pollster's last poll with fieldwork ending between 10 and 23 November that published seats. Excluding party polls and re-estimates. Electomanía's panel is shown but does not count in the title.",
+   "Seats: provisional results from the Ministry of the Interior."
+  ]
+ },
+ "retrieved": "2026-12-02",
+ "geos": {
+  "SW Demoscopia": {
+   "es": "SW Demoscopia",
+   "en": "SW Demoscopia",
+   "rank": true
+  },
+  "EM-Analytics": {
+   "es": "EM-Analytics (panel)",
+   "en": "EM-Analytics (panel)",
+   "rank": true
+  },
+  "Sigma Dos": {
+   "es": "Sigma Dos",
+   "en": "Sigma Dos",
+   "rank": true
+  },
+  "40dB": {
+   "es": "40dB",
+   "en": "40dB",
+   "rank": true
+  },
+  "Data10": {
+   "es": "Data10",
+   "en": "Data10",
+   "rank": true
+  },
+  "NC Report": {
+   "es": "NC Report",
+   "en": "NC Report",
+   "rank": true
+  },
+  "Target Point": {
+   "es": "Target Point",
+   "en": "Target Point",
+   "rank": true
+  },
+  "Cluster17": {
+   "es": "Cluster17",
+   "en": "Cluster17",
+   "rank": true
+  },
+  "IMOP": {
+   "es": "IMOP",
+   "en": "IMOP",
+   "rank": true
+  },
+  "Sondaxe": {
+   "es": "Sondaxe",
+   "en": "Sondaxe",
+   "rank": true
+  },
+  "SocioMétrica": {
+   "es": "SocioMétrica",
+   "en": "SocioMétrica",
+   "rank": true
+  },
+  "DYM": {
+   "es": "DYM",
+   "en": "DYM",
+   "rank": true
+  },
+  "GAD3": {
+   "es": "GAD3",
+   "en": "GAD3",
+   "rank": true
+  },
+  "Winston": {
+   "es": "Winston",
+   "en": "Winston",
+   "rank": true
+  },
+  "Ateneo del Dato": {
+   "es": "Ateneo del Dato",
+   "en": "Ateneo del Dato",
+   "rank": true
+  },
+  "Celeste-Tel": {
+   "es": "Celeste-Tel",
+   "en": "Celeste-Tel",
+   "rank": true
+  },
+  "Hamalgama Métrica": {
+   "es": "Hamalgama Métrica",
+   "en": "Hamalgama Métrica",
+   "rank": true
+  },
+  "Ipsos": {
+   "es": "Ipsos",
+   "en": "Ipsos",
+   "rank": true
+  },
+  "Convergent Opinion": {
+   "es": "Convergent Opinion",
+   "en": "Convergent Opinion",
+   "rank": true
+  },
+  "GESOP": {
+   "es": "GESOP",
+   "en": "GESOP",
+   "rank": true
+  },
+  "AtlasIntel": {
+   "es": "AtlasIntel",
+   "en": "AtlasIntel",
+   "rank": true
+  }
+ },
+ "detail": {
+  "SW Demoscopia": {
+   "date": "2026-11-23",
+   "pp": 126.0,
+   "vox": 48.5,
+   "pp_vox": 174.5,
+   "panel": false
+  },
+  "EM-Analytics": {
+   "date": "2026-11-23",
+   "pp": 130,
+   "vox": 55,
+   "pp_vox": 185,
+   "panel": true
+  },
+  "Sigma Dos": {
+   "date": "2026-11-23",
+   "pp": 127.0,
+   "vox": 60.5,
+   "pp_vox": 187.5,
+   "panel": false
+  },
+  "40dB": {
+   "date": "2026-11-21",
+   "pp": 132.5,
+   "vox": 54.0,
+   "pp_vox": 186.5,
+   "panel": false
+  },
+  "Data10": {
+   "date": "2026-11-23",
+   "pp": 131,
+   "vox": 62,
+   "pp_vox": 193,
+   "panel": false
+  },
+  "NC Report": {
+   "date": "2026-11-20",
+   "pp": 133.5,
+   "vox": 65.0,
+   "pp_vox": 198.5,
+   "panel": false
+  },
+  "Target Point": {
+   "date": "2026-11-21",
+   "pp": 129.0,
+   "vox": 61.0,
+   "pp_vox": 190.0,
+   "panel": false
+  },
+  "Cluster17": {
+   "date": "2026-11-21",
+   "pp": 123,
+   "vox": 57,
+   "pp_vox": 180,
+   "panel": false
+  },
+  "IMOP": {
+   "date": "2026-11-19",
+   "pp": 131,
+   "vox": 64,
+   "pp_vox": 195,
+   "panel": false
+  },
+  "Sondaxe": {
+   "date": "2026-11-22",
+   "pp": 131,
+   "vox": 55,
+   "pp_vox": 186,
+   "panel": false
+  },
+  "SocioMétrica": {
+   "date": "2026-11-23",
+   "pp": 135,
+   "vox": 61,
+   "pp_vox": 196,
+   "panel": false
+  },
+  "DYM": {
+   "date": "2026-11-19",
+   "pp": 135.5,
+   "vox": 61.0,
+   "pp_vox": 196.5,
+   "panel": false
+  },
+  "GAD3": {
+   "date": "2026-11-19",
+   "pp": 131,
+   "vox": 63,
+   "pp_vox": 194,
+   "panel": false
+  },
+  "Winston": {
+   "date": "2026-11-19",
+   "pp": 130,
+   "vox": 61,
+   "pp_vox": 191,
+   "panel": false
+  },
+  "Ateneo del Dato": {
+   "date": "2026-11-20",
+   "pp": 132.5,
+   "vox": 56.5,
+   "pp_vox": 189.0,
+   "panel": false
+  },
+  "Celeste-Tel": {
+   "date": "2026-11-20",
+   "pp": 132,
+   "vox": 61,
+   "pp_vox": 193,
+   "panel": false
+  },
+  "Hamalgama Métrica": {
+   "date": "2026-11-20",
+   "pp": 132,
+   "vox": 80,
+   "pp_vox": 212,
+   "panel": false
+  },
+  "Ipsos": {
+   "date": "2026-11-20",
+   "pp": 127,
+   "vox": 63,
+   "pp_vox": 190,
+   "panel": false
+  },
+  "Convergent Opinion": {
+   "date": "2026-11-21",
+   "pp": 126,
+   "vox": 60,
+   "pp_vox": 186,
+   "panel": false
+  },
+  "GESOP": {
+   "date": "2026-11-23",
+   "pp": 130.0,
+   "vox": 61.0,
+   "pp_vox": 191.0,
+   "panel": false
+  },
+  "AtlasIntel": {
+   "date": "2026-11-23",
+   "pp": 121,
+   "vox": 64,
+   "pp_vox": 185,
+   "panel": false
+  }
+ },
+ "actual": 186,
+ "majority": 19,
+ "above": 15,
+ "firms": 20,
+ "vox_actual": 52,
+ "vox_above": 19,
+ "median_proj": 190.5,
+ "rows": [
+  {
+   "geo": "SW Demoscopia",
+   "time": "2026",
+   "value": -11.5
+  },
+  {
+   "geo": "EM-Analytics",
+   "time": "2026",
+   "value": -1
+  },
+  {
+   "geo": "Sigma Dos",
+   "time": "2026",
+   "value": 1.5
+  },
+  {
+   "geo": "40dB",
+   "time": "2026",
+   "value": 0.5
+  },
+  {
+   "geo": "Data10",
+   "time": "2026",
+   "value": 7
+  },
+  {
+   "geo": "NC Report",
+   "time": "2026",
+   "value": 12.5
+  },
+  {
+   "geo": "Target Point",
+   "time": "2026",
+   "value": 4.0
+  },
+  {
+   "geo": "Cluster17",
+   "time": "2026",
+   "value": -6
+  },
+  {
+   "geo": "IMOP",
+   "time": "2026",
+   "value": 9
+  },
+  {
+   "geo": "Sondaxe",
+   "time": "2026",
+   "value": 0
+  },
+  {
+   "geo": "SocioMétrica",
+   "time": "2026",
+   "value": 10
+  },
+  {
+   "geo": "DYM",
+   "time": "2026",
+   "value": 10.5
+  },
+  {
+   "geo": "GAD3",
+   "time": "2026",
+   "value": 8
+  },
+  {
+   "geo": "Winston",
+   "time": "2026",
+   "value": 5
+  },
+  {
+   "geo": "Ateneo del Dato",
+   "time": "2026",
+   "value": 3.0
+  },
+  {
+   "geo": "Celeste-Tel",
+   "time": "2026",
+   "value": 7
+  },
+  {
+   "geo": "Hamalgama Métrica",
+   "time": "2026",
+   "value": 26
+  },
+  {
+   "geo": "Ipsos",
+   "time": "2026",
+   "value": 4
+  },
+  {
+   "geo": "Convergent Opinion",
+   "time": "2026",
+   "value": 0
+  },
+  {
+   "geo": "GESOP",
+   "time": "2026",
+   "value": 5.0
+  },
+  {
+   "geo": "AtlasIntel",
+   "time": "2026",
+   "value": -1
+  }
+ ]
+}

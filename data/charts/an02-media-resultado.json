@@ -1,0 +1,169 @@
+{
+ "id": "an02-media-resultado",
+ "lens": "tiempo",
+ "theme": "elecciones",
+ "title": {
+  "es": "La media final de encuestas acertó con el PSOE y Sumar/FA, se quedó 2,2 puntos corta con el PP y se pasó 2,3 con Vox",
+  "en": "The final poll average got the PSOE and Sumar/FA right, fell 2.2 points short for the PP and overshot Vox by 2.3"
+ },
+ "subtitle": {
+  "es": "Media de encuestas de esta web el 23 de noviembre, último día en que se podían publicar, y resultado del 29N. % del voto válido",
+  "en": "This site's poll average on 23 November, the last day polls could be published, and the 29 November result. % of valid votes"
+ },
+ "unit": {
+  "es": "% del voto válido",
+  "en": "% of valid votes"
+ },
+ "source": {
+  "name": "Wikipedia, Opinion polling for the 2026 Spanish general election",
+  "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2026_Spanish_general_election",
+  "license": "CC BY-SA 4.0",
+  "dataset": "Encuestas recopiladas con su enlace original",
+  "also": [
+   {
+    "name": "Resultados del 29N: Ministerio del Interior (provisionales)",
+    "url": "https://resultados.29neleccionesgenerales.es/escrutinio/congreso"
+   }
+  ]
+ },
+ "notes": {
+  "es": [
+   "Media: la del seguimiento de encuestas (gráfico EL-1), con su corrección del efecto casa. Método en la metodología.",
+   "Resultado: provisional del Ministerio del Interior, sin el voto exterior. PP incluye a UPN; Sumar/FA, a Unidad del Pueblo Canario y Compromís–Front Valencià, como en las encuestas."
+  ],
+  "en": [
+   "Average: the one in the poll tracker (chart EL-1), with its house-effect correction. Method in the methodology.",
+   "Result: provisional figures from the Ministry of the Interior, excluding votes from abroad. PP includes UPN; Sumar/FA includes Unidad del Pueblo Canario and Compromís–Front Valencià, as in the polls."
+  ]
+ },
+ "retrieved": "2026-12-02",
+ "geos": {
+  "PP": {
+   "es": "PP",
+   "en": "PP",
+   "rank": true,
+   "party": true
+  },
+  "PSOE": {
+   "es": "PSOE",
+   "en": "PSOE",
+   "rank": true,
+   "party": true
+  },
+  "Vox": {
+   "es": "Vox",
+   "en": "Vox",
+   "rank": true,
+   "party": true
+  },
+  "Sumar": {
+   "es": "Sumar/FA",
+   "en": "Sumar/FA",
+   "rank": true,
+   "party": true
+  },
+  "SALF": {
+   "es": "SALF",
+   "en": "SALF",
+   "rank": true,
+   "party": true
+  },
+  "Podemos": {
+   "es": "Podemos",
+   "en": "Podemos",
+   "rank": true,
+   "party": true
+  }
+ },
+ "dimensions": {
+  "time": {
+   "0-media": {
+    "es": "Media del 23 de noviembre",
+    "en": "Average on 23 November"
+   },
+   "1-resultado": {
+    "es": "Resultado del 29N",
+    "en": "29 November result"
+   }
+  }
+ },
+ "errors": {
+  "PP": -2.15,
+  "PSOE": -0.28,
+  "Vox": 2.3,
+  "Sumar": 0.06,
+  "SALF": 0.16,
+  "Podemos": 1.08
+ },
+ "mae_big4": 1.2,
+ "result": {
+  "PP": 32.95,
+  "PSOE": 28.88,
+  "Vox": 16.1,
+  "Sumar": 6.74,
+  "SALF": 1.64,
+  "Podemos": 0.32
+ },
+ "rows": [
+  {
+   "geo": "PP",
+   "time": "0-media",
+   "value": 30.8
+  },
+  {
+   "geo": "PP",
+   "time": "1-resultado",
+   "value": 33.0
+  },
+  {
+   "geo": "PSOE",
+   "time": "0-media",
+   "value": 28.6
+  },
+  {
+   "geo": "PSOE",
+   "time": "1-resultado",
+   "value": 28.9
+  },
+  {
+   "geo": "Vox",
+   "time": "0-media",
+   "value": 18.4
+  },
+  {
+   "geo": "Vox",
+   "time": "1-resultado",
+   "value": 16.1
+  },
+  {
+   "geo": "Sumar",
+   "time": "0-media",
+   "value": 6.8
+  },
+  {
+   "geo": "Sumar",
+   "time": "1-resultado",
+   "value": 6.7
+  },
+  {
+   "geo": "SALF",
+   "time": "0-media",
+   "value": 1.8
+  },
+  {
+   "geo": "SALF",
+   "time": "1-resultado",
+   "value": 1.6
+  },
+  {
+   "geo": "Podemos",
+   "time": "0-media",
+   "value": 1.4
+  },
+  {
+   "geo": "Podemos",
+   "time": "1-resultado",
+   "value": 0.3
+  }
+ ]
+}

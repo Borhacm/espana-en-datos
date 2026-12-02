@@ -11,7 +11,7 @@ Una ejecución con --only no modifica lo demás.
 import sys
 import traceback
 
-from datasets import cis, congreso, elecciones, encuestas, escanos, generales, gobiernos, participacion
+from datasets import cis, congreso, elecciones, encuestas, escanos, generales, gobiernos, participacion, resultados_29n
 from lib import http
 from lib.output import write, write_base
 
@@ -19,6 +19,9 @@ from lib.output import write, write_base
 BASE = [
     ("gobiernos", gobiernos.build, False),
     ("encuestas", encuestas.build, False),
+    # Serie cerrada: después del 29N no se vuelve a descargar (ver editorial/MANUAL.md)
+    ("encuestas-2023", encuestas.build_2023, False),
+    ("resultados-29n", resultados_29n.build, False),
     ("congreso-202307", lambda: elecciones.build("202307"), True),
     ("escanos-2026", escanos.build, False),
     ("congreso-xv", congreso.build, True),

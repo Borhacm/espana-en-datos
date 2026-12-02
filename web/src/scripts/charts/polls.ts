@@ -20,8 +20,9 @@ const TXT = {
       panel: "Panel online: no entra en la media",
       partisan: "Encuesta de partido: no entra en la media",
       reestimate: "Reestimación del CIS: no entra en la media",
+      veda: "Hecha durante la veda o el día de la votación: no entra en la media",
     } as Record<string, string>,
-    result2023: "◆ Resultado de 2023", notInAvg: "○ No entra en la media",
+    result2023: "◆ Resultado de 2023", result2026: "◆ Resultado del 29N", notInAvg: "○ No entra en la media",
     week: "Encuestas de esa semana", avgAt: "Media a", for: "para", interviews: "entrevistas",
   },
   en: {
@@ -30,8 +31,9 @@ const TXT = {
       panel: "Online panel: not in the average",
       partisan: "Party poll: not in the average",
       reestimate: "CIS re-estimate: not in the average",
+      veda: "Conducted during the ban or on election day: not in the average",
     } as Record<string, string>,
-    result2023: "◆ 2023 result", notInAvg: "○ Not in the average",
+    result2023: "◆ 2023 result", result2026: "◆ 29 November result", notInAvg: "○ Not in the average",
     week: "Polls that week", avgAt: "Average on", for: "for", interviews: "interviews",
   },
 };
@@ -62,7 +64,8 @@ export function renderPolls(ctx: RenderContext) {
   const height = Math.round(Math.min(Math.max(width * 0.55, 320), 480));
   const m = { top: 24, right: narrow ? 14 : 120, bottom: 30, left: 4 };
   const x = scaleTime().domain([from, ELECTION]).range([m.left, width - m.right]);
-  const yMax = Math.max(...rows.map((r: Row) => r.value), ...chart.results_2023.map((r: Row) => r.value));
+  const results2026: Row[] = chart.results_2026 ?? [];
+  const yMax = Math.max(...rows.map((r: Row) => r.value), ...chart.results_2023.map((r: Row) => r.value), ...results2026.map((r) => r.value));
   const ticks = niceTicks(yMax, 0, narrow ? 4 : 5);
   const y = scaleLinear().domain([0, ticks[ticks.length - 1]]).range([height - m.bottom, m.top]);
 
@@ -93,6 +96,11 @@ export function renderPolls(ctx: RenderContext) {
     for (const r of chart.results_2023) {
       marks.push(svg("rect", { x: x0 - 1, y: y(r.value) - 5, width: 10, height: 10, class: "result-mark", fill: partyColor(r.party), transform: `rotate(45 ${x0 + 4} ${y(r.value)})` }, root));
     }
+  }
+
+  // Resultado del 29N, sobre la línea de la elección (la serie está cerrada desde entonces)
+  for (const r of results2026) {
+    marks.push(svg("rect", { x: xe - 5, y: y(r.value) - 5, width: 10, height: 10, class: "result-mark", fill: partyColor(r.party), transform: `rotate(45 ${xe} ${y(r.value)})` }, root));
   }
 
   // Puntos de cada encuesta, debajo de las medias
@@ -131,7 +139,8 @@ export function renderPolls(ctx: RenderContext) {
   ends.sort((a, b) => a.y - b.y);
   const values: { el: SVGTSpanElement; v: number }[] = [];
   let prev = -Infinity;
-  const lx = narrow ? null : xl + 10;
+  // Con el resultado del 29N dibujado, las etiquetas van a su derecha para no tapar los rombos
+  const lx = narrow ? null : (results2026.length ? xe + 12 : xl + 10);
   for (const e of ends) {
     const yy = Math.max(e.y, prev + MIN_LABEL_GAP);
     prev = yy;
@@ -144,6 +153,7 @@ export function renderPolls(ctx: RenderContext) {
   legend(ctx.legend, [
     ...parties.filter((p) => byParty.has(p)).map((p) => ({ color: partyColor(p), label: partyLabel(p) })),
     ...(!days ? [{ color: cssVar("--ink-3"), label: T.result2023, kind: "dot" as const }] : []),
+    ...(results2026.length ? [{ color: cssVar("--ink-3"), label: T.result2026, kind: "dot" as const }] : []),
     { color: cssVar("--ink-3"), label: T.notInAvg, kind: "dot" as const },
   ]);
 

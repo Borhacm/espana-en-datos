@@ -10,6 +10,7 @@ import re
 from lib import sources
 
 PAGE = "Opinion_polling_for_the_2026_Spanish_general_election"
+SUBPAGE = "Nationwide_opinion_polling_for_the_2026_Spanish_general_election_(2023–2024)"
 SOURCE = {
     "name": "Wikipedia, Opinion polling for the 2026 Spanish general election",
     "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2026_Spanish_general_election",
@@ -80,80 +81,134 @@ def _value(cell: str) -> tuple[float | None, int | None]:
     return (float(pct.group(1)) if pct else None), seat
 
 
-def polls() -> list[dict]:
+def _sections():
+    """(año, texto) de cada tabla de estimaciones. Desde finales de noviembre de 2026, 2023 y 2024 están en una subpágina."""
     text = sources.wikipedia(PAGE, lang="en")
     estimates = text[text.index("====Voting intention estimates===="): text.index("====Voting preferences====")]
+    # Secciones por año: «2026 (Oct–Nov)», «2026 (Jan–Oct)», «2025»... (antes, «2026 (after Broad Front)»)
+    parts = re.split(r"\n=====(\d{4})[^=\n]*=====\n", estimates)[1:]
+    sub = sources.wikipedia(SUBPAGE, lang="en")
+    sub = sub[sub.index("==Polling=="): sub.index("==Notes==")]
+    parts += re.split(r"\n===(\d{4})[^=\n]*===\n", sub)[1:]
+    for year, section in zip(parts[::2], parts[1::2]):
+        if "{|" in section:  # «2023–2024» en la página principal ya solo enlaza a la subpágina
+            yield int(year), section
+
+
+def polls() -> list[dict]:
     out = []
-    # Secciones por año; desde octubre de 2026, «2026 (after Broad Front)» y «2026 (before Broad Front)»
-    for section in re.split(r"\n=====(\d{4})[^=\n]*=====\n", estimates)[1:]:
-        if re.fullmatch(r"\d{4}", section):
-            year = int(section)
+    for year, section in _sections():
+        out += _table(section, year)
+    return out
+
+
+# Encuestas de las generales de 2023, para comparar el error de 2026 con el de las elecciones anteriores (AN02)
+PAGE_2023 = "Opinion_polling_for_the_2023_Spanish_general_election"
+SOURCE_2023 = {
+    "name": "Wikipedia, Opinion polling for the 2023 Spanish general election",
+    "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2023_Spanish_general_election",
+    "license": "CC BY-SA 4.0",
+}
+
+
+def polls_2023() -> list[dict]:
+    """Encuestas de 2023 (de enero al 23 de julio), con el mismo lector."""
+    text = sources.wikipedia(PAGE_2023, lang="en")
+    estimates = text[text.index("====Voting intention estimates===="): text.index("====Voting preferences====")]
+    parts = re.split(r"\n=====(\d{4})[^=\n]*=====\n", estimates)[1:]
+    out = []
+    for year, section in zip(parts[::2], parts[1::2]):
+        if int(year) == 2023 and "{|" in section:
+            out += _table(section, int(year))
+    return _dedupe(out)
+
+
+def _table(section: str, year: int) -> list[dict]:
+    out = []
+    table = section[section.index("{|"):]
+    head, _, body = table.partition("\n|-\n|")
+    parties = _parties(head)
+    width = 4 + len(parties)
+    # Celdas con rowspan (Wikipedia escribe una sola vez la fecha y la muestra que comparten, por ejemplo, el CIS y
+    # una reestimación de sus datos): se arrastran a las filas siguientes. Sin esto se perdían esas filas.
+    carry: dict[int, list] = {}
+    for row in ("|" + body).split("\n|-"):
+        row = row.strip()
+        # Atributos de la fila («|- style="background:#FFEAEA;"»): Wikipedia marca en rosa las encuestas hechas
+        # después de que empezara la veda (LOREG, art. 69.7), incluidos los sondeos a pie de urna del día 29
+        style = ""
+        if row.startswith("style="):
+            style, _, row = row.partition("\n")
+        in_veda = "FFEAEA" in style.upper()
+        raw = [c for c in re.split(r"\n\|(?!\})", "\n" + row) if c.strip()]
+        cells, k = [], 0
+        col = 0
+        while col <= width:
+            if col in carry and carry[col][0] > 0:
+                carry[col][0] -= 1
+                cells.append(carry[col][1])
+                col += 1
+                continue
+            if k >= len(raw):
+                break
+            cell = raw[k]
+            k += 1
+            m = re.match(r"\s*[^|\[]*?rowspan=\"?(\d+)", cell)
+            if m and int(m.group(1)) > 1:
+                carry[col] = [int(m.group(1)) - 1, cell]
+            cells.append(cell)
+            col += 1
+            # Una celda que ocupa varias columnas (desde noviembre de 2026, «colspan=2» junta FA y FV cuando la empresa
+            # no los separa): el dato va a la primera columna y las demás quedan vacías
+            span = re.match(r"\s*colspan=\"?(\d+)\"?\s*\|", cell)
+            if span and int(span.group(1)) > 1 and col > 4:
+                for _ in range(int(span.group(1)) - 1):
+                    cells.append("")
+                    col += 1
+        if len(cells) < width:
             continue
-        table = section[section.index("{|"):]
-        head, _, body = table.partition("\n|-\n|")
-        parties = _parties(head)
-        width = 4 + len(parties)
-        # Celdas con rowspan (Wikipedia escribe una sola vez la fecha y la muestra que comparten, por ejemplo, el CIS y
-        # una reestimación de sus datos): se arrastran a las filas siguientes. Sin esto se perdían esas filas.
-        carry: dict[int, list] = {}
-        for row in ("|" + body).split("\n|-"):
-            raw = [c for c in re.split(r"\n\|(?!\})", "\n" + row.strip()) if c.strip()]
-            cells, k = [], 0
-            for col in range(width + 1):
-                if col in carry and carry[col][0] > 0:
-                    carry[col][0] -= 1
-                    cells.append(carry[col][1])
-                    continue
-                if k >= len(raw):
-                    break
-                cell = raw[k]
-                k += 1
-                m = re.match(r"\s*[^|\[]*?rowspan=\"?(\d+)", cell)
-                if m and int(m.group(1)) > 1:
-                    carry[col] = [int(m.group(1)) - 1, cell]
-                cells.append(cell)
-            if len(cells) < width:
-                continue
-            firm_raw = cells[0]
-            firm = re.sub(r"\[\[(?:[^]|]*\|)?([^]]+)\]\]", r"\1", _clean(firm_raw)).strip()
-            if "election" in firm.lower():
-                continue  # fila de resultados electorales, no es una encuesta
-            end = _fieldwork_end(_clean(cells[1]), year)
-            if not end:
-                continue
-            sample = re.sub(r"[^\d]", "", _clean(cells[2]))
-            values = {}
-            seats = {}
-            for party, cell in zip(parties, cells[4: 4 + len(parties)]):
-                v, s = _value(cell)
-                if v is not None:
-                    values[party] = v
-                if s is not None:
-                    seats[party] = s
-            if len(values) < 3:
-                continue
-            # Compromís–Front Valencià se suma a Sumar/FA: el mismo espacio que Sumar en 2023 en la Comunidad Valenciana
-            for d in (values, seats):
-                if "FV" in d:
-                    d["Sumar"] = round(d.get("Sumar", 0) + d.pop("FV"), 1)
-            # Reestimaciones de los microdatos del CIS hechas por otras empresas: «CIS {{smaller|(Logoslab)}}»
-            alt = re.search(r"\{\{smaller\|\(([^)]+)\)\}\}", firm)
-            firm = re.sub(r"\{\{[^}]*\}\}", "", firm).strip()
-            pollster, _, commissioner = firm.partition("/")
-            out.append({
-                "pollster": pollster.strip(),
-                "commissioner": commissioner.strip() or None,
-                "fieldwork": _clean(cells[1]),
-                "date": end,
-                "sample": int(sample) if sample else None,
-                "panel": any(p in firm_raw for p in PANELS),
-                # Misma muestra que el CIS, otra estimación: no cuenta como encuesta independiente
-                "reestimate": alt.group(1) if alt else None,
-                "partisan": pollster.strip() in PARTIES_AS_POLLSTERS,
-                "url": (_refs(firm_raw) or [None])[0],
-                "values": values,
-                "seats": seats or None,
-            })
+        firm_raw = cells[0]
+        firm = re.sub(r"\[\[(?:[^]|]*\|)?([^]]+)\]\]", r"\1", _clean(firm_raw)).strip()
+        if "election" in firm.lower():
+            continue  # fila de resultados electorales, no es una encuesta
+        end = _fieldwork_end(_clean(cells[1]), year)
+        if not end:
+            continue
+        sample = re.sub(r"[^\d]", "", _clean(cells[2]))
+        values = {}
+        seats = {}
+        for party, cell in zip(parties, cells[4: 4 + len(parties)]):
+            v, s = _value(cell)
+            if v is not None:
+                values[party] = v
+            if s is not None:
+                seats[party] = s
+        if len(values) < 3:
+            continue
+        # Compromís–Front Valencià se suma a Sumar/FA: el mismo espacio que Sumar en 2023 en la Comunidad Valenciana
+        for d in (values, seats):
+            if "FV" in d:
+                d["Sumar"] = round(d.get("Sumar", 0) + d.pop("FV"), 1)
+        # Reestimaciones de los microdatos del CIS hechas por otras empresas: «CIS {{smaller|(Logoslab)}}»
+        alt = re.search(r"\{\{smaller\|\(([^)]+)\)\}\}", firm)
+        firm = re.sub(r"\{\{[^}]*\}\}", "", firm).strip()
+        pollster, _, commissioner = firm.partition("/")
+        out.append({
+            "pollster": pollster.strip(),
+            "commissioner": commissioner.strip() or None,
+            "fieldwork": _clean(cells[1]),
+            "date": end,
+            "sample": int(sample) if sample else None,
+            "panel": any(p in firm_raw for p in PANELS),
+            # Misma muestra que el CIS, otra estimación: no cuenta como encuesta independiente
+            "reestimate": alt.group(1) if alt else None,
+            "partisan": pollster.strip() in PARTIES_AS_POLLSTERS,
+            # Hecha durante la veda o el día de la votación: no es una de las encuestas publicadas antes del 29N
+            "veda": in_veda,
+            "url": (_refs(firm_raw) or [None])[0],
+            "values": values,
+            "seats": seats or None,
+        })
     return out
 
 
@@ -186,6 +241,21 @@ def build() -> dict:
             "que sustituye a Sumar, y de Compromís–Front Valencià, que concurre en la Comunidad Valenciana con Compromís, Podemos y "
             "EUPV. Así se mantiene el mismo ámbito que Sumar en 2023, que incluía a Compromís. Por la misma razón, la columna de "
             "Podemos no incluye su voto en la Comunidad Valenciana desde ese cambio.",
+        ],
+        "rows": rows,
+    }
+
+
+def build_2023() -> dict:
+    """Encuestas de las generales de 2023, para medir su error con el mismo método que las de 2026 (AN02)."""
+    rows = sorted(polls_2023(), key=lambda r: (r["date"], r["pollster"]))
+    return {
+        "id": "encuestas-2023",
+        "title": "Encuestas de intención de voto al Congreso publicadas en 2023, hasta las generales del 23 de julio",
+        "source": SOURCE_2023,
+        "notes": [
+            "Mismo lector y mismos campos que encuestas.json. veda = true: hecha durante la veda (del 18 al 22 de julio de 2023) "
+            "o el día de la votación.",
         ],
         "rows": rows,
     }

@@ -1,0 +1,599 @@
+{
+ "id": "an02-error-empresas",
+ "lens": "tiempo",
+ "theme": "elecciones",
+ "title": {
+  "es": "La última encuesta de DYM se desvió 0,8 puntos de media; la del CIS, 3,9",
+  "en": "DYM's final poll was off by 0.8 points on average; the CIS's, by 3.9"
+ },
+ "subtitle": {
+  "es": "Error medio de la última encuesta de cada empresa antes de la veda, en puntos, en PP, PSOE, Vox y Sumar/FA",
+  "en": "Average error of each pollster's last poll before the ban, in points, across PP, PSOE, Vox and Sumar/FA"
+ },
+ "unit": {
+  "es": "puntos",
+  "en": "points"
+ },
+ "source": {
+  "name": "Wikipedia, Opinion polling for the 2026 Spanish general election",
+  "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2026_Spanish_general_election",
+  "license": "CC BY-SA 4.0",
+  "dataset": "Encuestas recopiladas con su enlace original",
+  "also": [
+   {
+    "name": "Resultados del 29N: Ministerio del Interior (provisionales)",
+    "url": "https://resultados.29neleccionesgenerales.es/escrutinio/congreso"
+   }
+  ]
+ },
+ "notes": {
+  "es": [
+   "Error medio: la media de la diferencia, sin signo, entre la encuesta y el resultado en los cuatro partidos que dan todas las empresas.",
+   "Última encuesta de cada empresa con trabajo de campo terminado entre el 10 y el 23 de noviembre. Si una empresa publicó dos el mismo día, la de trabajo de campo más reciente.",
+   "Sin encuestas de partidos ni reestimaciones del CIS hechas por otras empresas. El panel online de Electomanía no entra en la media de la web, pero se muestra.",
+   "Resultado: provisional del Ministerio del Interior, sin el voto exterior."
+  ],
+  "en": [
+   "Average error: the mean of the difference, ignoring sign, between the poll and the result for the four parties that every pollster reports.",
+   "Each pollster's last poll with fieldwork ending between 10 and 23 November. If a pollster published two on the same day, the one with the most recent fieldwork.",
+   "Excluding party polls and re-estimates of CIS data by other companies. Electomanía's online panel does not enter this site's average, but it is shown.",
+   "Result: provisional figures from the Ministry of the Interior, excluding votes from abroad."
+  ]
+ },
+ "retrieved": "2026-12-02",
+ "geos": {
+  "SW Demoscopia": {
+   "es": "SW Demoscopia",
+   "en": "SW Demoscopia",
+   "rank": true
+  },
+  "EM-Analytics": {
+   "es": "EM-Analytics (panel)",
+   "en": "EM-Analytics (panel)",
+   "rank": true
+  },
+  "Sigma Dos": {
+   "es": "Sigma Dos",
+   "en": "Sigma Dos",
+   "rank": true
+  },
+  "40dB": {
+   "es": "40dB",
+   "en": "40dB",
+   "rank": true
+  },
+  "Data10": {
+   "es": "Data10",
+   "en": "Data10",
+   "rank": true
+  },
+  "NC Report": {
+   "es": "NC Report",
+   "en": "NC Report",
+   "rank": true
+  },
+  "Target Point": {
+   "es": "Target Point",
+   "en": "Target Point",
+   "rank": true
+  },
+  "Cluster17": {
+   "es": "Cluster17",
+   "en": "Cluster17",
+   "rank": true
+  },
+  "IMOP": {
+   "es": "IMOP",
+   "en": "IMOP",
+   "rank": true
+  },
+  "InvyMark": {
+   "es": "InvyMark",
+   "en": "InvyMark",
+   "rank": true
+  },
+  "Sondaxe": {
+   "es": "Sondaxe",
+   "en": "Sondaxe",
+   "rank": true
+  },
+  "SocioMétrica": {
+   "es": "SocioMétrica",
+   "en": "SocioMétrica",
+   "rank": true
+  },
+  "CIS": {
+   "es": "CIS (estimación oficial)",
+   "en": "CIS (official estimate)",
+   "rank": true
+  },
+  "Public First": {
+   "es": "Public First",
+   "en": "Public First",
+   "rank": true
+  },
+  "DYM": {
+   "es": "DYM",
+   "en": "DYM",
+   "rank": true
+  },
+  "GAD3": {
+   "es": "GAD3",
+   "en": "GAD3",
+   "rank": true
+  },
+  "More in Common": {
+   "es": "More in Common",
+   "en": "More in Common",
+   "rank": true
+  },
+  "Winston": {
+   "es": "Winston",
+   "en": "Winston",
+   "rank": true
+  },
+  "Ateneo del Dato": {
+   "es": "Ateneo del Dato",
+   "en": "Ateneo del Dato",
+   "rank": true
+  },
+  "Celeste-Tel": {
+   "es": "Celeste-Tel",
+   "en": "Celeste-Tel",
+   "rank": true
+  },
+  "Hamalgama Métrica": {
+   "es": "Hamalgama Métrica",
+   "en": "Hamalgama Métrica",
+   "rank": true
+  },
+  "Ipsos": {
+   "es": "Ipsos",
+   "en": "Ipsos",
+   "rank": true
+  },
+  "Convergent Opinion": {
+   "es": "Convergent Opinion",
+   "en": "Convergent Opinion",
+   "rank": true
+  },
+  "GESOP": {
+   "es": "GESOP",
+   "en": "GESOP",
+   "rank": true
+  },
+  "AtlasIntel": {
+   "es": "AtlasIntel",
+   "en": "AtlasIntel",
+   "rank": true
+  },
+  "media": {
+   "es": "Media de esta web",
+   "en": "This site's average",
+   "rank": true
+  }
+ },
+ "detail": {
+  "SW Demoscopia": {
+   "date": "2026-11-23",
+   "commissioner": "La Séptima",
+   "panel": false,
+   "error": {
+    "PP": -2.7,
+    "PSOE": 4.0,
+    "Vox": -0.8,
+    "Sumar": 0.1
+   }
+  },
+  "EM-Analytics": {
+   "date": "2026-11-23",
+   "commissioner": "Electomanía",
+   "panel": true,
+   "error": {
+    "PP": -1.5,
+    "PSOE": 0.0,
+    "Vox": 1.8,
+    "Sumar": 1.0
+   }
+  },
+  "Sigma Dos": {
+   "date": "2026-11-23",
+   "commissioner": "El Mundo",
+   "panel": false,
+   "error": {
+    "PP": -1.1,
+    "PSOE": -0.3,
+    "Vox": 1.7,
+    "Sumar": 0.4
+   }
+  },
+  "40dB": {
+   "date": "2026-11-21",
+   "commissioner": "Prisa",
+   "panel": false,
+   "error": {
+    "PP": -1.1,
+    "PSOE": 2.7,
+    "Vox": 0.8,
+    "Sumar": -1.4
+   }
+  },
+  "Data10": {
+   "date": "2026-11-23",
+   "commissioner": "Okdiario",
+   "panel": false,
+   "error": {
+    "PP": -1.2,
+    "PSOE": -0.6,
+    "Vox": 2.3,
+    "Sumar": -0.4
+   }
+  },
+  "NC Report": {
+   "date": "2026-11-20",
+   "commissioner": "La Razón",
+   "panel": false,
+   "error": {
+    "PP": -0.7,
+    "PSOE": -1.7,
+    "Vox": 2.9,
+    "Sumar": 0.6
+   }
+  },
+  "Target Point": {
+   "date": "2026-11-21",
+   "commissioner": "El Debate",
+   "panel": false,
+   "error": {
+    "PP": -1.5,
+    "PSOE": -0.1,
+    "Vox": 1.3,
+    "Sumar": 0.6
+   }
+  },
+  "Cluster17": {
+   "date": "2026-11-21",
+   "commissioner": "Agenda Pública",
+   "panel": false,
+   "error": {
+    "PP": -2.8,
+    "PSOE": 3.7,
+    "Vox": 0.8,
+    "Sumar": -1.5
+   }
+  },
+  "IMOP": {
+   "date": "2026-11-19",
+   "commissioner": "El Confidencial",
+   "panel": false,
+   "error": {
+    "PP": -1.3,
+    "PSOE": -1.5,
+    "Vox": 2.2,
+    "Sumar": 0.7
+   }
+  },
+  "InvyMark": {
+   "date": "2026-11-20",
+   "commissioner": "laSexta",
+   "panel": false,
+   "error": {
+    "PP": -1.5,
+    "PSOE": -0.2,
+    "Vox": 2.5,
+    "Sumar": -0.2
+   }
+  },
+  "Sondaxe": {
+   "date": "2026-11-22",
+   "commissioner": "La Voz de Galicia",
+   "panel": false,
+   "error": {
+    "PP": -1.2,
+    "PSOE": -1.1,
+    "Vox": 0.3,
+    "Sumar": 2.2
+   }
+  },
+  "SocioMétrica": {
+   "date": "2026-11-23",
+   "commissioner": "El Español",
+   "panel": false,
+   "error": {
+    "PP": -0.6,
+    "PSOE": 0.1,
+    "Vox": 2.0,
+    "Sumar": -0.6
+   }
+  },
+  "CIS": {
+   "date": "2026-11-17",
+   "commissioner": null,
+   "panel": false,
+   "error": {
+    "PP": -8.3,
+    "PSOE": 5.5,
+    "Vox": -0.5,
+    "Sumar": 1.5
+   }
+  },
+  "Public First": {
+   "date": "2026-11-17",
+   "commissioner": "Politico",
+   "panel": false,
+   "error": {
+    "PP": -3.5,
+    "PSOE": -1.7,
+    "Vox": 3.5,
+    "Sumar": -0.8
+   }
+  },
+  "DYM": {
+   "date": "2026-11-19",
+   "commissioner": "Henneo",
+   "panel": false,
+   "error": {
+    "PP": 0.0,
+    "PSOE": -0.9,
+    "Vox": 1.9,
+    "Sumar": 0.2
+   }
+  },
+  "GAD3": {
+   "date": "2026-11-19",
+   "commissioner": "Vocento",
+   "panel": false,
+   "error": {
+    "PP": -1.9,
+    "PSOE": -0.5,
+    "Vox": 2.0,
+    "Sumar": 1.3
+   }
+  },
+  "More in Common": {
+   "date": "2026-11-19",
+   "commissioner": null,
+   "panel": false,
+   "error": {
+    "PP": -4.1,
+    "PSOE": -0.9,
+    "Vox": 3.7,
+    "Sumar": 0.4
+   }
+  },
+  "Winston": {
+   "date": "2026-11-19",
+   "commissioner": "Artículo14",
+   "panel": false,
+   "error": {
+    "PP": -1.9,
+    "PSOE": -0.7,
+    "Vox": 1.6,
+    "Sumar": -0.3
+   }
+  },
+  "Ateneo del Dato": {
+   "date": "2026-11-20",
+   "commissioner": "elDiario.es",
+   "panel": false,
+   "error": {
+    "PP": -0.9,
+    "PSOE": 1.9,
+    "Vox": 1.5,
+    "Sumar": -0.7
+   }
+  },
+  "Celeste-Tel": {
+   "date": "2026-11-20",
+   "commissioner": "Onda Cero",
+   "panel": false,
+   "error": {
+    "PP": -0.8,
+    "PSOE": -0.8,
+    "Vox": 2.8,
+    "Sumar": 0.3
+   }
+  },
+  "Hamalgama Métrica": {
+   "date": "2026-11-20",
+   "commissioner": "Vozpópuli",
+   "panel": false,
+   "error": {
+    "PP": -0.8,
+    "PSOE": -3.5,
+    "Vox": 4.5,
+    "Sumar": -0.2
+   }
+  },
+  "Ipsos": {
+   "date": "2026-11-20",
+   "commissioner": "La Vanguardia",
+   "panel": false,
+   "error": {
+    "PP": -2.7,
+    "PSOE": 0.9,
+    "Vox": 1.8,
+    "Sumar": -0.9
+   }
+  },
+  "Convergent Opinion": {
+   "date": "2026-11-21",
+   "commissioner": null,
+   "panel": false,
+   "error": {
+    "PP": -1.5,
+    "PSOE": 0.4,
+    "Vox": 1.3,
+    "Sumar": -0.2
+   }
+  },
+  "GESOP": {
+   "date": "2026-11-23",
+   "commissioner": "The Adelaide Review",
+   "panel": false,
+   "error": {
+    "PP": -1.1,
+    "PSOE": -0.7,
+    "Vox": 2.2,
+    "Sumar": 0.9
+   }
+  },
+  "AtlasIntel": {
+   "date": "2026-11-23",
+   "commissioner": "PollsterGraph",
+   "panel": false,
+   "error": {
+    "PP": -3.9,
+    "PSOE": 0.9,
+    "Vox": 1.7,
+    "Sumar": 0.7
+   }
+  }
+ },
+ "firms": 24,
+ "pp_under": 23,
+ "vox_over": 22,
+ "simple_mean": {
+  "PP": 31.04,
+  "PSOE": 29.1,
+  "Vox": 17.93,
+  "Sumar": 6.81
+ },
+ "simple_mae": 1.01,
+ "simple_gap": 1.93,
+ "result_gap": 4.07,
+ "simple_pp_vox": 48.97,
+ "result_pp_vox": 49.05,
+ "rows": [
+  {
+   "geo": "SW Demoscopia",
+   "time": "2026",
+   "value": 1.88
+  },
+  {
+   "geo": "EM-Analytics",
+   "time": "2026",
+   "value": 1.06
+  },
+  {
+   "geo": "Sigma Dos",
+   "time": "2026",
+   "value": 0.85
+  },
+  {
+   "geo": "40dB",
+   "time": "2026",
+   "value": 1.5
+  },
+  {
+   "geo": "Data10",
+   "time": "2026",
+   "value": 1.12
+  },
+  {
+   "geo": "NC Report",
+   "time": "2026",
+   "value": 1.45
+  },
+  {
+   "geo": "Target Point",
+   "time": "2026",
+   "value": 0.85
+  },
+  {
+   "geo": "Cluster17",
+   "time": "2026",
+   "value": 2.2
+  },
+  {
+   "geo": "IMOP",
+   "time": "2026",
+   "value": 1.4
+  },
+  {
+   "geo": "InvyMark",
+   "time": "2026",
+   "value": 1.09
+  },
+  {
+   "geo": "Sondaxe",
+   "time": "2026",
+   "value": 1.17
+  },
+  {
+   "geo": "SocioMétrica",
+   "time": "2026",
+   "value": 0.83
+  },
+  {
+   "geo": "CIS",
+   "time": "2026",
+   "value": 3.93
+  },
+  {
+   "geo": "Public First",
+   "time": "2026",
+   "value": 2.37
+  },
+  {
+   "geo": "DYM",
+   "time": "2026",
+   "value": 0.75
+  },
+  {
+   "geo": "GAD3",
+   "time": "2026",
+   "value": 1.4
+  },
+  {
+   "geo": "More in Common",
+   "time": "2026",
+   "value": 2.25
+  },
+  {
+   "geo": "Winston",
+   "time": "2026",
+   "value": 1.12
+  },
+  {
+   "geo": "Ateneo del Dato",
+   "time": "2026",
+   "value": 1.25
+  },
+  {
+   "geo": "Celeste-Tel",
+   "time": "2026",
+   "value": 1.15
+  },
+  {
+   "geo": "Hamalgama Métrica",
+   "time": "2026",
+   "value": 2.24
+  },
+  {
+   "geo": "Ipsos",
+   "time": "2026",
+   "value": 1.58
+  },
+  {
+   "geo": "Convergent Opinion",
+   "time": "2026",
+   "value": 0.85
+  },
+  {
+   "geo": "GESOP",
+   "time": "2026",
+   "value": 1.2
+  },
+  {
+   "geo": "AtlasIntel",
+   "time": "2026",
+   "value": 1.78
+  },
+  {
+   "geo": "media",
+   "time": "2026",
+   "value": 1.2
+  }
+ ]
+}

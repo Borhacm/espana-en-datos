@@ -1,0 +1,193 @@
+{
+ "id": "an02-comparacion-2023",
+ "lens": "tiempo",
+ "theme": "elecciones",
+ "title": {
+  "es": "En 2023 las encuestas se pasaron con el PP y se quedaron cortas con el PSOE; en 2026 fallaron menos, pero repartieron mal el voto entre PP y Vox",
+  "en": "In 2023 the polls overshot the PP and fell short for the PSOE; in 2026 they missed by less, but split the vote between PP and Vox wrongly"
+ },
+ "subtitle": {
+  "es": "Media simple de la última encuesta de cada empresa antes de la veda, menos el resultado, en puntos. Positivo: las encuestas le daban más de lo que sacó",
+  "en": "Simple mean of each pollster's last poll before the ban, minus the result, in points. Positive: the polls gave the party more than it got"
+ },
+ "unit": {
+  "es": "puntos",
+  "en": "points"
+ },
+ "source": {
+  "name": "Wikipedia, Opinion polling for the 2026 Spanish general election",
+  "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2026_Spanish_general_election",
+  "license": "CC BY-SA 4.0",
+  "dataset": "Encuestas de 2023 y de 2026",
+  "also": [
+   {
+    "name": "Encuestas de 2023: Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2023_Spanish_general_election"
+   },
+   {
+    "name": "Resultados: Ministerio del Interior",
+    "url": "https://resultados.29neleccionesgenerales.es/escrutinio/congreso"
+   }
+  ]
+ },
+ "notes": {
+  "es": [
+   "Última encuesta de cada empresa con trabajo de campo terminado en los 14 días anteriores a la veda: del 4 al 17 de julio de 2023 y del 10 al 23 de noviembre de 2026. Sin paneles online, encuestas de partidos ni reestimaciones.",
+   "Se usa la media simple, y no la media de la web, porque esta no existía en 2023: así los dos años se miden igual.",
+   "Sumar: la coalición Sumar en 2023; Frente Amplio con Unidad del Pueblo Canario y Compromís–Front Valencià en 2026.",
+   "Resultados de 2023: Infoelectoral, con voto exterior. De 2026: provisionales, sin voto exterior. PP no incluye a UPN en 2023, que concurrió por separado, y sí en 2026, que fue en coalición."
+  ],
+  "en": [
+   "Each pollster's last poll with fieldwork ending in the 14 days before the ban: 4 to 17 July 2023 and 10 to 23 November 2026. Excluding online panels, party polls and re-estimates.",
+   "The simple mean is used rather than this site's average because the latter did not exist in 2023: that way both years are measured the same way.",
+   "Sumar: the Sumar coalition in 2023; Frente Amplio with Unidad del Pueblo Canario and Compromís–Front Valencià in 2026.",
+   "2023 results: Infoelectoral, including votes from abroad. 2026: provisional, excluding votes from abroad. PP excludes UPN in 2023, which ran separately, and includes it in 2026, when they ran in coalition."
+  ]
+ },
+ "retrieved": "2026-12-02",
+ "geos": {
+  "PP": {
+   "es": "PP",
+   "en": "PP",
+   "rank": true,
+   "party": true
+  },
+  "PSOE": {
+   "es": "PSOE",
+   "en": "PSOE",
+   "rank": true,
+   "party": true
+  },
+  "Vox": {
+   "es": "Vox",
+   "en": "Vox",
+   "rank": true,
+   "party": true
+  },
+  "Sumar": {
+   "es": "Sumar/FA",
+   "en": "Sumar/FA",
+   "rank": true,
+   "party": true
+  },
+  "PP+Vox": {
+   "es": "PP + Vox",
+   "en": "PP + Vox",
+   "rank": true
+  }
+ },
+ "dimensions": {
+  "time": {
+   "0-2023": {
+    "es": "2023",
+    "en": "2023"
+   },
+   "1-2026": {
+    "es": "2026",
+    "en": "2026"
+   }
+  }
+ },
+ "firms": {
+  "2023": 23,
+  "2026": 24
+ },
+ "mae": {
+  "2023": 1.5,
+  "2026": 1.01
+ },
+ "gap": {
+  "2023": {
+   "polls": 5.73,
+   "result": 1.37
+  },
+  "2026": {
+   "polls": 1.93,
+   "result": 4.07
+  }
+ },
+ "mean": {
+  "2023": {
+   "PP": 34.08,
+   "PSOE": 28.35,
+   "Vox": 13.08,
+   "Sumar": 13.3,
+   "PP+Vox": 47.16
+  },
+  "2026": {
+   "PP": 31.04,
+   "PSOE": 29.1,
+   "Vox": 17.93,
+   "Sumar": 6.81,
+   "PP+Vox": 48.97
+  }
+ },
+ "result": {
+  "2023": {
+   "PP": 33.06,
+   "PSOE": 31.68,
+   "Vox": 12.38,
+   "Sumar": 12.33,
+   "PP+Vox": 45.44
+  },
+  "2026": {
+   "PP": 32.95,
+   "PSOE": 28.88,
+   "Vox": 16.1,
+   "Sumar": 6.74,
+   "PP+Vox": 49.05
+  }
+ },
+ "rows": [
+  {
+   "geo": "PP",
+   "time": "0-2023",
+   "value": 1.0
+  },
+  {
+   "geo": "PP",
+   "time": "1-2026",
+   "value": -1.9
+  },
+  {
+   "geo": "PSOE",
+   "time": "0-2023",
+   "value": -3.3
+  },
+  {
+   "geo": "PSOE",
+   "time": "1-2026",
+   "value": 0.2
+  },
+  {
+   "geo": "Vox",
+   "time": "0-2023",
+   "value": 0.7
+  },
+  {
+   "geo": "Vox",
+   "time": "1-2026",
+   "value": 1.8
+  },
+  {
+   "geo": "Sumar",
+   "time": "0-2023",
+   "value": 1.0
+  },
+  {
+   "geo": "Sumar",
+   "time": "1-2026",
+   "value": 0.1
+  },
+  {
+   "geo": "PP+Vox",
+   "time": "0-2023",
+   "value": 1.7
+  },
+  {
+   "geo": "PP+Vox",
+   "time": "1-2026",
+   "value": -0.1
+  }
+ ]
+}
