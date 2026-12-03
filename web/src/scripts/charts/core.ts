@@ -39,8 +39,21 @@ export function svg<K extends keyof SVGElementTagNameMap>(
   return el;
 }
 
+let probe: CanvasRenderingContext2D | null = null;
+
+/** Colour of a CSS variable as hex. Tokens from @bocalma/ds are oklch(), which d3-color can't parse.
+ *  Paint it on a 1x1 canvas and read the pixel back (fillStyle alone keeps oklch() in recent Chrome). */
 export function cssVar(name: string): string {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  if (!raw || raw.startsWith("#")) return raw;
+  probe ??= Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
+  if (!probe) return raw;
+  probe.clearRect(0, 0, 1, 1);
+  probe.fillStyle = "#000";
+  probe.fillStyle = raw;
+  probe.fillRect(0, 0, 1, 1);
+  const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
+  return "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("");
 }
 
 const BLOC_VAR: Record<string, string> = { ES: "--es", ESP: "--es", EU27: "--eu" };

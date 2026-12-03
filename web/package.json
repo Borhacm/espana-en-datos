@@ -17,6 +17,7 @@
     "check:sim": "node scripts/check-simulator.mjs"
   },
   "dependencies": {
+    "@bocalma/ds": "file:vendor/bocalma-ds-0.3.0.tgz",
     "@vercel/analytics": "^2.0.1",
     "astro": "^7.3.4",
     "d3-array": "^3.2.4",
