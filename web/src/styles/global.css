@@ -1,39 +1,52 @@
 /* España en datos: tokens y base.
-   Colores de serie validados con el validador de la skill dataviz (CVD y contraste, claro y oscuro). */
+   Identidad, texto, fondos y roles de gráfico vienen de @bocalma/ds (tema espana-en-datos, claro y
+   oscuro con data-mode). Los nombres de siempre quedan como alias para no tocar cada componente.
+   Las paletas de dominio (partidos, votaciones) son datos: se quedan aquí, validadas con el validador
+   de la skill dataviz (CVD y contraste, claro y oscuro). */
 
 :root {
-  color-scheme: light;
-
-  /* Piel de bocal.online: ink, paper, line, body, brand */
-  --paper: #f5f6f8;
-  --paper-raised: #ffffff;
-  --ink: #151826;
-  --ink-2: #4a5163;
-  --ink-3: #6b7285;
-  --rule: #dcdfe6;
-  --rule-strong: #b8bdc9;
-  --wash: #eceef3;
-  --brand: #6b5be2;
-  --brand-ink: #4b3cc0;      /* enlaces y texto de marca (contraste AA sobre paper) */
+  --paper: var(--ds-color-bg);
+  --paper-raised: var(--ds-color-surface);
+  --ink: var(--ds-color-fg);
+  --ink-2: var(--ds-color-fg-muted);
+  --ink-3: var(--ds-color-fg-subtle);
+  --rule: var(--ds-viz-grid);
+  --rule-strong: var(--ds-viz-axis);
+  --wash: var(--ds-color-bg-subtle);
+  --brand: var(--ds-color-focus);
+  --brand-ink: var(--ds-color-accent-text);
 
   /* Comparaciones territoriales */
-  --es: #6b5be2;             /* España */
-  --eu: #3a4157;             /* UE */
-  --focus: #c98a00;          /* comunidad destacada: siempre con etiqueta directa */
-  --context: #a7adbb;
-  --context-strong: #7f869a;
+  --es: var(--ds-viz-primary);
+  --eu: var(--ds-viz-secondary);
+  --focus: var(--ds-viz-highlight);       /* comunidad destacada: siempre con etiqueta directa */
+  --context: var(--ds-viz-context);
+  --context-strong: var(--ds-viz-context-strong);
+  --seq-0: var(--ds-viz-seq-0);
+  --seq-1: var(--ds-viz-seq-1);
+
+  --font-sans: var(--ds-font-body);
+  --font-semi: var(--ds-font-data);
+  --font-display: var(--ds-font-display);
+
+  --measure: 40rem;
+  --wide: 70rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+
 
   /* Partidos (validados con el validador dataviz, todos los pares, claro). Vox y SALF quedan bajo 3:1
      de contraste o en el suelo de daltonismo: siempre con etiqueta directa y tabla. */
+  /* Nacionalistas: validados frente a sus rivales en su territorio (Euskadi: PP, PSOE, PNV, Bildu;
+     Navarra: PP, PSOE, Bildu, UPN; Cataluña: PP, PSOE, Sumar, Junts, ERC; Galicia: PP, PSOE, Sumar, BNG;
+     Canarias: PP, PSOE, Vox, CC). PNV/Bildu y Junts/ERC quedan en el suelo de daltonismo: llevan nombre en leyenda y tooltip. */
+
+  /* Votaciones (escala divergente: a favor / abstención / en contra). Violeta y naranja validados; gris en el centro */
   --p-pp: #1e6fd0;
   --p-psoe: #c41e2a;
   --p-vox: #6dbe3e;
   --p-sumar: #e063a8;
   --p-podemos: #6a3994;
   --p-salf: #b07a12;
-  /* Nacionalistas: validados frente a sus rivales en su territorio (Euskadi: PP, PSOE, PNV, Bildu;
-     Navarra: PP, PSOE, Bildu, UPN; Cataluña: PP, PSOE, Sumar, Junts, ERC; Galicia: PP, PSOE, Sumar, BNG;
-     Canarias: PP, PSOE, Vox, CC). PNV/Bildu y Junts/ERC quedan en el suelo de daltonismo: llevan nombre en leyenda y tooltip. */
   --p-pnv: #248160;
   --p-bildu: #4ab9b2;
   --p-upn: #a0459a;
@@ -42,41 +55,13 @@
   --p-bng: #05abd7;
   --p-cc: #a1863a;
   --p-other: #a7adbb;
-
-  /* Votaciones (escala divergente: a favor / abstención / en contra). Violeta y naranja validados; gris en el centro */
   --vote-yes: #6b5be2;
   --vote-no: #c4661f;
   --vote-abst: #cfd3db;
-  --seq-0: #dcd7fa;
-  --seq-1: #2a1f8a;
-
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-semi: "Inter", system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
-
-  --measure: 40rem;
-  --wide: 70rem;
-  --gutter: clamp(1rem, 4vw, 2.5rem);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --paper: #12141f;
-    --paper-raised: #1a1d2b;
-    --ink: #eef0f6;
-    --ink-2: #b7bccb;
-    --ink-3: #8c92a5;
-    --rule: #2a2e40;
-    --rule-strong: #3d4259;
-    --wash: #1f2333;
-    --brand: #8b7ef0;
-    --brand-ink: #a89ef7;
-    --es: #8b7ef0;
-    --eu: #c3c8d6;
-    --focus: #b8860b;
-    --context: #4b5166;
-    --context-strong: #6a7086;
+  :root[data-mode="system"] {
     --p-pp: #3e96ea;
     --p-psoe: #b32130;
     --p-vox: #55aa2b;
@@ -94,30 +79,9 @@
     --vote-yes: #8476ea;
     --vote-no: #cc7a35;
     --vote-abst: #3d4259;
-    --vote-yes: #8476ea;
-  --vote-no: #cc7a35;
-  --vote-abst: #3d4259;
-  --seq-0: #2a2550;
-    --seq-1: #c9c2ff;
   }
 }
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --paper: #12141f;
-  --paper-raised: #1a1d2b;
-  --ink: #eef0f6;
-  --ink-2: #b7bccb;
-  --ink-3: #8c92a5;
-  --rule: #2a2e40;
-  --rule-strong: #3d4259;
-  --wash: #1f2333;
-  --brand: #8b7ef0;
-  --brand-ink: #a89ef7;
-  --es: #8b7ef0;
-  --eu: #c3c8d6;
-  --focus: #b8860b;
-  --context: #4b5166;
-  --context-strong: #6a7086;
+:root[data-mode="dark"] {
   --p-pp: #3e96ea;
   --p-psoe: #b32130;
   --p-vox: #55aa2b;
@@ -132,8 +96,9 @@
   --p-bng: #2266a4;
   --p-cc: #9d712d;
   --p-other: #5a6075;
-  --seq-0: #2a2550;
-  --seq-1: #c9c2ff;
+  --vote-yes: #8476ea;
+  --vote-no: #cc7a35;
+  --vote-abst: #3d4259;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
