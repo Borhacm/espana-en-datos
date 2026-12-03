@@ -8,6 +8,7 @@ import { renderPolls, inVeda } from "./charts/polls";
 import { renderGovTimeline } from "./charts/govtimeline";
 import { renderSpainMap } from "./charts/spainmap";
 import { renderMatrix } from "./charts/matrix";
+import { snapshot, morph, rovingFocus } from "./charts/motion";
 
 const RENDERERS = {
   line: renderLine,
@@ -41,7 +42,8 @@ function writeFocus(v: string | null) {
 }
 
 let focus = readFocus();
-const redraws: (() => void)[] = [];
+// `animate`: el redibujado responde a una acción del lector (control o comunidad destacada), no a un cambio de tamaño
+const redraws: ((animate?: boolean) => void)[] = [];
 
 for (const sel of document.querySelectorAll<HTMLSelectElement>("select[data-focus-select]")) {
   sel.value = focus ?? "";
@@ -49,7 +51,7 @@ for (const sel of document.querySelectorAll<HTMLSelectElement>("select[data-focu
     focus = sel.value || null;
     writeFocus(focus);
     document.querySelectorAll<HTMLSelectElement>("select[data-focus-select]").forEach((s) => (s.value = sel.value));
-    redraws.forEach((r) => r());
+    redraws.forEach((r) => r(true));
   });
 }
 
@@ -120,19 +122,28 @@ async function mount(fig: HTMLElement) {
   for (const c of cfg.controls ?? []) state[c.dim] = c.default;
 
   let lastWidth = 0;
-  const draw = async () => {
+  const draw = async (animate = false) => {
     const width = Math.floor(plot.clientWidth);
     if (!width) return;
     lastWidth = width;
     const ctx: RenderContext = { chart, cfg, lang, state, focus, plot, legend: legendEl, width };
+    // Solo se anima lo que el lector está viendo
+    const box = plot.getBoundingClientRect();
+    const visible = animate && box.bottom > 0 && box.top < innerHeight;
+    const prev = visible ? snapshot(plot.querySelector("svg.chart-svg")) : null;
     plot.querySelectorAll("svg.chart-svg").forEach((n) => n.remove());
     plot.querySelector(".tip")?.remove();
     status?.remove();
     await RENDERERS[cfg.renderer](ctx);
+    const root = plot.querySelector<SVGSVGElement>("svg.chart-svg");
+    if (root) {
+      rovingFocus(root);
+      if (prev) morph(root, prev);
+    }
     plot.dataset.ready = "true";
   };
 
-  buildControls(controls, chart, id, lang, state, draw);
+  buildControls(controls, chart, id, lang, state, () => draw(true));
   redraws.push(draw);
   await draw();
   new ResizeObserver(() => {

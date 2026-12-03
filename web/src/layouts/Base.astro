@@ -63,7 +63,7 @@ const other: Lang = lang === "es" ? "en" : "es";
           <a class="tertiary" href={paths.notes[lang]} aria-current={section === "notes" ? "page" : undefined}>{t.navNotes}</a>
           <a class="secondary" href={paths.lenses[lang]} aria-current={section === "lenses" ? "page" : undefined}>{t.navLenses}</a>
           <a class="secondary" href={paths.method[lang]} aria-current={section === "method" ? "page" : undefined}>{t.navMethod}</a>
-          <a class="lang" href={path[other]} hreflang={other} lang={other} aria-label={t.otherLangLabel}>{other.toUpperCase()}</a>
+          <a class="lang" href={path[other]} hreflang={other} lang={other} aria-label={`${other.toUpperCase()}: ${t.otherLangLabel}`}>{other.toUpperCase()}</a>
         </nav>
       </div>
     </header>

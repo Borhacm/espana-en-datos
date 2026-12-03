@@ -27,14 +27,14 @@ const notes = chart ? chart.notes[lang] ?? [] : [];
 {chart && table && (
 <figure class="fig" id={id} data-chart={id} data-lang={lang} data-error={t.loadError} data-veda={t.vedaNote}>
   <figcaption class="fig-head">
-    <span class="code">{code}</span>
+    <a class="code" href={`#${id}`} aria-label={lang === "es" ? `${code}, enlace a este gráfico` : `${code}, link to this chart`}>{code}</a>
     <h3>{chart.title[lang]}</h3>
     <p class="sub">{chart.subtitle[lang]}</p>
   </figcaption>
 
   <div class="controls" data-controls></div>
   <div class="legend" data-legend></div>
-  <div class="plot" data-plot role="img" aria-label={`${chart.title[lang]}. ${chart.subtitle[lang]}`}>
+  <div class="plot" data-plot role="group" aria-label={`${chart.title[lang]}. ${chart.subtitle[lang]}`}>
     <p class="plot-status" data-status>{t.loading}</p>
   </div>
 
@@ -70,6 +70,8 @@ const notes = chart ? chart.notes[lang] ?? [] : [];
 <style>
   .fig {
     margin: 0;
+    /* Al abrir un enlace a un gráfico (#id), que no quede bajo la cabecera y la barra de secciones fijas */
+    scroll-margin-top: 8.5rem;
     padding-block: 2.5rem 0;
     border-top: 1px solid var(--rule-strong);
   }
@@ -79,7 +81,12 @@ const notes = chart ? chart.notes[lang] ?? [] : [];
     font-weight: 700;
     font-size: 0.95rem;
     color: var(--brand-ink);
+    text-decoration: none;
+    width: fit-content;
   }
+  .code:hover { text-decoration: underline; }
+  .code:hover::after, .code:focus-visible::after { content: " #"; color: var(--ink-3); }
+  @media (max-width: 640px) { .fig { scroll-margin-top: 12rem; } }
   .fig-head h3 {
     font-size: clamp(1.75rem, 3.2vw, 2.4rem);
     line-height: 1;

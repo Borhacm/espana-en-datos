@@ -75,13 +75,13 @@ export function renderRank(ctx: RenderContext) {
     const own = ctx.chart.geos[r.geo]?.rank;
     const hl = r.geo === "EU27" || r.geo === "ES" || r.geo === "ESP" || (!own && r.geo === focus) || (ctx.cfg.extraGeos ?? []).includes(r.geo);
     const g = svg("g", { class: `bar-row${hl ? " hl" : ""}`, tabindex: 0 }, root);
-    svg("rect", { x: 0, y, width, height: ROW, fill: "transparent" }, g);
-    const name = svg("text", { x: left - 10, y: y + ROW / 2 + 5, class: `row-name${hl ? " strong" : ""}`, "text-anchor": "end" }, g);
+    svg("rect", { x: 0, y, width, height: ROW, fill: "transparent", "data-k": `row:${r.geo}` }, g);
+    const name = svg("text", { x: left - 10, y: y + ROW / 2 + 5, class: `row-name${hl ? " strong" : ""}`, "text-anchor": "end", "data-k": `name:${r.geo}` }, g);
     name.textContent = geoName(chart, r.geo, lang);
     // Filas de partidos: con su color (el color sigue a la entidad)
     const fill = ctx.chart.geos[r.geo]?.party ? partyColor(r.geo) : colorFor(r.geo, own ? null : focus);
-    svg("path", { d: barPath(x(0), x(r.value), y + (ROW - BAR) / 2, BAR), fill }, g);
-    const val = svg("text", { x: Math.max(x(r.value), x(0)) + 6, y: y + ROW / 2 + 5, class: `row-value${hl ? " strong" : ""}` }, g);
+    svg("path", { d: barPath(x(0), x(r.value), y + (ROW - BAR) / 2, BAR), fill, "data-k": `bar:${r.geo}` }, g);
+    const val = svg("text", { x: Math.max(x(r.value), x(0)) + 6, y: y + ROW / 2 + 5, class: `row-value${hl ? " strong" : ""}`, "data-k": `val:${r.geo}` }, g);
     val.textContent = fmt(r.value);
     const show = () => tip.show(x(r.value), y, tipRow(fill, geoName(chart, r.geo, lang), `${fmt(r.value)}${pct}`, true));
     g.addEventListener("pointerenter", show);
@@ -132,8 +132,8 @@ export function renderPaired(ctx: RenderContext) {
       const y = y0 + j * (BAR + 4);
       const grp = svg("g", { tabindex: 0 }, root);
       svg("rect", { x: left, y: y - 2, width: width - left, height: BAR + 4, fill: "transparent" }, grp);
-      svg("path", { d: barPath(x(0), x(v), y, BAR), fill: colorFor(g, focus) }, grp);
-      const val = svg("text", { x: x(v) + 6, y: y + BAR - 2, class: "row-value" }, grp);
+      svg("path", { d: barPath(x(0), x(v), y, BAR), fill: colorFor(g, focus), "data-k": `bar:${g}:${c}` }, grp);
+      const val = svg("text", { x: x(v) + 6, y: y + BAR - 2, class: "row-value", "data-k": `val:${g}:${c}` }, grp);
       val.textContent = fmt(v);
       const show = () => tip.show(x(v), y, `<div class="tip-title">${dimLabel(chart, "reason", c, lang)}</div>${tipRow(colorFor(g, focus), geoName(chart, g, lang), `${fmt(v)}${pctSign(lang)}`)}`);
       grp.addEventListener("pointerenter", show);
@@ -186,14 +186,14 @@ export function renderDumbbell(ctx: RenderContext) {
     const hl = d.g === "EU27" || d.g === "ES" || d.g === "ESP" || d.g === focus || pk !== null;
     const color = pk ? partyColor(pk) : colorFor(d.g, focus);
     const g = svg("g", { class: `bar-row${hl ? " hl" : ""}`, tabindex: 0 }, root);
-    svg("rect", { x: 0, y: cy - ROW / 2, width, height: ROW, fill: "transparent" }, g);
-    const name = svg("text", { x: left - 10, y: cy + 5, class: `row-name${hl ? " strong" : ""}`, "text-anchor": "end" }, g);
+    svg("rect", { x: 0, y: cy - ROW / 2, width, height: ROW, fill: "transparent", "data-k": `row:${d.g}` }, g);
+    const name = svg("text", { x: left - 10, y: cy + 5, class: `row-name${hl ? " strong" : ""}`, "text-anchor": "end", "data-k": `name:${d.g}` }, g);
     name.textContent = geoName(chart, d.g, lang);
-    svg("line", { x1: x(d.a), x2: x(d.b), y1: cy, y2: cy, stroke: hl ? color : cssVar("--context"), "stroke-width": 2 }, g);
-    svg("circle", { cx: x(d.a), cy, r: 4, fill: paper, stroke: hl ? color : cssVar("--context-strong"), "stroke-width": 2 }, g);
-    svg("circle", { cx: x(d.b), cy, r: 5, fill: hl ? color : cssVar("--context-strong"), stroke: paper, "stroke-width": 2 }, g);
+    svg("line", { x1: x(d.a), x2: x(d.b), y1: cy, y2: cy, stroke: hl ? color : cssVar("--context"), "stroke-width": 2, "data-k": `span:${d.g}` }, g);
+    svg("circle", { cx: x(d.a), cy, r: 4, fill: paper, stroke: hl ? color : cssVar("--context-strong"), "stroke-width": 2, "data-k": `a:${d.g}` }, g);
+    svg("circle", { cx: x(d.b), cy, r: 5, fill: hl ? color : cssVar("--context-strong"), stroke: paper, "stroke-width": 2, "data-k": `b:${d.g}` }, g);
     // La etiqueta va tras el punto más a la derecha, para no pisar el de 2004 si el país ha bajado
-    const val = svg("text", { x: Math.max(x(d.a), x(d.b)) + 10, y: cy + 5, class: `row-value${hl ? " strong" : ""}` }, g);
+    const val = svg("text", { x: Math.max(x(d.a), x(d.b)) + 10, y: cy + 5, class: `row-value${hl ? " strong" : ""}`, "data-k": `val:${d.g}` }, g);
     val.textContent = fmt(d.b);
     const show = () => tip.show(x(d.b), cy - 12,
       `<div class="tip-title">${geoName(chart, d.g, lang)}</div>${tipRow(cssVar("--context"), dimLabel(chart, "time", first, lang), `${fmt(d.a)}${pct}`)}${tipRow(color, dimLabel(chart, "time", last, lang), `${fmt(d.b)}${pct}`, true)}`);

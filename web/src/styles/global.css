@@ -9,7 +9,7 @@
   --paper-raised: #ffffff;
   --ink: #151826;
   --ink-2: #4a5163;
-  --ink-3: #6b7285;
+  --ink-3: #646a7c;          /* AA sobre paper y wash; el anterior (#6b7285) daba 4,44:1 */
   --rule: #dcdfe6;
   --rule-strong: #b8bdc9;
   --wash: #eceef3;
