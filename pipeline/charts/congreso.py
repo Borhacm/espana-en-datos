@@ -1,4 +1,4 @@
-"""El Congreso en datos (código CG): cómo han votado los partidos en la XV legislatura.
+"""El Congreso en datos (código CG): cómo votaron los partidos en la XV legislatura (2023-2026).
 
 Datos: datasets/congreso.py (votaciones nominales del Pleno). El resultado de cada votación se calcula por mayoría
 simple (más síes que noes); los empates y las votaciones que no están en los datos abiertos se corrigen con
@@ -88,8 +88,8 @@ def coincidencias():
     return chart(
         id="cg1-coincidencias",
         lens="tiempo", theme="congreso",
-        title=bi(f"PP y PSOE votaron lo mismo en el {_es(pp_psoe)} % de las votaciones de la legislatura",
-                 f"PP and PSOE voted the same way in {_es(pp_psoe)}% of the votes in this parliament"),
+        title=bi(f"PP y PSOE votaron lo mismo en el {_es(pp_psoe)} % de las votaciones de la XV legislatura",
+                 f"PP and PSOE voted the same way in {_es(pp_psoe)}% of the votes in the 2023-2026 parliament"),
         subtitle=bi(f"Porcentaje de votaciones nominales del Pleno en que dos partidos votaron igual "
                     f"({f'{len(rows):,}'.replace(',', '.')} votaciones, del {_fecha(first)} al {_fecha(last)})",
                     f"Share of roll-call votes in the plenary in which two parties voted the same way "
@@ -192,8 +192,8 @@ def decretos():
     return chart(
         id="cg3-decretos-derogados",
         lens="tiempo", theme="congreso",
-        title=bi(f"El Congreso ha tumbado {n_der} decretos-ley del Gobierno esta legislatura",
-                 f"Congress has struck down {n_der} government decree-laws in this parliament"),
+        title=bi(f"El Congreso tumbó {n_der} decretos-ley del Gobierno en la XV legislatura",
+                 f"Congress struck down {n_der} government decree-laws in the 2023-2026 parliament"),
         subtitle=bi(f"Voto de cada partido en los decretos-ley derogados ({len(derogated)} con votación publicada en los datos abiertos)",
                     f"Each party's vote on the decree-laws struck down ({len(derogated)} with the vote published in the open data)"),
         unit=bi("Voto", "Vote"),

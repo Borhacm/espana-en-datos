@@ -1,5 +1,6 @@
 ---
-// El Congreso en datos: votaciones nominales de la XV legislatura (coincidencias, lado ganador, decretos derogados).
+// El Congreso en datos: balance de la XV legislatura, ya terminada (coincidencias, lado ganador, decretos derogados), y el
+// reparto de escaños del nuevo Congreso salido del 29N.
 import Base from "../layouts/Base.astro";
 import Blocks from "../components/Blocks.astro";
 import CongressExplorer from "../components/CongressExplorer.astro";
@@ -8,6 +9,8 @@ import LinkList from "../components/LinkList.astro";
 import { loadBase } from "../lib/data";
 import { formatDate, formatNumber, notePath, paths, type Lang } from "../lib/i18n";
 import { sourceName } from "../lib/content-types";
+import SeatBar from "../components/SeatBar.astro";
+import { results } from "../lib/results";
 import "../styles/charts.css";
 
 interface Props { lang: Lang }
@@ -16,13 +19,17 @@ const theme = themeById("congreso")!;
 const body = theme.lenses!.tiempo;
 const base = loadBase("congreso-xv");
 const analyses = notesOf("congreso");
+const res = results(lang);
 const first = base.rows[0].date;
 const last = base.rows[base.rows.length - 1].date;
 const copy = {
   es: {
-    kicker: "XV legislatura",
+    kicker: "XV legislatura (2023-2026)",
     stats: ["votaciones nominales en el Pleno", "decretos-ley del Gobierno derogados", "de votaciones en las que PP y PSOE votaron lo mismo"],
-    period: (a: string, b: string) => `Votaciones del ${a} al ${b}. Las del 1 y 2 de octubre de 2026 aún no están en los datos abiertos.`,
+    period: (a: string, b: string) => `Votaciones del ${a} al ${b}. Las del 1 y 2 de octubre de 2026, las últimas antes de la disolución de las Cortes, no estaban en los datos abiertos cuando se descargaron.`,
+    nextH: "El nuevo Congreso",
+    next: (provisional: boolean) => `Así se reparten los 350 escaños tras las elecciones del 29 de noviembre${provisional ? ", con el escrutinio provisional" : ""}. Las votaciones de la nueva legislatura se añadirán cuando el Congreso las publique en sus datos abiertos.`,
+    nextLink: "Resultados de las elecciones del 29N",
     analysis: "Análisis",
     howH: "Cómo está hecho",
     how: [
@@ -33,12 +40,14 @@ const copy = {
     download: "Los datos se pueden descargar desde cada gráfico.",
     method: "Metodología completa",
     sources: "Fuentes",
-    back: "Volver a las elecciones del 29N",
   },
   en: {
-    kicker: "15th parliament",
+    kicker: "15th parliament (2023-2026)",
     stats: ["roll-call votes in the plenary", "government decree-laws struck down", "of votes in which PP and PSOE voted the same way"],
-    period: (a: string, b: string) => `Votes from ${a} to ${b}. Those of 1 and 2 October 2026 are not yet in the open data.`,
+    period: (a: string, b: string) => `Votes from ${a} to ${b}. Those of 1 and 2 October 2026, the last before parliament was dissolved, were not in the open data when it was downloaded.`,
+    nextH: "The new Congress",
+    next: (provisional: boolean) => `How the 350 seats are shared after the 29 November election${provisional ? ", on the provisional count" : ""}. Votes in the new parliament will be added when Congress publishes them in its open data.`,
+    nextLink: "Results of the 29 November election",
     analysis: "Analysis",
     howH: "How it is made",
     how: [
@@ -49,7 +58,6 @@ const copy = {
     download: "The data can be downloaded from each chart.",
     method: "Full methodology",
     sources: "Sources",
-    back: "Back to the 29 November election",
   },
 }[lang];
 const STATS = [
@@ -83,6 +91,16 @@ const STATS = [
     <CongressExplorer lang={lang} />
   </section>
 
+  <section class="wrap part next" aria-labelledby="next-h">
+    <h2 id="next-h">{copy.nextH}</h2>
+    <p class="next-dek">{copy.next(res.provisional)}</p>
+    <SeatBar parties={res.parties} lang={lang} />
+    <ul class="res-key">
+      {res.parties.map((p) => <li><span class="dot" style={`background:${p.color}`}></span>{p.name} <strong>{p.seats}</strong></li>)}
+    </ul>
+    <p><a class="more" href={paths.elections[lang]}>{copy.nextLink}</a></p>
+  </section>
+
   <section class="wrap part principles">
     <h2>{copy.howH}</h2>
     <ul class="prose">
@@ -92,7 +110,6 @@ const STATS = [
     {theme.sources && (
       <p class="src">{copy.sources}: {theme.sources.map((s, i) => <>{i > 0 && ", "}<a href={localizeHref(s.url, lang)} rel="noopener">{sourceName(s, lang)}</a></>)}.</p>
     )}
-    <p class="prose"><a href={paths.elections[lang]}>{copy.back}</a></p>
   </section>
 
   <script>
@@ -115,5 +132,12 @@ const STATS = [
   .principles ul { padding-left: 1.2rem; margin-top: 1.25rem; }
   .principles li { margin-bottom: 0.6rem; }
   .src { font-size: 0.9rem; color: var(--ink-3); }
+  .next h2 { font-size: clamp(2rem, 4vw, 3rem); }
+  .next-dek { margin: 0.75rem 0 1.5rem; max-width: 40rem; color: var(--ink-2); }
+  .res-key { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; font-family: var(--font-semi); font-size: 0.95rem; color: var(--ink-2); }
+  .res-key li { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .res-key strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; }
+  .more { display: inline-block; margin-top: 1rem; font-family: var(--font-semi); font-weight: 600; }
   @media (max-width: 700px) { .stats { grid-template-columns: 1fr; } }
 </style>
