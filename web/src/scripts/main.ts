@@ -9,6 +9,7 @@ import { renderGovTimeline } from "./charts/govtimeline";
 import { renderSpainMap } from "./charts/spainmap";
 import { renderMatrix } from "./charts/matrix";
 import { snapshot, morph, rovingFocus } from "./charts/motion";
+import type { StoryView } from "../lib/content-types";
 
 const RENDERERS = {
   line: renderLine,
@@ -126,7 +127,9 @@ async function mount(fig: HTMLElement) {
     const width = Math.floor(plot.clientWidth);
     if (!width) return;
     lastWidth = width;
-    const ctx: RenderContext = { chart, cfg, lang, state, focus, plot, legend: legendEl, width };
+    // Historia guiada: el paso activo deja su estado en data-view (ver setupStory)
+    const view: StoryView | undefined = fig.dataset.view ? JSON.parse(fig.dataset.view) : undefined;
+    const ctx: RenderContext = { chart, cfg, lang, state, focus, plot, legend: legendEl, width, view };
     // Solo se anima lo que el lector está viendo
     const box = plot.getBoundingClientRect();
     const visible = animate && box.bottom > 0 && box.top < innerHeight;
@@ -145,6 +148,7 @@ async function mount(fig: HTMLElement) {
 
   buildControls(controls, chart, id, lang, state, () => draw(true));
   redraws.push(draw);
+  fig.addEventListener("story:view", () => draw(true));
   await draw();
   new ResizeObserver(() => {
     if (Math.abs(Math.floor(plot.clientWidth) - lastWidth) > 4) draw();
@@ -153,6 +157,60 @@ async function mount(fig: HTMLElement) {
 
 // Redibujar si cambia el tema del sistema (los colores se leen de los tokens)
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => redraws.forEach((r) => r()));
+
+// ---------- Historia guiada ----------
+// El gráfico queda fijo y cada paso, al llegar a la línea de lectura, le pide su estado. El cambio se anima con la
+// misma transición que los controles (y salta al estado final si el lector pide menos movimiento). El paso activo se
+// marca, pero el texto de todos los pasos está siempre en la página: nada se oculta tras el scroll.
+function setupStory(fig: HTMLElement) {
+  const steps = [...fig.querySelectorAll<HTMLElement>(".story-step[data-view]")];
+  const graphic = fig.querySelector<HTMLElement>(".story-graphic");
+  if (!steps.length || !graphic) return;
+  fig.classList.add("story-live");
+  const activate = (step: HTMLElement) => {
+    if (step.classList.contains("active")) return;
+    steps.forEach((s) => s.classList.toggle("active", s === step));
+    fig.dataset.view = step.dataset.view;
+    fig.dispatchEvent(new CustomEvent("story:view"));
+  };
+  // Estado inicial: el del primer paso, para que el gráfico no empiece mostrando el final
+  fig.dataset.view = steps[0].dataset.view;
+
+  // El gráfico se fija justo debajo de la cabecera y la barra de secciones (que en móvil ocupan más de una línea).
+  // En móvil solo quedan fijos la leyenda y el gráfico: el titular sube y se esconde bajo la barra, para dejar sitio
+  // al texto. La línea de lectura va a media pantalla en escritorio y, en móvil, justo debajo del gráfico fijo.
+  const bar = document.querySelector<HTMLElement>(".sectionbar") ?? document.querySelector<HTMLElement>(".site-header");
+  const compact = matchMedia("(max-width: 800px)");
+  let obs: IntersectionObserver | null = null;
+  let lastMargin = "";
+  const layout = () => {
+    const barBottom = bar ? (parseFloat(getComputedStyle(bar).top) || 0) + bar.offsetHeight : 0;
+    const g = graphic.getBoundingClientRect();
+    let top = barBottom + 8;
+    if (compact.matches) {
+      const first = [...graphic.querySelectorAll<HTMLElement>("[data-controls], [data-legend], [data-plot]")].find((el) => el.offsetHeight);
+      if (first) top = barBottom + 4 - (first.getBoundingClientRect().top - g.top);
+    }
+    fig.style.setProperty("--story-top", `${Math.round(top)}px`);
+    const below = Math.round(top + g.height);
+    const margin = compact.matches
+      ? `-${Math.min(below + 24, innerHeight - 80)}px 0px -${Math.max(0, innerHeight - below - 80)}px 0px`
+      : "-48% 0px -48% 0px";
+    if (margin === lastMargin) return;
+    lastMargin = margin;
+    obs?.disconnect();
+    obs = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) activate(e.target as HTMLElement);
+    }, { rootMargin: margin });
+    steps.forEach((s) => obs!.observe(s));
+  };
+  layout();
+  const ro = new ResizeObserver(layout);
+  if (bar) ro.observe(bar);
+  ro.observe(graphic);
+  addEventListener("resize", layout);
+}
+document.querySelectorAll<HTMLElement>("figure[data-story]").forEach(setupStory);
 
 const figures = [...document.querySelectorAll<HTMLElement>("figure[data-chart]")];
 const io = new IntersectionObserver((entries) => {

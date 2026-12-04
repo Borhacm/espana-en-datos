@@ -10,7 +10,7 @@ const theme: Theme = {
   title: { es: "Vivienda: por qué es el tema de estas elecciones", en: "Housing: why it is the issue of this election" },
   status: "published",
   published: "2026-10-06",
-  updated: "2026-10-19",
+  updated: "2026-12-03",
   order: 1,
   dek: {
     es: "Las elecciones del 29N se convocaron después de que el Congreso rechazara dos decretos de alquiler. Los datos explican por qué la vivienda está en el centro: desde 2015 ha subido un 80 %, y los salarios, un 25 %.",
@@ -105,15 +105,73 @@ const theme: Theme = {
       },
       body: [
         p(
-          "Entre 2015 y 2025, el precio de la vivienda subió un 80 %, el salario medio por trabajador un 25 % y los precios de consumo un 27 %. Descontada la inflación, comprar una casa cuesta un 42 % más que hace diez años, mientras que el salario medio compra un 1,5 % menos que entonces.",
-          "Between 2015 and 2025, house prices rose 80%, the average wage per worker 25% and consumer prices 27%. Adjusted for inflation, buying a home costs 42% more than ten years ago, while the average wage buys 1.5% less than it did then.",
+          "Entre 2015 y 2025, el precio de la vivienda subió un 80 %, el salario medio por trabajador un 25 % y los precios de consumo un 27 %. El gráfico lo cuenta en cinco pasos, desde la burbuja.",
+          "Between 2015 and 2025, house prices rose 80%, the average wage per worker 25% and consumer prices 27%. The chart tells it in five steps, starting from the bubble.",
         ),
-        { fig: "vit1-precios-salarios", code: "T1" },
+        // Historia guiada (piloto): el gráfico queda fijo y cada paso le pide un estado. Cifras de vit1:
+        // vivienda 2008 147,3 · 2013 96,3 · 2023 147,3 · 2025 179,9; salarios 2025 124,9; IPC 2025 126,8 (2015 = 100).
+        {
+          fig: "vit1-precios-salarios",
+          code: "T1",
+          story: [
+            {
+              text: {
+                es: "En 2008, en lo más alto de la burbuja, la vivienda costaba un 47 % más que en 2015. En cinco años cayó un 35 %: en 2013 tocó fondo, casi un 4 % por debajo del nivel de 2015.",
+                en: "In 2008, at the height of the bubble, housing cost 47% more than in 2015. It fell 35% in five years: it bottomed out in 2013, almost 4% below its 2015 level.",
+              },
+              view: {
+                series: ["vivienda"],
+                upto: 2013,
+                marks: [
+                  { series: "vivienda", time: 2008, label: { es: "Burbuja: 147", en: "Bubble: 147" } },
+                  { series: "vivienda", time: 2013, label: { es: "Fondo: −35 %", en: "Low: −35%" } },
+                ],
+              },
+            },
+            {
+              text: {
+                es: "Desde 2015 ha subido un 80 %. En 2023 igualó el máximo de la burbuja y en 2025 ya estaba un 22 % por encima, en euros corrientes. Cuatro de cada diez puntos de la subida se han sumado en solo dos años, 2024 y 2025.",
+                en: "Since 2015 it has risen 80%. In 2023 it matched the bubble's peak and by 2025 it was 22% above it, in current euros. Four in every ten points of the rise were added in just two years, 2024 and 2025.",
+              },
+              view: {
+                series: ["vivienda"],
+                marks: [
+                  { series: "vivienda", time: 2023, label: { es: "Igual que en 2008", en: "Same as 2008" } },
+                  { series: "vivienda", time: 2025, label: { es: "+80 % desde 2015", en: "+80% since 2015" } },
+                ],
+              },
+            },
+            {
+              text: {
+                es: "El gráfico se acerca a la última década. Desde 2015, el salario medio por trabajador ha subido un 25 %: menos de un tercio de lo que ha subido la vivienda.",
+                en: "The chart zooms in on the last decade. Since 2015, the average wage per worker has risen 25%: less than a third of the rise in house prices.",
+              },
+              view: {
+                series: ["vivienda", "salarios"],
+                from: 2015,
+                marks: [{ series: "salarios", time: 2025, label: { es: "Salarios: +25 %", en: "Wages: +25%" } }],
+              },
+            },
+            {
+              text: {
+                es: "Y los precios de consumo subieron un 27 %, algo más que los salarios. Descontada la inflación, comprar una casa cuesta un 42 % más que en 2015, mientras que el salario medio compra un 1,5 % menos que entonces.",
+                en: "And consumer prices rose 27%, slightly more than wages. Adjusted for inflation, buying a home costs 42% more than in 2015, while the average wage buys 1.5% less than it did then.",
+              },
+              view: {
+                from: 2015,
+                marks: [{ series: "precios", time: 2025, label: { es: "IPC: +27 %", en: "CPI: +27%" } }],
+              },
+            },
+            {
+              text: {
+                es: "El gráfico completo, desde 2008. Pasa el cursor por encima, o usa las flechas del teclado, para ver los valores de cada año. Los datos de cada año están en «Ver los datos en una tabla», al final del gráfico.",
+                en: "The full chart, from 2008. Hover over it, or use the arrow keys, to see the values for each year. The data for every year is under «Show the data as a table», at the end of the chart.",
+              },
+              view: {},
+            },
+          ],
+        },
         { see: { es: "Nota: salarios reales y salario mínimo desde 2008", en: "Note: real wages and the minimum wage since 2008" }, href: "/notas/salarios-reales-salario-minimo/" },
-        p(
-          "Mirado desde 2008, el ciclo es completo: tras la burbuja, la vivienda cayó un 35 % hasta 2013 y desde entonces casi ha duplicado su precio. En 2025 estaba un 22 % por encima de su máximo anterior, en euros corrientes.",
-          "Seen from 2008, the cycle is complete: after the bubble, house prices fell 35% until 2013 and have almost doubled since. In 2025 they were 22% above their previous peak, in current euros.",
-        ),
         p(
           "A finales de septiembre el Gobierno aprobó dos decretos sobre alquiler: limitaban al 2 % la actualización anual de las rentas, permitían prorrogar los contratos y fijaban indemnizaciones si el propietario no los renovaba. El 2 de octubre el Congreso no los convalidó y quedaron derogados. Tres días después se convocaron las elecciones.",
           "At the end of September the government approved two rental decrees: they capped the annual rent update at 2%, allowed leases to be extended and set compensation if the landlord did not renew them. On 2 October Congress did not validate them and they were struck down. Three days later the election was called.",

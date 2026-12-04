@@ -4,9 +4,10 @@ import { pivot } from "../lib/table";
 import { inVedaAt } from "../lib/veda";
 import { ui, formatDate, type Lang } from "../lib/i18n";
 import { srcText } from "../lib/sources-en";
+import type { StoryStep } from "../lib/content-types";
 
-interface Props { id: string; lang: Lang; code: string }
-const { id, lang, code } = Astro.props;
+interface Props { id: string; lang: Lang; code: string; story?: StoryStep[] }
+const { id, lang, code, story } = Astro.props;
 const t = ui[lang];
 // Veda electoral (LOREG art. 69.7): si se compila durante la veda, el gráfico de encuestas no lleva datos en el HTML
 // (ni tabla ni descarga; sync-data también retira su JSON). Solo el aviso.
@@ -14,6 +15,10 @@ const veda = id === "el1-encuestas" && inVedaAt();
 const chart = veda ? null : loadChart(id);
 const table = chart ? pivot(chart, lang, t.table) : null;
 const notes = chart ? chart.notes[lang] ?? [] : [];
+// Historia guiada: la cabecera y el gráfico quedan fijos y los pasos pasan al lado (debajo, en móvil). La cabecera
+// deja de ser figcaption (tiene que ser hija directa de la figura) y nombra la figura con aria-labelledby.
+const Head = story ? "div" : "figcaption";
+const headId = `${id}-title`;
 ---
 {veda && (
   <figure class="fig" id={id}>
@@ -25,17 +30,32 @@ const notes = chart ? chart.notes[lang] ?? [] : [];
   </figure>
 )}
 {chart && table && (
-<figure class="fig" id={id} data-chart={id} data-lang={lang} data-error={t.loadError} data-veda={t.vedaNote}>
-  <figcaption class="fig-head">
+<figure class:list={["fig", { story: !!story }]} id={id} data-chart={id} data-lang={lang} data-error={t.loadError} data-veda={t.vedaNote}
+  data-story={story ? "" : undefined} aria-labelledby={story ? headId : undefined}>
+  <div class:list={{ "story-track": !!story }}>
+  <div class:list={{ "story-graphic": !!story }}>
+  <Head class="fig-head">
     <a class="code" href={`#${id}`} aria-label={lang === "es" ? `${code}, enlace a este gráfico` : `${code}, link to this chart`}>{code}</a>
-    <h3>{chart.title[lang]}</h3>
+    <h3 id={headId}>{chart.title[lang]}</h3>
     <p class="sub">{chart.subtitle[lang]}</p>
-  </figcaption>
+  </Head>
 
   <div class="controls" data-controls></div>
   <div class="legend" data-legend></div>
   <div class="plot" data-plot role="group" aria-label={`${chart.title[lang]}. ${chart.subtitle[lang]}`}>
     <p class="plot-status" data-status>{t.loading}</p>
+  </div>
+  </div>
+  {story && (
+    <ol class="story-steps">
+      {story.map((s, i) => (
+        <li class="story-step" data-view={JSON.stringify(s.view)}>
+          <span class="step-n" aria-hidden="true">{i + 1}/{story.length}</span>
+          <p>{s.text[lang]}</p>
+        </li>
+      ))}
+    </ol>
+  )}
   </div>
 
   <footer class="fig-foot">
@@ -122,4 +142,51 @@ const notes = chart ? chart.notes[lang] ?? [] : [];
   thead th { position: sticky; top: 0; background: var(--paper-raised); font-weight: 600; }
   tbody th { font-weight: 500; }
   .download { display: inline-block; margin-top: 0.6rem; font-size: 0.92rem; }
+  /* ---------- Historia guiada ---------- */
+  /* Sin JavaScript o sin espacio, los pasos se leen como texto antes de las notas; el gráfico muestra el estado final */
+  .story { --story-top: 8.75rem; }
+  .story-track { display: grid; grid-template-columns: minmax(15rem, 21rem) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+  .story-graphic {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: var(--story-top);
+    padding-top: 0.5rem;
+  }
+  .story .fig-head h3 { font-size: clamp(1.45rem, 2.3vw, 1.9rem); line-height: 1.05; }
+  .story-steps { grid-column: 1; grid-row: 1; list-style: none; margin: 0; padding: 0.5rem 0 1rem; display: grid; gap: 1rem; }
+  /* Con JavaScript (main.ts añade .story-live), los pasos se separan para que el gráfico cambie entre uno y otro */
+  .story:global(.story-live) .story-steps { padding: 30vh 0 40vh; gap: 55vh; }
+  .story-step {
+    padding: 1.1rem 1.25rem 1.2rem;
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--rule-strong);
+    transition: border-color 0.2s ease-out, color 0.2s ease-out;
+  }
+  /* El paso activo se marca con el filete de color; los demás, en tinta secundaria (sin transparencia: contraste AA) */
+  .story:global(.story-live) .story-step { color: var(--ink-2); }
+  .story:global(.story-live) .story-step:global(.active) { border-left-color: var(--brand); color: var(--ink); }
+  .story-step p { margin: 0; font-size: 1.08rem; line-height: 1.5; }
+  .step-n { display: block; margin-bottom: 0.35rem; font-family: var(--font-semi); font-size: 0.8rem; font-weight: 700; color: var(--ink-3); }
+  @media (prefers-reduced-motion: reduce) { .story-step { transition: none; } }
+
+  /* Móvil: el gráfico, compacto, fijo arriba; los pasos suben por debajo de él */
+  @media (max-width: 800px) {
+    .story { --story-top: 6.75rem; }
+    .story-track { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .story-graphic {
+      grid-column: 1;
+      z-index: 2;
+      background: var(--paper);
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .story .sub { display: none; }
+    .story .fig-head h3 { font-size: 1.2rem; }
+    .story .legend, .story .plot { margin-top: 0.6rem; }
+    .story .plot { min-height: 12rem; }
+    .story-steps { grid-column: 1; grid-row: 2; }
+    .story:global(.story-live) .story-steps { padding: 2rem 0 45svh; gap: 60svh; }
+  }
 </style>

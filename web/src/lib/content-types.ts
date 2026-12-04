@@ -7,8 +7,12 @@ export type Source = { name: string | Bi; url: string };
 export type LensId = "europa" | "dentro" | "tiempo";
 export type Block =
   | { p: Bi }
-  /** Gráfico. `code` corto ("1") se prefija con el código de la pieza; uno completo ("N02-1") se muestra tal cual */
-  | { fig: string; code: string }
+  /**
+   * Gráfico. `code` corto ("1") se prefija con el código de la pieza; uno completo ("N02-1") se muestra tal cual.
+   * Con `story`, el gráfico se lee como una historia guiada: queda fijo mientras pasan los pasos, y cada paso le
+   * pide un estado (series, tramo de años, anotaciones). Solo para gráficos de líneas.
+   */
+  | { fig: string; code: string; story?: StoryStep[] }
   /** Subtítulo de sección (los análisis generan el índice con ellos) */
   | { h: Bi; id: string }
   /** Lista de puntos */
@@ -21,6 +25,21 @@ export type Block =
   | { timeline: { date: Bi; text: Bi }[] }
   /** Enlace a otra pieza publicada («Ver también») */
   | { see: Bi; href: string };
+
+/** Estado del gráfico en un paso de una historia guiada. Sin campos, el gráfico completo. */
+export interface StoryView {
+  /** Series que se ven (por defecto, todas) */
+  series?: string[];
+  /** Tramo del eje X (por defecto, el de los datos) */
+  from?: number;
+  to?: number;
+  /** Las líneas se dibujan hasta este año: el resto aparece al pasar al paso siguiente */
+  upto?: number;
+  /** Puntos anotados sobre una serie */
+  marks?: { series: string; time: number; label: Bi }[];
+}
+
+export interface StoryStep { text: Bi; view: StoryView }
 
 export interface Lens {
   id: LensId;

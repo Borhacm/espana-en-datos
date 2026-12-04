@@ -1,5 +1,6 @@
 import type { ChartConfig } from "../../lib/charts-config";
 import { EXTRA_DIMENSIONS } from "../../lib/charts-config";
+import type { StoryView } from "../../lib/content-types";
 
 export type Lang = "es" | "en";
 export type Row = Record<string, any> & { value: number };
@@ -24,6 +25,8 @@ export interface RenderContext {
   plot: HTMLElement;
   legend: HTMLElement;
   width: number;
+  /** Estado pedido por el paso activo de una historia guiada (solo gráficos de líneas) */
+  view?: StoryView;
 }
 
 const SVG_NS = "http://www.w3.org/2000/svg";

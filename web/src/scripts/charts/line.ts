@@ -49,10 +49,16 @@ export function renderLine(ctx: RenderContext) {
   for (const k of main) add(k, false);
   if (!series.length) return;
 
+  // Historia guiada: el paso activo elige qué series se ven, el tramo de años y hasta dónde llegan las líneas.
+  // Los ejes se calculan con todos los datos, para que no salten entre un paso y otro.
+  const view = ctx.view;
+  const shown = view?.series ? series.filter((s) => view.series!.includes(s.key)) : series;
+
   // Dimensiones
   const width = ctx.width;
   const narrow = width < 560;
-  const height = Math.round(Math.min(Math.max(width * 0.48, 280), 420));
+  // En una historia en móvil el gráfico comparte pantalla con el texto: más bajo
+  const height = Math.round(Math.min(Math.max(width * 0.48, view && narrow ? 210 : 280), 420));
   // En móvil, el final de cada línea lleva solo su valor (el nombre está en la leyenda, con el mismo color)
   const m = { top: 20, right: narrow ? 44 : 150, bottom: 30, left: 4 };
   const xs = series.flatMap((s) => s.points.map((p) => p.x));
@@ -62,7 +68,7 @@ export function renderLine(ctx: RenderContext) {
   const yMin = cfg.domainMin ?? Math.min(...ys);
   const yMaxRaw = Math.max(...ys);
   const ticks = niceTicks(yMaxRaw, Math.min(yMin, Math.min(...ys)), narrow ? 4 : 5);
-  const x = scaleLinear().domain([Math.min(...xs), Math.max(...xs)]).range([m.left, width - m.right]);
+  const x = scaleLinear().domain([view?.from ?? Math.min(...xs), view?.to ?? Math.max(...xs)]).range([m.left, width - m.right]);
   const y = scaleLinear().domain([ticks[0], Math.max(ticks[ticks.length - 1], yMaxRaw)]).range([height - m.bottom, m.top]);
 
   const root = svg("svg", { width, height, viewBox: `0 0 ${width} ${height}`, class: "chart-svg" });
@@ -82,6 +88,9 @@ export function renderLine(ctx: RenderContext) {
     lbl.textContent = ref.label[lang];
   }
   const [x0, x1] = x.domain();
+  // Hasta dónde se dibujan las líneas en este paso
+  const end = Math.min(view?.upto ?? Infinity, x1);
+  const lastPoint = (s: Series) => s.points.filter((p) => p.x <= end).at(-1);
   const step = Math.max(1, Math.ceil((x1 - x0) / (narrow ? 4 : 8)));
   // Series trimestrales (time = año + (trimestre - 1) / 4): marcas solo en años enteros
   for (let v = Math.floor(x1); v >= x0; v -= step) {
@@ -106,12 +115,19 @@ export function renderLine(ctx: RenderContext) {
     ctx.legend.after(note);
   }
 
+  // Las líneas se recortan al área del gráfico y, en una historia, hasta el año del paso. El recorte tiene clave:
+  // al pasar de un paso a otro su anchura se anima y la línea «se dibuja» hasta el nuevo año.
+  const clipId = `clip-${chart.id}`;
+  const clip = svg("clipPath", { id: clipId }, svg("defs", {}, root));
+  svg("rect", { x: m.left - 6, y: 0, width: Math.max(0, x(end) - m.left + 12), height, "data-k": "clip" }, clip);
+
   // Líneas: contexto debajo, después las principales
   const path = d3line<{ x: number; y: number }>().x((p) => x(p.x)).y((p) => y(p.y));
-  for (const s of series) {
-    const g = svg("g", { class: s.context ? "series context" : "series" }, root);
+  for (const s of shown) {
+    const g = svg("g", { class: s.context ? "series context" : "series", "clip-path": `url(#${clipId})` }, root);
     svg("path", { d: path(s.points) ?? "", stroke: s.color, class: "line", "stroke-width": s.context ? 1.5 : 2, "data-k": `line:${s.key}` }, g);
-    const last = s.points[s.points.length - 1];
+    const last = lastPoint(s);
+    if (!last) continue;
     if (!s.context) {
       svg("circle", {
         cx: x(last.x), cy: y(last.y), r: 4.5, fill: s.color, stroke: cssVar("--paper"), "stroke-width": 2, "data-k": `end:${s.key}`,
@@ -121,8 +137,8 @@ export function renderLine(ctx: RenderContext) {
 
   // Etiquetas directas al final (solo series principales, sin apilar etiquetas que chocan)
   {
-    const labels = series.filter((s) => !s.context).map((s) => {
-      const last = s.points[s.points.length - 1];
+    const labels = shown.filter((s) => !s.context && lastPoint(s)).map((s) => {
+      const last = lastPoint(s)!;
       return { s, y: y(last.y), x: x(last.x), value: last.y };
     }).sort((a, b) => a.y - b.y);
     // Si dos líneas acaban casi en el mismo valor, las etiquetas se separan en vertical (no se omite ninguna)
@@ -140,16 +156,44 @@ export function renderLine(ctx: RenderContext) {
     }
   }
 
+  // Anotaciones del paso: un punto marcado sobre la serie y una etiqueta corta encima (o debajo, si no cabe)
+  if (view?.marks?.length) {
+    const ann = svg("g", { class: "annotation" }, root);
+    const placed: DOMRect[] = [];
+    const overlaps = (r: DOMRect) => placed.some((q) => r.x < q.x + q.width && q.x < r.x + r.width && r.y < q.y + q.height && q.y < r.y + r.height);
+    for (const mk of view.marks) {
+      const s = series.find((q) => q.key === mk.series);
+      const p = s?.points.find((q) => q.x === mk.time);
+      if (!s || !p || p.x < x0 || p.x > end) continue;
+      const px = x(p.x), py = y(p.y);
+      svg("circle", { cx: px, cy: py, r: 6, fill: "none", stroke: cssVar("--ink"), "stroke-width": 1.5, "data-k": `mark:${mk.series}:${mk.time}` }, ann);
+      const above = py - m.top > 34;
+      const anchor = px < m.left + 60 ? "start" : px > width - m.right - 60 ? "end" : "middle";
+      const t = svg("text", {
+        x: px, y: above ? py - 14 : py + 24, "text-anchor": anchor, class: "annotation-label", "data-k": `mlbl:${mk.series}:${mk.time}`,
+      }, ann);
+      t.textContent = mk.label[lang];
+      // Si choca con otra etiqueta (pasa en móvil), pasa al otro lado del punto
+      if (overlaps(t.getBBox())) t.setAttribute("y", String(above ? py + 24 : py - 14));
+      const bb = t.getBBox();
+      placed.push(bb);
+      // Fondo del color del papel: la etiqueta se lee aunque caiga sobre la rejilla o una marca del eje
+      ann.insertBefore(svg("rect", {
+        x: bb.x - 3, y: bb.y - 1, width: bb.width + 6, height: bb.height + 2, fill: cssVar("--paper"), "data-k": `mbg:${mk.series}:${mk.time}`,
+      }), t);
+    }
+  }
+
   // Leyenda: siempre con dos o más series
-  legend(ctx.legend, [...series].reverse().map((s) => ({ color: s.color, label: s.label })));
+  legend(ctx.legend, [...shown].reverse().map((s) => ({ color: s.color, label: s.label })));
 
   // Crosshair y tooltip
   const tip = tooltip(plot);
   const hover = svg("g", { class: "hover", style: "display:none" }, root);
   const vline = svg("line", { y1: m.top, y2: height - m.bottom, class: "crosshair" }, hover);
-  const dots = series.filter((s) => !s.context || s.key === "EU27_min").map((s) =>
+  const dots = shown.filter((s) => !s.context || s.key === "EU27_min").map((s) =>
     ({ s, dot: svg("circle", { r: 4.5, fill: s.color, stroke: cssVar("--paper"), "stroke-width": 2 }, hover) }));
-  const years = [...new Set(xs)].sort((a, b) => a - b);
+  const years = [...new Set(xs)].filter((v) => v >= x0 && v <= end).sort((a, b) => a - b);
 
   const overlay = svg("rect", { x: m.left, y: 0, width: width - m.left - m.right, height, fill: "transparent", tabindex: 0, class: "overlay" }, root);
   let idx = years.length - 1;
