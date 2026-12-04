@@ -103,7 +103,7 @@ const headId = `${id}-title`;
     )}
     <details class="table-view">
       <summary>{t.showTable}</summary>
-      <div class="table-scroll">
+      <div class="table-scroll" tabindex="0" role="region" aria-label={`${t.showTable}: ${chart.title[lang]}`}>
         <table>
           <thead>
             <tr><th scope="col">{table.rowHeader}</th>{table.cols.map((c) => <th scope="col">{c.label}</th>)}</tr>
@@ -115,7 +115,11 @@ const headId = `${id}-title`;
           </tbody>
         </table>
       </div>
-      <a class="download" href={`/data/charts/${id}.json`} download>{t.download}</a>
+      <p class="download">{t.download}:{" "}
+        <a href={`/data/${lang}/${id}.csv`} download={`${id}.csv`}>CSV</a> ·{" "}
+        <a href={`/data/${lang}/${id}.txt`} download={`${id}.txt`}>{t.datasheet}</a> ·{" "}
+        <a href={`/data/charts/${id}.json`} download>JSON</a>
+      </p>
     </details>
   </footer>
 </figure>
@@ -175,12 +179,13 @@ const headId = `${id}-title`;
     width: fit-content;
   }
   .table-scroll { overflow-x: auto; max-height: 26rem; margin-top: 0.5rem; border: 1px solid var(--rule); }
+  .table-scroll:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   table { border-collapse: collapse; width: 100%; font-family: var(--font-semi); font-size: 0.92rem; color: var(--ink); }
   th, td { padding: 0.35rem 0.75rem; text-align: right; border-bottom: 1px solid var(--rule); white-space: nowrap; }
   th:first-child { text-align: left; }
   thead th { position: sticky; top: 0; background: var(--paper-raised); font-weight: 600; }
   tbody th { font-weight: 500; }
-  .download { display: inline-block; margin-top: 0.6rem; font-size: 0.92rem; }
+  .download { margin: 0.6rem 0 0; font-size: 0.92rem; color: var(--ink-2); }
   /* ---------- Historia guiada ---------- */
   /* Sin JavaScript o sin espacio, los pasos se leen como texto antes de las notas; el gráfico muestra el estado final */
   .story { --story-top: 8.75rem; }
