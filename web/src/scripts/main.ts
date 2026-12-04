@@ -10,6 +10,8 @@ import { renderSpainMap } from "./charts/spainmap";
 import { renderMatrix } from "./charts/matrix";
 import { snapshot, morph, rovingFocus } from "./charts/motion";
 import type { StoryView } from "../lib/content-types";
+import { renderChoropleth } from "./charts/choropleth";
+import { mapKind, loadMapGeo } from "./charts/mapgeo";
 import { focusFromUrl, focusSlug, chartStateFromUrl, chartLink, urlWithFocus, copy } from "./share";
 
 const RENDERERS = {
@@ -131,7 +133,13 @@ async function mount(fig: HTMLElement) {
   const defaults = { ...state };
   // Enlace con estado (?estado=time:2020#id): solo para este gráfico y con opciones que existen
   const allowed = Object.fromEntries((cfg.controls ?? []).map((c) => [c.dim, c.options ?? Object.keys(chart.dimensions?.[c.dim] ?? {})]));
-  Object.assign(state, chartStateFromUrl(id, allowed));
+  // Pestañas Gráfico / Mapa / Tabla en los rankings de territorios; la vista también va en el enlace (view:map)
+  const kind = cfg.renderer === "rank" && !cfg.noMap ? mapKind(chart) : null;
+  if (kind) allowed.view = ["chart", "map", "table"];
+  const fromLink = chartStateFromUrl(id, allowed);
+  let mode = fromLink.view ?? "chart";
+  delete fromLink.view;
+  Object.assign(state, fromLink);
 
   let lastWidth = 0;
   const draw = async (animate = false) => {
@@ -149,7 +157,8 @@ async function mount(fig: HTMLElement) {
     plot.querySelectorAll("svg.chart-svg").forEach((n) => n.remove());
     plot.querySelector(".tip")?.remove();
     status?.remove();
-    await RENDERERS[cfg.renderer](ctx);
+    if (mode === "map" && kind) renderChoropleth(ctx, await loadMapGeo(kind));
+    else await RENDERERS[cfg.renderer](ctx);
     const root = plot.querySelector<SVGSVGElement>("svg.chart-svg");
     if (root) {
       rovingFocus(root);
@@ -159,6 +168,73 @@ async function mount(fig: HTMLElement) {
   };
 
   buildControls(controls, chart, id, lang, state, () => draw(true));
+  if (kind) setupViews();
+  // Vistas: el mismo gráfico como ranking, como mapa o como tabla (la tabla accesible de la figura, que se abre en
+  // el sitio del gráfico). Pestañas con flechas, Inicio y Fin; se activan al moverse.
+  function setupViews() {
+    const details = fig.querySelector<HTMLDetailsElement>("details.table-view");
+    const names = lang === "es" ? { chart: "Gráfico", map: "Mapa", table: "Tabla" } : { chart: "Chart", map: "Map", table: "Table" };
+    const list = document.createElement("div");
+    list.className = "seg views";
+    list.setAttribute("role", "tablist");
+    list.setAttribute("aria-label", lang === "es" ? "Ver como" : "View as");
+    if (!plot.id) plot.id = `${id}-plot`;
+    const tabs = (["chart", "map", "table"] as const).filter((m) => m !== "table" || details).map((m) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.dataset.view = m;
+      b.textContent = names[m];
+      b.setAttribute("aria-controls", m === "table" ? details!.id : plot.id);
+      list.appendChild(b);
+      return b;
+    });
+    let marker: Comment | null = null;
+    let wasOpen = false;
+    const sync = () => tabs.forEach((b) => {
+      const on = b.dataset.view === mode;
+      b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    const place = () => {
+      const table = mode === "table";
+      fig.classList.toggle("view-table", table);
+      if (!details) return;
+      if (table && !marker) {
+        marker = document.createComment("tabla");
+        details.before(marker);
+        wasOpen = details.open;
+        plot.after(details);
+        details.open = true;
+      } else if (!table && marker) {
+        marker.replaceWith(details);
+        marker = null;
+        details.open = wasOpen;
+      }
+    };
+    const select = (m: string) => {
+      if (m === mode) return;
+      mode = m;
+      sync();
+      place();
+      if (m !== "table") draw(true);
+    };
+    tabs.forEach((b, i) => {
+      b.addEventListener("click", () => select(b.dataset.view!));
+      b.addEventListener("keydown", (e) => {
+        const n = tabs.length;
+        const j = ({ ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: n - 1 } as Record<string, number>)[e.key];
+        if (j === undefined) return;
+        e.preventDefault();
+        const t = tabs[(j + n) % n];
+        t.focus();
+        select(t.dataset.view!);
+      });
+    });
+    controls.prepend(list);
+    sync();
+    place();
+  }
   redraws.push(draw);
   // «Copiar enlace»: el gráfico con el territorio destacado y sus controles tal como están
   const copyBtn = fig.querySelector<HTMLButtonElement>("[data-copy-link]");
@@ -170,7 +246,7 @@ async function mount(fig: HTMLElement) {
     let timer = 0;
     copyBtn.hidden = false;
     copyBtn.addEventListener("click", async () => {
-      const ok = await copy(chartLink(id, lang, focusSlug(focusSel, focus), state, defaults));
+      const ok = await copy(chartLink(id, lang, focusSlug(focusSel, focus), kind ? { ...state, view: mode } : state, kind ? { ...defaults, view: "chart" } : defaults));
       const msg = ok ? copyBtn.dataset.done! : copyBtn.dataset.fail!;
       labelEl.textContent = msg;
       if (copyMsg) copyMsg.textContent = msg;

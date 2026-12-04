@@ -95,7 +95,8 @@
   min-height: 34px;
 }
 .seg button:hover { color: var(--ink); background: var(--wash); }
-.seg button[aria-checked="true"] { background: var(--ink); color: var(--paper); }
+.seg button[aria-checked="true"], .seg button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.seg button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 .refline { stroke: var(--ink-2); stroke-width: 1; }
 .ref-label { fill: var(--ink-2); font-size: 12.5px; font-weight: 600; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
@@ -133,3 +134,9 @@ figure.veda .plot, figure.veda .legend, figure.veda .controls, figure.veda .tabl
 .matrix .matrix-val { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; }
 .matrix .matrix-cell { outline: none; }
 .matrix .matrix-cell:hover rect, .matrix .matrix-cell:focus-visible rect { stroke: var(--ink); stroke-width: 1.5; }
+
+/* Pestañas Gráfico / Mapa / Tabla y mapa de coropletas de los rankings */
+.map .map-ref { stroke: var(--ink); stroke-width: 2; }
+.map .map-credit { font-size: 11px; fill: var(--ink-3); }
+.map .region:focus { outline: none; stroke: var(--ink); stroke-width: 2; }
+@media (pointer: coarse) { .seg.views button { min-height: 44px; } }

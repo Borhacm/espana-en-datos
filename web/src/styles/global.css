@@ -49,6 +49,8 @@
   --vote-abst: #cfd3db;
   --seq-0: #dcd7fa;
   --seq-1: #2a1f8a;
+  --div-neg: #b5532a;      /* mapas divergentes: valores negativos */
+  --div-mid: #e4e7ee;
 
   --font-sans: "Inter", system-ui, sans-serif;
   --font-semi: "Inter", system-ui, sans-serif;
@@ -99,6 +101,8 @@
   --vote-abst: #3d4259;
   --seq-0: #2a2550;
     --seq-1: #c9c2ff;
+    --div-neg: #e28a62;
+    --div-mid: #2c3347;
   }
 }
 :root[data-theme="dark"] {
@@ -134,6 +138,8 @@
   --p-other: #5a6075;
   --seq-0: #2a2550;
   --seq-1: #c9c2ff;
+  --div-neg: #e28a62;
+  --div-mid: #2c3347;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

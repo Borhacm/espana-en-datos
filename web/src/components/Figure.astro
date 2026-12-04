@@ -101,7 +101,7 @@ const headId = `${id}-title`;
     {notes.length > 0 && (
       <ul class="notes">{notes.map((n) => <li>{n}</li>)}</ul>
     )}
-    <details class="table-view">
+    <details class="table-view" id={`${id}-table`}>
       <summary>{t.showTable}</summary>
       <div class="table-scroll" tabindex="0" role="region" aria-label={`${t.showTable}: ${chart.title[lang]}`}>
         <table>
@@ -157,6 +157,10 @@ const headId = `${id}-title`;
   .sub { margin: 0; color: var(--ink-2); font-size: 1rem; line-height: 1.45; }
 
   .controls:empty, .legend:empty { display: none; }
+  /* Vista «Tabla»: la tabla ocupa el sitio del gráfico; los controles del gráfico no la cambian */
+  .fig:global(.view-table) .plot, .fig:global(.view-table) .legend,
+  .fig:global(.view-table) .controls > :global(:not(.views)), .fig:global(.view-table) .table-view > summary { display: none; }
+  .fig:global(.view-table) .table-view { margin-top: 1rem; }
   .controls { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
   .legend { margin-top: 1rem; }
 

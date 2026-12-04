@@ -10,6 +10,8 @@ export interface Control {
 }
 
 export interface ChartConfig {
+  /** Ranking de territorios sin pestaña «Mapa» (ver scripts/charts/mapgeo.ts) */
+  noMap?: boolean;
   renderer: Renderer;
   controls?: Control[];
   /** Filtro fijo, además de los controles */
