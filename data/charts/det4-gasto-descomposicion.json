@@ -3,8 +3,8 @@
  "lens": "tiempo",
  "theme": "demografia",
  "title": {
-  "es": "Entre 2008 y 2024, el gasto real en pensiones sube un 53,5 %: hay un 21,4 % más de pensionistas y cada uno cobra de media un 26,4 % más, descontada la inflación",
-  "en": "Between 2008 and 2024, real pension spending rises 53.5%: there are 21.4% more pensioners and each receives 26.4% more on average, adjusted for inflation"
+  "es": "Desde 2008, el gasto real en pensiones sube un 53,5 %: un 21,4 % más de pensionistas, que cobran un 26,4 % más",
+  "en": "Between 2008 and 2024, real pension spending rises 53.5%: 21.4% more pensioners, each receiving 26.4% more"
  },
  "subtitle": {
   "es": "Gasto en pensiones descontada la inflación, número de pensionistas y gasto real por pensionista. Índices, 2008 = 100, 2008-2024",

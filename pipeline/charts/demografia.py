@@ -384,10 +384,10 @@ def gasto_descomposicion():
     return chart(
         id="det4-gasto-descomposicion",
         lens="tiempo", theme="demografia",
-        title=bi(f"Entre {BASE} y {last}, el gasto real en pensiones sube un {es1(g)} %: hay un {es1(n)} % más de pensionistas "
-                 f"y cada uno cobra de media un {es1(m)} % más, descontada la inflación",
-                 f"Between {BASE} and {last}, real pension spending rises {en1(g)}%: there are {en1(n)}% more pensioners "
-                 f"and each receives {en1(m)}% more on average, adjusted for inflation"),
+        title=bi(f"Desde {BASE}, el gasto real en pensiones sube un {es1(g)} %: un {es1(n)} % más de pensionistas, que cobran "
+                 f"un {es1(m)} % más",
+                 f"Between {BASE} and {last}, real pension spending rises {en1(g)}%: {en1(n)}% more pensioners, each receiving "
+                 f"{en1(m)}% more"),
         subtitle=bi(f"Gasto en pensiones descontada la inflación, número de pensionistas y gasto real por pensionista. Índices, {BASE} = 100, {BASE}-{last}",
                     f"Pension spending adjusted for inflation, number of pensioners and real spending per pensioner. Indices, {BASE} = 100, {BASE}-{last}"),
         unit=bi(f"Índice ({BASE} = 100)", f"Index ({BASE} = 100)"),

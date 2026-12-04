@@ -3,12 +3,12 @@
  "lens": "dentro",
  "theme": "elecciones",
  "title": {
-  "es": "En las provincias que eligen 2 o 3 diputados, candidaturas con hasta el 19,1 % del voto se quedaron sin escaño; en Madrid y Barcelona, ninguna con más del 2,5 %",
-  "en": "In provinces that elect 2 or 3 deputies, lists with up to 19.1% of the vote won no seat; in Madrid and Barcelona, none with more than 2.5%"
+  "es": "En las provincias que eligen 2 o 3 diputados, candidaturas con hasta el 19,1 % del voto se quedaron sin escaño",
+  "en": "In provinces that elect 2 or 3 deputies, lists with up to 19.1% of the vote won no seat"
  },
  "subtitle": {
-  "es": "Porcentaje del voto válido de la candidatura más votada que no obtuvo escaño en cada provincia, generales de julio de 2023",
-  "en": "Share of the valid vote of the most-voted list that won no seat in each province, July 2023 general election"
+  "es": "Porcentaje del voto válido de la candidatura más votada que no obtuvo escaño en cada provincia, generales de julio de 2023. En Madrid y Barcelona, ninguna con más del 2,5 % se quedó sin escaño",
+  "en": "Share of the valid vote of the most-voted list that won no seat in each province, July 2023 general election. In Madrid and Barcelona, none with more than 2.5% won no seat"
  },
  "unit": {
   "es": "% del voto válido",

@@ -3,12 +3,12 @@
  "lens": "europa",
  "theme": "territorio",
  "title": {
-  "es": "En las provincias rurales de España mueren casi tres personas por cada una que nace: 14,4 defunciones y 5,1 nacimientos al año por cada 1.000 habitantes; en las regiones rurales de la UE, 1,6 defunciones por cada nacimiento",
-  "en": "In Spain's rural provinces almost three people die for every one born: 14.4 deaths and 5.1 births a year per 1,000 inhabitants; in the EU's rural regions, 1.6 deaths for every birth"
+  "es": "En las provincias rurales de España mueren casi tres personas por cada nacimiento; en las de la UE, 1,6",
+  "en": "In Spain's rural provinces almost three people die for every birth; in the EU's rural regions, 1.6"
  },
  "subtitle": {
-  "es": "Nacimientos, defunciones y saldo migratorio en las regiones predominantemente rurales y urbanas, media 2022-2024, por cada 1.000 habitantes. Punto hueco: UE; punto lleno: España",
-  "en": "Births, deaths and net migration in predominantly rural and urban regions, 2022-2024 average, per 1,000 inhabitants. Hollow dot: EU; solid dot: Spain"
+  "es": "Nacimientos, defunciones y saldo migratorio en las regiones predominantemente rurales y urbanas, media 2022-2024, por cada 1.000 habitantes. Punto hueco: UE; punto lleno: España. En las rurales de España, 14,4 defunciones y 5,1 nacimientos al año por cada 1.000 habitantes",
+  "en": "Births, deaths and net migration in predominantly rural and urban regions, 2022-2024 average, per 1,000 inhabitants. Hollow dot: EU; solid dot: Spain. In Spain's rural provinces, 14.4 deaths and 5.1 births a year per 1,000 inhabitants"
  },
  "unit": {
   "es": "por cada 1.000 habitantes",

@@ -55,4 +55,16 @@ server.close();
 console.log(`${total} gráficos comprobados en ${paths.length} páginas`);
 for (const e of errors) console.log("ERROR JS", e);
 for (const f of failed) console.log("NO SE DIBUJA", f);
-process.exit(failed.length || errors.length ? 1 : 0);
+
+// Titulares (MANUAL: como mucho 110 caracteres; el resto de la cifra, al subtítulo). Más de 150 es un error.
+const CHARTS = new URL("../../data/charts/", import.meta.url).pathname;
+const long = [];
+for (const name of readdirSync(CHARTS).filter((n) => n.endsWith(".json"))) {
+  const c = JSON.parse(readFileSync(join(CHARTS, name), "utf8"));
+  for (const [lang, title] of Object.entries(c.title ?? {})) if (title.length > 110) long.push({ id: c.id, lang, n: title.length });
+}
+long.sort((a, b) => b.n - a.n);
+const tooLong = long.filter((l) => l.n > 150);
+for (const l of long) console.log(l.n > 150 ? "ERROR" : "AVISO", `titular de ${l.n} caracteres: ${l.id} (${l.lang})`);
+console.log(`${long.length} titulares de más de 110 caracteres; ${tooLong.length} de más de 150`);
+process.exit(failed.length || errors.length || tooLong.length ? 1 : 0);

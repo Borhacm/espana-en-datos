@@ -258,20 +258,23 @@ def paro_comunidades():
     corr = cov / math.sqrt(sum((r["prev"] - mx) ** 2 for r in main) * sum((r["change"] - my) ** 2 for r in main))
     converge = corr < -0.5 and gap1 < gap0
     who_en = "all 17 regions" if len(down) == 17 else f"{len(down)} of the 17 regions"
-    title = bi(f"El paro baja más donde era más alto: la distancia entre la comunidad con más paro y la de menos pasa de "
-               f"{es1(gap0)} a {es1(gap1)} puntos" if converge else
+    title = bi(f"El paro baja más donde era más alto: la distancia entre comunidades pasa de {es1(gap0)} a {es1(gap1)} puntos"
+               if converge else
                f"El paro va del {es1(low['value'])} % {de(low['geo'])} al {es1(top['value'])} % {de(top['geo'])}",
-               f"Unemployment falls most where it was highest: the gap between the region with the most unemployment and the one "
-               f"with the least narrows from {en1(gap0)} to {en1(gap1)} points" if converge else
+               f"Unemployment falls most where it was highest: the gap between regions narrows from {en1(gap0)} to {en1(gap1)} points"
+               if converge else
                f"Unemployment ranges from {en1(low['value'])}% in {nm(low['geo'])} to {en1(top['value'])}% in {nm(top['geo'])}")
     return chart(
         id="led1-paro-comunidades",
         lens="dentro", theme="legislatura",
         title=title,
         subtitle=bi(f"Tasa de paro, media de los cuatro trimestres del {_qlabel(p0)} al {_qlabel(p1)}, en %. "
-                    f"España: {es1(es['value'])} %",
+                    f"España: {es1(es['value'])} %"
+                    + (". La distancia es la diferencia entre la comunidad con más paro y la de menos" if converge else ""),
                     f"Unemployment rate, average of the four quarters from {_qlabel_en(p0)} to {_qlabel_en(p1)}, in %. "
-                    f"Spain: {en1(es['value'])}%"),
+                    f"Spain: {en1(es['value'])}%"
+                    + (". The gap is the difference between the region with the most unemployment and the one with the least"
+                       if converge else "")),
         unit=bi("% de la población activa", "% of the labour force"),
         source=INE_EPA,
         notes={"es": ["Encuesta de Población Activa, población de 16 años y más. Media de los últimos cuatro trimestres para evitar la "

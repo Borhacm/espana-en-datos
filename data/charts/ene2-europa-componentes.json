@@ -3,12 +3,12 @@
  "lens": "europa",
  "theme": "energia",
  "title": {
-  "es": "La luz es más barata en España por la energía (11,1 céntimos el kWh frente a 12,5) y por las redes; en impuestos, los hogares pagan casi lo mismo que en la UE",
-  "en": "Electricity is cheaper in Spain because of energy (11.1 cents per kWh against 12.5) and networks; in taxes, households pay almost the same as in the EU"
+  "es": "La luz es más barata en España por la energía (11,1 céntimos el kWh frente a 12,5) y por las redes",
+  "en": "Electricity is cheaper in Spain because of energy (11.1 cents per kWh against 12.5) and networks"
  },
  "subtitle": {
-  "es": "Precio de la electricidad para los hogares por componentes, 2025, céntimos de euro por kWh. Punto hueco: media de la UE; punto lleno: España",
-  "en": "Household electricity price by component, 2025, euro cents per kWh. Hollow dot: EU average; solid dot: Spain"
+  "es": "Precio de la electricidad para los hogares por componentes, 2025, céntimos de euro por kWh. Punto hueco: media de la UE; punto lleno: España. En impuestos, los hogares pagan casi lo mismo que en la UE",
+  "en": "Household electricity price by component, 2025, euro cents per kWh. Hollow dot: EU average; solid dot: Spain. In taxes, households pay almost the same as in the EU"
  },
  "unit": {
   "es": "céntimos por kWh",

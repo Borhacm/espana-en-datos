@@ -3,12 +3,12 @@
  "lens": "dentro",
  "theme": "legislatura",
  "title": {
-  "es": "El paro baja más donde era más alto: la distancia entre la comunidad con más paro y la de menos pasa de 10,5 a 7,5 puntos",
-  "en": "Unemployment falls most where it was highest: the gap between the region with the most unemployment and the one with the least narrows from 10.5 to 7.5 points"
+  "es": "El paro baja más donde era más alto: la distancia entre comunidades pasa de 10,5 a 7,5 puntos",
+  "en": "Unemployment falls most where it was highest: the gap between regions narrows from 10.5 to 7.5 points"
  },
  "subtitle": {
-  "es": "Tasa de paro, media de los cuatro trimestres del tercer trimestre de 2025 al segundo trimestre de 2026, en %. España: 10,3 %",
-  "en": "Unemployment rate, average of the four quarters from Q3 2025 to Q2 2026, in %. Spain: 10.3%"
+  "es": "Tasa de paro, media de los cuatro trimestres del tercer trimestre de 2025 al segundo trimestre de 2026, en %. España: 10,3 %. La distancia es la diferencia entre la comunidad con más paro y la de menos",
+  "en": "Unemployment rate, average of the four quarters from Q3 2025 to Q2 2026, in %. Spain: 10.3%. The gap is the difference between the region with the most unemployment and the one with the least"
  },
  "unit": {
   "es": "% de la población activa",

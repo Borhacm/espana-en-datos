@@ -19,6 +19,10 @@ const veda = id === "el1-encuestas" && inVedaAt();
 const chart = veda ? null : loadChart(id);
 const table = chart ? pivot(chart, lang, t.table) : null;
 const notes = chart ? chart.notes[lang] ?? [] : [];
+// Notas largas: la primera (qué se mide) a la vista; el resto, plegado en «Cómo se ha calculado» (MANUAL, B6)
+const foldNotes = notes.length > 1 && notes.join("").length > 240;
+const shownNotes = foldNotes ? notes.slice(0, 1) : notes;
+const methodNotes = foldNotes ? notes.slice(1) : [];
 // Historia guiada: la cabecera y el gráfico quedan fijos y los pasos pasan al lado (debajo, en móvil). La cabecera
 // deja de ser figcaption (tiene que ser hija directa de la figura) y nombra la figura con aria-labelledby.
 const Head = story ? "div" : "figcaption";
@@ -99,7 +103,13 @@ const headId = `${id}-title`;
       {t.license} {srcText(chart.source.license, lang)}. {t.retrieved} {formatDate(chart.retrieved, lang)}.
     </p>
     {notes.length > 0 && (
-      <ul class="notes">{notes.map((n) => <li>{n}</li>)}</ul>
+      <ul class="notes">{shownNotes.map((n) => <li>{n}</li>)}</ul>
+    )}
+    {methodNotes.length > 0 && (
+      <details class="method">
+        <summary>{t.method}</summary>
+        <ul class="notes">{methodNotes.map((n) => <li>{n}</li>)}</ul>
+      </details>
     )}
     <details class="table-view" id={`${id}-table`}>
       <summary>{t.showTable}</summary>
@@ -173,6 +183,10 @@ const headId = `${id}-title`;
   .notes { margin: 0 0 0.5rem; padding-left: 1.1rem; }
   .notes li { margin-bottom: 0.2rem; }
 
+  .method { margin: 0 0 0.5rem; }
+  .method summary { cursor: pointer; color: var(--ink-2); font-family: var(--font-semi); font-weight: 600; font-size: 0.88rem; padding-block: 0.3rem; width: fit-content; }
+  .method summary:focus-visible, .table-view summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .method .notes { margin-top: 0.25rem; }
   .table-view summary {
     cursor: pointer;
     color: var(--brand-ink);

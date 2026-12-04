@@ -69,6 +69,8 @@ Ejemplo completo: `pipeline/charts/vivienda.py` (artículo con seis gráficos, i
 - **Nota:** un archivo `pipeline/charts/notas/<id>_<palabra>.py` con `BUILDERS` (se registra solo). Uno o dos gráficos.
 - Identificador de cada gráfico: `<código del tema en minúsculas><e|d|t><n>-<palabras>` (por ejemplo `vid2-cataluna-rentas`); en notas, `<id>-<palabras>` (por ejemplo `n02-salario-real`).
 - Cada gráfico: título (el hallazgo), subtítulo (qué se mide, unidad, periodo), unidad, fuente con licencia, notas metodológicas (qué mide, qué falta, qué no se puede comparar) y filas. Para titulares con datos trimestrales, usa medias de cuatro trimestres, no un trimestre suelto.
+- **Titular corto: como mucho 110 caracteres**, en español y en inglés (`npm run check` avisa por encima de 110 y falla por encima de 150). Un hallazgo con una o dos cifras; la segunda cifra, el periodo o la referencia («en España, 80 %», «en la UE, …») van al subtítulo.
+- **Notas: la primera dice qué se mide**, en una o dos frases. Lo demás (método, rupturas de serie, excepciones, lo que no se puede comparar) va después: en la web, si hay más de una nota y pasan de 240 caracteres entre todas, se pliegan bajo «Cómo se ha calculado». Las descargas (CSV, ficha) llevan todas.
 - **Todo texto va en los dos idiomas:** `title=bi("...", "...")`, igual `subtitle` y `unit`; `notes={"es": [...], "en": [...]}` con el mismo número de notas; las etiquetas de `dimensions`, `events`, `ref_line` y `short_labels`, con `bi(...)`. `chart()` se niega a generar un gráfico al que le falte el inglés. Los números del inglés salen de las mismas variables que los del español, nunca escritos a mano. Modelo: `pipeline/charts/vivienda.py`.
 - Los nombres de las fuentes (`source`) se escriben en español; la web traduce los conocidos con `web/src/lib/sources-en.ts`. Si usas una fuente o una licencia nueva, añade allí su traducción.
 - **Las notas son metodología, no texto.** No repitas en las notas lo que ya dice el título o el párrafo (posiciones en rankings, máximos que el texto ya cita). Una definición que se aplica a varios gráficos se explica una vez en el texto y, en las notas, en una frase corta.
@@ -113,6 +115,7 @@ Antes de publicar, rellena al final de `editorial/registro/<id>.md` esta lista y
 
 - [ ] Cada pregunta del guion tiene su gráfico o su párrafo con fuente.
 - [ ] Ningún hallazgo se repite en dos miradas ni ningún número de titular en dos gráficos.
+- [ ] Ningún titular pasa de 110 caracteres (en los dos idiomas) y la primera nota de cada gráfico dice qué se mide.
 - [ ] Dos gráficos explicativos o más.
 - [ ] Ficha de política o dos estudios independientes citados en `sources`.
 - [ ] Párrafo de «lo que no dicen estos datos».

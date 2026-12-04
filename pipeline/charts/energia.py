@@ -146,13 +146,13 @@ def europa_componentes():
         id="ene2-europa-componentes",
         lens="europa", theme="energia",
         title=bi(f"La luz es más barata en España por la energía ({dec(cents['ESP']['energia'], 'es')} céntimos el kWh frente a "
-                 f"{dec(cents['EU27']['energia'], 'es')}) y por las redes; en impuestos, los hogares pagan casi lo mismo que en la UE",
+                 f"{dec(cents['EU27']['energia'], 'es')}) y por las redes",
                  f"Electricity is cheaper in Spain because of energy ({dec(cents['ESP']['energia'], 'en')} cents per kWh against "
-                 f"{dec(cents['EU27']['energia'], 'en')}) and networks; in taxes, households pay almost the same as in the EU"),
+                 f"{dec(cents['EU27']['energia'], 'en')}) and networks"),
         subtitle=bi(f"Precio de la electricidad para los hogares por componentes, {year}, céntimos de euro por kWh. Punto hueco: "
-                    f"media de la UE; punto lleno: España",
+                    f"media de la UE; punto lleno: España. En impuestos, los hogares pagan casi lo mismo que en la UE",
                     f"Household electricity price by component, {year}, euro cents per kWh. Hollow dot: EU average; "
-                    f"solid dot: Spain"),
+                    f"solid dot: Spain. In taxes, households pay almost the same as in the EU"),
         unit=bi("céntimos por kWh", "cents per kWh"),
         source=_src("nrg_pc_204_c", EUROSTAT_PRICES),
         notes={"es": ["Hogares con un consumo de 2.500 a 5.000 kWh al año. Datos anuales.",
@@ -196,12 +196,13 @@ def europa_frio():
     return chart(
         id="ene3-europa-frio",
         lens="europa", theme="energia",
-        title=bi(f"El {dec(es, 'es')} % de los españoles vive en hogares que no pueden mantener la casa caliente, frente al "
-                 f"{dec(eu, 'es')} % en la UE: solo {len(above)} de los {n} países tienen un porcentaje más alto",
-                 f"{dec(es, 'en')}% of Spaniards live in households that cannot keep their home warm, against {dec(eu, 'en')}% in "
-                 f"the EU: only {len(above)} of the {n} countries have a higher share"),
-        subtitle=bi(f"Población que vive en hogares que no pueden permitirse mantener la vivienda a una temperatura adecuada, {year}, en %",
-                    f"Population living in households that cannot afford to keep their home adequately warm, {year}, in %"),
+        title=bi(f"El {dec(es, 'es')} % de los españoles vive en hogares que no pueden mantener la casa caliente; en la UE, el "
+                 f"{dec(eu, 'es')} %",
+                 f"{dec(es, 'en')}% of Spaniards live in households that cannot keep their home warm; in the EU, {dec(eu, 'en')}%"),
+        subtitle=bi(f"Población que vive en hogares que no pueden permitirse mantener la vivienda a una temperatura adecuada, {year}, "
+                    f"en %. Solo {len(above)} de los {n} países tienen un porcentaje más alto que España",
+                    f"Population living in households that cannot afford to keep their home adequately warm, {year}, in %. "
+                    f"Only {len(above)} of the {n} countries have a higher share than Spain"),
         unit=bi("% de la población", "% of population"),
         source=_src("ilc_mdes01", EUROSTAT_SILC),
         notes={"es": [COLD_NOTE["es"],
@@ -358,14 +359,16 @@ def tiempo_generacion():
     return chart(
         id="ent1-generacion",
         lens="tiempo", theme="energia",
-        title=bi(f"La solar ha pasado del {dec(sh['solar'][base], 'es')} % de la electricidad generada en {base} al "
-                 f"{dec(sh['solar'][last], 'es')} % en {last}; el carbón, que era la primera fuente en {first} "
-                 f"({dec(sh['carbon'][first], 'es')} %), ha caído al {dec(sh['carbon'][last], 'es')} %",
-                 f"Solar has risen from {dec(sh['solar'][base], 'en')}% of electricity generated in {base} to "
-                 f"{dec(sh['solar'][last], 'en')}% in {last}; coal, the leading source in {first} "
-                 f"({dec(sh['carbon'][first], 'en')}%), has fallen to {dec(sh['carbon'][last], 'en')}%"),
-        subtitle=bi(f"Producción bruta de electricidad por fuente, en % del total, {first}-{last}",
-                    f"Gross electricity production by source, as % of the total, {first}-{last}"),
+        title=bi(f"La solar pasa del {dec(sh['solar'][base], 'es')} % de la electricidad en {base} al "
+                 f"{dec(sh['solar'][last], 'es')} % en {last}; el carbón, del {dec(sh['carbon'][first], 'es')} % en {first} al "
+                 f"{dec(sh['carbon'][last], 'es')} %",
+                 f"Solar has risen from {dec(sh['solar'][base], 'en')}% of electricity in {base} to "
+                 f"{dec(sh['solar'][last], 'en')}% in {last}; coal has fallen from {dec(sh['carbon'][first], 'en')}% in {first} "
+                 f"to {dec(sh['carbon'][last], 'en')}%"),
+        subtitle=bi(f"Producción bruta de electricidad por fuente, en % del total, {first}-{last}. En {first}, el carbón era la "
+                    f"primera fuente",
+                    f"Gross electricity production by source, as % of the total, {first}-{last}. In {first}, coal was the "
+                    f"leading source"),
         unit=bi("% de la producción", "% of production"),
         source=_src("nrg_bal_peh", EUROSTAT_BAL),
         notes={"es": ["Producción bruta: incluye la de las centrales, la de las instalaciones de autoconsumo que se miden y la del "

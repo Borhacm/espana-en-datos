@@ -3,12 +3,12 @@
  "lens": "tiempo",
  "theme": "fiscalidad",
  "title": {
-  "es": "Desde 2019, el IRPF ha pasado del 7,9 % al 9,6 % del PIB y sociedades, del 2,1 % al 3,2 %; el resto de impuestos y cotizaciones, en conjunto, apenas ha cambiado",
-  "en": "Since 2019, personal income tax has risen from 7.9% to 9.6% of GDP and corporate tax from 2.1% to 3.2%; the rest of taxes and contributions, taken together, has barely changed"
+  "es": "Desde 2019, el IRPF ha pasado del 7,9 % al 9,6 % del PIB y sociedades, del 2,1 % al 3,2 %",
+  "en": "Since 2019, personal income tax has risen from 7.9% to 9.6% of GDP and corporate tax from 2.1% to 3.2%"
  },
  "subtitle": {
-  "es": "Recaudación de los principales impuestos y de las cotizaciones sociales, en % del PIB, 1995-2025",
-  "en": "Revenue from the main taxes and from social contributions, as % of GDP, 1995-2025"
+  "es": "Recaudación de los principales impuestos y de las cotizaciones sociales, en % del PIB, 1995-2025. El resto de impuestos y cotizaciones, en conjunto, apenas ha cambiado",
+  "en": "Revenue from the main taxes and from social contributions, as % of GDP, 1995-2025. The rest of taxes and contributions, taken together, has barely changed"
  },
  "unit": {
   "es": "% del PIB",

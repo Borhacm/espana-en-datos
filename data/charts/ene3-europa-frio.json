@@ -3,12 +3,12 @@
  "lens": "europa",
  "theme": "energia",
  "title": {
-  "es": "El 15,9 % de los españoles vive en hogares que no pueden mantener la casa caliente, frente al 8,8 % en la UE: solo 3 de los 27 países tienen un porcentaje más alto",
-  "en": "15.9% of Spaniards live in households that cannot keep their home warm, against 8.8% in the EU: only 3 of the 27 countries have a higher share"
+  "es": "El 15,9 % de los españoles vive en hogares que no pueden mantener la casa caliente; en la UE, el 8,8 %",
+  "en": "15.9% of Spaniards live in households that cannot keep their home warm; in the EU, 8.8%"
  },
  "subtitle": {
-  "es": "Población que vive en hogares que no pueden permitirse mantener la vivienda a una temperatura adecuada, 2025, en %",
-  "en": "Population living in households that cannot afford to keep their home adequately warm, 2025, in %"
+  "es": "Población que vive en hogares que no pueden permitirse mantener la vivienda a una temperatura adecuada, 2025, en %. Solo 3 de los 27 países tienen un porcentaje más alto que España",
+  "en": "Population living in households that cannot afford to keep their home adequately warm, 2025, in %. Only 3 of the 27 countries have a higher share than Spain"
  },
  "unit": {
   "es": "% de la población",

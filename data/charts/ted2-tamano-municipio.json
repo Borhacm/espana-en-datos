@@ -3,12 +3,12 @@
  "lens": "dentro",
  "theme": "territorio",
  "title": {
-  "es": "Desde 2001, los municipios de 20.001 a 50.000 habitantes han crecido un 32,2 %; los de 101 a 500 han perdido el 7,4 % y las ciudades de más de 100.000 solo han ganado un 12,9 %",
-  "en": "Since 2001, municipalities of 20,001 to 50,000 inhabitants have grown by 32.2%; those of 101 to 500 have lost 7.4% and cities of over 100,000 have grown by only 12.9%"
+  "es": "Desde 2001, los municipios de 20.001 a 50.000 habitantes crecen un 32,2 % y los de 101 a 500 pierden el 7,4 %",
+  "en": "Since 2001, municipalities of 20,001 to 50,000 inhabitants have grown 32.2% and those of 101 to 500 lost 7.4%"
  },
  "subtitle": {
-  "es": "Variación de la población entre 2001 y 2025 según el tamaño del municipio en 2001, en %",
-  "en": "Population change between 2001 and 2025 by size of municipality in 2001, in %"
+  "es": "Variación de la población entre 2001 y 2025 según el tamaño del municipio en 2001, en %. Las ciudades de más de 100.000 solo han ganado un 12,9 %",
+  "en": "Population change between 2001 and 2025 by size of municipality in 2001, in %. Cities of over 100,000 have grown by only 12.9%"
  },
  "unit": {
   "es": "% de variación",
