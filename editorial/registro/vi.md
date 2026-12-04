@@ -24,3 +24,24 @@ Fuentes externas: BOE-A-2026-20526 (derogación RDL 26/2026), OCU (contenido de 
 - Titulares: la subida nominal desde 2015 aparecía en tres titulares (81 % en E1, 80 % en D1 y en T1). D1 pasa a los extremos (Madrid 100 %, Extremadura 40 %; España, 80 %, en el subtítulo) y T1, a términos reales (vivienda +42 %, salario medio −1,5 %, descontado el IPC; la subida nominal queda en las notas). Datos sin cambios: las filas de los seis JSON son idénticas.
 - Texto: «el salario medio compra algo menos» pasa a «un 1,5 % menos» (vit1, índices 2015 = 100: 124,9 / 126,8 = 0,985; vivienda 179,9 / 126,8 = 1,419).
 - Añadido el párrafo «lo que no dicen estos datos» (compraventa frente a alquiler; las fianzas no incluyen temporada ni contratos sin fianza; los municipios con tope son más urbanos y caros, según la nota de VI-D2; la sobrecarga sale de una encuesta) y enlaces a N02 y a La legislatura.
+
+## Cambios del 3 de diciembre de 2026 (historia guiada)
+
+- «España en el tiempo»: el primer párrafo de cifras, el gráfico T1 y el párrafo del ciclo desde 2008 pasan a ser una historia guiada sobre T1, en cinco pasos (el gráfico queda fijo y cambia de estado con cada paso). Se mantienen `slug` y `published`; `updated` pasa a 2026-12-03. Datos sin cambios.
+- Cambios de los gráficos en todo el sitio (transiciones entre estados, teclado con una parada por gráfico, contraste de `--ink-3`, valores al final de las líneas en móvil, enlace a cada gráfico): sin cambios de datos ni de texto.
+
+| Cifra del texto | Valor en el JSON | Gráfico |
+|---|---|---|
+| En 2008 la vivienda costaba un 47 % más que en 2015 | 147,3 (2015 = 100) | VI-T1 vivienda 2008 |
+| Cayó un 35 % en cinco años | 96,3 / 147,3 = 0,654 | VI-T1 vivienda 2013 |
+| En 2013 tocó fondo, casi un 4 % por debajo de 2015 | 96,3 (mínimo de la serie) | VI-T1 vivienda 2013 |
+| Desde 2015 ha subido un 80 % | 179,9 | VI-T1 vivienda 2025 |
+| En 2023 igualó el máximo de la burbuja | 147,3 = 147,3 | VI-T1 vivienda 2023 y 2008 |
+| En 2025, un 22 % por encima | 179,9 / 147,3 = 1,221 | VI-T1 |
+| Cuatro de cada diez puntos, en 2024 y 2025 | (179,9 − 147,3) / 79,9 = 0,41 | VI-T1 |
+| Salarios +25 %, menos de un tercio de la subida de la vivienda | 124,9; 24,9 / 79,9 = 0,31 | VI-T1 salarios 2025 |
+| Precios de consumo +27 % | 126,8 | VI-T1 precios 2025 |
+| Descontada la inflación, la vivienda +42 % | 179,9 / 126,8 = 1,419 | VI-T1 |
+| El salario medio compra un 1,5 % menos | 124,9 / 126,8 = 0,985 | VI-T1 |
+
+Versión inglesa revisada: mismas cifras, sin texto en español, enlaces a `/en/`.
