@@ -324,9 +324,13 @@ function setupStory(fig: HTMLElement) {
   const graphic = fig.querySelector<HTMLElement>(".story-graphic");
   if (!steps.length || !graphic) return;
   fig.classList.add("story-live");
+  // Decoración ligada al scroll en CSS si el navegador la tiene y el lector no pide menos movimiento; si no, la barra
+  // de avance salta de paso en paso
+  if (CSS.supports("animation-timeline: view()") && !matchMedia("(prefers-reduced-motion: reduce)").matches) fig.classList.add("story-sda");
   const activate = (step: HTMLElement) => {
     if (step.classList.contains("active")) return;
     steps.forEach((s) => s.classList.toggle("active", s === step));
+    fig.style.setProperty("--story-progress", String((steps.indexOf(step) + 1) / steps.length));
     fig.dataset.view = step.dataset.view;
     fig.dispatchEvent(new CustomEvent("story:view"));
   };
@@ -350,9 +354,10 @@ function setupStory(fig: HTMLElement) {
     }
     fig.style.setProperty("--story-top", `${Math.round(top)}px`);
     const below = Math.round(top + g.height);
-    const margin = compact.matches
-      ? `-${Math.min(below + 24, innerHeight - 80)}px 0px -${Math.max(0, innerHeight - below - 80)}px 0px`
-      : "-48% 0px -48% 0px";
+    const [inTop, inBottom] = compact.matches ? [`${Math.min(below + 24, innerHeight - 80)}px`, `${Math.max(0, innerHeight - below - 80)}px`] : ["48%", "48%"];
+    // La misma franja de lectura para el observador (estado del gráfico) y para la animación en CSS (decoración)
+    fig.style.setProperty("--story-inset", `${inTop} ${inBottom}`);
+    const margin = `-${inTop} 0px -${inBottom} 0px`;
     if (margin === lastMargin) return;
     lastMargin = margin;
     obs?.disconnect();

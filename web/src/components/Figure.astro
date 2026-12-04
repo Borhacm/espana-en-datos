@@ -42,6 +42,7 @@ const headId = `${id}-title`;
   data-story={story ? "" : undefined} aria-labelledby={story ? headId : undefined}>
   <div class:list={{ "story-track": !!story }}>
   <div class:list={{ "story-graphic": !!story }}>
+  {story && <div class="story-progress" aria-hidden="true"><span></span></div>}
   <Head class="fig-head">
     <div class="fig-tag">
       <a class="code" href={`#${id}`} aria-label={lang === "es" ? `${code}, enlace a este gráfico` : `${code}, link to this chart`}>{code}</a>
@@ -231,7 +232,35 @@ const headId = `${id}-title`;
   .story:global(.story-live) .story-step:global(.active) { border-left-color: var(--brand); color: var(--ink); }
   .story-step p { margin: 0; font-size: 1.08rem; line-height: 1.5; }
   .step-n { display: block; margin-bottom: 0.35rem; font-family: var(--font-semi); font-size: 0.8rem; font-weight: 700; color: var(--ink-3); }
-  @media (prefers-reduced-motion: reduce) { .story-step { transition: none; } }
+  /* Barra de avance de la historia (decorativa: el «2/4» de cada paso ya lo dice) */
+  .story-progress { display: none; }
+  .story:global(.story-live) .story-progress { display: block; height: 3px; margin-bottom: 0.35rem; background: var(--rule); }
+  .story-progress span { display: block; height: 100%; background: var(--brand); transform-origin: 0 50%; transform: scaleX(var(--story-progress, 0)); transition: transform 0.3s ease-out; }
+  @media (prefers-reduced-motion: reduce) { .story-step, .story-progress span { transition: none; } }
+  /* Con animaciones ligadas al scroll (main.ts añade .story-sda si el navegador las tiene y no se pide menos
+     movimiento), el paso se marca a medida que cruza la línea de lectura y la barra avanza con el scroll. Solo
+     decoración: el estado del gráfico sigue cambiando paso a paso. --story-inset es la franja de lectura. */
+  @supports (animation-timeline: view()) {
+    .story:global(.story-sda) { timeline-scope: --story; }
+    .story:global(.story-sda) .story-steps { view-timeline: --story block; }
+    .story:global(.story-sda) .story-progress span { transition: none; animation-name: story-progress; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --story; animation-range: contain 0% contain 100%; }
+    .story:global(.story-sda) .story-step {
+      view-timeline: --step block;
+      view-timeline-inset: var(--story-inset, 48% 48%);
+      /* Propiedades sueltas: el minificador juntaría el atajo `animation` con la línea de tiempo, y Chromium lo descarta */
+      animation-name: story-step;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --step;
+      animation-range: cover -25vh cover calc(100% + 25vh);
+    }
+  }
+  @keyframes story-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes story-step {
+    0%, 15% { color: var(--ink-2); border-left-color: var(--rule-strong); translate: 0 0; }
+    40%, 60% { color: var(--ink); border-left-color: var(--brand); translate: 6px 0; }
+    85%, 100% { color: var(--ink-2); border-left-color: var(--rule-strong); translate: 0 0; }
+  }
 
   /* Móvil: el gráfico, compacto, fijo arriba; los pasos suben por debajo de él */
   @media (max-width: 800px) {
