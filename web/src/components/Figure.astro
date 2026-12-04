@@ -39,7 +39,13 @@ const headId = `${id}-title`;
   <div class:list={{ "story-track": !!story }}>
   <div class:list={{ "story-graphic": !!story }}>
   <Head class="fig-head">
-    <a class="code" href={`#${id}`} aria-label={lang === "es" ? `${code}, enlace a este gráfico` : `${code}, link to this chart`}>{code}</a>
+    <div class="fig-tag">
+      <a class="code" href={`#${id}`} aria-label={lang === "es" ? `${code}, enlace a este gráfico` : `${code}, link to this chart`}>{code}</a>
+      <button type="button" class="copy-link" data-copy-link hidden
+      data-done={lang === "es" ? "Enlace copiado" : "Link copied"} data-fail={lang === "es" ? "No se ha podido copiar" : "Could not copy"}
+      ><span data-copy-label>{lang === "es" ? "Copiar enlace" : "Copy link"}</span><span class="visually-hidden">{lang === "es" ? ` a ${code}` : ` to ${code}`}</span></button>
+      <span class="visually-hidden" data-copy-msg aria-live="polite"></span>
+    </div>
     <h3 id={headId}>{chart.title[lang]}</h3>
     <p class="sub">{chart.subtitle[lang]}</p>
   </Head>
@@ -133,6 +139,11 @@ const headId = `${id}-title`;
     width: fit-content;
   }
   .code:hover { text-decoration: underline; }
+  .fig-tag { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; }
+  .copy-link { font: inherit; font-family: var(--font-semi); font-size: 0.85rem; color: var(--ink-3); background: none; border: 0; padding: 0.25rem 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
+  .copy-link:hover { color: var(--ink); text-decoration-color: currentColor; }
+  .copy-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  @media (pointer: coarse) { .copy-link { min-height: 44px; padding-block: 0.6rem; } }
   .code:hover::after, .code:focus-visible::after { content: " #"; color: var(--ink-3); }
   @media (max-width: 640px) { .fig { scroll-margin-top: 12rem; } }
   .fig-head h3 {
