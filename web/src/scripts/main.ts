@@ -8,11 +8,10 @@ import { renderPolls, inVeda } from "./charts/polls";
 import { renderGovTimeline } from "./charts/govtimeline";
 import { renderSpainMap } from "./charts/spainmap";
 import { renderMatrix } from "./charts/matrix";
-import { snapshot, morph, rovingFocus } from "./charts/motion";
+import { snapshot, morph, rovingFocus, focusFromUrl, focusSlug, chartStateFromUrl, chartLink, urlWithFocus, copy } from "@bocalma/ds/dataviz";
 import type { StoryView } from "../lib/content-types";
 import { renderChoropleth } from "./charts/choropleth";
 import { mapKind, loadMapGeo } from "./charts/mapgeo";
-import { focusFromUrl, focusSlug, chartStateFromUrl, chartLink, urlWithFocus, copy } from "./share";
 
 const RENDERERS = {
   line: renderLine,
