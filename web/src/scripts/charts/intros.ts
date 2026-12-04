@@ -123,10 +123,13 @@ export function introMap(p: { plot: HTMLElement; regions: { el: SVGPathElement; 
 export function introSimulator(p: { host: HTMLElement; segments: HTMLElement[]; cells: { el: HTMLElement; v: number }[]; combos: HTMLElement[] }) {
   intro(p.host, (tl) => {
     gsap.set(p.segments, { scaleX: 0, transformOrigin: "0% 50%" });
-    gsap.set(p.combos, { autoAlpha: 0, y: 10 });
+    // Las sumas se descubren de izquierda a derecha en vez de fundirse: el texto nunca pasa por una opacidad
+    // intermedia, que lo dejaría por debajo del contraste AA mientras dura la entrada
+    gsap.set(p.combos, { clipPath: "inset(0 100% 0 0)", y: 10 });
     tl.to(p.segments, { scaleX: 1, duration: 0.5, ease: "power2.out", stagger: 0.08 });
     for (const { el, v } of p.cells) countUp(tl, el, v, (n) => String(Math.round(n)), 0, 1.1);
-    tl.to(p.combos, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out", stagger: 0.08 }, 0.6);
+    tl.to(p.combos, { clipPath: "inset(0 0% 0 0)", y: 0, duration: 0.4, ease: "power2.out", stagger: 0.08 }, 0.6);
+    tl.eventCallback("onComplete", () => gsap.set(p.combos, { clearProps: "clipPath,transform" }));
   });
 }
 
