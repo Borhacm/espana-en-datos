@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import LinkList from "../components/LinkList.astro";
 import { LENSES, NOTES, figuresOf, lensById, published, themeById, upcoming } from "../lib/themes";
 import { formatDate, lensPath, notePath, paths, themePath, ui, type Lang } from "../lib/i18n";
+import { HOME_CARDS, cardData, sparkPaths } from "../lib/home";
 // El especial electoral va arriba, destacado; los temas se listan aparte
 
 interface Props { lang: Lang }
@@ -29,6 +30,14 @@ const copy = {
     spKicker: "Especial",
     spTitle: "Elecciones generales del 29 de noviembre",
     spDek: "Seguimiento de encuestas, el mapa de 2023 y quién gobierna en cada comunidad.",
+    featKicker: "El dato",
+    feat: (v: string, r: string) => `La vivienda ha subido un ${v} desde 2015. Los salarios, un ${r}.`,
+    featNote: "Índices de precios de la vivienda y de salarios, 2015 = 100. INE.",
+    featVivienda: "Vivienda",
+    featSalarios: "Salarios",
+    ctaStory: "Recorre la historia paso a paso",
+    ctaGuess: "¿Cuánto ha subido en tu comunidad? Haz tu estimación",
+    cardsIntro: "Una cifra por tema, con su evolución. Entra para ver el resto de gráficos, comparados con Europa, entre comunidades y en el tiempo.",
   },
   en: {
     h1: ["Spain, told", "with open data."],
@@ -49,6 +58,14 @@ const copy = {
     spKicker: "Special",
     spTitle: "Spain's general election on 29 November",
     spDek: "A poll tracker, the 2023 map and who governs each region.",
+    featKicker: "The figure",
+    feat: (v: string, r: string) => `House prices have risen ${v} since 2015. Wages, ${r}.`,
+    featNote: "House price and wage indices, 2015 = 100. INE.",
+    featVivienda: "House prices",
+    featSalarios: "Wages",
+    ctaStory: "Follow the story step by step",
+    ctaGuess: "How much have prices risen in your region? Make your guess",
+    cardsIntro: "One figure per theme, with its trend. Go in for the rest of the charts, compared with Europe, across regions and over time.",
   },
 }[lang];
 
@@ -58,6 +75,19 @@ const latest = [...published().filter((t) => !t.hub)].sort((a, b) => (b.publishe
 const shown = latest.slice(0, MAX_HOME);
 const next = upcoming().slice(0, Math.max(0, MAX_HOME - shown.length));
 const latestNotes = NOTES.slice(0, 3);
+
+// Tarjetas de los temas, del más reciente al más antiguo; la de vivienda abre la portada como dato destacado
+const order = new Map(latest.map((th, i) => [th.id, i]));
+const cards = HOME_CARDS.filter((c) => order.has(c.theme)).sort((a, b) => order.get(a.theme)! - order.get(b.theme)!)
+  .map((c) => { const th = themeById(c.theme)!; const d = cardData(c, lang); const [main, ref] = sparkPaths(d.ref ? [d.main, d.ref] : [d.main], 240, 64);
+    return { ...d, href: themePath(th.slug)[lang], title: th.title[lang], meta: `${formatDate(th.updated ?? th.published!, lang)}. ${figuresOf(th).length} ${copy.charts}.`, main, ref }; });
+const featCard = cardData(HOME_CARDS.find((c) => c.theme === "vivienda")!, lang);
+const [featMain, featRef] = sparkPaths([featCard.main, featCard.ref!], 600, 230, 6);
+const plain = (v: string) => v.replace(/^\+/, "");
+const featRefChange = featCard.label.match(/[+−][\d.,]+\s?%/)?.[0] ?? "";
+const vivienda = themeById("vivienda")!;
+const vivPath = themePath(vivienda.slug)[lang];
+const firstYear = Math.floor(featCard.main[0][0]), lastYear = Math.floor(featCard.main[featCard.main.length - 1][0]);
 ---
 <Base lang={lang} path={paths.home} section="home">
   <a class="special" href={paths.elections[lang]}>
@@ -72,21 +102,49 @@ const latestNotes = NOTES.slice(0, 3);
       <h1>{copy.h1.map((l) => <span>{l}</span>)}</h1>
       <p class="dek">{copy.dek}</p>
     </div>
-    <div class="hero-themes" aria-labelledby="themes-h">
+    <figure class="feat" aria-labelledby="feat-h">
+      <p class="feat-kicker">{copy.featKicker}</p>
+      <h2 id="feat-h" class="feat-h"><a href={`${vivPath}#vit1-precios-salarios`}>{copy.feat(plain(featCard.value), plain(featRefChange))}</a></h2>
+      <p class="feat-legend" aria-hidden="true">
+        <span class="lg"><span class="k k-main"></span>{copy.featVivienda} <strong>{featCard.value}</strong></span>
+        <span class="lg"><span class="k k-ref"></span>{copy.featSalarios} <strong>{featRefChange}</strong></span>
+      </p>
+      <svg class="feat-chart" viewBox="0 0 600 230" aria-hidden="true" preserveAspectRatio="none">
+        <path d={featRef} class="ln-ref" vector-effect="non-scaling-stroke" />
+        <path d={featMain} class="ln-main" vector-effect="non-scaling-stroke" />
+      </svg>
+      <p class="feat-axis" aria-hidden="true"><span>{firstYear}</span><span>{lastYear}</span></p>
+      <figcaption class="feat-note">{copy.featNote}</figcaption>
+      <ul class="feat-cta">
+        <li><a href={`${vivPath}#vit1-precios-salarios`}>{copy.ctaStory}</a></li>
+        <li><a href={`${vivPath}#vid1-comunidades`}>{copy.ctaGuess}</a></li>
+      </ul>
+    </figure>
+  </section>
+
+  <section class="wrap themes" aria-labelledby="themes-h">
+    <div class="themes-head">
       <h2 id="themes-h">{copy.themesTitle}</h2>
-      <LinkList
-        items={[
-          ...shown.map((th) => ({
-            href: themePath(th.slug)[lang],
-            title: th.title[lang],
-            dek: th.dek?.[lang],
-            meta: `${formatDate(th.published!, lang)}. ${figuresOf(th).length} ${copy.charts}.`,
-          })),
-          ...next.map((th) => ({ title: th.title[lang], meta: t.comingSoon, muted: true })),
-        ]}
-      />
-      <a class="all" href={paths.themes[lang]}>{copy.allThemes}</a>
+      <p>{copy.cardsIntro}</p>
     </div>
+    <ul class="cards">
+      {cards.map((c) => (
+        <li>
+          <a href={c.href}>
+            <span class="c-title">{c.title}</span>
+            <span class="c-value">{c.value}</span>
+            <span class="c-label">{c.label}</span>
+            <svg class="c-spark" viewBox="0 0 240 64" aria-hidden="true" preserveAspectRatio="none">
+              {c.ref && <path d={c.ref} class="ln-ref" vector-effect="non-scaling-stroke" />}
+              <path d={c.main} class="ln-main" vector-effect="non-scaling-stroke" />
+            </svg>
+            <span class="c-meta">{c.meta}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    {next.length > 0 && <p class="soon">{t.comingSoon}: {next.map((th) => th.title[lang]).join(" · ")}</p>}
+    <a class="all" href={paths.themes[lang]}>{copy.allThemes}</a>
   </section>
 
   {latestNotes.length > 0 && (
@@ -147,17 +205,58 @@ const latestNotes = NOTES.slice(0, 3);
   .special:hover .sp-title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: clamp(2rem, 6vw, 5rem);
-    align-items: start;
-    padding-block: clamp(3rem, 7vw, 6rem) 1rem;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3rem);
   }
-  h1 { font-size: clamp(2.8rem, 6.4vw, 5.4rem); line-height: 0.98; letter-spacing: -0.03em; }
+  h1 { font-size: clamp(2.5rem, 5vw, 4.4rem); line-height: 0.98; letter-spacing: -0.03em; }
   h1 span { display: block; }
-  .dek { margin-top: 1.75rem; max-width: 32rem; font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.45; color: var(--ink-2); }
+  .dek { margin-top: 1.5rem; max-width: 30rem; font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.45; color: var(--ink-2); }
 
-  .hero-themes { padding-top: 0.6rem; }
-  .hero-themes h2 { font-family: var(--font-semi); font-weight: 700; font-size: 1rem; line-height: 1; color: var(--ink-2); margin-bottom: 0.6rem; }
+  /* Dato destacado: cifra, gráfico y las dos formas de entrar en la historia */
+  .feat { margin: 0; padding: clamp(1.25rem, 2.5vw, 2rem); background: var(--paper-raised); border: 1px solid var(--rule); border-top: 4px solid var(--brand); }
+  .feat-kicker { margin: 0; font-family: var(--font-semi); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand-ink); }
+  .feat-h { margin-top: 0.5rem; font-size: clamp(1.6rem, 2.8vw, 2.35rem); line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; }
+  .feat-h a { color: var(--ink); text-decoration: none; }
+  .feat-h a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+  .feat-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; margin: 1rem 0 0.4rem; font-family: var(--font-semi); font-size: 0.92rem; color: var(--ink-2); }
+  .feat-legend .lg { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; margin-right: 1rem; }
+  .feat-legend strong { color: var(--ink); }
+  .k { display: inline-block; width: 1.1rem; height: 3px; border-radius: 2px; }
+  .k-main { background: var(--brand); }
+  .k-ref { background: var(--ink-3); }
+  .feat-chart { display: block; width: 100%; height: clamp(9rem, 17vw, 13rem); }
+  .feat-axis { display: flex; justify-content: space-between; margin: 0.3rem 0 0; font-family: var(--font-semi); font-size: 0.8rem; color: var(--ink-3); border-top: 1px solid var(--rule); padding-top: 0.3rem; }
+  .feat-note { margin-top: 0.5rem; font-size: 0.82rem; color: var(--ink-3); }
+  .feat-cta { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+  .feat-cta a { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.55rem 0.9rem; border: 1px solid var(--rule-strong); border-radius: 4px; font-family: var(--font-semi); font-weight: 600; color: var(--ink); text-decoration: none; background: var(--paper); }
+  .feat-cta a::after { content: "→"; margin-left: auto; color: var(--brand-ink); }
+  .feat-cta a:hover { border-color: var(--brand); }
+  /* Tinta de marca y texto de papel: contraste AA en claro y en oscuro */
+  .feat-cta li:first-child a { background: var(--brand-ink); border-color: var(--brand-ink); color: var(--paper); }
+  .feat-cta li:first-child a::after { color: var(--paper); }
+  .ln-main, .ln-ref { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+  .ln-main { stroke: var(--brand); stroke-width: 3; }
+  .ln-ref { stroke: var(--ink-3); stroke-width: 2; }
+
+  /* Temas: una tarjeta por tema con su cifra y su evolución */
+  .themes { padding-top: clamp(2.5rem, 5vw, 4rem); }
+  .themes-head { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: 1rem clamp(2rem, 5vw, 4rem); align-items: start; margin-bottom: 1.5rem; }
+  .themes-head h2 { font-size: clamp(2.2rem, 4.5vw, 3.2rem); line-height: 0.92; }
+  .themes-head p { color: var(--ink-2); max-width: 36rem; }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: 1rem; }
+  .cards a { display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 0.35rem; height: 100%; padding: 1.1rem 1.15rem 1rem; background: var(--paper-raised); border: 1px solid var(--rule); border-top: 3px solid var(--ink); color: var(--ink); text-decoration: none; transition: border-color 0.15s ease-out, transform 0.15s ease-out; }
+  .cards a:hover { border-top-color: var(--brand); transform: translateY(-2px); }
+  .cards a:hover .c-title { text-decoration: underline; text-underline-offset: 0.12em; }
+  .c-title { font-family: var(--font-semi); font-weight: 700; font-size: 0.95rem; line-height: 1.25; color: var(--ink-2); }
+  .c-value { margin-top: 0.4rem; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.3rem, 3.6vw, 2.9rem); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .c-label { font-size: 0.95rem; line-height: 1.35; color: var(--ink-2); }
+  .c-spark { display: block; width: 100%; height: 3.25rem; margin-top: 0.5rem; }
+  .c-meta { font-size: 0.8rem; color: var(--ink-3); }
+  .soon { margin-top: 1rem; color: var(--ink-3); font-size: 0.9rem; }
+  @media (prefers-reduced-motion: reduce) { .cards a { transition: none; } .cards a:hover { transform: none; } }
+
   .all { display: inline-block; margin-top: 1rem; font-family: var(--font-semi); font-weight: 600; }
 
   .block { padding-top: clamp(3.5rem, 7vw, 5.5rem); display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 4rem); }
@@ -172,7 +271,15 @@ const latestNotes = NOTES.slice(0, 3);
   .l-about { margin-top: 0.6rem; color: var(--ink-2); font-size: 1.02rem; line-height: 1.45; }
 
   @media (max-width: 860px) {
-    .hero, .block { grid-template-columns: 1fr; }
+    .hero, .block, .themes-head { grid-template-columns: 1fr; }
+    .hero { gap: 1.75rem; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    .cards a { padding: 0.85rem 0.8rem 0.75rem; gap: 0.25rem; }
+    .c-title { font-size: 0.82rem; }
+    .c-value { font-size: 1.85rem; margin-top: 0.25rem; }
+    .c-label { font-size: 0.84rem; }
+    .c-spark { height: 2.5rem; }
+    .c-meta { font-size: 0.74rem; }
     .lenses { grid-template-columns: 1fr; }
     .lenses li + li { border-top: 1px solid var(--rule); }
   }
