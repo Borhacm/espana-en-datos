@@ -47,7 +47,9 @@ export function renderRank(ctx: RenderContext) {
   // Con línea de objetivo, su etiqueta va en una franja propia bajo las barras
   const m = { top: 28, right: 44, bottom: targets.length ? 26 : 8 };
   const height = m.top + rows.length * ROW + m.bottom;
-  const max = Math.max(...rows.map((r) => r.value), ...targets.map((t) => t.value));
+  // Estimación del lector (predicción): el eje llega hasta ella aunque se pase del dato más alto
+  const guess = ctx.guess && rows.some((r) => r.geo === ctx.guess!.geo) ? ctx.guess : undefined;
+  const max = Math.max(...rows.map((r) => r.value), ...targets.map((t) => t.value), guess?.value ?? 0);
   // Si hay valores negativos, el eje empieza justo antes del mínimo (no en el tick redondo anterior)
   const min = Math.min(0, ...rows.map((r) => r.value));
   const domMin = min < 0 ? min - (max - min) * 0.03 : 0;
@@ -89,6 +91,17 @@ export function renderRank(ctx: RenderContext) {
     g.addEventListener("pointerleave", () => tip.hide());
     g.addEventListener("blur", () => tip.hide());
   });
+
+  // Marca de la estimación sobre la fila del territorio elegido, con la etiqueta encima
+  if (guess) {
+    const i = rows.findIndex((r) => r.geo === guess.geo);
+    const gy = m.top + i * ROW;
+    const gx = x(guess.value);
+    svg("line", { x1: gx, x2: gx, y1: gy + 1, y2: gy + ROW - 1, class: "guess-mark" }, root);
+    const near = gx > width - m.right - 40;
+    const lbl = svg("text", { x: near ? gx - 6 : gx + 6, y: gy + 9, class: "guess-label", "text-anchor": near ? "end" : "start" }, root);
+    lbl.textContent = `${lang === "es" ? "Tú" : "You"}: ${fmt(guess.value)}`;
+  }
 
   for (const t of targets) {
     const txt = svg("text", { x: x(t.value), y: height - 6, class: "target-label", "text-anchor": "middle" }, root);

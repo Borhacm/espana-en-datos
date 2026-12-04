@@ -27,6 +27,8 @@ export interface RenderContext {
   width: number;
   /** Estado pedido por el paso activo de una historia guiada (solo gráficos de líneas) */
   view?: StoryView;
+  /** Estimación del lector (predicción antes del dato): territorio y valor */
+  guess?: { geo: string; value: number };
 }
 
 const SVG_NS = "http://www.w3.org/2000/svg";

@@ -4,10 +4,14 @@ import { pivot } from "../lib/table";
 import { inVedaAt } from "../lib/veda";
 import { ui, formatDate, type Lang } from "../lib/i18n";
 import { srcText } from "../lib/sources-en";
-import type { StoryStep } from "../lib/content-types";
+import type { StoryStep, Guess } from "../lib/content-types";
+import { CCAA, CCAA_EN } from "../lib/geo";
 
-interface Props { id: string; lang: Lang; code: string; story?: StoryStep[] }
-const { id, lang, code, story } = Astro.props;
+interface Props { id: string; lang: Lang; code: string; story?: StoryStep[]; guess?: Guess }
+const { id, lang, code, story, guess } = Astro.props;
+// Predicción: comunidades por nombre, y España (en conjunto) como opción por defecto
+const regions = Object.entries(lang === "es" ? CCAA : CCAA_EN).map(([v, name]) => ({ v, name })).sort((a, b) => a.name.localeCompare(b.name, lang));
+const pctUnit = lang === "es" ? "\u00a0%" : "%";
 const t = ui[lang];
 // Veda electoral (LOREG art. 69.7): si se compila durante la veda, el gráfico de encuestas no lleva datos en el HTML
 // (ni tabla ni descarga; sync-data también retira su JSON). Solo el aviso.
@@ -39,6 +43,30 @@ const headId = `${id}-title`;
     <h3 id={headId}>{chart.title[lang]}</h3>
     <p class="sub">{chart.subtitle[lang]}</p>
   </Head>
+
+  {guess && (
+    <form class="guess" data-guess hidden aria-labelledby={`${id}-q`}>
+      <p class="guess-q" id={`${id}-q`}>{guess.question[lang]}</p>
+      <div class="guess-row">
+        <label class="guess-field">
+          <span>{lang === "es" ? "Tu comunidad" : "Your region"}</span>
+          <select data-focus-select data-guess-geo>
+            <option value="">{lang === "es" ? "España, en conjunto" : "Spain, overall"}</option>
+            {regions.map((o) => <option value={o.v}>{o.name}</option>)}
+          </select>
+        </label>
+        <label class="guess-field guess-range">
+          <span>{lang === "es" ? "Tu estimación" : "Your guess"}: <output data-guess-out>50</output>{pctUnit}</span>
+          <input type="range" min="0" max={guess.max} step="1" value="50" data-guess-input />
+        </label>
+      </div>
+      <div class="guess-actions">
+        <button type="submit" class="guess-go">{lang === "es" ? "Ver el dato" : "Show the data"}</button>
+        <button type="button" class="guess-skip" data-guess-skip>{lang === "es" ? "Ver sin estimar" : "Skip and show"}</button>
+      </div>
+    </form>
+  )}
+  {guess && <p class="guess-verdict" data-guess-verdict aria-live="polite"></p>}
 
   <div class="controls" data-controls></div>
   <div class="legend" data-legend></div>
@@ -189,4 +217,23 @@ const headId = `${id}-title`;
     .story-steps { grid-column: 1; grid-row: 2; }
     .story:global(.story-live) .story-steps { padding: 2rem 0 45svh; gap: 60svh; }
   }
+
+  /* ---------- Predicción del lector ---------- */
+  .guess { margin-top: 1.25rem; padding: 1.1rem 1.25rem 1.25rem; background: var(--paper-raised); border: 1px solid var(--rule); border-left: 3px solid var(--brand); max-width: 46rem; }
+  .guess-q { margin: 0 0 0.9rem; font-family: var(--font-display); font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.1; font-weight: 700; text-wrap: balance; }
+  .guess-row { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1rem 1.5rem; align-items: end; }
+  .guess-field { display: grid; gap: 0.35rem; font-family: var(--font-semi); font-size: 0.9rem; color: var(--ink-2); }
+  .guess-field select { font: 600 1rem var(--font-semi); color: var(--ink); background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 0.5rem 0.6rem; min-height: 44px; }
+  .guess-field output { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .guess-range input { width: 100%; min-height: 44px; accent-color: var(--brand); }
+  .guess-actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; margin-top: 1rem; }
+  .guess-go { font: 700 1rem var(--font-semi); color: var(--paper); background: var(--ink); border: 0; border-radius: 999px; padding: 0.7rem 1.3rem; min-height: 44px; cursor: pointer; }
+  .guess-skip { font: 600 0.95rem var(--font-semi); color: var(--ink-2); background: none; border: 0; padding: 0.5rem 0; min-height: 44px; text-decoration: underline; cursor: pointer; }
+  .guess-go:focus-visible, .guess-skip:focus-visible, .guess-field select:focus-visible, .guess-range input:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .guess-verdict:empty { display: none; }
+  .guess-verdict { margin: 1.1rem 0 0; max-width: 46rem; font-size: 1.08rem; line-height: 1.5; padding-left: 1rem; border-left: 3px solid var(--brand); }
+  /* Hasta que el lector estima, el titular y el gráfico (que dan la respuesta) no se muestran */
+  .fig:global(.guess-pending) .fig-head h3, .fig:global(.guess-pending) .sub,
+  .fig:global(.guess-pending) .controls, .fig:global(.guess-pending) .legend, .fig:global(.guess-pending) .plot { display: none; }
+  @media (max-width: 600px) { .guess-row { grid-template-columns: minmax(0, 1fr); } }
 </style>

@@ -41,6 +41,8 @@ const paths = pages(DIST).filter((p) => !isRedirect(p)).sort();
 for (const path of paths) {
   await page.goto(base + path, { waitUntil: "load" });
   const figs = await page.$$("figure[data-chart]");
+  // Predicción del lector pendiente: el gráfico no se dibuja hasta responder; se revela sin estimar
+  for (const b of await page.$$("figure.guess-pending [data-guess-skip]")) await b.click();
   for (const f of figs) { await f.scrollIntoViewIfNeeded(); await page.waitForTimeout(150); }
   await page.waitForTimeout(600);
   const states = await page.$$eval("figure[data-chart]", (fs) => fs.map((f) => [f.id, f.querySelector("[data-plot]")?.dataset.ready === "true"]));

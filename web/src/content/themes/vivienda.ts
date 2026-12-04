@@ -10,7 +10,7 @@ const theme: Theme = {
   title: { es: "Vivienda: por qué es el tema de estas elecciones", en: "Housing: why it is the issue of this election" },
   status: "published",
   published: "2026-10-06",
-  updated: "2026-12-03",
+  updated: "2026-12-04",
   order: 1,
   dek: {
     es: "Las elecciones del 29N se convocaron después de que el Congreso rechazara dos decretos de alquiler. Los datos explican por qué la vivienda está en el centro: desde 2015 ha subido un 80 %, y los salarios, un 25 %.",
@@ -37,15 +37,27 @@ const theme: Theme = {
     },
     dentro: {
       lede: {
-        es: "En Madrid la vivienda ha doblado su precio desde 2015; en Extremadura ha subido un 40 %. Y Cataluña lleva dos años probando los topes al alquiler.",
-        en: "In Madrid house prices have doubled since 2015; in Extremadura they have risen 40%. And Catalonia has spent two years trying out rent caps.",
+        es: "La vivienda no ha subido igual en todas las comunidades: entre la que más y la que menos, la diferencia es de más del doble. Y Cataluña lleva dos años probando los topes al alquiler.",
+        en: "House prices have not risen equally in every region: the biggest rise is more than double the smallest. And Catalonia has spent two years trying out rent caps.",
       },
       body: [
+        // Predicción del lector (piloto): estima la subida de su comunidad antes de ver el gráfico; el párrafo con las
+        // cifras va después, para no dar la respuesta
+        {
+          fig: "vid1-comunidades",
+          code: "D1",
+          guess: {
+            question: {
+              es: "¿Cuánto crees que ha subido el precio de la vivienda en tu comunidad desde 2015?",
+              en: "How much do you think house prices have risen in your region since 2015?",
+            },
+            max: 150,
+          },
+        },
         p(
           "La subida no ha sido igual en todas partes. En Madrid el precio prácticamente se ha duplicado desde 2015 y en Baleares ha subido un 95 %. En el otro extremo están Castilla-La Mancha (43 %) y Extremadura (40 %).",
           "The rise has not been the same everywhere. In Madrid prices have practically doubled since 2015 and in the Balearic Islands they have risen 95%. At the other end are Castile-La Mancha (43%) and Extremadura (40%).",
         ),
-        { fig: "vid1-comunidades", code: "D1" },
 
         { h: { es: "La ficha: topes al alquiler en Cataluña", en: "Policy file: rent caps in Catalonia" }, id: "ficha-topes" },
         { steps: [

@@ -10,6 +10,8 @@
 .series.context .line { opacity: 0.9; }
 
 .end-label { font-size: 14px; }
+.guess-mark { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 3 2; }
+.guess-label { fill: var(--ink); font-size: 12px; font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
 .annotation-label { fill: var(--ink); font-size: 13px; font-weight: 600; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
 .end-name { fill: var(--ink-2); font-weight: 500; }
 .end-value { fill: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }

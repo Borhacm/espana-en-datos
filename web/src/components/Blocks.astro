@@ -13,7 +13,7 @@ const figCode = (code: string) => (code.includes("-") ? code : `${codePrefix}-${
 ---
 {blocks.map((b) =>
   "p" in b ? <p class="prose body">{b.p[lang]}</p>
-  : "fig" in b ? <Figure id={b.fig} lang={lang} code={figCode(b.code)} story={b.story} />
+  : "fig" in b ? <Figure id={b.fig} lang={lang} code={figCode(b.code)} story={b.story} guess={b.guess} />
   : "h" in b ? <h2 class="sub-h" id={b.id}>{b.h[lang]}</h2>
   : "list" in b ? <ul class="prose b-list">{b.list.map((i) => <li>{i[lang]}</li>)}</ul>
   : "steps" in b ? (

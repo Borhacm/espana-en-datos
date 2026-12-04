@@ -12,7 +12,7 @@ export type Block =
    * Con `story`, el gráfico se lee como una historia guiada: queda fijo mientras pasan los pasos, y cada paso le
    * pide un estado (series, tramo de años, anotaciones). Solo para gráficos de líneas.
    */
-  | { fig: string; code: string; story?: StoryStep[] }
+  | { fig: string; code: string; story?: StoryStep[]; guess?: Guess }
   /** Subtítulo de sección (los análisis generan el índice con ellos) */
   | { h: Bi; id: string }
   /** Lista de puntos */
@@ -40,6 +40,16 @@ export interface StoryView {
 }
 
 export interface StoryStep { text: Bi; view: StoryView }
+
+/**
+ * Predicción del lector antes del dato (gráficos de barras por comunidad): elige su comunidad, estima el valor y
+ * después ve el gráfico con su estimación marcada. Sin JavaScript, el gráfico y la tabla se ven como siempre.
+ */
+export interface Guess {
+  question: Bi;
+  /** Máximo del control deslizante (mismas unidades que el gráfico) */
+  max: number;
+}
 
 export interface Lens {
   id: LensId;

@@ -45,3 +45,16 @@ Fuentes externas: BOE-A-2026-20526 (derogación RDL 26/2026), OCU (contenido de 
 | El salario medio compra un 1,5 % menos | 124,9 / 126,8 = 0,985 | VI-T1 |
 
 Versión inglesa revisada: mismas cifras, sin texto en español, enlaces a `/en/`.
+
+## Cambios del 4 de diciembre de 2026 (predicción del lector)
+
+- «Dentro de España»: antes de ver VI-D1, el lector estima cuánto ha subido la vivienda en su comunidad (o en España) desde 2015. Al revelar, el gráfico marca su estimación en la fila elegida («Tú: N») y un texto compara la estimación con el dato del JSON (diferencia en puntos; ±5 puntos cuenta como «casi exacto»). Se puede ver el gráfico sin estimar. Sin JavaScript, el gráfico y la tabla se ven como antes. Se mantienen `slug` y `published`; `updated` pasa a 2026-12-04. Datos sin cambios.
+- Mientras el lector no ha respondido se ocultan el título y el subtítulo de D1, que dan la respuesta; el párrafo «La subida no ha sido igual…» pasa detrás del gráfico.
+- La entradilla de la lente deja de dar cifras: «entre la que más y la que menos, la diferencia es de más del doble».
+
+| Cifra del texto | Valor en el JSON | Gráfico |
+|---|---|---|
+| Entre la que más y la que menos, más del doble | Madrid 99,5 / Extremadura 40,2 = 2,47 (Ceuta 101,4 / 40,2 = 2,52) | VI-D1 |
+| Veredicto: dato de la comunidad elegida y de España | se lee de las filas de VI-D1 (España 79,9) | VI-D1 |
+
+Versión inglesa revisada: mismas cifras, sin texto en español.
