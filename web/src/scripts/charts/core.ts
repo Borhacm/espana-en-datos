@@ -131,14 +131,27 @@ export function tooltip(plot: HTMLElement) {
   }
   const el = tip;
   return {
-    show(x: number, y: number, html: string) {
+    /**
+     * `opts.row` (franja de la fila) y `opts.minLeft` (ancho de la columna de nombres), en gráficos de filas: en
+     * pantallas estrechas o táctiles el tooltip va bajo la fila (o encima si no cabe) y nunca tapa los nombres.
+     */
+    show(x: number, y: number, html: string, opts: { row?: [number, number]; minLeft?: number } = {}) {
       el.innerHTML = html;
       el.style.display = "block";
-      const w = el.offsetWidth;
+      const w = el.offsetWidth, h = el.offsetHeight, pw = plot.clientWidth;
+      if (opts.row && (pw < 560 || matchMedia("(pointer: coarse)").matches)) {
+        const [top, bottom] = opts.row;
+        const minLeft = Math.min(opts.minLeft ?? 0, Math.max(pw - w, 0));
+        const left = Math.min(Math.max(x - w / 2, minLeft), Math.max(pw - w, 0));
+        const below = bottom + 6;
+        el.style.left = `${left}px`;
+        el.style.top = `${below + h <= plot.clientHeight || top - h - 6 < 0 ? below : top - h - 6}px`;
+        return;
+      }
       let left = x + 14;
-      if (left + w > plot.clientWidth) left = x - w - 14;
+      if (left + w > pw) left = x - w - 14;
       el.style.left = `${Math.max(left, 0)}px`;
-      el.style.top = `${Math.max(y - el.offsetHeight - 10, 0)}px`;
+      el.style.top = `${Math.max(y - h - 10, 0)}px`;
     },
     hide() { el.style.display = "none"; },
   };

@@ -22,6 +22,28 @@ function barPath(x0: number, x1: number, y: number, h: number): string {
 
 function nameWidth(width: number) { return width < 520 ? 104 : 150; }
 
+/** Ancho de la columna de nombres: el del nombre más largo (medido con la fuente real), entre `min` y el 42 % del gráfico (50 % en móvil). */
+function nameColumn(plot: HTMLElement, width: number, names: string[], min = nameWidth(width)): number {
+  const probe = svg("svg", { width: 0, height: 0, class: "chart-svg", style: "position:absolute;visibility:hidden" });
+  plot.appendChild(probe);
+  const t = svg("text", { class: "row-name strong" }, probe) as SVGTextElement;
+  let w = 0;
+  for (const n of names) { t.textContent = n; w = Math.max(w, t.getComputedTextLength()); }
+  probe.remove();
+  return Math.round(Math.min(Math.max(w + 16, min), Math.max(width * (width < 520 ? 0.5 : 0.42), min)));
+}
+
+/** Si un nombre no cabe en la columna, se corta con «…» y el nombre completo queda en su <title>. */
+function fitName(el: SVGTextElement, max: number) {
+  const full = el.textContent ?? "";
+  if (el.getComputedTextLength() <= max) return;
+  let n = full.length;
+  while (n > 1 && el.getComputedTextLength() > max) el.textContent = full.slice(0, --n).trimEnd() + "…";
+  const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+  title.textContent = full;
+  el.appendChild(title);
+}
+
 /** Sufijo de unidad para ticks y tooltips: " %" solo si el gráfico se mide en porcentaje. */
 function pctSuffix(ctx: RenderContext): string {
   return ctx.chart.unit.es.startsWith("%") ? pctSign(ctx.lang) : "";
@@ -43,7 +65,7 @@ export function renderRank(ctx: RenderContext) {
   if (!rows.length) return;
 
   const targets: { value: number; label: { es: string; en: string } }[] = chart.targets ?? [];
-  const left = nameWidth(width);
+  const left = nameColumn(plot, width, rows.map((r) => geoName(chart, r.geo, lang)));
   // Con línea de objetivo, su etiqueta va en una franja propia bajo las barras
   const m = { top: 28, right: 44, bottom: targets.length ? 26 : 8 };
   const height = m.top + rows.length * ROW + m.bottom;
@@ -80,12 +102,13 @@ export function renderRank(ctx: RenderContext) {
     svg("rect", { x: 0, y, width, height: ROW, fill: "transparent", "data-k": `row:${r.geo}` }, g);
     const name = svg("text", { x: left - 10, y: y + ROW / 2 + 5, class: `row-name${hl ? " strong" : ""}`, "text-anchor": "end", "data-k": `name:${r.geo}` }, g);
     name.textContent = geoName(chart, r.geo, lang);
+    fitName(name as SVGTextElement, left - 14);
     // Filas de partidos: con su color (el color sigue a la entidad)
     const fill = ctx.chart.geos[r.geo]?.party ? partyColor(r.geo) : colorFor(r.geo, own ? null : focus);
     svg("path", { d: barPath(x(0), x(r.value), y + (ROW - BAR) / 2, BAR), fill, "data-k": `bar:${r.geo}` }, g);
     const val = svg("text", { x: Math.max(x(r.value), x(0)) + 6, y: y + ROW / 2 + 5, class: `row-value${hl ? " strong" : ""}`, "data-k": `val:${r.geo}` }, g);
     val.textContent = fmt(r.value);
-    const show = () => tip.show(x(r.value), y, tipRow(fill, geoName(chart, r.geo, lang), `${fmt(r.value)}${pct}`, true));
+    const show = () => tip.show(x(r.value), y, tipRow(fill, geoName(chart, r.geo, lang), `${fmt(r.value)}${pct}`, true), { row: [y, y + ROW], minLeft: left });
     g.addEventListener("pointerenter", show);
     g.addEventListener("focus", show);
     g.addEventListener("pointerleave", () => tip.hide());
@@ -119,7 +142,7 @@ export function renderPaired(ctx: RenderContext) {
   const geos = ["EU27", ...(focus && focus !== "EU27" && rows.some((r) => r.geo === focus) ? [focus] : [])];
   const value = (g: string, c: string) => rows.find((r) => r.geo === g && r.reason === c)?.value;
 
-  const left = width < 520 ? 130 : 230;
+  const left = nameColumn(plot, width, cats.map((c) => dimLabel(chart, "reason", c, lang)), width < 520 ? 130 : 230);
   const group = geos.length * (BAR + 4) + 18;
   const m = { top: 28, right: 44, bottom: 8 };
   const height = m.top + cats.length * group + m.bottom;
@@ -139,6 +162,7 @@ export function renderPaired(ctx: RenderContext) {
     const y0 = m.top + i * group + 6;
     const name = svg("text", { x: left - 10, y: y0 + (geos.length * (BAR + 4)) / 2 + 3, class: "row-name", "text-anchor": "end" }, root);
     name.textContent = dimLabel(chart, "reason", c, lang);
+    fitName(name as SVGTextElement, left - 14);
     geos.forEach((g, j) => {
       const v = value(g, c);
       if (v === undefined) return;
@@ -148,7 +172,7 @@ export function renderPaired(ctx: RenderContext) {
       svg("path", { d: barPath(x(0), x(v), y, BAR), fill: colorFor(g, focus), "data-k": `bar:${g}:${c}` }, grp);
       const val = svg("text", { x: x(v) + 6, y: y + BAR - 2, class: "row-value", "data-k": `val:${g}:${c}` }, grp);
       val.textContent = fmt(v);
-      const show = () => tip.show(x(v), y, `<div class="tip-title">${dimLabel(chart, "reason", c, lang)}</div>${tipRow(colorFor(g, focus), geoName(chart, g, lang), `${fmt(v)}${pctSign(lang)}`)}`);
+      const show = () => tip.show(x(v), y, `<div class="tip-title">${dimLabel(chart, "reason", c, lang)}</div>${tipRow(colorFor(g, focus), geoName(chart, g, lang), `${fmt(v)}${pctSign(lang)}`)}`, { row: [y - 2, y + BAR + 2], minLeft: left });
       grp.addEventListener("pointerenter", show);
       grp.addEventListener("focus", show);
       grp.addEventListener("pointerleave", () => tip.hide());
@@ -173,7 +197,7 @@ export function renderDumbbell(ctx: RenderContext) {
     .filter((d): d is { g: string; a: number; b: number } => d.a !== undefined && d.b !== undefined)
     .sort((p, q) => q.b - p.b);
 
-  const left = nameWidth(width);
+  const left = nameColumn(plot, width, data.map((d) => geoName(chart, d.g, lang)));
   const m = { top: 28, right: 44, bottom: 8 };
   const height = m.top + data.length * ROW + m.bottom;
   const max = Math.max(...data.map((d) => d.b), ...data.map((d) => d.a));
@@ -202,6 +226,7 @@ export function renderDumbbell(ctx: RenderContext) {
     svg("rect", { x: 0, y: cy - ROW / 2, width, height: ROW, fill: "transparent", "data-k": `row:${d.g}` }, g);
     const name = svg("text", { x: left - 10, y: cy + 5, class: `row-name${hl ? " strong" : ""}`, "text-anchor": "end", "data-k": `name:${d.g}` }, g);
     name.textContent = geoName(chart, d.g, lang);
+    fitName(name as SVGTextElement, left - 14);
     svg("line", { x1: x(d.a), x2: x(d.b), y1: cy, y2: cy, stroke: hl ? color : cssVar("--context"), "stroke-width": 2, "data-k": `span:${d.g}` }, g);
     svg("circle", { cx: x(d.a), cy, r: 4, fill: paper, stroke: hl ? color : cssVar("--context-strong"), "stroke-width": 2, "data-k": `a:${d.g}` }, g);
     svg("circle", { cx: x(d.b), cy, r: 5, fill: hl ? color : cssVar("--context-strong"), stroke: paper, "stroke-width": 2, "data-k": `b:${d.g}` }, g);
@@ -209,7 +234,7 @@ export function renderDumbbell(ctx: RenderContext) {
     const val = svg("text", { x: Math.max(x(d.a), x(d.b)) + 10, y: cy + 5, class: `row-value${hl ? " strong" : ""}`, "data-k": `val:${d.g}` }, g);
     val.textContent = fmt(d.b);
     const show = () => tip.show(x(d.b), cy - 12,
-      `<div class="tip-title">${geoName(chart, d.g, lang)}</div>${tipRow(cssVar("--context"), dimLabel(chart, "time", first, lang), `${fmt(d.a)}${pct}`)}${tipRow(color, dimLabel(chart, "time", last, lang), `${fmt(d.b)}${pct}`, true)}`);
+      `<div class="tip-title">${geoName(chart, d.g, lang)}</div>${tipRow(cssVar("--context"), dimLabel(chart, "time", first, lang), `${fmt(d.a)}${pct}`)}${tipRow(color, dimLabel(chart, "time", last, lang), `${fmt(d.b)}${pct}`, true)}`, { row: [cy - ROW / 2, cy + ROW / 2], minLeft: left });
     g.addEventListener("pointerenter", show);
     g.addEventListener("focus", show);
     g.addEventListener("pointerleave", () => tip.hide());

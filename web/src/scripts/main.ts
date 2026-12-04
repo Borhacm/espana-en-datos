@@ -76,6 +76,33 @@ function load(id: string): Promise<Chart> {
   return dataCache.get(id)!;
 }
 
+// Nombre de cada grupo de opciones para lectores de pantalla (nunca la clave interna: «measure», «bloc»)
+const DIM_NAMES: Record<string, { es: string; en: string }> = {
+  time: { es: "Año", en: "Year" },
+  measure: { es: "Medida", en: "Measure" },
+  bloc: { es: "Bloque", en: "Bloc" },
+  age: { es: "Edad", en: "Age" },
+  use: { es: "Uso", en: "Use" },
+  transfers: { es: "Transferencias sociales", en: "Social transfers" },
+  tenure: { es: "Régimen de tenencia", en: "Tenure status" },
+  tax: { es: "Impuestos", en: "Taxes" },
+  source: { es: "Fuente de energía", en: "Energy source" },
+  size: { es: "Tamaño de la empresa", en: "Firm size" },
+  scale: { es: "Escala", en: "Scale" },
+  rule: { es: "Criterio", en: "Criterion" },
+  rskpovth: { es: "Situación de pobreza", en: "Poverty status" },
+  reason: { es: "Motivo", en: "Reason" },
+  product: { es: "Producto", en: "Product" },
+  fuel: { es: "Tipo de vehículo", en: "Vehicle type" },
+  flow: { es: "Flujo comercial", en: "Trade flow" },
+  c_birth: { es: "Lugar de nacimiento", en: "Place of birth" },
+  range: { es: "Periodo", en: "Period" },
+  level: { es: "Nivel territorial", en: "Territorial level" },
+  party: { es: "Partido", en: "Party" },
+  sex: { es: "Sexo", en: "Sex" },
+  unit: { es: "Unidad", en: "Unit" },
+};
+
 function buildControls(el: HTMLElement, chart: Chart, id: string, lang: Lang, state: Record<string, string>, onChange: () => void) {
   const cfg = CHARTS[id];
   el.innerHTML = "";
@@ -85,7 +112,7 @@ function buildControls(el: HTMLElement, chart: Chart, id: string, lang: Lang, st
     const group = document.createElement("div");
     group.className = "seg";
     group.setAttribute("role", "radiogroup");
-    group.setAttribute("aria-label", c.dim);
+    group.setAttribute("aria-label", (c.label ?? DIM_NAMES[c.dim])?.[lang] ?? (lang === "es" ? "Opciones" : "Options"));
     for (const opt of options) {
       const b = document.createElement("button");
       b.type = "button";
