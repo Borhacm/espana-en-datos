@@ -8,7 +8,7 @@ export const ui = {
     siteName: "España en datos",
     siteDescription:
       "España contada con datos abiertos: economía, vivienda, empleo, política y territorio, comparados con Europa y entre comunidades.",
-    navElections: "Elecciones 29N",
+    navElections: "Elecciones",
     navCongress: "Congreso",
     navThemes: "Temas",
     navNotes: "Notas",
@@ -46,7 +46,7 @@ export const ui = {
     siteName: "Spain in data",
     siteDescription:
       "Spain told with open data: the economy, housing, jobs, politics and the regions, compared with Europe and across regions.",
-    navElections: "29 Nov election",
+    navElections: "Election",
     navCongress: "Congress",
     navThemes: "Themes",
     navNotes: "Notes",

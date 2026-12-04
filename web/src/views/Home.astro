@@ -4,7 +4,9 @@ import LinkList from "../components/LinkList.astro";
 import { LENSES, NOTES, figuresOf, lensById, published, themeById, upcoming } from "../lib/themes";
 import { formatDate, lensPath, notePath, paths, themePath, ui, type Lang } from "../lib/i18n";
 import { HOME_CARDS, cardData, sparkPaths } from "../lib/home";
-// El especial electoral va arriba, destacado; los temas se listan aparte
+import { MAJORITY, results, pct } from "../lib/results";
+import SeatBar from "../components/SeatBar.astro";
+// Arriba, el dato destacado y los temas; las elecciones del 29N, ya celebradas, en un bloque compacto tras los temas
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -27,9 +29,11 @@ const copy = {
       "España en datos cuenta con datos abiertos cómo está España, cómo se compara con Europa y qué diferencias hay entre sus comunidades.",
       "Cada gráfico enlaza a su fuente original, explica sus límites y permite descargar los datos. Las fuentes principales son el INE, Eurostat, el Ministerio del Interior, el Banco de España y el CIS.",
     ],
-    spKicker: "Especial",
-    spTitle: "Elecciones generales del 29 de noviembre",
-    spDek: "Seguimiento de encuestas, el mapa de 2023 y quién gobierna en cada comunidad.",
+    resTitle: "Elecciones del 29N: resultados",
+    resDek: (provisional: boolean, turnout: string) => `${provisional ? "Escrutinio provisional" : "Escrutinio definitivo"}. Participación: ${turnout}. Mayoría absoluta: ${MAJORITY} escaños.`,
+    seats: "escaños",
+    others: "Otros",
+    resLink: "Resultados por partido y provincia, encuestas y análisis",
     featKicker: "El dato",
     feat: (v: string, r: string) => `La vivienda ha subido un ${v} desde 2015. Los salarios, un ${r}.`,
     featNote: "Índices de precios de la vivienda y de salarios, 2015 = 100. INE.",
@@ -55,9 +59,11 @@ const copy = {
       "Spain in data uses open data to show how Spain is doing, how it compares with Europe and how its regions differ.",
       "Every chart links to its original source, explains its limits and lets you download the data. The main sources are INE (Spain's statistics office), Eurostat, the Ministry of the Interior, the Bank of Spain and the CIS (the public polling institute).",
     ],
-    spKicker: "Special",
-    spTitle: "Spain's general election on 29 November",
-    spDek: "A poll tracker, the 2023 map and who governs each region.",
+    resTitle: "29 November election: results",
+    resDek: (provisional: boolean, turnout: string) => `${provisional ? "Provisional count" : "Final count"}. Turnout: ${turnout}. Absolute majority: ${MAJORITY} seats.`,
+    seats: "seats",
+    others: "Others",
+    resLink: "Results by party and province, polls and analysis",
     featKicker: "The figure",
     feat: (v: string, r: string) => `House prices have risen ${v} since 2015. Wages, ${r}.`,
     featNote: "House price and wage indices, 2015 = 100. INE.",
@@ -87,16 +93,13 @@ const plain = (v: string) => v.replace(/^\+/, "");
 const featRefChange = featCard.label.match(/[+−][\d.,]+\s?%/)?.[0] ?? "";
 const vivienda = themeById("vivienda")!;
 const vivPath = themePath(vivienda.slug)[lang];
+const res = results(lang);
+const TOP = 4;
+const resTop = res.parties.slice(0, TOP);
+const resOthers = res.parties.slice(TOP).reduce((s, p) => s + p.seats, 0);
 const firstYear = Math.floor(featCard.main[0][0]), lastYear = Math.floor(featCard.main[featCard.main.length - 1][0]);
 ---
 <Base lang={lang} path={paths.home} section="home">
-  <a class="special" href={paths.elections[lang]}>
-    <span class="wrap special-in">
-      <span class="sp-kicker">{copy.spKicker}</span>
-      <span class="sp-title">{copy.spTitle}</span>
-      <span class="sp-dek">{copy.spDek}</span>
-    </span>
-  </a>
   <section class="hero wrap">
     <div class="hero-text">
       <h1>{copy.h1.map((l) => <span>{l}</span>)}</h1>
@@ -145,6 +148,21 @@ const firstYear = Math.floor(featCard.main[0][0]), lastYear = Math.floor(featCar
     </ul>
     {next.length > 0 && <p class="soon">{t.comingSoon}: {next.map((th) => th.title[lang]).join(" · ")}</p>}
     <a class="all" href={paths.themes[lang]}>{copy.allThemes}</a>
+  </section>
+
+  <section class="wrap results" aria-labelledby="res-h">
+    <div class="res-box">
+      <div class="res-head">
+        <h2 id="res-h"><a href={paths.elections[lang]}>{copy.resTitle}</a></h2>
+        <p>{copy.resDek(res.provisional, pct(res.turnout, lang))}</p>
+      </div>
+      <SeatBar parties={res.parties} lang={lang} size="s" />
+      <ul class="res-list">
+        {resTop.map((p) => <li><span class="dot" style={`background:${p.color}`}></span>{p.name} <strong>{p.seats}</strong></li>)}
+        {resOthers > 0 && <li><span class="dot" style="background:var(--p-other)"></span>{copy.others} <strong>{resOthers}</strong></li>}
+      </ul>
+      <a class="all" href={paths.elections[lang]}>{copy.resLink}</a>
+    </div>
   </section>
 
   {latestNotes.length > 0 && (
@@ -197,12 +215,6 @@ const firstYear = Math.floor(featCard.main[0][0]), lastYear = Math.floor(featCar
 </Base>
 
 <style>
-  .special { display: block; background: #151826; color: #f5f6f8; text-decoration: none; }
-  .special-in { display: grid; gap: 0.35rem; padding-block: 1.75rem 2rem; }
-  .sp-kicker { font-weight: 600; font-size: 0.85rem; color: #a89ef7; text-transform: uppercase; letter-spacing: 0.08em; }
-  .sp-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.02; letter-spacing: -0.02em; }
-  .sp-dek { color: #c9cdd8; max-width: 40rem; }
-  .special:hover .sp-title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -256,6 +268,19 @@ const firstYear = Math.floor(featCard.main[0][0]), lastYear = Math.floor(featCar
   .c-meta { font-size: 0.8rem; color: var(--ink-3); }
   .soon { margin-top: 1rem; color: var(--ink-3); font-size: 0.9rem; }
   @media (prefers-reduced-motion: reduce) { .cards a { transition: none; } .cards a:hover { transform: none; } }
+
+  /* Elecciones del 29N: bloque compacto con el reparto de escaños */
+  .results { padding-top: clamp(2.5rem, 5vw, 3.5rem); }
+  .res-box { padding: clamp(1.1rem, 2.5vw, 1.6rem); background: var(--paper-raised); border: 1px solid var(--rule); border-top: 3px solid var(--ink); }
+  .res-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.5rem; margin-bottom: 0.9rem; }
+  .res-head h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.05; }
+  .res-head h2 a { color: var(--ink); text-decoration: none; }
+  .res-head h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+  .res-head p { margin: 0; color: var(--ink-2); font-size: 0.95rem; }
+  .res-list { list-style: none; margin: 0.9rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; font-family: var(--font-semi); font-size: 0.95rem; color: var(--ink-2); }
+  .res-list li { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .res-list strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; }
 
   .all { display: inline-block; margin-top: 1rem; font-family: var(--font-semi); font-weight: 600; }
 

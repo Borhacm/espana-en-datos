@@ -1,9 +1,12 @@
 ---
-// Especial elecciones generales del 29N: encuestas, mapa de 2023, quién gobierna y notas con este gancho.
+// Elecciones generales del 29N, ya celebradas: primero los resultados (escaños, voto y cambios por provincia), luego los
+// análisis y, en «Antes del 29N», las encuestas, el simulador y el punto de partida de 2023.
 import Base from "../layouts/Base.astro";
 import Blocks from "../components/Blocks.astro";
 import LinkList from "../components/LinkList.astro";
 import SeatSimulator from "../components/SeatSimulator.astro";
+import SeatBar from "../components/SeatBar.astro";
+import { MAJORITY, pct, results, signed } from "../lib/results";
 import { localizeHref, notesOf, published, themeById } from "../lib/themes";
 import { sourceName } from "../lib/content-types";
 import { formatDate, notePath, paths, themePath, type Lang } from "../lib/i18n";
@@ -16,7 +19,10 @@ const theme = themeById("elecciones")!;
 const lenses = theme.lenses!;
 // Notas del especial y análisis del Congreso
 const notes = [...notesOf("elecciones"), ...notesOf("congreso")];
-// Piezas de campaña: los temas publicados (con el gancho electoral) y las notas del especial, de la más reciente a la más antigua
+const res = results(lang);
+const mostVoted = [...res.parties].sort((a, b) => b.share - a.share)[0];
+const majority = res.parties.find((p) => p.seats >= MAJORITY);
+// Piezas: los temas publicados (con el gancho electoral) y las notas del especial, de la más reciente a la más antigua
 const pieces = [
   ...published().filter((t) => !t.hub).map((t) => ({ href: themePath(t.slug)[lang], title: t.title[lang], dek: t.dek?.[lang], date: t.published! })),
   ...notes.map((n) => ({ href: notePath(n.slug)[lang], title: n.title[lang], dek: n.dek[lang], date: n.published })),
@@ -24,23 +30,25 @@ const pieces = [
 
 const copy = {
   es: {
-    kicker: "Especial",
+    kicker: (provisional: boolean) => (provisional ? "Resultados provisionales" : "Resultados"),
     h1: "Elecciones generales del 29 de noviembre",
-    calendar: "Calendario electoral",
-    // Calendario electoral (LOREG): convocatoria en el BOE el 6 de octubre, votación 54 días después
-    dates: [
-      { date: "6 de octubre", text: "El BOE publica la convocatoria." },
-      { date: "13 de noviembre", text: "Empieza la campaña electoral." },
-      { date: "24 al 28 de noviembre", text: "Prohibido publicar encuestas (veda)." },
-      { date: "28 de noviembre", text: "Jornada de reflexión." },
-      { date: "29 de noviembre", text: "Votación, de 9.00 a 20.00 (una hora menos en Canarias)." },
-    ],
+    summary: (name: string, share: string, seats: number, maj?: string) =>
+      `Partido más votado: ${name}, con el ${share} del voto válido y ${seats} escaños. ` +
+      (maj ? `${maj} tiene mayoría absoluta.` : `Ningún partido llega a la mayoría absoluta, ${MAJORITY} escaños.`),
+    turnout: "Participación",
+    provisionalNote: "Escrutinio provisional del Ministerio del Interior, sin el voto de los residentes en el extranjero (CERA). El definitivo puede mover algún escaño.",
+    results: "Resultados",
+    tableCaption: "Escaños y voto por partido. Cambio de escaños respecto a julio de 2023.",
+    party: "Partido", seats: "Escaños", change: "Frente a 2023", share: "% del voto válido",
+    resultsNote: "Qué cambió respecto a 2023",
+    before: "Antes del 29N",
+    beforeLede: "El seguimiento de la campaña, ya cerrado: las encuestas, cuánto se acercaron al resultado y de dónde partía cada partido.",
     polls: "Encuestas",
     start: "El punto de partida",
     congressH: "La legislatura en el Congreso",
     congressLede: "Cómo han votado los partidos desde 2023: quién coincide con quién y qué decretos cayeron.",
     congressTitle: "El Congreso en datos",
-    pieces: "Análisis de campaña",
+    pieces: "Análisis",
     howH: "Cómo cubrimos estas elecciones",
     principles: [
       "Todos los partidos se tratan igual: mismo formato, mismas fuentes y mismo nivel de exigencia.",
@@ -51,25 +59,27 @@ const copy = {
     independent: "España en datos es un proyecto independiente. No trabaja para ningún partido ni empresa demoscópica.",
     method: "Metodología completa",
     sources: "Fuentes del texto",
-    countdown: { days: "Faltan {n} días.", tomorrow: "Mañana se vota.", today: "Hoy se vota." },
   },
   en: {
-    kicker: "Special",
+    kicker: (provisional: boolean) => (provisional ? "Provisional results" : "Results"),
     h1: "Spain's general election on 29 November",
-    calendar: "Election calendar",
-    dates: [
-      { date: "6 October", text: "The official gazette (BOE) publishes the call for the election." },
-      { date: "13 November", text: "The campaign begins." },
-      { date: "24 to 28 November", text: "Publishing polls is banned." },
-      { date: "28 November", text: "Day of reflection: no campaigning." },
-      { date: "29 November", text: "Voting, from 9 am to 8 pm (an hour earlier in the Canary Islands)." },
-    ],
+    summary: (name: string, share: string, seats: number, maj?: string) =>
+      `Most votes: ${name}, with ${share} of the valid vote and ${seats} seats. ` +
+      (maj ? `${maj} has an absolute majority.` : `No party reaches the absolute majority of ${MAJORITY} seats.`),
+    turnout: "Turnout",
+    provisionalNote: "Provisional count by the Ministry of the Interior, without the vote of residents abroad. The final count may shift a seat.",
+    results: "Results",
+    tableCaption: "Seats and vote share by party. Change in seats from July 2023.",
+    party: "Party", seats: "Seats", change: "Change from 2023", share: "% of valid vote",
+    resultsNote: "What changed from 2023",
+    before: "Before 29 November",
+    beforeLede: "The campaign tracker, now closed: the polls, how close they came to the result and where each party started from.",
     polls: "Polls",
     start: "The starting point",
     congressH: "The parliament in Congress",
     congressLede: "How the parties have voted since 2023: who votes with whom and which decrees fell.",
     congressTitle: "Congress in data",
-    pieces: "Campaign analysis",
+    pieces: "Analysis",
     howH: "How we cover this election",
     principles: [
       "Every party is treated the same: same format, same sources and same standards.",
@@ -80,42 +90,41 @@ const copy = {
     independent: "Spain in data is an independent project. It does not work for any party or polling company.",
     method: "Full methodology",
     sources: "Sources for the text",
-    countdown: { days: "{n} days to go.", tomorrow: "Spain votes tomorrow.", today: "Spain votes today." },
   },
 }[lang];
 ---
 <Base lang={lang} path={paths.elections} section="elections" title={theme.title[lang]} description={theme.dek![lang]}>
-  <header class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="kicker">{copy.kicker}</p>
-        <h1>{copy.h1}</h1>
-        <p class="dek">{theme.dek![lang]}</p>
-        <p class="countdown" data-countdown data-days={copy.countdown.days} data-tomorrow={copy.countdown.tomorrow} data-today={copy.countdown.today} hidden></p>
-      </div>
-      <ol class="calendar" aria-label={copy.calendar}>
-        {copy.dates.map((d) => <li><span class="c-date">{d.date}</span><span class="c-text">{d.text}</span></li>)}
-      </ol>
-    </div>
+  <header class="wrap hero">
+    <p class="kicker">{copy.kicker(res.provisional)}</p>
+    <h1>{copy.h1}</h1>
+    <p class="dek">{copy.summary(mostVoted.name, pct(mostVoted.share, lang), mostVoted.seats, majority?.name)}</p>
+    <SeatBar parties={res.parties} lang={lang} />
+    <ul class="res-key">
+      {res.parties.map((p) => <li><span class="dot" style={`background:${p.color}`}></span>{p.name} <strong>{p.seats}</strong></li>)}
+    </ul>
+    <p class="turnout">{copy.turnout}: <strong>{pct(res.turnout, lang)}</strong>. {res.provisional && copy.provisionalNote}</p>
   </header>
 
-  <section class="wrap part" id="encuestas" aria-labelledby="enc-h">
-    <h2 id="enc-h">{copy.polls}</h2>
-    <p class="lede">{lenses.tiempo.lede[lang]}</p>
-    <Blocks lang={lang} blocks={lenses.tiempo.body} codePrefix={theme.code} />
-    <SeatSimulator lang={lang} />
-  </section>
-
-  <section class="wrap part" id="territorio" aria-labelledby="ter-h">
-    <h2 id="ter-h">{copy.start}</h2>
-    <p class="lede">{lenses.dentro.lede[lang]}</p>
-    <Blocks lang={lang} blocks={lenses.dentro.body} codePrefix={theme.code} />
-  </section>
-
-  <section class="wrap part" aria-labelledby="cg-h">
-    <h2 id="cg-h">{copy.congressH}</h2>
-    <p class="lede">{copy.congressLede}</p>
-    <LinkList items={[{ href: paths.congress[lang], title: copy.congressTitle, dek: themeById("congreso")?.dek?.[lang] }]} />
+  <section class="wrap part" id="resultados" aria-labelledby="res-h">
+    <h2 id="res-h">{copy.results}</h2>
+    <div class="table-wrap">
+      <table class="res-table">
+        <caption>{copy.tableCaption}</caption>
+        <thead><tr><th scope="col">{copy.party}</th><th scope="col">{copy.seats}</th><th scope="col">{copy.change}</th><th scope="col">{copy.share}</th></tr></thead>
+        <tbody>
+          {res.parties.map((p) => (
+            <tr>
+              <th scope="row"><span class="dot" style={`background:${p.color}`}></span>{p.name}</th>
+              <td>{p.seats}</td>
+              <td>{signed(p.change)}</td>
+              <td>{pct(p.share, lang)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <h3 class="sub">{copy.resultsNote}</h3>
+    <Blocks lang={lang} blocks={[{ fig: "n08-escanos", code: "N08-1" }, { fig: "n08-provincias", code: "N08-2" }]} codePrefix={theme.code} />
   </section>
 
   {pieces.length > 0 && (
@@ -124,6 +133,30 @@ const copy = {
       <LinkList items={pieces.map((x) => ({ href: x.href, title: x.title, dek: x.dek, meta: formatDate(x.date, lang) }))} />
     </section>
   )}
+
+  <section class="wrap part before" id="antes" aria-labelledby="before-h">
+    <h2 id="before-h">{copy.before}</h2>
+    <p class="lede">{copy.beforeLede}</p>
+
+    <div id="encuestas">
+      <h3 class="sub" id="enc-h">{copy.polls}</h3>
+      <p class="lede">{lenses.tiempo.lede[lang]}</p>
+      <Blocks lang={lang} blocks={lenses.tiempo.body} codePrefix={theme.code} />
+      <SeatSimulator lang={lang} />
+    </div>
+
+    <div id="territorio">
+      <h3 class="sub" id="ter-h">{copy.start}</h3>
+      <p class="lede">{lenses.dentro.lede[lang]}</p>
+      <Blocks lang={lang} blocks={lenses.dentro.body} codePrefix={theme.code} />
+    </div>
+  </section>
+
+  <section class="wrap part" aria-labelledby="cg-h">
+    <h2 id="cg-h">{copy.congressH}</h2>
+    <p class="lede">{copy.congressLede}</p>
+    <LinkList items={[{ href: paths.congress[lang], title: copy.congressTitle, dek: themeById("congreso")?.dek?.[lang] }]} />
+  </section>
 
   <section class="wrap part principles" aria-labelledby="how-h">
     <h2 id="how-h">{copy.howH}</h2>
@@ -139,29 +172,30 @@ const copy = {
 
   <script>
     import "../scripts/main.ts";
-    // Cuenta atrás hasta la votación (hora peninsular)
-    const el = document.querySelector<HTMLElement>("[data-countdown]");
-    if (el) {
-      const days = Math.ceil((+new Date("2026-11-29T09:00:00+01:00") - Date.now()) / 864e5);
-      if (days > 1) el.textContent = el.dataset.days!.replace("{n}", String(days));
-      else if (days === 1) el.textContent = el.dataset.tomorrow!;
-      else if (days === 0) el.textContent = el.dataset.today!;
-      el.hidden = days < 0;
-    }
   </script>
 </Base>
 
 <style>
-  .hero { background: #151826; color: #f5f6f8; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: end; }
-  .kicker { margin: 0 0 0.75rem; font-weight: 600; font-size: 0.9rem; color: #a89ef7; text-transform: uppercase; letter-spacing: 0.08em; }
-  h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1; max-width: 16ch; }
-  .dek { margin-top: 1.25rem; max-width: 34rem; font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: #c9cdd8; }
-  .countdown { margin: 1rem 0 0; font-weight: 700; font-size: 1.1rem; color: #f5f6f8; }
-  .calendar { list-style: none; margin: 0; padding: 0; border-top: 1px solid #3a3f55; }
-  .calendar li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding-block: 0.6rem; border-bottom: 1px solid #3a3f55; font-size: 0.95rem; }
-  .c-date { font-weight: 700; }
-  .c-text { color: #c9cdd8; }
+  .hero { padding-block: clamp(2.5rem, 5vw, 4rem) 0; }
+  .kicker { margin: 0 0 0.75rem; font-family: var(--font-semi); font-weight: 700; font-size: 0.85rem; color: var(--brand-ink); text-transform: uppercase; letter-spacing: 0.08em; }
+  h1 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); line-height: 1; max-width: 18ch; }
+  .dek { margin: 1.1rem 0 1.75rem; max-width: 40rem; font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.45; color: var(--ink-2); }
+  .res-key { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; font-family: var(--font-semi); font-size: 0.95rem; color: var(--ink-2); }
+  .res-key li { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .res-key strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .dot { display: inline-block; flex: none; width: 0.7rem; height: 0.7rem; border-radius: 2px; margin-right: 0.45rem; vertical-align: -0.05em; }
+  .res-key .dot { margin-right: 0; }
+  .turnout { margin-top: 1rem; max-width: 44rem; font-size: 0.92rem; color: var(--ink-3); }
+  .turnout strong { color: var(--ink); }
+
+  .table-wrap { overflow-x: auto; margin-top: 1.25rem; max-width: 44rem; }
+  .res-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .res-table caption { caption-side: top; text-align: left; padding-bottom: 0.6rem; color: var(--ink-2); font-size: 0.95rem; }
+  .res-table th, .res-table td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); text-align: right; }
+  .res-table thead th { font-family: var(--font-semi); font-size: 0.85rem; color: var(--ink-2); border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+  .res-table th:first-child { text-align: left; padding-left: 0; }
+  .res-table tbody th { font-family: var(--font-semi); font-weight: 600; }
+  .sub { margin-top: clamp(2.25rem, 4vw, 3rem); font-size: clamp(1.6rem, 3vw, 2.2rem); }
 
   .part { padding-top: clamp(3rem, 6vw, 5rem); }
   .part h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
@@ -170,8 +204,4 @@ const copy = {
   .principles li { margin-bottom: 0.6rem; }
   .src { font-size: 0.9rem; color: var(--ink-3); }
 
-  @media (max-width: 860px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .calendar li { grid-template-columns: 1fr; gap: 0.1rem; }
-  }
 </style>

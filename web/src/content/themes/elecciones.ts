@@ -11,8 +11,8 @@ const theme: Theme = {
   status: "published",
   hub: true,
   dek: {
-    es: "Todas las encuestas hasta el día de la votación y cómo se compararon con el resultado, los resultados de 2023 y quién gobierna en cada comunidad. Con la metodología a la vista.",
-    en: "Every poll up to election day and how they compared with the result, the 2023 results and who governs each region. With the methodology in plain sight.",
+    es: "Los resultados del 29N y qué cambió respecto a 2023, todas las encuestas de la campaña y cuánto se acercaron, y quién gobierna en cada comunidad. Con la metodología a la vista.",
+    en: "The 29 November results and what changed from 2023, every campaign poll and how close they came, and who governs each region. With the methodology in plain sight.",
   },
   published: "2026-10-11",
   updated: "2026-12-02",
