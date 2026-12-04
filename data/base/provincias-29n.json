@@ -1,0 +1,876 @@
+{
+ "id": "provincias-29n",
+ "title": "Elecciones al Congreso del 29 de noviembre de 2026: resultados provisionales por provincia",
+ "source": {
+  "name": "Ministerio del Interior, resultados provisionales del 29N, por circunscripción (vía Wikipedia)",
+  "url": "https://es.wikipedia.org/wiki/Elecciones_generales_de_Espa%C3%B1a_de_2026#Por_circunscripciones",
+  "license": "CC BY-SA 4.0"
+ },
+ "election": "2026-11-29",
+ "notes": [
+  "Porcentaje sobre voto válido de la provincia, solo de las candidaturas con escaño en algún lugar de España.",
+  "Resultados provisionales: sin el voto de los residentes en el extranjero (CERA).",
+  "PP incluye la coalición UPN-PP en Navarra. FV es Compromís–Front Valencià."
+ ],
+ "provinces": [
+  {
+   "name": "Álava",
+   "seats": 4,
+   "won": {
+    "PP": 1,
+    "PSOE": 2,
+    "EH Bildu": 1
+   },
+   "share": {
+    "PP": 19.98,
+    "PSOE": 29.41,
+    "Vox": 5.21,
+    "FA": 2.48,
+    "EH Bildu": 26.57,
+    "PNV": 13.11
+   },
+   "geo": "01"
+  },
+  {
+   "name": "Albacete",
+   "seats": 4,
+   "won": {
+    "PP": 2,
+    "PSOE": 1,
+    "Vox": 1
+   },
+   "share": {
+    "PP": 40.7,
+    "PSOE": 31.91,
+    "Vox": 20.83,
+    "FA": 2.39
+   },
+   "geo": "02"
+  },
+  {
+   "name": "Alicante",
+   "seats": 12,
+   "won": {
+    "PP": 5,
+    "PSOE": 3,
+    "Vox": 3,
+    "FV": 1
+   },
+   "share": {
+    "PP": 36.33,
+    "PSOE": 27.65,
+    "Vox": 21.01,
+    "FV": 9.9
+   },
+   "geo": "03"
+  },
+  {
+   "name": "Almería",
+   "seats": 6,
+   "won": {
+    "PP": 2,
+    "PSOE": 2,
+    "Vox": 2
+   },
+   "share": {
+    "PP": 38.99,
+    "PSOE": 27.54,
+    "Vox": 26.08,
+    "FA": 1.36,
+    "AA": 2.12
+   },
+   "geo": "04"
+  },
+  {
+   "name": "Ávila",
+   "seats": 3,
+   "won": {
+    "PP": 2,
+    "PSOE": 1
+   },
+   "share": {
+    "PP": 45.01,
+    "PSOE": 29.28,
+    "Vox": 20.08,
+    "FA": 1.84
+   },
+   "geo": "05"
+  },
+  {
+   "name": "Badajoz",
+   "seats": 5,
+   "won": {
+    "PP": 2,
+    "PSOE": 2,
+    "Vox": 1
+   },
+   "share": {
+    "PP": 39.04,
+    "PSOE": 37.65,
+    "Vox": 16.79,
+    "FA": 2.24
+   },
+   "geo": "06"
+  },
+  {
+   "name": "Baleares, Islas",
+   "seats": 8,
+   "won": {
+    "PP": 3,
+    "PSOE": 2,
+    "Vox": 2,
+    "FA": 1
+   },
+   "share": {
+    "PP": 34.54,
+    "PSOE": 27.43,
+    "Vox": 20.25,
+    "FA": 12.78
+   },
+   "geo": "07"
+  },
+  {
+   "name": "Barcelona",
+   "seats": 32,
+   "won": {
+    "PP": 6,
+    "PSOE": 10,
+    "Vox": 3,
+    "ERC": 7,
+    "FA": 3,
+    "Junts": 3
+   },
+   "share": {
+    "PP": 17.17,
+    "PSOE": 29.67,
+    "Vox": 10.23,
+    "ERC": 19.36,
+    "FA": 9.74,
+    "Junts": 8.8
+   },
+   "geo": "08"
+  },
+  {
+   "name": "Burgos",
+   "seats": 4,
+   "won": {
+    "PP": 2,
+    "PSOE": 2
+   },
+   "share": {
+    "PP": 40.2,
+    "PSOE": 35.02,
+    "Vox": 17.11,
+    "FA": 2.98
+   },
+   "geo": "09"
+  },
+  {
+   "name": "Cáceres",
+   "seats": 4,
+   "won": {
+    "PP": 2,
+    "PSOE": 2
+   },
+   "share": {
+    "PP": 38.09,
+    "PSOE": 38.22,
+    "Vox": 17.39,
+    "FA": 2.09
+   },
+   "geo": "10"
+  },
+  {
+   "name": "Cádiz",
+   "seats": 8,
+   "won": {
+    "PP": 3,
+    "PSOE": 2,
+    "Vox": 2,
+    "AA": 1
+   },
+   "share": {
+    "PP": 31.97,
+    "PSOE": 25.8,
+    "Vox": 19.79,
+    "FA": 1.95,
+    "AA": 15.5
+   },
+   "geo": "11"
+  },
+  {
+   "name": "Castellón",
+   "seats": 5,
+   "won": {
+    "PP": 2,
+    "PSOE": 2,
+    "Vox": 1
+   },
+   "share": {
+    "PP": 33.74,
+    "PSOE": 29.59,
+    "Vox": 20.36,
+    "FV": 11.56
+   },
+   "geo": "12"
+  },
+  {
+   "name": "Ciudad Real",
+   "seats": 5,
+   "won": {
+    "PP": 2,
+    "PSOE": 2,
+    "Vox": 1
+   },
+   "share": {
+    "PP": 42.62,
+    "PSOE": 32.86,
+    "Vox": 19.66,
+    "FA": 2.36
+   },
+   "geo": "13"
+  },
+  {
+   "name": "Córdoba",
+   "seats": 6,
+   "won": {
+    "PP": 3,
+    "PSOE": 2,
+    "Vox": 1
+   },
+   "share": {
+    "PP": 36.78,
+    "PSOE": 27.81,
+    "Vox": 17.86,
+    "FA": 3.43,
+    "AA": 9.75
+   },
+   "geo": "14"
+  },
+  {
+   "name": "Coruña, La",
+   "seats": 8,
+   "won": {
+    "PP": 4,
+    "PSOE": 2,
+    "BNG": 2
+   },
+   "share": {
+    "PP": 41.58,
+    "PSOE": 27.47,
+    "Vox": 8.15,
+    "FA": 1.7,
+    "BNG": 18.46
+   },
+   "geo": "15"
+  },
+  {
+   "name": "Cuenca",
+   "seats": 3,
+   "won": {
+    "PP": 1,
+    "PSOE": 1,
+    "Vox": 1
+   },
+   "share": {
+    "PP": 39.41,
+    "PSOE": 35.03,
+    "Vox": 19.98,
+    "FA": 1.82
+   },
+   "geo": "16"
+  },
+  {
+   "name": "Gerona",
+   "seats": 6,
+   "won": {
+    "PP": 1,
+    "PSOE": 2,
+    "Vox": 1,
+    "ERC": 1,
+    "Junts": 1
+   },
+   "share": {
+    "PP": 12.52,
+    "PSOE": 28.4,
+    "Vox": 12.33,
+    "ERC": 20.42,
+    "FA": 4.21,
+    "Junts": 17.8
+   },
+   "geo": "17"
+  },
+  {
+   "name": "Granada",
+   "seats": 7,
+   "won": {
+    "PP": 3,
+    "PSOE": 2,
+    "Vox": 2
+   },
+   "share": {
+    "PP": 34.87,
+    "PSOE": 29.87,
+    "Vox": 20.97,
+    "FA": 2.31,
+    "AA": 7.96
+   },
+   "geo": "18"
+  },
+  {
+   "name": "Guadalajara",
+   "seats": 3,
+   "won": {
+    "PP": 1,
+    "PSOE": 1,
+    "Vox": 1
+   },
+   "share": {
+    "PP": 36.07,
+    "PSOE": 32.11,
+    "Vox": 22.75,
+    "FA": 3.66
+   },
+   "geo": "19"
+  },
+  {
+   "name": "Guipúzcoa",
+   "seats": 6,
+   "won": {
+    "PSOE": 2,
+    "EH Bildu": 3,
+    "PNV": 1
+   },
+   "share": {
+    "PP": 11.0,
+    "PSOE": 25.25,
+    "Vox": 2.62,
+    "FA": 2.14,
+    "EH Bildu": 38.57,
+    "PNV": 18.19
+   },
+   "geo": "20"
+  },
+  {
+   "name": "Huelva",
+   "seats": 5,
+   "won": {
+    "PP": 2,
+    "PSOE": 2,
+    "Vox": 1
+   },
+   "share": {
+    "PP": 33.99,
+    "PSOE": 32.09,
+    "Vox": 20.39,
+    "FA": 1.7,
+    "AA": 7.23
+   },
+   "geo": "21"
+  },
+  {
+   "name": "Huesca",
+   "seats": 3,
+   "won": {
+    "PP": 2,
+    "PSOE": 1
+   },
+   "share": {
+    "PP": 37.95,
+    "PSOE": 34.31,
+    "Vox": 16.96,
+    "FA": 6.06
+   },
+   "geo": "22"
+  },
+  {
+   "name": "Jaén",
+   "seats": 5,
+   "won": {
+    "PP": 2,
+    "PSOE": 2,
+    "Vox": 1
+   },
+   "share": {
+    "PP": 36.38,
+    "PSOE": 34.2,
+    "Vox": 20.06,
+    "FA": 2.0,
+    "AA": 3.69
+   },
+   "geo": "23"
+  },
+  {
+   "name": "León",
+   "seats": 4,
+   "won": {
+    "PP": 2,
+    "PSOE": 2
+   },
+   "share": {
+    "PP": 39.65,
+    "PSOE": 36.52,
+    "Vox": 16.95,
+    "FA": 2.08
+   },
+   "geo": "24"
+  },
+  {
+   "name": "Lérida",
+   "seats": 4,
+   "won": {
+    "PP": 1,
+    "PSOE": 1,
+    "ERC": 1,
+    "Junts": 1
+   },
+   "share": {
+    "PP": 17.05,
+    "PSOE": 27.38,
+    "Vox": 10.22,
+    "ERC": 23.39,
+    "FA": 2.5,
+    "Junts": 15.83
+   },
+   "geo": "25"
+  },
+  {
+   "name": "Rioja, La",
+   "seats": 4,
+   "won": {
+    "PP": 2,
+    "PSOE": 2
+   },
+   "share": {
+    "PP": 39.19,
+    "PSOE": 36.82,
+    "Vox": 17.65,
+    "FA": 2.27
+   },
+   "geo": "26"
+  },
+  {
+   "name": "Lugo",
+   "seats": 4,
+   "won": {
+    "PP": 3,
+    "PSOE": 1
+   },
+   "share": {
+    "PP": 49.93,
+    "PSOE": 29.75,
+    "Vox": 5.56,
+    "FA": 0.75,
+    "BNG": 11.79
+   },
+   "geo": "27"
+  },
+  {
+   "name": "Madrid",
+   "seats": 38,
+   "won": {
+    "PP": 17,
+    "PSOE": 10,
+    "Vox": 6,
+    "FA": 5
+   },
+   "share": {
+    "PP": 40.04,
+    "PSOE": 25.19,
+    "Vox": 16.14,
+    "FA": 12.39
+   },
+   "geo": "28"
+  },
+  {
+   "name": "Málaga",
+   "seats": 11,
+   "won": {
+    "PP": 4,
+    "PSOE": 3,
+    "Vox": 3,
+    "AA": 1
+   },
+   "share": {
+    "PP": 35.6,
+    "PSOE": 23.51,
+    "Vox": 21.91,
+    "FA": 2.84,
+    "AA": 11.08
+   },
+   "geo": "29"
+  },
+  {
+   "name": "Murcia",
+   "seats": 10,
+   "won": {
+    "PP": 4,
+    "PSOE": 3,
+    "Vox": 3
+   },
+   "share": {
+    "PP": 40.39,
+    "PSOE": 26.3,
+    "Vox": 24.92,
+    "FA": 3.69
+   },
+   "geo": "30"
+  },
+  {
+   "name": "Navarra",
+   "seats": 5,
+   "won": {
+    "PSOE": 2,
+    "EH Bildu": 1,
+    "PP": 2
+   },
+   "share": {
+    "PSOE": 31.69,
+    "Vox": 8.08,
+    "FA": 3.48,
+    "EH Bildu": 21.6,
+    "PP": 29.92
+   },
+   "geo": "31"
+  },
+  {
+   "name": "Orense",
+   "seats": 4,
+   "won": {
+    "PP": 3,
+    "PSOE": 1
+   },
+   "share": {
+    "PP": 50.3,
+    "PSOE": 29.37,
+    "Vox": 5.75,
+    "FA": 0.68,
+    "BNG": 11.58
+   },
+   "geo": "32"
+  },
+  {
+   "name": "Asturias",
+   "seats": 7,
+   "won": {
+    "PP": 3,
+    "PSOE": 3,
+    "Vox": 1
+   },
+   "share": {
+    "PP": 33.86,
+    "PSOE": 32.94,
+    "Vox": 17.75,
+    "FA": 10.96
+   },
+   "geo": "33"
+  },
+  {
+   "name": "Palencia",
+   "seats": 3,
+   "won": {
+    "PP": 2,
+    "PSOE": 1
+   },
+   "share": {
+    "PP": 42.45,
+    "PSOE": 34.35,
+    "Vox": 16.9,
+    "FA": 2.03
+   },
+   "geo": "34"
+  },
+  {
+   "name": "Palmas, Las",
+   "seats": 8,
+   "won": {
+    "PP": 2,
+    "PSOE": 3,
+    "Vox": 2,
+    "CC": 1
+   },
+   "share": {
+    "PP": 28.09,
+    "PSOE": 28.88,
+    "Vox": 19.09,
+    "CC": 10.97
+   },
+   "geo": "35"
+  },
+  {
+   "name": "Pontevedra",
+   "seats": 7,
+   "won": {
+    "PP": 3,
+    "PSOE": 3,
+    "BNG": 1
+   },
+   "share": {
+    "PP": 39.09,
+    "PSOE": 31.82,
+    "Vox": 6.92,
+    "FA": 2.13,
+    "BNG": 17.08
+   },
+   "geo": "36"
+  },
+  {
+   "name": "Salamanca",
+   "seats": 4,
+   "won": {
+    "PP": 2,
+    "PSOE": 1,
+    "Vox": 1
+   },
+   "share": {
+    "PP": 47.21,
+    "PSOE": 29.96,
+    "Vox": 17.44,
+    "FA": 1.79
+   },
+   "geo": "37"
+  },
+  {
+   "name": "Santa Cruz de Tenerife",
+   "seats": 7,
+   "won": {
+    "PP": 2,
+    "PSOE": 3,
+    "Vox": 1,
+    "CC": 1
+   },
+   "share": {
+    "PP": 29.75,
+    "PSOE": 30.03,
+    "Vox": 19.48,
+    "CC": 10.1
+   },
+   "geo": "38"
+  },
+  {
+   "name": "Cantabria",
+   "seats": 5,
+   "won": {
+    "PP": 2,
+    "PSOE": 2,
+    "Vox": 1
+   },
+   "share": {
+    "PP": 43.37,
+    "PSOE": 34.68,
+    "Vox": 16.58,
+    "FA": 2.53
+   },
+   "geo": "39"
+  },
+  {
+   "name": "Segovia",
+   "seats": 3,
+   "won": {
+    "PP": 2,
+    "PSOE": 1
+   },
+   "share": {
+    "PP": 43.59,
+    "PSOE": 31.75,
+    "Vox": 17.7,
+    "FA": 2.76
+   },
+   "geo": "40"
+  },
+  {
+   "name": "Sevilla",
+   "seats": 12,
+   "won": {
+    "PP": 4,
+    "PSOE": 4,
+    "Vox": 2,
+    "AA": 2
+   },
+   "share": {
+    "PP": 31.91,
+    "PSOE": 28.8,
+    "Vox": 16.82,
+    "FA": 3.04,
+    "AA": 14.5
+   },
+   "geo": "41"
+  },
+  {
+   "name": "Soria",
+   "seats": 2,
+   "won": {
+    "PP": 1,
+    "PSOE": 1
+   },
+   "share": {
+    "PP": 44.41,
+    "PSOE": 32.09,
+    "Vox": 11.4,
+    "FA": 1.4
+   },
+   "geo": "42"
+  },
+  {
+   "name": "Tarragona",
+   "seats": 6,
+   "won": {
+    "PP": 1,
+    "PSOE": 2,
+    "Vox": 1,
+    "ERC": 2
+   },
+   "share": {
+    "PP": 15.66,
+    "PSOE": 29.47,
+    "Vox": 14.74,
+    "ERC": 21.42,
+    "FA": 4.29,
+    "Junts": 9.14
+   },
+   "geo": "43"
+  },
+  {
+   "name": "Teruel",
+   "seats": 3,
+   "won": {
+    "PP": 1,
+    "PSOE": 1,
+    "Vox": 1
+   },
+   "share": {
+    "PP": 36.14,
+    "PSOE": 32.59,
+    "Vox": 18.94
+   },
+   "geo": "44"
+  },
+  {
+   "name": "Toledo",
+   "seats": 6,
+   "won": {
+    "PP": 3,
+    "PSOE": 2,
+    "Vox": 1
+   },
+   "share": {
+    "PP": 37.62,
+    "PSOE": 31.76,
+    "Vox": 23.65,
+    "FA": 2.73
+   },
+   "geo": "45"
+  },
+  {
+   "name": "Valencia",
+   "seats": 16,
+   "won": {
+    "PP": 6,
+    "PSOE": 5,
+    "Vox": 3,
+    "FV": 2
+   },
+   "share": {
+    "PP": 32.99,
+    "PSOE": 26.42,
+    "Vox": 19.68,
+    "FV": 15.75
+   },
+   "geo": "46"
+  },
+  {
+   "name": "Valladolid",
+   "seats": 5,
+   "won": {
+    "PP": 2,
+    "PSOE": 2,
+    "Vox": 1
+   },
+   "share": {
+    "PP": 43.63,
+    "PSOE": 32.84,
+    "Vox": 16.1,
+    "FA": 2.78
+   },
+   "geo": "47"
+  },
+  {
+   "name": "Vizcaya",
+   "seats": 8,
+   "won": {
+    "PP": 1,
+    "PSOE": 3,
+    "EH Bildu": 2,
+    "PNV": 2
+   },
+   "share": {
+    "PP": 14.28,
+    "PSOE": 28.49,
+    "Vox": 3.48,
+    "FA": 2.67,
+    "EH Bildu": 28.22,
+    "PNV": 20.74
+   },
+   "geo": "48"
+  },
+  {
+   "name": "Zamora",
+   "seats": 3,
+   "won": {
+    "PP": 2,
+    "PSOE": 1
+   },
+   "share": {
+    "PP": 44.47,
+    "PSOE": 32.63,
+    "Vox": 17.33,
+    "FA": 1.7
+   },
+   "geo": "49"
+  },
+  {
+   "name": "Zaragoza",
+   "seats": 7,
+   "won": {
+    "PP": 3,
+    "PSOE": 2,
+    "Vox": 1,
+    "FA": 1
+   },
+   "share": {
+    "PP": 36.38,
+    "PSOE": 26.8,
+    "Vox": 18.95,
+    "FA": 13.19
+   },
+   "geo": "50"
+  },
+  {
+   "name": "Ceuta",
+   "seats": 1,
+   "won": {
+    "PP": 1
+   },
+   "share": {
+    "PP": 44.65,
+    "PSOE": 37.68,
+    "Vox": 15.14
+   },
+   "geo": "51"
+  },
+  {
+   "name": "Melilla",
+   "seats": 1,
+   "won": {
+    "PSOE": 1
+   },
+   "share": {
+    "PP": 38.29,
+    "PSOE": 50.01,
+    "Vox": 9.2
+   },
+   "geo": "52"
+  }
+ ],
+ "retrieved": "2026-12-04"
+}

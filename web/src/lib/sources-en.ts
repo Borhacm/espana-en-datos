@@ -44,6 +44,9 @@ const EXACT: Record<string, string> = {
   "Resultados de 2023: Ministerio del Interior": "2023 results: Ministry of the Interior",
   "Resultados del 29N: Ministerio del Interior (provisionales)": "29 November results: Ministry of the Interior (provisional)",
   "Resultados: Ministerio del Interior": "Results: Ministry of the Interior",
+  "Ministerio del Interior (resultados provisionales del 29N) e Infoelectoral (2023)": "Ministry of the Interior (provisional results of 29 November) and Infoelectoral (2023)",
+  "Ministerio del Interior (resultados provisionales del 29N, por circunscripción) e Infoelectoral (2023)": "Ministry of the Interior (provisional results of 29 November, by constituency) and Infoelectoral (2023)",
+  "Resultados de 2023: Infoelectoral": "2023 results: Infoelectoral",
   "Encuestas de 2023: Wikipedia": "2023 polls: Wikipedia",
   "Encuestas de 2023 y de 2026": "2023 and 2026 polls",
   "Presidentes del Gobierno (La Moncloa)": "Prime ministers (La Moncloa)",
@@ -75,6 +78,8 @@ const EXACT: Record<string, string> = {
   "Cita de un estudio publicado": "Citation of a published study",
   "Reutilización libre citando la fuente (Ley 37/2007)": "Free reuse with attribution (Law 37/2007)",
   "Reutilización libre citando la fuente (aviso legal del Congreso)": "Free reuse with attribution (Congress legal notice)",
+  "Información pública (Ley 37/2007 de reutilización)": "Public information (Law 37/2007 on re-use)",
+  "CC BY-SA 4.0 (tabla de Wikipedia); Información pública (Infoelectoral)": "CC BY-SA 4.0 (Wikipedia table); public information (Infoelectoral)",
   "Llicència oberta d'ús d'informació (Catalunya)": "Open information use licence (Catalonia)",
 };
 
