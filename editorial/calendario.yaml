@@ -256,7 +256,7 @@ piezas:
     mirada: dentro
     titulo: "Paro registrado y afiliación en noviembre, por comunidad"
     idea: "paro registrado (SEPE) y afiliados a la Seguridad Social de noviembre de 2026 por comunidad, frente a noviembre de 2025 y a la serie desde 2019, con ajuste estacional si lo publica la fuente. Recordar que paro registrado y afiliación no son la EPA. Descriptivo: sin atribuir los cambios a ningún gobierno. Fuentes comprobadas el 24/11/2026: SEPE datos de avance de paro (sepe.es, mensual, 2025 y 2026) y Seguridad Social afiliación media (seg-social.es, estadísticas EST8, mensual)."
-    estado: pendiente
+    estado: hecha
 
   - id: a19
     tipo: articulo
