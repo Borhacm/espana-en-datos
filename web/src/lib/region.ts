@@ -37,6 +37,7 @@ export const REGION_FIGS: RegionFig[] = [
   { theme: "sanidad", fig: "sad2-gasto-comunidades", digits: 0, refName: { es: "Conjunto de las comunidades", en: "All regions" }, label: { es: "euros de gasto sanitario público por habitante", en: "euros of public health spending per person" } },
   { theme: "energia", fig: "end2-comunidades-gasto", digits: 0, label: { es: "euros al año gasta cada hogar en la energía de la vivienda", en: "euros a year spent by each household on home energy" } },
   { theme: "energia", fig: "end1-comunidades-frio", digits: 1, pct: true, label: { es: "de los hogares no puede mantener la casa a una temperatura adecuada", en: "of households cannot keep their home adequately warm" } },
+  { theme: "turismo", fig: "tud1-comunidades-habitante", digits: 1, label: { es: "noches de turistas en alojamientos por habitante", en: "tourist nights in accommodation per resident" } },
   { theme: "clima", fig: "cld1-comunidades-habitante", digits: 1, label: { es: "toneladas de gases de efecto invernadero por habitante", en: "tonnes of greenhouse gases per person" } },
   { theme: "autonomias", fig: "aud1-deuda-comunidades", digits: 1, pct: true, refName: { es: "Todas las comunidades", en: "All regions" }, label: { es: "de su PIB es la deuda de la comunidad", en: "of its GDP is the regional government's debt" } },
 ];
