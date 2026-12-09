@@ -104,7 +104,7 @@ const resTop = res.parties.slice(0, TOP);
 const resOthers = res.parties.slice(TOP).reduce((s, p) => s + p.seats, 0);
 const firstYear = Math.floor(featCard.main[0][0]), lastYear = Math.floor(featCard.main[featCard.main.length - 1][0]);
 ---
-<Base lang={lang} path={paths.home} section="home">
+<Base lang={lang} path={paths.home} section="home" image="home">
   <section class="hero wrap">
     <div class="hero-text">
       <h1>{copy.h1.map((l) => <span>{l}</span>)}</h1>

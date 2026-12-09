@@ -39,7 +39,7 @@ const cards = regionCards(region.code, lang).map((c) => {
   return { ...c, theme: th.title[lang].split(":")[0], href: `${themePath(th.slug)[lang]}?destacar=${region.slug[lang]}#${c.fig.fig}` };
 });
 ---
-<Base lang={lang} path={regionPath(region.slug)} section="regions" title={name} description={copy.dek}>
+<Base lang={lang} path={regionPath(region.slug)} section="regions" title={name} description={copy.dek} image={`region-${region.code}`}>
   <header class="wrap hero">
     <p class="kicker"><a href={paths.regions[lang]}>{copy.kicker}</a></p>
     <h1>{name}</h1>
