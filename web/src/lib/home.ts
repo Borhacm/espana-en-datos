@@ -35,6 +35,8 @@ export const HOME_CARDS: HomeCard[] = [
     label: { es: "de la electricidad fue solar en {year}; el carbón, {ref}", en: "of electricity came from solar in {year}; coal, {ref}" } },
   { theme: "clima", fig: "clt1-emisiones-1990", main: "ESP", ref: "EU27", stat: "change", base: 1990, digits: 1,
     label: { es: "emisiones en {year} frente a 1990; las de la UE, {refChange}", en: "emissions in {year} compared with 1990; the EU's, {refChange}" } },
+  { theme: "turismo", fig: "tut2-gasto", main: "real", ref: "turistas", stat: "change", base: 2019, digits: 1,
+    label: { es: "ha crecido el gasto de los turistas extranjeros desde 2019, sin inflación; su número, {refChange}", en: "rise in foreign tourists' spending since 2019, net of inflation; their number, {refChange}" } },
   { theme: "educacion", fig: "edt1-abandono", main: "espana", ref: "ue", stat: "last", digits: 1, pct: true,
     label: { es: "de los jóvenes deja pronto los estudios; {first} en {firstYear}", en: "of young people leave education early; {first} in {firstYear}" } },
   { theme: "empleo", fig: "emt1-temporalidad-sectores", main: "privado", ref: "publico", stat: "last", digits: 1, pct: true,

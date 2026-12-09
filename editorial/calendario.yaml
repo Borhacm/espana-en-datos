@@ -256,7 +256,7 @@ piezas:
     mirada: dentro
     titulo: "Paro registrado y afiliación en noviembre, por comunidad"
     idea: "paro registrado (SEPE) y afiliados a la Seguridad Social de noviembre de 2026 por comunidad, frente a noviembre de 2025 y a la serie desde 2019, con ajuste estacional si lo publica la fuente. Recordar que paro registrado y afiliación no son la EPA. Descriptivo: sin atribuir los cambios a ningún gobierno. Fuentes comprobadas el 24/11/2026: SEPE datos de avance de paro (sepe.es, mensual, 2025 y 2026) y Seguridad Social afiliación media (seg-social.es, estadísticas EST8, mensual)."
-    estado: pendiente
+    estado: hecha
 
   - id: a19
     tipo: articulo
@@ -264,7 +264,7 @@ piezas:
     tema: turismo
     titulo: "Turismo: cuánto pesa, de dónde llegan y dónde se concentra"
     idea: "España frente a Europa: pernoctaciones y gasto turístico (Eurostat tour_occ_ninat y tour_dem_extot, hasta 2025). Comunidades: llegadas de turistas internacionales y gasto por comunidad de destino (INE FRONTUR y EGATUR, tablas 10822 y 10823, mensual hasta septiembre de 2026). En el tiempo: recuperación desde 2019 y estacionalidad. Explicativos: composición por país de residencia y relación entre turistas y población residente. Enlazar Vivienda si se habla de viviendas de uso turístico, sin repetir sus gráficos. Descriptivo."
-    estado: pendiente
+    estado: hecha
 
   - id: a20
     tipo: articulo
@@ -297,4 +297,55 @@ piezas:
     tema: industria
     titulo: "Industria y exportaciones: qué fabrica y qué vende España"
     idea: "España frente a Europa: peso de la industria manufacturera en el valor añadido (Eurostat nama_10_a10, hasta 2025) y producción industrial desde 2019 (sts_inpr_a, hasta 2025). Comunidades: peso de la industria por comunidad (INE Contabilidad Regional) y exportaciones por comunidad (DataComex, Ministerio de Economía). En el tiempo: exportaciones por grupo de productos y destino (Eurostat ext_lt_intertrd, hasta 2025). Explicativos: composición de las exportaciones y descomposición del cambio por sectores. No repetir la productividad del tema Productividad: enlazarlo. Descriptivo."
+    estado: pendiente
+
+  # Añadidas por la supervisión semanal del 7/12/2026 (fuentes comprobadas ese día).
+  - id: n11
+    tipo: nota
+    fecha: 2026-12-21
+    tema: vivienda
+    mirada: dentro
+    titulo: "El precio de la vivienda en el tercer trimestre de 2026, por comunidad"
+    idea: "variación interanual del Índice de Precios de Vivienda (INE, IPV, tabla 79563, trimestral, comprobada el 7/12/2026 con datos hasta el tercer trimestre de 2026, publicado el 4/12) por comunidad, separando vivienda nueva y de segunda mano, frente al mismo trimestre de 2025. El tema Vivienda usa la serie anual: esta nota solo actualiza el último trimestre y no repite sus titulares. Descriptivo: el IPV mide precios de compraventa, no alquileres."
+    estado: pendiente
+
+  - id: a23
+    tipo: articulo
+    fecha: 2026-12-23
+    tema: ciencia
+    titulo: "Ciencia e I+D: cuánto invierte España y quién lo paga"
+    idea: "España frente a Europa: gasto en I+D sobre el PIB por sector de ejecución (Eurostat rd_e_gerdtot, comprobado el 7/12/2026 con datos hasta 2025) e investigadores por habitante (rd_p_persocc). Comunidades: gasto en I+D sobre el PIB regional (INE Estadística sobre Actividades de I+D, anual hasta 2024). En el tiempo: evolución desde 2008 y caída tras la crisis. Explicativos: reparto entre empresas, administraciones y universidades. No repetir la productividad del tema Productividad: enlazarlo. Descriptivo."
+    estado: pendiente
+
+  - id: a24
+    tipo: articulo
+    fecha: 2026-12-25
+    tema: transporte
+    titulo: "Transporte: tren, avión y carretera en un país grande"
+    idea: "España frente a Europa: viajeros-kilómetro en tren (Eurostat rail_pa_total, comprobado el 7/12/2026 con datos hasta 2025) y pasajeros aéreos (avia_paoc, mensual hasta octubre de 2026). Comunidades: viajeros de transporte urbano e interurbano por comunidad (INE Estadística de Transporte de Viajeros, mensual). En el tiempo: alta velocidad, liberalización ferroviaria desde 2021 y recuperación de los aeropuertos desde 2019. Enlazar Clima y Energía para las emisiones, sin repetir sus gráficos. Descriptivo."
+    estado: pendiente
+
+  - id: n12
+    tipo: nota
+    fecha: 2026-12-28
+    tema: territorio
+    mirada: dentro
+    titulo: "Dónde ha crecido la población en 2026, provincia a provincia"
+    idea: "población residente por provincia según la Estadística Continua de Población (INE, tabla 56934, trimestral, comprobada el 7/12/2026 con datos de 2026), último dato frente al mismo trimestre de 2025, separando el saldo natural del migratorio si la fuente lo da. El tema Territorio usa el padrón municipal: esta nota no repite sus titulares y lo enlaza. Descriptivo."
+    estado: pendiente
+
+  - id: a25
+    tipo: articulo
+    fecha: 2026-12-30
+    tema: igualdad
+    titulo: "Igualdad entre mujeres y hombres: salarios, empleo y cuidados"
+    idea: "España frente a Europa: brecha salarial de género sin ajustar (Eurostat earn_gr_gpgr2 y sdg_05_20, comprobado el 7/12/2026 con datos hasta 2024) y brecha de empleo (lfsi_emp_a). Comunidades: ganancia media anual por sexo y comunidad (INE Encuesta de Estructura Salarial, anual) y tasa de empleo por sexo (EPA). En el tiempo: evolución desde 2010 y parcialidad por sexo. Explicativos: cuánto de la brecha se explica por jornada y sector. No repetir los salarios de la nota n02: enlazarla. Descriptivo, sin atribuir cambios a ningún gobierno."
+    estado: pendiente
+
+  - id: a26
+    tipo: articulo
+    fecha: 2027-01-01
+    tema: agricultura
+    titulo: "Agricultura y alimentación: el campo en la economía española"
+    idea: "España frente a Europa: producción y renta agraria (Eurostat aact_eaa01, comprobado el 7/12/2026 con datos hasta 2025) y peso de la agricultura en el valor añadido (nama_10_a10). Comunidades: valor añadido agrario por comunidad (INE Contabilidad Regional) y superficie de regadío (MAPA, Encuesta de Superficies y Rendimientos de Cultivos, ESYRCE, anual). En el tiempo: producción, precios percibidos y empleo agrario desde 2010. Enlazar Clima para la sequía, sin repetir sus gráficos. Descriptivo."
     estado: pendiente

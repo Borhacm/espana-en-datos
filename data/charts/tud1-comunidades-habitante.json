@@ -1,0 +1,347 @@
+{
+ "id": "tud1-comunidades-habitante",
+ "lens": "dentro",
+ "theme": "turismo",
+ "title": {
+  "es": "Baleares recibe 59 noches de turistas al año por habitante; Castilla-La Mancha, 3",
+  "en": "The Balearic Islands receive 59 tourist nights a year per inhabitant; Castile-La Mancha, 3"
+ },
+ "subtitle": {
+  "es": "Pernoctaciones en hoteles, campings y apartamentos turísticos por habitante, 2025. España: 10,4",
+  "en": "Nights spent in hotels, campsites and holiday apartments per inhabitant, 2025. Spain: 10.4"
+ },
+ "unit": {
+  "es": "Noches por habitante",
+  "en": "Nights per inhabitant"
+ },
+ "source": {
+  "name": "Eurostat, estadísticas de turismo",
+  "license": "CC BY 4.0",
+  "dataset": "tour_occ_nin2 y demo_r_d2jan",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2/default/table"
+ },
+ "notes": {
+  "es": [
+   "Noches que pasan los turistas, residentes en España o no, en los alojamientos turísticos registrados de cada comunidad, divididas por su población a 1 de enero de 2025.",
+   "No incluye las viviendas turísticas que no figuran en los registros de alojamientos ni las estancias en segundas residencias o casas de familiares. Mide presión turística, no gasto.",
+   "Ceuta y Melilla tienen muy pocas plazas turísticas."
+  ],
+  "en": [
+   "Nights spent by tourists, whether resident in Spain or not, in each region's registered tourist accommodation, divided by its population on 1 January 2025.",
+   "It does not include holiday homes that are not in accommodation registers, nor stays in second homes or with relatives. It measures tourist pressure, not spending.",
+   "Ceuta and Melilla have very few tourist beds."
+  ]
+ },
+ "retrieved": "2026-12-09",
+ "geos": {
+  "01": {
+   "es": "Andalucía",
+   "en": "Andalusia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "02": {
+   "es": "Aragón",
+   "en": "Aragon",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "03": {
+   "es": "Asturias",
+   "en": "Asturias",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "04": {
+   "es": "Baleares",
+   "en": "Balearic Islands",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "05": {
+   "es": "Canarias",
+   "en": "Canary Islands",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "06": {
+   "es": "Cantabria",
+   "en": "Cantabria",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "07": {
+   "es": "Castilla y León",
+   "en": "Castile and León",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "08": {
+   "es": "Castilla-La Mancha",
+   "en": "Castile-La Mancha",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "09": {
+   "es": "Cataluña",
+   "en": "Catalonia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "10": {
+   "es": "Comunidad Valenciana",
+   "en": "Valencian Community",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "11": {
+   "es": "Extremadura",
+   "en": "Extremadura",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "12": {
+   "es": "Galicia",
+   "en": "Galicia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "13": {
+   "es": "Madrid",
+   "en": "Madrid",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "14": {
+   "es": "Murcia",
+   "en": "Murcia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "15": {
+   "es": "Navarra",
+   "en": "Navarre",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "16": {
+   "es": "País Vasco",
+   "en": "Basque Country",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "17": {
+   "es": "La Rioja",
+   "en": "La Rioja",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "18": {
+   "es": "Ceuta",
+   "en": "Ceuta",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "19": {
+   "es": "Melilla",
+   "en": "Melilla",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "ES": {
+   "es": "España",
+   "en": "Spain",
+   "ccaa": false,
+   "aggregate": true
+  }
+ },
+ "nights_million": {
+  "01": 77.9,
+  "02": 9.0,
+  "03": 6.5,
+  "04": 73.4,
+  "05": 102.3,
+  "06": 6.2,
+  "07": 13.4,
+  "08": 6.3,
+  "09": 89.8,
+  "10": 54.7,
+  "11": 4.0,
+  "12": 13.5,
+  "13": 33.0,
+  "14": 5.8,
+  "15": 4.2,
+  "16": 10.6,
+  "17": 1.9,
+  "18": 0.1,
+  "19": 0.1,
+  "ES": 512.9
+ },
+ "share_nights": {
+  "01": 15.2,
+  "02": 1.8,
+  "03": 1.3,
+  "04": 14.3,
+  "05": 20.0,
+  "06": 1.2,
+  "07": 2.6,
+  "08": 1.2,
+  "09": 17.5,
+  "10": 10.7,
+  "11": 0.8,
+  "12": 2.6,
+  "13": 6.4,
+  "14": 1.1,
+  "15": 0.8,
+  "16": 2.1,
+  "17": 0.4,
+  "18": 0.0,
+  "19": 0.0
+ },
+ "share_population": {
+  "01": 17.7,
+  "02": 2.8,
+  "03": 2.1,
+  "04": 2.5,
+  "05": 4.6,
+  "06": 1.2,
+  "07": 4.9,
+  "08": 4.3,
+  "09": 16.5,
+  "10": 11.0,
+  "11": 2.1,
+  "12": 5.5,
+  "13": 14.5,
+  "14": 3.2,
+  "15": 1.4,
+  "16": 4.6,
+  "17": 0.7,
+  "18": 0.2,
+  "19": 0.2
+ },
+ "change_since_2019": {
+  "01": 8.1,
+  "02": 8.3,
+  "03": 12.9,
+  "04": 7.4,
+  "05": 6.5,
+  "06": 10.5,
+  "07": 14.6,
+  "08": 16.1,
+  "09": 6.7,
+  "10": 9.3,
+  "11": 12.0,
+  "12": 23.9,
+  "13": 14.0,
+  "14": 8.1,
+  "15": 27.5,
+  "16": 30.2,
+  "17": 13.1,
+  "18": -14.0,
+  "19": -5.3,
+  "ES": 9.2
+ },
+ "population_year": "2025",
+ "rows": [
+  {
+   "geo": "01",
+   "time": "2025",
+   "value": 9.0
+  },
+  {
+   "geo": "02",
+   "time": "2025",
+   "value": 6.6
+  },
+  {
+   "geo": "03",
+   "time": "2025",
+   "value": 6.4
+  },
+  {
+   "geo": "04",
+   "time": "2025",
+   "value": 58.7
+  },
+  {
+   "geo": "05",
+   "time": "2025",
+   "value": 45.3
+  },
+  {
+   "geo": "06",
+   "time": "2025",
+   "value": 10.4
+  },
+  {
+   "geo": "07",
+   "time": "2025",
+   "value": 5.6
+  },
+  {
+   "geo": "08",
+   "time": "2025",
+   "value": 2.9
+  },
+  {
+   "geo": "09",
+   "time": "2025",
+   "value": 11.0
+  },
+  {
+   "geo": "10",
+   "time": "2025",
+   "value": 10.1
+  },
+  {
+   "geo": "11",
+   "time": "2025",
+   "value": 3.8
+  },
+  {
+   "geo": "12",
+   "time": "2025",
+   "value": 5.0
+  },
+  {
+   "geo": "13",
+   "time": "2025",
+   "value": 4.6
+  },
+  {
+   "geo": "14",
+   "time": "2025",
+   "value": 3.7
+  },
+  {
+   "geo": "15",
+   "time": "2025",
+   "value": 6.1
+  },
+  {
+   "geo": "16",
+   "time": "2025",
+   "value": 4.7
+  },
+  {
+   "geo": "17",
+   "time": "2025",
+   "value": 5.7
+  },
+  {
+   "geo": "18",
+   "time": "2025",
+   "value": 1.7
+  },
+  {
+   "geo": "19",
+   "time": "2025",
+   "value": 1.6
+  },
+  {
+   "geo": "ES",
+   "time": "2025",
+   "value": 10.4
+  }
+ ]
+}
