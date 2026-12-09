@@ -41,8 +41,58 @@ const theme: Theme = {
     tiempo: {
       lede: { es: "Nacen menos niños que nunca, el gasto en pensiones crece por más pensionistas y por pensiones más altas, y lo que pase con la dependencia dependerá sobre todo de las migraciones.", en: "Fewer children are born than ever, pension spending is growing because of more pensioners and higher pensions, and what happens to the dependency ratio will depend above all on migration." },
       body: [
-        p("En 1975 nacían en España 2,77 hijos por mujer. En 1981 el indicador bajó por primera vez de 2,1 (2,04), el nivel con el que una población se mantiene sin migraciones, y siguió cayendo hasta 1,13 en 1998. Se recuperó hasta 1,44 en 2008 y desde entonces ha vuelto a bajar: 1,10 en 2024, el dato más bajo de la serie. En la UE solo Malta tiene menos hijos por mujer, y ningún país llega a 2,1.", "In 1975 Spain had 2.77 children per woman. In 1981 the indicator fell below 2.1 for the first time (2.04), the level at which a population stays stable without migration, and kept falling to 1.13 in 1998. It recovered to 1.44 in 2008 and has fallen again since: 1.10 in 2024, the lowest figure in the series. In the EU only Malta has fewer children per woman, and no country reaches 2.1."),
-        { fig: "det1-fecundidad", code: "T1" },
+        p(
+          "En 1975 nacían en España 2,77 hijos por mujer; en 2024, 1,10, el dato más bajo de la serie. En la UE solo Malta tiene menos hijos por mujer, y ningún país llega a 2,1. El gráfico lo cuenta en cuatro pasos.",
+          "In 1975 Spain had 2.77 children per woman; in 2024, 1.10, the lowest figure in the series. In the EU only Malta has fewer children per woman, and no country reaches 2.1. The chart tells it in four steps.",
+        ),
+        // Historia guiada. Cifras de det1: 1975 2,77 · 1981 2,04 · 1998 1,13 · 2008 1,44 · 2024 1,10 (mínimo).
+        {
+          fig: "det1-fecundidad",
+          code: "T1",
+          story: [
+            {
+              text: {
+                es: "En 1981 el indicador bajó por primera vez de 2,1 hijos por mujer, el nivel con el que una población se mantiene sin migraciones. Siguió cayendo hasta 1,13 en 1998: en 23 años, más de 1,6 hijos menos por mujer.",
+                en: "In 1981 the indicator fell below 2.1 children per woman for the first time, the level at which a population stays stable without migration. It kept falling to 1.13 in 1998: in 23 years, more than 1.6 fewer children per woman.",
+              },
+              view: {
+                upto: 1998,
+                marks: [
+                  { series: "fecundidad", time: 1975, label: { es: "1975: 2,77", en: "1975: 2.77" } },
+                  { series: "fecundidad", time: 1981, label: { es: "Baja de 2,1", en: "Below 2.1" } },
+                  { series: "fecundidad", time: 1998, label: { es: "1998: 1,13", en: "1998: 1.13" } },
+                ],
+              },
+            },
+            {
+              text: {
+                es: "Durante diez años se recuperó, hasta 1,44 hijos por mujer en 2008. Fue el dato más alto desde 1988, lejos aún de 2,1.",
+                en: "For ten years it recovered, up to 1.44 children per woman in 2008. It was the highest figure since 1988, still far from 2.1.",
+              },
+              view: {
+                upto: 2008,
+                marks: [{ series: "fecundidad", time: 2008, label: { es: "2008: 1,44", en: "2008: 1.44" } }],
+              },
+            },
+            {
+              text: {
+                es: "Desde 2008 ha vuelto a bajar: en 12 de los 16 años siguientes el dato fue más bajo que el del año anterior. En 2024 llegó a 1,10, el más bajo de la serie.",
+                en: "Since 2008 it has fallen again: in 12 of the following 16 years the figure was lower than the year before. In 2024 it reached 1.10, the lowest in the series.",
+              },
+              view: {
+                from: 2008,
+                marks: [{ series: "fecundidad", time: 2024, label: { es: "2024: 1,10", en: "2024: 1.10" } }],
+              },
+            },
+            {
+              text: {
+                es: "La serie completa, de 1975 a 2024.",
+                en: "The full series, from 1975 to 2024.",
+              },
+              view: {},
+            },
+          ],
+        },
         p("¿Por qué sube el gasto? Entre 2008 y 2024, el gasto en pensiones descontada la inflación creció un 53,5 %. Hay dos motivos que se suman: el número de pensionistas aumentó un 21,4 %, hasta 10,4 millones, y el gasto real por pensionista, un 26,4 %. Aproximadamente, el 45 % de la subida se debe a que hay más pensionistas y el 55 %, a que cobran más.", "Why is spending rising? Between 2008 and 2024, pension spending adjusted for inflation grew 53.5%. Two reasons add up: the number of pensioners rose 21.4%, to 10.4 million, and real spending per pensioner 26.4%. Roughly, 45% of the rise is because there are more pensioners and 55% because they receive more."),
         p("La pensión media no sube solo porque se revaloricen las pensiones existentes. Los nuevos jubilados tuvieron, de media, sueldos más altos y carreras de cotización más largas que las personas cuyas pensiones dejan de pagarse. Por eso la pensión media puede crecer más que la inflación aunque cada pensión solo se actualice con ella.", "The average pension does not rise only because existing pensions are uprated. New retirees had, on average, higher wages and longer contribution records than the people whose pensions stop being paid. That is why the average pension can grow faster than inflation even though each pension is only uprated in line with it."),
         { fig: "det4-gasto-descomposicion", code: "T2" },

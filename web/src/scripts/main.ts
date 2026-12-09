@@ -289,19 +289,23 @@ async function mount(fig: HTMLElement) {
     const g: { geo: string; value: number } | undefined = fig.dataset.guess ? JSON.parse(fig.dataset.guess) : undefined;
     const real = g && chart.rows.find((r) => r.geo === g.geo)?.value;
     if (!g || real === undefined) { verdict.textContent = ""; return; }
-    const f = nf(lang, 0);
-    const pc = (v: number) => (lang === "es" ? `${f(v)}\u00a0%` : `${f(v)}%`);
+    const form = fig.querySelector<HTMLFormElement>("form[data-guess]");
+    const f = nf(lang, +(form?.dataset.digits ?? 0));
+    const fg = nf(lang, String(g.value).includes(".") ? 1 : 0);
+    const pc = (v: number, fmt = f) => (lang === "es" ? `${fmt(v)}\u00a0%` : `${fmt(v)}%`);
     const spain = chart.rows.find((r) => r.geo === "ES")?.value;
     const name = geoName(chart, g.geo, lang);
-    const d = Math.round(real) - g.value;
-    const es = [
-      `Has estimado un ${pc(g.value)}. En ${name}, la vivienda ha subido un ${pc(real)} desde 2015${g.geo !== "ES" && spain !== undefined ? ` (en el conjunto de España, un ${pc(spain)})` : ""}.`,
-      Math.abs(d) <= 5 ? "Casi exacto." : d > 0 ? `Te has quedado corto por ${f(d)} puntos.` : `Te has pasado por ${f(-d)} puntos.`,
-    ];
-    const en = [
-      `You guessed ${pc(g.value)}. In ${name}, house prices have risen ${pc(real)} since 2015${g.geo !== "ES" && spain !== undefined ? ` (Spain overall: ${pc(spain)})` : ""}.`,
-      Math.abs(d) <= 5 ? "Almost spot on." : d > 0 ? `You were ${f(d)} points too low.` : `You were ${f(-d)} points too high.`,
-    ];
+    // [ … ] es la parte de la referencia de España: se omite si el lector ha elegido España
+    const answer = (form?.dataset.answer ?? "")
+      .replace(/\[([^\]]*)\]/g, (_, part: string) => (g.geo !== "ES" && spain !== undefined ? part : ""))
+      .replace("{geo}", name).replace("{value}", f(real)).replace("{ref}", spain !== undefined ? f(spain) : "");
+    const k = 10 ** +(form?.dataset.digits ?? 0);
+    const d = Math.round((real - g.value) * k) / k;
+    const tol = +(form?.dataset.tolerance ?? 5);
+    const pts = (v: number) => (lang === "es" ? `${f(v)} ${v === 1 ? "punto" : "puntos"}` : `${f(v)} ${v === 1 ? "point" : "points"}`);
+    const close = Math.abs(d) <= tol;
+    const es = [`Has estimado un ${pc(g.value, fg)}.`, answer, close ? "Casi exacto." : d > 0 ? `Te has quedado corto por ${pts(d)}.` : `Te has pasado por ${pts(-d)}.`];
+    const en = [`You guessed ${pc(g.value, fg)}.`, answer, close ? "Almost spot on." : d > 0 ? `You were ${pts(d)} too low.` : `You were ${pts(-d)} too high.`];
     verdict.textContent = (lang === "es" ? es : en).join(" ");
   };
   fig.addEventListener("guess:reveal", onGuess);
@@ -385,7 +389,8 @@ function setupGuess(fig: HTMLElement) {
   const sel = form.querySelector<HTMLSelectElement>("[data-guess-geo]")!;
   form.hidden = false;
   fig.classList.add("guess-pending");
-  const sync = () => { out.textContent = input.value; };
+  const lang = (fig.dataset.lang ?? "es") as Lang;
+  const sync = () => { out.textContent = nf(lang, input.step.includes(".") ? 1 : 0)(+input.value); };
   input.addEventListener("input", sync);
   sync();
   const reveal = (value: number | null) => {

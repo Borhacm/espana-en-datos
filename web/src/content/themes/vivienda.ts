@@ -52,6 +52,10 @@ const theme: Theme = {
               en: "How much do you think house prices have risen in your region since 2015?",
             },
             max: 150,
+            answer: {
+              es: "En {geo}, la vivienda ha subido un {value} % desde 2015[ (en el conjunto de España, un {ref} %)].",
+              en: "In {geo}, house prices have risen {value}% since 2015[ (Spain overall: {ref}%)].",
+            },
           },
         },
         p(

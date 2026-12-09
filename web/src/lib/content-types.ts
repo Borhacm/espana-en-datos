@@ -49,6 +49,15 @@ export interface Guess {
   question: Bi;
   /** Máximo del control deslizante (mismas unidades que el gráfico) */
   max: number;
+  /** Paso del control deslizante (por defecto, 1) */
+  step?: number;
+  /** Diferencia, en puntos, que cuenta como «casi exacto» (por defecto, 5) */
+  tolerance?: number;
+  /** Decimales del dato en la frase (por defecto, 0) */
+  digits?: number;
+  /** Frase del dato: {geo} (comunidad elegida), {value} (su dato) y, entre corchetes, la parte con {ref} (dato de
+   * España), que se omite si el lector elige España. Ej.: «En {geo}, el {value} %[ (en España, el {ref} %)].» */
+  answer: Bi;
 }
 
 export interface Lens {

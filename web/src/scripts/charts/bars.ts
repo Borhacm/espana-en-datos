@@ -121,8 +121,13 @@ export function renderRank(ctx: RenderContext) {
     const gy = m.top + i * ROW;
     const gx = x(guess.value);
     svg("line", { x1: gx, x2: gx, y1: gy + 1, y2: gy + ROW - 1, class: "guess-mark" }, root);
-    const near = gx > width - m.right - 40;
-    const lbl = svg("text", { x: near ? gx - 6 : gx + 6, y: gy + 9, class: "guess-label", "text-anchor": near ? "end" : "start" }, root);
+    // La etiqueta no debe tapar la cifra de la barra: dentro de la barra va a la izquierda de la marca; fuera, después
+    // de la cifra. Si no cabe a la derecha del gráfico, a la izquierda de la marca.
+    const rv = x(rows[i].value);
+    let lx = gx < rv && gx - 60 > m.left ? gx - 6 : Math.max(gx + 6, rv + 48);
+    let anchor = gx < rv && gx - 60 > m.left ? "end" : "start";
+    if (anchor === "start" && lx > width - 50) { lx = gx - 6; anchor = "end"; }
+    const lbl = svg("text", { x: lx, y: gy + 9, class: "guess-label", "text-anchor": anchor }, root);
     lbl.textContent = `${lang === "es" ? "Tú" : "You"}: ${fmt(guess.value)}`;
   }
 

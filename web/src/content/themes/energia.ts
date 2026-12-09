@@ -47,11 +47,29 @@ const theme: Theme = {
         en: "The regions where most households say they cannot heat their home are not the coldest ones, but those in the south.",
       },
       body: [
+        // Predicción del lector: estima el dato de su comunidad antes de ver el gráfico; el párrafo con las cifras va después
+        {
+          fig: "end1-comunidades-frio",
+          code: "D1",
+          guess: {
+            question: {
+              es: "¿Qué porcentaje de los hogares de tu comunidad crees que no puede mantener la casa a una temperatura adecuada?",
+              en: "What share of households in your region do you think cannot keep their home adequately warm?",
+            },
+            max: 40,
+            step: 0.5,
+            tolerance: 2,
+            digits: 1,
+            answer: {
+              es: "En {geo}, entre 2023 y 2025, era de media el {value} %[ (en el conjunto de España, el {ref} %)].",
+              en: "In {geo}, between 2023 and 2025, it averaged {value}%[ (Spain overall: {ref}%)].",
+            },
+          },
+        },
         p(
           "Entre 2023 y 2025, el 18,2 % de los hogares españoles declaró de media que no podía mantener su vivienda a una temperatura adecuada. Los porcentajes más altos están en Murcia (23,4 %), Extremadura (22,9 %), Andalucía (20,9 %) y Castilla-La Mancha (20,7 %); los más bajos, en Navarra (11,0 %), el País Vasco (11,9 %), Aragón (12,7 %) y Castilla y León (14,0 %), comunidades con inviernos más fríos. La encuesta no permite saber cuánto pesan en estas diferencias la renta de los hogares, el aislamiento de las viviendas o el tipo de calefacción.",
           "Between 2023 and 2025, an average of 18.2% of Spanish households said they could not keep their home adequately warm. The highest shares are in Murcia (23.4%), Extremadura (22.9%), Andalusia (20.9%) and Castile-La Mancha (20.7%); the lowest in Navarre (11.0%), the Basque Country (11.9%), Aragon (12.7%) and Castile and León (14.0%), regions with colder winters. The survey cannot tell how much of these differences is due to household income, home insulation or the type of heating.",
         ),
-        { fig: "end1-comunidades-frio", code: "D1" },
         p(
           "Lo que sí muestra la Encuesta de Presupuestos Familiares es que se gasta de forma distinta. En 2025, un hogar medio gastó 1.255 euros en electricidad, gas y otros combustibles para su vivienda, el 3,6 % de todo su gasto. En Castilla-La Mancha la factura energética pesa más que en ninguna otra comunidad (5,0 % del gasto), seguida de Castilla y León (4,6 %); en el otro extremo, sin contar Ceuta y Melilla, está Canarias (2,4 %). En el sur y el Mediterráneo casi todo es electricidad: el 92,6 % del gasto en Canarias, el 85,8 % en Murcia y el 85,5 % en Andalucía. En Castilla y León (48,8 %), La Rioja (49,8 %) y Navarra (53,4 %), cerca de la mitad se va en gas, gasóleo y otros combustibles, que se usan sobre todo para la calefacción, el agua caliente y la cocina.",
           "What the Household Budget Survey does show is that spending patterns differ. In 2025, the average household spent 1,255 euros on electricity, gas and other fuels for its home, 3.6% of all its spending. In Castile-La Mancha the energy bill weighs more than in any other region (5.0% of spending), followed by Castile and León (4.6%); at the other end, leaving aside Ceuta and Melilla, are the Canary Islands (2.4%). In the south and along the Mediterranean almost all of it is electricity: 92.6% of spending in the Canary Islands, 85.8% in Murcia and 85.5% in Andalusia. In Castile and León (48.8%), La Rioja (49.8%) and Navarre (53.4%), around half goes on gas, heating oil and other fuels, used mainly for heating, hot water and cooking.",

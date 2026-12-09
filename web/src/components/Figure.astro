@@ -12,6 +12,8 @@ const { id, lang, code, story, guess } = Astro.props;
 // Predicción: comunidades por nombre, y España (en conjunto) como opción por defecto
 const regions = Object.entries(lang === "es" ? CCAA : CCAA_EN).map(([v, name]) => ({ v, name })).sort((a, b) => a.name.localeCompare(b.name, lang));
 const pctUnit = lang === "es" ? "\u00a0%" : "%";
+// Valor inicial del control: la mitad de la escala, para no sugerir una respuesta
+const mid = guess ? Math.round(guess.max / 2) : 0;
 const t = ui[lang];
 // Veda electoral (LOREG art. 69.7): si se compila durante la veda, el gráfico de encuestas no lleva datos en el HTML
 // (ni tabla ni descarga; sync-data también retira su JSON). Solo el aviso.
@@ -56,7 +58,8 @@ const headId = `${id}-title`;
   </Head>
 
   {guess && (
-    <form class="guess" data-guess hidden aria-labelledby={`${id}-q`}>
+    <form class="guess" data-guess hidden aria-labelledby={`${id}-q`} data-answer={guess.answer[lang]}
+      data-tolerance={guess.tolerance ?? 5} data-digits={guess.digits ?? 0}>
       <p class="guess-q" id={`${id}-q`}>{guess.question[lang]}</p>
       <div class="guess-row">
         <label class="guess-field">
@@ -67,8 +70,8 @@ const headId = `${id}-title`;
           </select>
         </label>
         <label class="guess-field guess-range">
-          <span>{lang === "es" ? "Tu estimación" : "Your guess"}: <output data-guess-out>50</output>{pctUnit}</span>
-          <input type="range" min="0" max={guess.max} step="1" value="50" data-guess-input />
+          <span>{lang === "es" ? "Tu estimación" : "Your guess"}: <output data-guess-out>{mid}</output>{pctUnit}</span>
+          <input type="range" min="0" max={guess.max} step={guess.step ?? 1} value={mid} data-guess-input />
         </label>
       </div>
       <div class="guess-actions">
