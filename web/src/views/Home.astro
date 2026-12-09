@@ -6,6 +6,7 @@ import { formatDate, lensPath, notePath, paths, themePath, ui, type Lang } from 
 import { HOME_CARDS, cardData, sparkPaths } from "../lib/home";
 import { MAJORITY, results, pct } from "../lib/results";
 import SeatBar from "../components/SeatBar.astro";
+import RegionList from "../components/RegionList.astro";
 // Arriba, el dato destacado y los temas; las elecciones del 29N, ya celebradas, en un bloque compacto tras los temas
 
 interface Props { lang: Lang }
@@ -29,6 +30,8 @@ const copy = {
       "España en datos cuenta con datos abiertos cómo está España, cómo se compara con Europa y qué diferencias hay entre sus comunidades.",
       "Cada gráfico enlaza a su fuente original, explica sus límites y permite descargar los datos. Las fuentes principales son el INE, Eurostat, el Ministerio del Interior, el Banco de España y el CIS.",
     ],
+    regTitle: "Tu comunidad",
+    regDek: "Todas las cifras de tu comunidad en una página, frente a España y con su posición entre las demás.",
     resTitle: "Elecciones del 29N: resultados",
     resDek: (provisional: boolean, turnout: string) => `${provisional ? "Escrutinio provisional" : "Escrutinio definitivo"}. Participación: ${turnout}. Mayoría absoluta: ${MAJORITY} escaños.`,
     seats: "escaños",
@@ -59,6 +62,8 @@ const copy = {
       "Spain in data uses open data to show how Spain is doing, how it compares with Europe and how its regions differ.",
       "Every chart links to its original source, explains its limits and lets you download the data. The main sources are INE (Spain's statistics office), Eurostat, the Ministry of the Interior, the Bank of Spain and the CIS (the public polling institute).",
     ],
+    regTitle: "Your region",
+    regDek: "All your region's figures on one page, compared with Spain and ranked among the others.",
     resTitle: "29 November election: results",
     resDek: (provisional: boolean, turnout: string) => `${provisional ? "Provisional count" : "Final count"}. Turnout: ${turnout}. Absolute majority: ${MAJORITY} seats.`,
     seats: "seats",
@@ -148,6 +153,14 @@ const firstYear = Math.floor(featCard.main[0][0]), lastYear = Math.floor(featCar
     </ul>
     {next.length > 0 && <p class="soon">{t.comingSoon}: {next.map((th) => th.title[lang]).join(" · ")}</p>}
     <a class="all" href={paths.themes[lang]}>{copy.allThemes}</a>
+  </section>
+
+  <section class="wrap regions" aria-labelledby="reg-h">
+    <div class="themes-head">
+      <h2 id="reg-h"><a href={paths.regions[lang]}>{copy.regTitle}</a></h2>
+      <p>{copy.regDek}</p>
+    </div>
+    <RegionList lang={lang} />
   </section>
 
   <section class="wrap results" aria-labelledby="res-h">
@@ -268,6 +281,10 @@ const firstYear = Math.floor(featCard.main[0][0]), lastYear = Math.floor(featCar
   .c-meta { font-size: 0.8rem; color: var(--ink-3); }
   .soon { margin-top: 1rem; color: var(--ink-3); font-size: 0.9rem; }
   @media (prefers-reduced-motion: reduce) { .cards a { transition: none; } .cards a:hover { transform: none; } }
+
+  .regions { padding-top: clamp(2.5rem, 5vw, 4rem); }
+  .regions h2 a { color: var(--ink); text-decoration: none; }
+  .regions h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
 
   /* Elecciones del 29N: bloque compacto con el reparto de escaños */
   .results { padding-top: clamp(2.5rem, 5vw, 3.5rem); }

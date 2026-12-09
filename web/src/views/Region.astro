@@ -1,0 +1,112 @@
+---
+// Página de una comunidad: una ficha por cifra de cada tema, con el dato de España y la posición entre las demás.
+// Cada ficha lleva al gráfico de su tema con la comunidad ya destacada. Sin JS.
+import Base from "../layouts/Base.astro";
+import RegionList from "../components/RegionList.astro";
+import { regionCards, rankText, type Region } from "../lib/region";
+import { themeById } from "../lib/themes";
+import { paths, regionPath, themePath, type Lang } from "../lib/i18n";
+
+interface Props { lang: Lang; region: Region }
+const { lang, region } = Astro.props;
+const name = region.name[lang];
+
+const copy = {
+  es: {
+    kicker: "Tu comunidad",
+    dek: `Las cifras de ${name} en cada tema, frente a las de España y con su posición entre las 19 comunidades y ciudades autónomas.`,
+    note: "La posición ordena las cifras de mayor a menor, sin juzgar si es mejor estar arriba o abajo: depende de lo que se mida. Cada ficha lleva a su gráfico, con la fuente, las notas y la descarga.",
+    see: "Ver en el gráfico",
+    others: "Otras comunidades",
+    all: "Todas las comunidades",
+    strip: "Cada punto es una comunidad; la raya, España.",
+  },
+  en: {
+    kicker: "Your region",
+    dek: `${name}'s figures in each theme, compared with Spain's and ranked among Spain's 19 regions and autonomous cities.`,
+    note: "The ranking orders the figures from highest to lowest, without judging whether it is better to be high or low: that depends on what is measured. Each card leads to its chart, with the source, notes and download.",
+    see: "See it in the chart",
+    others: "Other regions",
+    all: "All regions",
+    strip: "Each dot is a region; the line, Spain.",
+  },
+}[lang];
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const cards = regionCards(region.code, lang).map((c) => {
+  const th = themeById(c.fig.theme)!;
+  // En la ficha basta el nombre del tema: la parte del título antes de los dos puntos
+  return { ...c, theme: th.title[lang].split(":")[0], href: `${themePath(th.slug)[lang]}?destacar=${region.slug[lang]}#${c.fig.fig}` };
+});
+---
+<Base lang={lang} path={regionPath(region.slug)} section="regions" title={name} description={copy.dek}>
+  <header class="wrap hero">
+    <p class="kicker"><a href={paths.regions[lang]}>{copy.kicker}</a></p>
+    <h1>{name}</h1>
+    <p class="dek">{copy.dek}</p>
+    <p class="note">{copy.note} <span class="legend" aria-hidden="true"><span class="lg-dot"></span>{name} <span class="lg-ref"></span>{lang === "es" ? "España" : "Spain"}</span></p>
+  </header>
+
+  <section class="wrap" aria-label={copy.kicker}>
+    <ul class="cards">
+      {cards.map((c) => (
+        <li>
+          <a href={c.href}>
+            <span class="c-theme">{c.theme}</span>
+            <span class="c-value">{c.value}</span>
+            <span class="c-label">{c.fig.label[lang]}</span>
+            <span class="c-ref">{c.refName}: <strong>{c.ref}</strong></span>
+            <span class="strip" aria-hidden="true" title={copy.strip}>
+              {c.dots.filter((d) => d.code !== region.code).map((d) => <span class="d" style={`left:${(d.x * 100).toFixed(1)}%`}></span>)}
+              <span class="r" style={`left:${(c.refX * 100).toFixed(1)}%`}></span>
+              <span class="d me" style={`left:${(c.dots.find((d) => d.code === region.code)!.x * 100).toFixed(1)}%`}></span>
+            </span>
+            <span class="c-rank">{cap(rankText(c.rank, c.of, lang))}. {cap(c.period)}.</span>
+            <span class="c-see">{copy.see}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap others" aria-labelledby="others-h">
+    <h2 id="others-h">{copy.others}</h2>
+    <RegionList lang={lang} current={region.code} />
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 5vw, 4rem) 1.75rem; }
+  .kicker { margin: 0 0 0.75rem; font-family: var(--font-semi); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .kicker a { color: var(--brand-ink); text-decoration: none; }
+  .kicker a:hover { text-decoration: underline; }
+  h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1; }
+  .dek { margin-top: 1.1rem; max-width: 40rem; font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.45; color: var(--ink-2); }
+  .note { margin-top: 0.9rem; max-width: 44rem; font-size: 0.92rem; color: var(--ink-3); }
+  .legend { display: inline-flex; align-items: center; gap: 0.35rem; margin-left: 0.4rem; white-space: nowrap; color: var(--ink-2); }
+  .lg-dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--brand); }
+  .lg-ref { display: inline-block; width: 2px; height: 0.9rem; background: var(--ink); margin-left: 0.6rem; }
+
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
+  .cards a { display: grid; grid-template-rows: auto auto 1fr auto auto auto auto; gap: 0.35rem; height: 100%; padding: 1.1rem 1.15rem 1rem; background: var(--paper-raised); border: 1px solid var(--rule); border-top: 3px solid var(--ink); color: var(--ink); text-decoration: none; transition: border-color 0.15s ease-out; }
+  .cards a:hover { border-top-color: var(--brand); }
+  .cards a:hover .c-see { text-decoration: underline; }
+  .c-theme { font-family: var(--font-semi); font-weight: 700; font-size: 0.95rem; color: var(--ink-2); }
+  .c-value { margin-top: 0.3rem; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.1rem, 3.4vw, 2.7rem); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .c-label { font-size: 0.95rem; line-height: 1.35; color: var(--ink-2); }
+  .c-ref { font-family: var(--font-semi); font-size: 0.92rem; color: var(--ink-2); }
+  .c-ref strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+  /* Franja: todas las comunidades en gris, la elegida en color y España como una raya */
+  .strip { position: relative; height: 1.4rem; margin: 0.4rem 0.4rem 0.1rem; border-bottom: 1px solid var(--rule); }
+  .strip .d { position: absolute; bottom: 0.25rem; width: 0.55rem; height: 0.55rem; margin-left: -0.275rem; border-radius: 50%; background: var(--ink-3); opacity: 0.45; }
+  .strip .d.me { width: 0.85rem; height: 0.85rem; margin-left: -0.425rem; bottom: 0.1rem; background: var(--brand); opacity: 1; box-shadow: 0 0 0 2px var(--paper-raised); }
+  .strip .r { position: absolute; bottom: -0.2rem; width: 2px; height: 1.4rem; margin-left: -1px; background: var(--ink); }
+  .c-rank { font-size: 0.82rem; color: var(--ink-3); }
+  .c-see { font-family: var(--font-semi); font-weight: 600; font-size: 0.9rem; color: var(--brand-ink); }
+  .c-see::after { content: " →"; }
+
+  .others { padding-top: clamp(3rem, 6vw, 4.5rem); }
+  .others h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin-bottom: 1rem; }
+  @media (prefers-reduced-motion: reduce) { .cards a { transition: none; } }
+  @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
+</style>
