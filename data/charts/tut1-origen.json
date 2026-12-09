@@ -1,0 +1,460 @@
+{
+ "id": "tut1-origen",
+ "lens": "tiempo",
+ "theme": "turismo",
+ "title": {
+  "es": "Desde 2019, los turistas británicos aumentan un 6 % y los alemanes, un 8 %; los de fuera de Europa, un 22 %",
+  "en": "Since 2019, British tourists have increased by 6% and Germans by 8%; those from outside Europe, by 22%"
+ },
+ "subtitle": {
+  "es": "Turistas internacionales que llegan a España por país de residencia, índice 2019 = 100, 2016-2025. En total, 96,8 millones en 2025",
+  "en": "International tourists arriving in Spain by country of residence, index 2019 = 100, 2016-2025. In total, 96.8 million in 2025"
+ },
+ "unit": {
+  "es": "Índice (2019 = 100)",
+  "en": "Index (2019 = 100)"
+ },
+ "source": {
+  "name": "INE, Movimientos Turísticos en Fronteras (FRONTUR)",
+  "dataset": "Tabla 75719",
+  "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=75719",
+  "license": "Reutilización libre citando la fuente"
+ },
+ "notes": {
+  "es": [
+   "Turistas: visitantes que residen fuera de España y pasan al menos una noche. Se clasifican por país de residencia, no por nacionalidad.",
+   "«Resto de Europa» incluye a los demás países europeos que el INE publica por separado (Italia, Países Bajos, Portugal, Bélgica, Irlanda, países nórdicos y Suiza) y al resto de Europa. «Fuera de Europa»: Estados Unidos, resto de América y resto del mundo.",
+   "En 2020 y 2021 las llegadas se hundieron por la pandemia."
+  ],
+  "en": [
+   "Tourists: visitors who live outside Spain and stay at least one night. They are classified by country of residence, not nationality.",
+   "«Rest of Europe» includes the other European countries that INE publishes separately (Italy, the Netherlands, Portugal, Belgium, Ireland, the Nordic countries and Switzerland) and the rest of Europe. «Outside Europe»: the United States, the rest of the Americas and the rest of the world.",
+   "In 2020 and 2021 arrivals collapsed because of the pandemic."
+  ]
+ },
+ "retrieved": "2026-12-09",
+ "geos": {},
+ "dimensions": {
+  "series": {
+   "uk": {
+    "es": "Reino Unido",
+    "en": "United Kingdom"
+   },
+   "de": {
+    "es": "Alemania",
+    "en": "Germany"
+   },
+   "fr": {
+    "es": "Francia",
+    "en": "France"
+   },
+   "europa": {
+    "es": "Resto de Europa",
+    "en": "Rest of Europe"
+   },
+   "fuera": {
+    "es": "Fuera de Europa",
+    "en": "Outside Europe"
+   }
+  }
+ },
+ "short_labels": {
+  "uk": {
+   "es": "R. Unido",
+   "en": "UK"
+  },
+  "de": {
+   "es": "Alemania",
+   "en": "Germany"
+  },
+  "fr": {
+   "es": "Francia",
+   "en": "France"
+  },
+  "europa": {
+   "es": "Resto Europa",
+   "en": "Rest Europe"
+  },
+  "fuera": {
+   "es": "Fuera Europa",
+   "en": "Outside Europe"
+  }
+ },
+ "ref_line": {
+  "value": 100,
+  "label": {
+   "es": "2019",
+   "en": "2019"
+  }
+ },
+ "change_since_2019": {
+  "uk": 6.0,
+  "de": 8.0,
+  "fr": 14.5,
+  "europa": 22.6,
+  "fuera": 22.3
+ },
+ "added_million": {
+  "uk": 1.07,
+  "de": 0.89,
+  "fr": 1.62,
+  "europa": 6.87,
+  "fuera": 2.84
+ },
+ "total_million": {
+  "2016": 75.32,
+  "2017": 81.87,
+  "2018": 82.81,
+  "2019": 83.51,
+  "2020": 18.9,
+  "2021": 31.18,
+  "2022": 71.66,
+  "2023": 85.17,
+  "2024": 93.76,
+  "2025": 96.8
+ },
+ "share": {
+  "2016": {
+   "uk": 23.5,
+   "de": 14.9,
+   "fr": 14.9,
+   "europa": 34.9,
+   "fuera": 11.8
+  },
+  "2019": {
+   "uk": 21.6,
+   "de": 13.4,
+   "fr": 13.3,
+   "europa": 36.5,
+   "fuera": 15.3
+  },
+  "2025": {
+   "uk": 19.7,
+   "de": 12.4,
+   "fr": 13.2,
+   "europa": 38.6,
+   "fuera": 16.1
+  }
+ },
+ "summer_share": {
+  "2016": 46.5,
+  "2017": 46.7,
+  "2018": 45.5,
+  "2019": 45.1,
+  "2020": 33.1,
+  "2021": 53.0,
+  "2022": 46.3,
+  "2023": 43.9,
+  "2024": 43.4,
+  "2025": 42.8
+ },
+ "ytd": {
+  "year": 2026,
+  "last_month": 10,
+  "tourists": 89973261,
+  "previous": 85751633,
+  "change": 4.9
+ },
+ "rows": [
+  {
+   "time": "2016",
+   "series": "uk",
+   "value": 98.1,
+   "tourists": 17675368
+  },
+  {
+   "time": "2017",
+   "series": "uk",
+   "value": 104.4,
+   "tourists": 18806774
+  },
+  {
+   "time": "2018",
+   "series": "uk",
+   "value": 102.8,
+   "tourists": 18523957
+  },
+  {
+   "time": "2019",
+   "series": "uk",
+   "value": 100.0,
+   "tourists": 18012482
+  },
+  {
+   "time": "2020",
+   "series": "uk",
+   "value": 17.5,
+   "tourists": 3150204
+  },
+  {
+   "time": "2021",
+   "series": "uk",
+   "value": 23.9,
+   "tourists": 4302634
+  },
+  {
+   "time": "2022",
+   "series": "uk",
+   "value": 84.0,
+   "tourists": 15121911
+  },
+  {
+   "time": "2023",
+   "series": "uk",
+   "value": 95.8,
+   "tourists": 17262286
+  },
+  {
+   "time": "2024",
+   "series": "uk",
+   "value": 102.1,
+   "tourists": 18382262
+  },
+  {
+   "time": "2025",
+   "series": "uk",
+   "value": 106.0,
+   "tourists": 19084422
+  },
+  {
+   "time": "2016",
+   "series": "de",
+   "value": 100.5,
+   "tourists": 11208656
+  },
+  {
+   "time": "2017",
+   "series": "de",
+   "value": 106.6,
+   "tourists": 11897376
+  },
+  {
+   "time": "2018",
+   "series": "de",
+   "value": 102.3,
+   "tourists": 11414955
+  },
+  {
+   "time": "2019",
+   "series": "de",
+   "value": 100.0,
+   "tourists": 11158022
+  },
+  {
+   "time": "2020",
+   "series": "de",
+   "value": 21.4,
+   "tourists": 2391437
+  },
+  {
+   "time": "2021",
+   "series": "de",
+   "value": 46.7,
+   "tourists": 5208894
+  },
+  {
+   "time": "2022",
+   "series": "de",
+   "value": 87.5,
+   "tourists": 9768598
+  },
+  {
+   "time": "2023",
+   "series": "de",
+   "value": 98.5,
+   "tourists": 10989659
+  },
+  {
+   "time": "2024",
+   "series": "de",
+   "value": 107.0,
+   "tourists": 11939029
+  },
+  {
+   "time": "2025",
+   "series": "de",
+   "value": 108.0,
+   "tourists": 12050835
+  },
+  {
+   "time": "2016",
+   "series": "fr",
+   "value": 101.0,
+   "tourists": 11258541
+  },
+  {
+   "time": "2017",
+   "series": "fr",
+   "value": 101.1,
+   "tourists": 11267270
+  },
+  {
+   "time": "2018",
+   "series": "fr",
+   "value": 101.3,
+   "tourists": 11293321
+  },
+  {
+   "time": "2019",
+   "series": "fr",
+   "value": 100.0,
+   "tourists": 11147397
+  },
+  {
+   "time": "2020",
+   "series": "fr",
+   "value": 34.9,
+   "tourists": 3887750
+  },
+  {
+   "time": "2021",
+   "series": "fr",
+   "value": 52.2,
+   "tourists": 5822671
+  },
+  {
+   "time": "2022",
+   "series": "fr",
+   "value": 90.6,
+   "tourists": 10096040
+  },
+  {
+   "time": "2023",
+   "series": "fr",
+   "value": 105.6,
+   "tourists": 11768265
+  },
+  {
+   "time": "2024",
+   "series": "fr",
+   "value": 115.9,
+   "tourists": 12923000
+  },
+  {
+   "time": "2025",
+   "series": "fr",
+   "value": 114.5,
+   "tourists": 12767489
+  },
+  {
+   "time": "2016",
+   "series": "europa",
+   "value": 86.4,
+   "tourists": 26294652
+  },
+  {
+   "time": "2017",
+   "series": "europa",
+   "value": 95.8,
+   "tourists": 29164953
+  },
+  {
+   "time": "2018",
+   "series": "europa",
+   "value": 98.7,
+   "tourists": 30065418
+  },
+  {
+   "time": "2019",
+   "series": "europa",
+   "value": 100.0,
+   "tourists": 30448521
+  },
+  {
+   "time": "2020",
+   "series": "europa",
+   "value": 23.3,
+   "tourists": 7104158
+  },
+  {
+   "time": "2021",
+   "series": "europa",
+   "value": 42.5,
+   "tourists": 12949325
+  },
+  {
+   "time": "2022",
+   "series": "europa",
+   "value": 90.2,
+   "tourists": 27476276
+  },
+  {
+   "time": "2023",
+   "series": "europa",
+   "value": 104.8,
+   "tourists": 31901028
+  },
+  {
+   "time": "2024",
+   "series": "europa",
+   "value": 116.5,
+   "tourists": 35470687
+  },
+  {
+   "time": "2025",
+   "series": "europa",
+   "value": 122.6,
+   "tourists": 37318950
+  },
+  {
+   "time": "2016",
+   "series": "fuera",
+   "value": 69.7,
+   "tourists": 8877787
+  },
+  {
+   "time": "2017",
+   "series": "fuera",
+   "value": 84.2,
+   "tourists": 10732148
+  },
+  {
+   "time": "2018",
+   "series": "fuera",
+   "value": 90.3,
+   "tourists": 11510761
+  },
+  {
+   "time": "2019",
+   "series": "fuera",
+   "value": 100.0,
+   "tourists": 12742730
+  },
+  {
+   "time": "2020",
+   "series": "fuera",
+   "value": 18.6,
+   "tourists": 2365376
+  },
+  {
+   "time": "2021",
+   "series": "fuera",
+   "value": 22.7,
+   "tourists": 2894217
+  },
+  {
+   "time": "2022",
+   "series": "fuera",
+   "value": 72.2,
+   "tourists": 9196455
+  },
+  {
+   "time": "2023",
+   "series": "fuera",
+   "value": 104.0,
+   "tourists": 13247806
+  },
+  {
+   "time": "2024",
+   "series": "fuera",
+   "value": 118.1,
+   "tourists": 15044324
+  },
+  {
+   "time": "2025",
+   "series": "fuera",
+   "value": 122.3,
+   "tourists": 15582202
+  }
+ ]
+}

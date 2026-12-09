@@ -1,0 +1,433 @@
+{
+ "id": "tue2-europa-ingresos",
+ "lens": "europa",
+ "theme": "turismo",
+ "title": {
+  "es": "Los visitantes extranjeros gastan el equivalente al 6,2 % del PIB español; en Francia o Italia, menos del 3 %",
+  "en": "Foreign visitors spend the equivalent of 6.2% of GDP in Spain; in France or Italy, less than 3%"
+ },
+ "subtitle": {
+  "es": "Ingresos por viajes de la balanza de pagos, 2025, en % del PIB. España es el 7.º de 27; media de la UE: 2,6 %",
+  "en": "Travel receipts in the balance of payments, 2025, as % of GDP. Spain ranks 7th of 27; EU average: 2.6%"
+ },
+ "unit": {
+  "es": "% del PIB",
+  "en": "% of GDP"
+ },
+ "source": {
+  "name": "Eurostat, balanza de pagos y cuentas nacionales",
+  "dataset": "bop_its6_det y nama_10_gdp",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/bop_its6_det/default/table",
+  "license": "CC BY 4.0"
+ },
+ "notes": {
+  "es": [
+   "Ingresos por viajes: lo que gastan en cada país las personas que residen en otro, en viajes de ocio, de trabajo o de estudios, incluidas las excursiones de un día, dividido por el PIB del mismo año.",
+   "No es el peso del turismo en la economía: no incluye el gasto de los turistas residentes ni el transporte internacional, y no descuenta lo que se importa para atender a los visitantes.",
+   "Media de la UE: ingresos de los 27 países entre la suma de su PIB."
+  ],
+  "en": [
+   "Travel receipts: what people living in another country spend in each country on leisure, business or study trips, including day trips, divided by GDP in the same year.",
+   "It is not tourism's weight in the economy: it excludes spending by resident tourists and international transport, and does not subtract what is imported to serve visitors.",
+   "EU average: receipts of the 27 countries divided by the sum of their GDP."
+  ]
+ },
+ "retrieved": "2026-12-09",
+ "geos": {
+  "AUT": {
+   "es": "Austria",
+   "en": "Austria",
+   "eu": true,
+   "aggregate": false
+  },
+  "BEL": {
+   "es": "Bélgica",
+   "en": "Belgium",
+   "eu": true,
+   "aggregate": false
+  },
+  "BGR": {
+   "es": "Bulgaria",
+   "en": "Bulgaria",
+   "eu": true,
+   "aggregate": false
+  },
+  "CYP": {
+   "es": "Chipre",
+   "en": "Cyprus",
+   "eu": true,
+   "aggregate": false
+  },
+  "CZE": {
+   "es": "Chequia",
+   "en": "Czechia",
+   "eu": true,
+   "aggregate": false
+  },
+  "DEU": {
+   "es": "Alemania",
+   "en": "Germany",
+   "eu": true,
+   "aggregate": false
+  },
+  "DNK": {
+   "es": "Dinamarca",
+   "en": "Denmark",
+   "eu": true,
+   "aggregate": false
+  },
+  "ESP": {
+   "es": "España",
+   "en": "Spain",
+   "eu": true,
+   "aggregate": false
+  },
+  "EST": {
+   "es": "Estonia",
+   "en": "Estonia",
+   "eu": true,
+   "aggregate": false
+  },
+  "EU27": {
+   "es": "Unión Europea",
+   "en": "European Union",
+   "eu": true,
+   "aggregate": true
+  },
+  "FIN": {
+   "es": "Finlandia",
+   "en": "Finland",
+   "eu": true,
+   "aggregate": false
+  },
+  "FRA": {
+   "es": "Francia",
+   "en": "France",
+   "eu": true,
+   "aggregate": false
+  },
+  "GRC": {
+   "es": "Grecia",
+   "en": "Greece",
+   "eu": true,
+   "aggregate": false
+  },
+  "HRV": {
+   "es": "Croacia",
+   "en": "Croatia",
+   "eu": true,
+   "aggregate": false
+  },
+  "HUN": {
+   "es": "Hungría",
+   "en": "Hungary",
+   "eu": true,
+   "aggregate": false
+  },
+  "IRL": {
+   "es": "Irlanda",
+   "en": "Ireland",
+   "eu": true,
+   "aggregate": false
+  },
+  "ITA": {
+   "es": "Italia",
+   "en": "Italy",
+   "eu": true,
+   "aggregate": false
+  },
+  "LTU": {
+   "es": "Lituania",
+   "en": "Lithuania",
+   "eu": true,
+   "aggregate": false
+  },
+  "LUX": {
+   "es": "Luxemburgo",
+   "en": "Luxembourg",
+   "eu": true,
+   "aggregate": false
+  },
+  "LVA": {
+   "es": "Letonia",
+   "en": "Latvia",
+   "eu": true,
+   "aggregate": false
+  },
+  "MLT": {
+   "es": "Malta",
+   "en": "Malta",
+   "eu": true,
+   "aggregate": false
+  },
+  "NLD": {
+   "es": "Países Bajos",
+   "en": "Netherlands",
+   "eu": true,
+   "aggregate": false
+  },
+  "POL": {
+   "es": "Polonia",
+   "en": "Poland",
+   "eu": true,
+   "aggregate": false
+  },
+  "PRT": {
+   "es": "Portugal",
+   "en": "Portugal",
+   "eu": true,
+   "aggregate": false
+  },
+  "ROU": {
+   "es": "Rumanía",
+   "en": "Romania",
+   "eu": true,
+   "aggregate": false
+  },
+  "SVK": {
+   "es": "Eslovaquia",
+   "en": "Slovakia",
+   "eu": true,
+   "aggregate": false
+  },
+  "SVN": {
+   "es": "Eslovenia",
+   "en": "Slovenia",
+   "eu": true,
+   "aggregate": false
+  },
+  "SWE": {
+   "es": "Suecia",
+   "en": "Sweden",
+   "eu": true,
+   "aggregate": false
+  }
+ },
+ "rank": 7,
+ "above_spain": [
+  "HRV",
+  "MLT",
+  "CYP",
+  "GRC",
+  "PRT",
+  "LUX"
+ ],
+ "net_pct_gdp": {
+  "AUT": 1.9,
+  "BEL": -2.8,
+  "BGR": 1.9,
+  "HRV": 13.3,
+  "CYP": 5.4,
+  "CZE": 0.0,
+  "DNK": -0.2,
+  "EST": 0.4,
+  "FIN": -0.6,
+  "FRA": 0.7,
+  "DEU": -1.7,
+  "GRC": 8.1,
+  "HUN": 2.0,
+  "IRL": -1.0,
+  "ITA": 1.0,
+  "LVA": 0.3,
+  "LTU": -0.1,
+  "LUX": 1.5,
+  "MLT": 9.1,
+  "NLD": -0.6,
+  "POL": 0.2,
+  "PRT": 7.1,
+  "ROU": -1.2,
+  "SVK": -0.7,
+  "SVN": 1.2,
+  "ESP": 4.2,
+  "SWE": -0.5
+ },
+ "credits_bn_eur": {
+  "AUT": 25.9,
+  "BEL": 8.3,
+  "BGR": 4.3,
+  "HRV": 15.3,
+  "CYP": 4.2,
+  "CZE": 8.9,
+  "DNK": 11.0,
+  "EST": 1.7,
+  "FIN": 3.7,
+  "FRA": 77.5,
+  "DEU": 37.8,
+  "GRC": 23.6,
+  "HUN": 8.2,
+  "IRL": 6.7,
+  "ITA": 56.7,
+  "LVA": 1.4,
+  "LTU": 1.8,
+  "LUX": 6.2,
+  "MLT": 3.0,
+  "NLD": 22.2,
+  "POL": 13.7,
+  "PRT": 29.1,
+  "ROU": 5.1,
+  "SVK": 1.6,
+  "SVN": 3.5,
+  "ESP": 105.1,
+  "SWE": 11.0
+ },
+ "top_absolute": [
+  "ESP",
+  "FRA",
+  "ITA"
+ ],
+ "spain_series_pct_gdp": {
+  "2015": 5.18,
+  "2016": 5.37,
+  "2017": 5.7,
+  "2018": 5.71,
+  "2019": 5.68,
+  "2020": 1.43,
+  "2021": 2.36,
+  "2022": 5.03,
+  "2023": 5.69,
+  "2024": 6.16,
+  "2025": 6.22
+ },
+ "rows": [
+  {
+   "geo": "AUT",
+   "time": "2025",
+   "value": 5.0
+  },
+  {
+   "geo": "BEL",
+   "time": "2025",
+   "value": 1.3
+  },
+  {
+   "geo": "BGR",
+   "time": "2025",
+   "value": 3.7
+  },
+  {
+   "geo": "CYP",
+   "time": "2025",
+   "value": 10.9
+  },
+  {
+   "geo": "CZE",
+   "time": "2025",
+   "value": 2.6
+  },
+  {
+   "geo": "DEU",
+   "time": "2025",
+   "value": 0.8
+  },
+  {
+   "geo": "DNK",
+   "time": "2025",
+   "value": 2.6
+  },
+  {
+   "geo": "ESP",
+   "time": "2025",
+   "value": 6.2
+  },
+  {
+   "geo": "EST",
+   "time": "2025",
+   "value": 3.9
+  },
+  {
+   "geo": "EU27",
+   "time": "2025",
+   "value": 2.6
+  },
+  {
+   "geo": "FIN",
+   "time": "2025",
+   "value": 1.3
+  },
+  {
+   "geo": "FRA",
+   "time": "2025",
+   "value": 2.6
+  },
+  {
+   "geo": "GRC",
+   "time": "2025",
+   "value": 9.5
+  },
+  {
+   "geo": "HRV",
+   "time": "2025",
+   "value": 16.3
+  },
+  {
+   "geo": "HUN",
+   "time": "2025",
+   "value": 3.7
+  },
+  {
+   "geo": "IRL",
+   "time": "2025",
+   "value": 1.1
+  },
+  {
+   "geo": "ITA",
+   "time": "2025",
+   "value": 2.5
+  },
+  {
+   "geo": "LTU",
+   "time": "2025",
+   "value": 2.1
+  },
+  {
+   "geo": "LUX",
+   "time": "2025",
+   "value": 6.8
+  },
+  {
+   "geo": "LVA",
+   "time": "2025",
+   "value": 3.2
+  },
+  {
+   "geo": "MLT",
+   "time": "2025",
+   "value": 12.0
+  },
+  {
+   "geo": "NLD",
+   "time": "2025",
+   "value": 1.9
+  },
+  {
+   "geo": "POL",
+   "time": "2025",
+   "value": 1.5
+  },
+  {
+   "geo": "PRT",
+   "time": "2025",
+   "value": 9.4
+  },
+  {
+   "geo": "ROU",
+   "time": "2025",
+   "value": 1.3
+  },
+  {
+   "geo": "SVK",
+   "time": "2025",
+   "value": 1.2
+  },
+  {
+   "geo": "SVN",
+   "time": "2025",
+   "value": 4.9
+  },
+  {
+   "geo": "SWE",
+   "time": "2025",
+   "value": 1.8
+  }
+ ]
+}

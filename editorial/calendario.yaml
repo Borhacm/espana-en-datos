@@ -264,7 +264,7 @@ piezas:
     tema: turismo
     titulo: "Turismo: cuánto pesa, de dónde llegan y dónde se concentra"
     idea: "España frente a Europa: pernoctaciones y gasto turístico (Eurostat tour_occ_ninat y tour_dem_extot, hasta 2025). Comunidades: llegadas de turistas internacionales y gasto por comunidad de destino (INE FRONTUR y EGATUR, tablas 10822 y 10823, mensual hasta septiembre de 2026). En el tiempo: recuperación desde 2019 y estacionalidad. Explicativos: composición por país de residencia y relación entre turistas y población residente. Enlazar Vivienda si se habla de viviendas de uso turístico, sin repetir sus gráficos. Descriptivo."
-    estado: pendiente
+    estado: hecha
 
   - id: a20
     tipo: articulo
