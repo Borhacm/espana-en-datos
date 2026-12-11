@@ -1,0 +1,491 @@
+{
+ "id": "dsd2-comunidades-carencia",
+ "lens": "dentro",
+ "theme": "desigualdad",
+ "title": {
+  "es": "Madrid y Cataluña tienen poca pobreza de ingresos, pero tanta carencia material severa como la media",
+  "en": "Madrid and Catalonia have little income poverty, but as much severe material deprivation as the average"
+ },
+ "subtitle": {
+  "es": "Personas con carencia material y social severa, media de 2023 a 2025, en %. España: 8,5 %",
+  "en": "People in severe material and social deprivation, average 2023 to 2025, in %. Spain: 8.5%"
+ },
+ "unit": {
+  "es": "% de la población",
+  "en": "% of the population"
+ },
+ "source": {
+  "name": "INE, Encuesta de Condiciones de Vida",
+  "license": "Reutilización libre citando la fuente",
+  "dataset": "Tabla 67989",
+  "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=67989"
+ },
+ "notes": {
+  "es": [
+   "Personas que no pueden permitirse al menos 7 de 13 conceptos básicos: por ejemplo, mantener la vivienda a una temperatura adecuada, afrontar un gasto imprevisto, comer carne o pescado cada dos días, ir de vacaciones una semana al año o estar al día en el alquiler, la hipoteca o los recibos.",
+   "A diferencia de la tasa de riesgo de pobreza, no depende de un umbral de renta: mide lo que los hogares no pueden pagar donde viven.",
+   "Media de tres años para reducir el error de muestreo, que en esta medida es mayor que en la de pobreza. Ceuta y Melilla tienen muestras muy pequeñas."
+  ],
+  "en": [
+   "People who cannot afford at least 7 of 13 basic items: for example, keeping their home adequately warm, facing an unexpected expense, eating meat or fish every second day, a week's holiday a year, or keeping up with rent, mortgage or bills.",
+   "Unlike the at-risk-of-poverty rate, it does not depend on an income threshold: it measures what households cannot pay for where they live.",
+   "Three-year average to reduce sampling error, which is larger for this measure than for poverty. Ceuta and Melilla have very small samples."
+  ]
+ },
+ "retrieved": "2026-12-11",
+ "geos": {
+  "01": {
+   "es": "Andalucía",
+   "en": "Andalusia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "02": {
+   "es": "Aragón",
+   "en": "Aragon",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "03": {
+   "es": "Asturias",
+   "en": "Asturias",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "04": {
+   "es": "Baleares",
+   "en": "Balearic Islands",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "05": {
+   "es": "Canarias",
+   "en": "Canary Islands",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "06": {
+   "es": "Cantabria",
+   "en": "Cantabria",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "07": {
+   "es": "Castilla y León",
+   "en": "Castile and León",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "08": {
+   "es": "Castilla-La Mancha",
+   "en": "Castile-La Mancha",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "09": {
+   "es": "Cataluña",
+   "en": "Catalonia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "10": {
+   "es": "Comunidad Valenciana",
+   "en": "Valencian Community",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "11": {
+   "es": "Extremadura",
+   "en": "Extremadura",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "12": {
+   "es": "Galicia",
+   "en": "Galicia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "13": {
+   "es": "Madrid",
+   "en": "Madrid",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "14": {
+   "es": "Murcia",
+   "en": "Murcia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "15": {
+   "es": "Navarra",
+   "en": "Navarre",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "16": {
+   "es": "País Vasco",
+   "en": "Basque Country",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "17": {
+   "es": "La Rioja",
+   "en": "La Rioja",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "18": {
+   "es": "Ceuta",
+   "en": "Ceuta",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "19": {
+   "es": "Melilla",
+   "en": "Melilla",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "ES": {
+   "es": "España",
+   "en": "Spain",
+   "ccaa": false,
+   "aggregate": true
+  }
+ },
+ "years": [
+  "2023",
+  "2024",
+  "2025"
+ ],
+ "poverty_avg": {
+  "01": 29.1,
+  "02": 14.6,
+  "03": 17.1,
+  "04": 12.7,
+  "05": 24.5,
+  "06": 15.5,
+  "07": 18.8,
+  "08": 26.3,
+  "09": 13.7,
+  "10": 25.0,
+  "11": 27.1,
+  "12": 16.5,
+  "13": 13.3,
+  "14": 25.6,
+  "15": 13.4,
+  "16": 9.6,
+  "17": 18.2,
+  "18": 35.8,
+  "19": 37.2,
+  "ES": 19.8
+ },
+ "poverty_order_low_to_high": [
+  "16",
+  "04",
+  "13",
+  "15",
+  "09",
+  "02",
+  "06",
+  "12",
+  "03",
+  "17",
+  "07",
+  "05",
+  "10",
+  "14",
+  "08",
+  "11",
+  "01"
+ ],
+ "deprivation_order_high_to_low": [
+  "01",
+  "05",
+  "08",
+  "14",
+  "09",
+  "13",
+  "10",
+  "02",
+  "12",
+  "07",
+  "11",
+  "03",
+  "15",
+  "06",
+  "17",
+  "04",
+  "16"
+ ],
+ "low_work_intensity_avg": {
+  "01": 12.0,
+  "02": 5.2,
+  "03": 11.6,
+  "04": 4.6,
+  "05": 12.1,
+  "06": 8.8,
+  "07": 7.9,
+  "08": 9.2,
+  "09": 6.2,
+  "10": 8.5,
+  "11": 9.8,
+  "12": 7.4,
+  "13": 4.5,
+  "14": 7.3,
+  "15": 7.9,
+  "16": 7.3,
+  "17": 5.8,
+  "18": 22.2,
+  "19": 20.2,
+  "ES": 8.1
+ },
+ "arope_avg": {
+  "01": 35.9,
+  "02": 20.2,
+  "03": 22.8,
+  "04": 17.3,
+  "05": 32.1,
+  "06": 21.1,
+  "07": 23.5,
+  "08": 33.3,
+  "09": 21.0,
+  "10": 30.1,
+  "11": 31.9,
+  "12": 22.1,
+  "13": 19.9,
+  "14": 31.8,
+  "15": 17.3,
+  "16": 15.0,
+  "17": 22.4,
+  "18": 41.6,
+  "19": 41.6,
+  "ES": 26.0
+ },
+ "last_year": {
+  "01": {
+   "arope": 34.7,
+   "pobreza": 27.7,
+   "carencia": 10.9,
+   "baja_intensidad": 12.0
+  },
+  "02": {
+   "arope": 19.1,
+   "pobreza": 13.6,
+   "carencia": 6.5,
+   "baja_intensidad": 4.9
+  },
+  "03": {
+   "arope": 22.4,
+   "pobreza": 17.2,
+   "carencia": 6.7,
+   "baja_intensidad": 11.1
+  },
+  "04": {
+   "arope": 15.2,
+   "pobreza": 11.6,
+   "carencia": 3.6,
+   "baja_intensidad": 4.6
+  },
+  "05": {
+   "arope": 31.2,
+   "pobreza": 22.9,
+   "carencia": 9.3,
+   "baja_intensidad": 11.6
+  },
+  "06": {
+   "arope": 19.2,
+   "pobreza": 13.9,
+   "carencia": 5.0,
+   "baja_intensidad": 9.0
+  },
+  "07": {
+   "arope": 24.1,
+   "pobreza": 19.8,
+   "carencia": 6.7,
+   "baja_intensidad": 9.5
+  },
+  "08": {
+   "arope": 34.0,
+   "pobreza": 25.9,
+   "carencia": 9.8,
+   "baja_intensidad": 10.0
+  },
+  "09": {
+   "arope": 21.3,
+   "pobreza": 14.3,
+   "carencia": 8.9,
+   "baja_intensidad": 5.9
+  },
+  "10": {
+   "arope": 30.7,
+   "pobreza": 26.0,
+   "carencia": 6.9,
+   "baja_intensidad": 7.9
+  },
+  "11": {
+   "arope": 30.4,
+   "pobreza": 26.2,
+   "carencia": 6.3,
+   "baja_intensidad": 7.7
+  },
+  "12": {
+   "arope": 22.1,
+   "pobreza": 16.0,
+   "carencia": 7.1,
+   "baja_intensidad": 7.6
+  },
+  "13": {
+   "arope": 19.4,
+   "pobreza": 12.7,
+   "carencia": 8.4,
+   "baja_intensidad": 3.5
+  },
+  "14": {
+   "arope": 32.5,
+   "pobreza": 26.7,
+   "carencia": 9.6,
+   "baja_intensidad": 10.0
+  },
+  "15": {
+   "arope": 16.5,
+   "pobreza": 12.3,
+   "carencia": 4.8,
+   "baja_intensidad": 7.4
+  },
+  "16": {
+   "arope": 14.7,
+   "pobreza": 9.3,
+   "carencia": 3.0,
+   "baja_intensidad": 7.3
+  },
+  "17": {
+   "arope": 22.8,
+   "pobreza": 18.4,
+   "carencia": 4.3,
+   "baja_intensidad": 7.4
+  },
+  "18": {
+   "arope": 40.8,
+   "pobreza": 37.0,
+   "carencia": 11.0,
+   "baja_intensidad": 27.5
+  },
+  "19": {
+   "arope": 43.7,
+   "pobreza": 39.3,
+   "carencia": 11.8,
+   "baja_intensidad": 23.9
+  },
+  "ES": {
+   "arope": 25.7,
+   "pobreza": 19.5,
+   "carencia": 8.1,
+   "baja_intensidad": 8.0
+  }
+ },
+ "rows": [
+  {
+   "geo": "01",
+   "time": "2023-2025",
+   "value": 11.4
+  },
+  {
+   "geo": "02",
+   "time": "2023-2025",
+   "value": 7.3
+  },
+  {
+   "geo": "03",
+   "time": "2023-2025",
+   "value": 6.3
+  },
+  {
+   "geo": "04",
+   "time": "2023-2025",
+   "value": 4.7
+  },
+  {
+   "geo": "05",
+   "time": "2023-2025",
+   "value": 10.4
+  },
+  {
+   "geo": "06",
+   "time": "2023-2025",
+   "value": 5.7
+  },
+  {
+   "geo": "07",
+   "time": "2023-2025",
+   "value": 6.5
+  },
+  {
+   "geo": "08",
+   "time": "2023-2025",
+   "value": 9.0
+  },
+  {
+   "geo": "09",
+   "time": "2023-2025",
+   "value": 8.8
+  },
+  {
+   "geo": "10",
+   "time": "2023-2025",
+   "value": 8.1
+  },
+  {
+   "geo": "11",
+   "time": "2023-2025",
+   "value": 6.4
+  },
+  {
+   "geo": "12",
+   "time": "2023-2025",
+   "value": 6.7
+  },
+  {
+   "geo": "13",
+   "time": "2023-2025",
+   "value": 8.6
+  },
+  {
+   "geo": "14",
+   "time": "2023-2025",
+   "value": 8.9
+  },
+  {
+   "geo": "15",
+   "time": "2023-2025",
+   "value": 5.8
+  },
+  {
+   "geo": "16",
+   "time": "2023-2025",
+   "value": 4.4
+  },
+  {
+   "geo": "17",
+   "time": "2023-2025",
+   "value": 4.9
+  },
+  {
+   "geo": "18",
+   "time": "2023-2025",
+   "value": 14.7
+  },
+  {
+   "geo": "19",
+   "time": "2023-2025",
+   "value": 10.3
+  },
+  {
+   "geo": "ES",
+   "time": "2023-2025",
+   "value": 8.5
+  }
+ ]
+}

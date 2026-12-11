@@ -1,0 +1,460 @@
+{
+ "id": "dst1-edades",
+ "lens": "tiempo",
+ "theme": "desigualdad",
+ "title": {
+  "es": "Desde 2008, la pobreza de los mayores de 65 años baja del 25,5 % al 16,4 %; la de los menores de 18, no",
+  "en": "Since 2008, poverty among over-65s has fallen from 25.5% to 16.4%; among under-18s, it has not"
+ },
+ "subtitle": {
+  "es": "Tasa de riesgo de pobreza por edad, 2008-2025, en %. Menores de 18 años en 2025: 28,4 %",
+  "en": "At-risk-of-poverty rate by age, 2008-2025, in %. Under-18s in 2025: 28.4%"
+ },
+ "unit": {
+  "es": "% de cada grupo",
+  "en": "% of each group"
+ },
+ "source": {
+  "name": "INE, Encuesta de Condiciones de Vida",
+  "license": "Reutilización libre citando la fuente",
+  "dataset": "Tablas 9958 y 59962",
+  "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9958"
+ },
+ "notes": {
+  "es": [
+   "Personas de cada edad cuya renta por unidad de consumo del año anterior a la encuesta está por debajo del 60 % de la mediana de España de ese año.",
+   "El umbral se mueve con la renta mediana: en la crisis de 2008 a 2014 bajó, y las pensiones, que se mantuvieron, dejaron a muchos mayores por encima de él. Con el umbral fijado en 2008 (tabla 59962 del INE), la pobreza de los mayores también baja, pero de forma más gradual."
+  ],
+  "en": [
+   "People of each age whose income per consumption unit in the year before the survey is below 60% of that year's Spanish median.",
+   "The threshold moves with median income: during the 2008-2014 crisis it fell, and pensions, which held steady, left many older people above it. With the threshold fixed in 2008 (INE table 59962), poverty among older people also falls, but more gradually."
+  ]
+ },
+ "retrieved": "2026-12-11",
+ "geos": {},
+ "dimensions": {
+  "series": {
+   "menores": {
+    "es": "Menores de 18 años",
+    "en": "Under 18"
+   },
+   "adultos": {
+    "es": "De 18 a 64 años",
+    "en": "18 to 64"
+   },
+   "mayores": {
+    "es": "65 años o más",
+    "en": "65 and over"
+   }
+  }
+ },
+ "short_labels": {
+  "menores": {
+   "es": "Menores",
+   "en": "Under 18"
+  },
+  "adultos": {
+   "es": "18-64",
+   "en": "18-64"
+  },
+  "mayores": {
+   "es": "65 o más",
+   "en": "65+"
+  }
+ },
+ "total": {
+  "2025": 19.5,
+  "2024": 19.7,
+  "2023": 20.2,
+  "2022": 20.4,
+  "2021": 21.7,
+  "2020": 21.0,
+  "2019": 20.7,
+  "2018": 21.5,
+  "2017": 21.6,
+  "2016": 22.3,
+  "2015": 22.1,
+  "2014": 22.2,
+  "2013": 20.4,
+  "2012": 20.8,
+  "2011": 20.6,
+  "2010": 20.7,
+  "2009": 20.4,
+  "2008": 19.8
+ },
+ "low_65_year": "2014",
+ "fixed_threshold_2008": {
+  "total": {
+   "2025": 17.5,
+   "2024": 18.7,
+   "2023": 20.1,
+   "2022": 20.5,
+   "2021": 22.8,
+   "2020": 21.8,
+   "2019": 24.9,
+   "2018": 25.5,
+   "2017": 26.5,
+   "2016": 29.2,
+   "2015": 29.9,
+   "2014": 30.9,
+   "2013": 28.1,
+   "2012": 25.9,
+   "2011": 23.7,
+   "2010": 20.6,
+   "2009": 19.7,
+   "2008": 19.8
+  },
+  "mayores": {
+   "2025": 14.2,
+   "2024": 15.9,
+   "2023": 18.2,
+   "2022": 18.7,
+   "2021": 19.2,
+   "2020": 19.6,
+   "2019": 22.0,
+   "2018": 23.4,
+   "2017": 22.3,
+   "2016": 22.9,
+   "2015": 23.5,
+   "2014": 23.6,
+   "2013": 23.0,
+   "2012": 22.8,
+   "2011": 23.9,
+   "2010": 21.4,
+   "2009": 23.2,
+   "2008": 25.5
+  },
+  "menores": {
+   "2025": 26.0,
+   "2024": 27.9,
+   "2023": 28.7,
+   "2022": 27.9,
+   "2021": 30.1,
+   "2020": 28.2,
+   "2019": 31.5,
+   "2018": 30.3,
+   "2017": 33.0,
+   "2016": 36.1,
+   "2015": 37.6,
+   "2014": 39.3,
+   "2013": 35.8,
+   "2012": 33.1,
+   "2011": 31.2,
+   "2010": 29.2,
+   "2009": 28.2,
+   "2008": 27.3
+  },
+  "adultos": {
+   "2025": 16.4,
+   "2024": 17.2,
+   "2023": 18.3,
+   "2022": 19.0,
+   "2021": 21.9,
+   "2020": 20.6,
+   "2019": 23.8,
+   "2018": 24.9,
+   "2017": 25.9,
+   "2016": 29.0,
+   "2015": 29.5,
+   "2014": 30.5,
+   "2013": 27.3,
+   "2012": 24.7,
+   "2011": 21.5,
+   "2010": 18.0,
+   "2009": 16.5,
+   "2008": 16.5
+  }
+ },
+ "fixed_threshold_2008_total": {
+  "2025": 17.5,
+  "2024": 18.7,
+  "2023": 20.1,
+  "2022": 20.5,
+  "2021": 22.8,
+  "2020": 21.8,
+  "2019": 24.9,
+  "2018": 25.5,
+  "2017": 26.5,
+  "2016": 29.2,
+  "2015": 29.9,
+  "2014": 30.9,
+  "2013": 28.1,
+  "2012": 25.9,
+  "2011": 23.7,
+  "2010": 20.6,
+  "2009": 19.7,
+  "2008": 19.8
+ },
+ "rows": [
+  {
+   "time": "2008",
+   "series": "menores",
+   "value": 27.3
+  },
+  {
+   "time": "2009",
+   "series": "menores",
+   "value": 29.0
+  },
+  {
+   "time": "2010",
+   "series": "menores",
+   "value": 29.3
+  },
+  {
+   "time": "2011",
+   "series": "menores",
+   "value": 27.5
+  },
+  {
+   "time": "2012",
+   "series": "menores",
+   "value": 27.9
+  },
+  {
+   "time": "2013",
+   "series": "menores",
+   "value": 27.5
+  },
+  {
+   "time": "2014",
+   "series": "menores",
+   "value": 30.5
+  },
+  {
+   "time": "2015",
+   "series": "menores",
+   "value": 29.6
+  },
+  {
+   "time": "2016",
+   "series": "menores",
+   "value": 29.7
+  },
+  {
+   "time": "2017",
+   "series": "menores",
+   "value": 28.3
+  },
+  {
+   "time": "2018",
+   "series": "menores",
+   "value": 26.8
+  },
+  {
+   "time": "2019",
+   "series": "menores",
+   "value": 27.4
+  },
+  {
+   "time": "2020",
+   "series": "menores",
+   "value": 27.4
+  },
+  {
+   "time": "2021",
+   "series": "menores",
+   "value": 28.9
+  },
+  {
+   "time": "2022",
+   "series": "menores",
+   "value": 27.8
+  },
+  {
+   "time": "2023",
+   "series": "menores",
+   "value": 28.9
+  },
+  {
+   "time": "2024",
+   "series": "menores",
+   "value": 29.2
+  },
+  {
+   "time": "2025",
+   "series": "menores",
+   "value": 28.4
+  },
+  {
+   "time": "2008",
+   "series": "adultos",
+   "value": 16.5
+  },
+  {
+   "time": "2009",
+   "series": "adultos",
+   "value": 17.2
+  },
+  {
+   "time": "2010",
+   "series": "adultos",
+   "value": 18.1
+  },
+  {
+   "time": "2011",
+   "series": "adultos",
+   "value": 19.0
+  },
+  {
+   "time": "2012",
+   "series": "adultos",
+   "value": 20.4
+  },
+  {
+   "time": "2013",
+   "series": "adultos",
+   "value": 20.4
+  },
+  {
+   "time": "2014",
+   "series": "adultos",
+   "value": 22.9
+  },
+  {
+   "time": "2015",
+   "series": "adultos",
+   "value": 22.8
+  },
+  {
+   "time": "2016",
+   "series": "adultos",
+   "value": 22.9
+  },
+  {
+   "time": "2017",
+   "series": "adultos",
+   "value": 21.7
+  },
+  {
+   "time": "2018",
+   "series": "adultos",
+   "value": 21.8
+  },
+  {
+   "time": "2019",
+   "series": "adultos",
+   "value": 20.6
+  },
+  {
+   "time": "2020",
+   "series": "adultos",
+   "value": 19.8
+  },
+  {
+   "time": "2021",
+   "series": "adultos",
+   "value": 20.9
+  },
+  {
+   "time": "2022",
+   "series": "adultos",
+   "value": 19.0
+  },
+  {
+   "time": "2023",
+   "series": "adultos",
+   "value": 18.5
+  },
+  {
+   "time": "2024",
+   "series": "adultos",
+   "value": 18.1
+  },
+  {
+   "time": "2025",
+   "series": "adultos",
+   "value": 18.2
+  },
+  {
+   "time": "2008",
+   "series": "mayores",
+   "value": 25.5
+  },
+  {
+   "time": "2009",
+   "series": "mayores",
+   "value": 23.8
+  },
+  {
+   "time": "2010",
+   "series": "mayores",
+   "value": 21.8
+  },
+  {
+   "time": "2011",
+   "series": "mayores",
+   "value": 19.8
+  },
+  {
+   "time": "2012",
+   "series": "mayores",
+   "value": 14.8
+  },
+  {
+   "time": "2013",
+   "series": "mayores",
+   "value": 12.7
+  },
+  {
+   "time": "2014",
+   "series": "mayores",
+   "value": 11.4
+  },
+  {
+   "time": "2015",
+   "series": "mayores",
+   "value": 12.3
+  },
+  {
+   "time": "2016",
+   "series": "mayores",
+   "value": 13.0
+  },
+  {
+   "time": "2017",
+   "series": "mayores",
+   "value": 14.8
+  },
+  {
+   "time": "2018",
+   "series": "mayores",
+   "value": 15.6
+  },
+  {
+   "time": "2019",
+   "series": "mayores",
+   "value": 14.5
+  },
+  {
+   "time": "2020",
+   "series": "mayores",
+   "value": 18.8
+  },
+  {
+   "time": "2021",
+   "series": "mayores",
+   "value": 17.5
+  },
+  {
+   "time": "2022",
+   "series": "mayores",
+   "value": 18.7
+  },
+  {
+   "time": "2023",
+   "series": "mayores",
+   "value": 18.3
+  },
+  {
+   "time": "2024",
+   "series": "mayores",
+   "value": 16.9
+  },
+  {
+   "time": "2025",
+   "series": "mayores",
+   "value": 16.4
+  }
+ ]
+}

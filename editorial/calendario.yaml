@@ -272,7 +272,7 @@ piezas:
     tema: desigualdad
     titulo: "Desigualdad y pobreza: España frente a Europa y entre comunidades"
     idea: "España frente a Europa: Gini (Eurostat ilc_di12, hasta 2025), ratio S80/S20 (ilc_di11) y riesgo de pobreza o exclusión AROPE (ilc_peps01n, hasta 2025). Comunidades: tasa de riesgo de pobreza y AROPE por comunidad (INE Encuesta de Condiciones de Vida, tabla 9963, hasta 2025). En el tiempo: evolución desde 2008 y efecto de las transferencias sociales (antes y después, Eurostat ilc_li10 e ilc_li02). Ficha de política posible: el Ingreso Mínimo Vital (Ley 19/2021, BOE) con las evaluaciones de la AIReF. No repetir la emancipación de Jóvenes ni los salarios de la nota n02: enlazarlos. Descriptivo."
-    estado: pendiente
+    estado: hecha
 
   - id: n10
     tipo: nota
