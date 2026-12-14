@@ -281,7 +281,7 @@ piezas:
     mirada: tiempo
     titulo: "Cuánta electricidad ha venido de renovables en 2026, mes a mes"
     idea: "estructura de la generación eléctrica peninsular y nacional por tecnología, mes a mes, de enero a noviembre de 2026 frente a los mismos meses de 2023 a 2025 (REE, API REData apidatos.ree.es, estructura-generacion, mensual, comprobada el 24/11/2026 con datos hasta octubre de 2026). El tema Energía usa datos anuales de Eurostat: esta nota no repite sus titulares. Descriptivo: la eólica y la hidráulica dependen del tiempo de cada año, y hay que decirlo."
-    estado: pendiente
+    estado: hecha
 
   - id: a21
     tipo: articulo

@@ -1,0 +1,691 @@
+{
+ "id": "n10-renovables-mes",
+ "lens": "tiempo",
+ "theme": "energia",
+ "title": {
+  "es": "De enero a noviembre, el 56,3 % de la electricidad fue renovable, casi lo mismo que en 2025",
+  "en": "From January to November, 56.3% of electricity was renewable, almost the same as in 2025"
+ },
+ "subtitle": {
+  "es": "Generación con fuentes renovables, en % del total, mes a mes, de enero de 2023 a noviembre de 2026. De enero a noviembre: 50,9 % en 2023, 57,6 % en 2024 y 56,2 % en 2025",
+  "en": "Generation from renewable sources, % of total, month by month, January 2023 to November 2026. January to November: 50.9% in 2023, 57.6% in 2024 and 56.2% in 2025"
+ },
+ "unit": {
+  "es": "% de la generación",
+  "en": "% of generation"
+ },
+ "source": {
+  "name": "Red Eléctrica, REData",
+  "dataset": "Estructura de la generación por tecnologías, sistema eléctrico nacional, mensual",
+  "url": "https://www.ree.es/es/datos/generacion/estructura-generacion",
+  "license": "Reutilización libre citando la fuente"
+ },
+ "notes": {
+  "es": [
+   "Electricidad generada con tecnologías renovables (hidráulica, eólica, solar fotovoltaica y térmica, biocombustibles, residuos renovables y otras) sobre la generación total del sistema eléctrico nacional, con las islas, Ceuta y Melilla.",
+   "Generación, no consumo: incluye la electricidad que se exporta.",
+   "Los datos de los últimos meses son provisionales y REE puede revisarlos. Diciembre de 2026 no está completo y no se incluye."
+  ],
+  "en": [
+   "Electricity generated with renewable technologies (hydro, wind, solar photovoltaic and thermal, biofuels, renewable waste and others) over total generation in the national electricity system, including the islands, Ceuta and Melilla.",
+   "Generation, not consumption: it includes electricity that is exported.",
+   "Data for the latest months are provisional and REE may revise them. December 2026 is incomplete and is not included."
+  ]
+ },
+ "retrieved": "2026-12-14",
+ "geos": {},
+ "dimensions": {
+  "series": {
+   "renovables": {
+    "es": "Renovables",
+    "en": "Renewables"
+   }
+  }
+ },
+ "short_labels": {
+  "renovables": {
+   "es": "Renovables",
+   "en": "Renewables"
+  }
+ },
+ "time_labels": {
+  "2023": {
+   "es": "Enero de 2023",
+   "en": "January 2023"
+  },
+  "2023.08": {
+   "es": "Febrero de 2023",
+   "en": "February 2023"
+  },
+  "2023.17": {
+   "es": "Marzo de 2023",
+   "en": "March 2023"
+  },
+  "2023.25": {
+   "es": "Abril de 2023",
+   "en": "April 2023"
+  },
+  "2023.33": {
+   "es": "Mayo de 2023",
+   "en": "May 2023"
+  },
+  "2023.42": {
+   "es": "Junio de 2023",
+   "en": "June 2023"
+  },
+  "2023.5": {
+   "es": "Julio de 2023",
+   "en": "July 2023"
+  },
+  "2023.58": {
+   "es": "Agosto de 2023",
+   "en": "August 2023"
+  },
+  "2023.67": {
+   "es": "Septiembre de 2023",
+   "en": "September 2023"
+  },
+  "2023.75": {
+   "es": "Octubre de 2023",
+   "en": "October 2023"
+  },
+  "2023.83": {
+   "es": "Noviembre de 2023",
+   "en": "November 2023"
+  },
+  "2023.92": {
+   "es": "Diciembre de 2023",
+   "en": "December 2023"
+  },
+  "2024": {
+   "es": "Enero de 2024",
+   "en": "January 2024"
+  },
+  "2024.08": {
+   "es": "Febrero de 2024",
+   "en": "February 2024"
+  },
+  "2024.17": {
+   "es": "Marzo de 2024",
+   "en": "March 2024"
+  },
+  "2024.25": {
+   "es": "Abril de 2024",
+   "en": "April 2024"
+  },
+  "2024.33": {
+   "es": "Mayo de 2024",
+   "en": "May 2024"
+  },
+  "2024.42": {
+   "es": "Junio de 2024",
+   "en": "June 2024"
+  },
+  "2024.5": {
+   "es": "Julio de 2024",
+   "en": "July 2024"
+  },
+  "2024.58": {
+   "es": "Agosto de 2024",
+   "en": "August 2024"
+  },
+  "2024.67": {
+   "es": "Septiembre de 2024",
+   "en": "September 2024"
+  },
+  "2024.75": {
+   "es": "Octubre de 2024",
+   "en": "October 2024"
+  },
+  "2024.83": {
+   "es": "Noviembre de 2024",
+   "en": "November 2024"
+  },
+  "2024.92": {
+   "es": "Diciembre de 2024",
+   "en": "December 2024"
+  },
+  "2025": {
+   "es": "Enero de 2025",
+   "en": "January 2025"
+  },
+  "2025.08": {
+   "es": "Febrero de 2025",
+   "en": "February 2025"
+  },
+  "2025.17": {
+   "es": "Marzo de 2025",
+   "en": "March 2025"
+  },
+  "2025.25": {
+   "es": "Abril de 2025",
+   "en": "April 2025"
+  },
+  "2025.33": {
+   "es": "Mayo de 2025",
+   "en": "May 2025"
+  },
+  "2025.42": {
+   "es": "Junio de 2025",
+   "en": "June 2025"
+  },
+  "2025.5": {
+   "es": "Julio de 2025",
+   "en": "July 2025"
+  },
+  "2025.58": {
+   "es": "Agosto de 2025",
+   "en": "August 2025"
+  },
+  "2025.67": {
+   "es": "Septiembre de 2025",
+   "en": "September 2025"
+  },
+  "2025.75": {
+   "es": "Octubre de 2025",
+   "en": "October 2025"
+  },
+  "2025.83": {
+   "es": "Noviembre de 2025",
+   "en": "November 2025"
+  },
+  "2025.92": {
+   "es": "Diciembre de 2025",
+   "en": "December 2025"
+  },
+  "2026": {
+   "es": "Enero de 2026",
+   "en": "January 2026"
+  },
+  "2026.08": {
+   "es": "Febrero de 2026",
+   "en": "February 2026"
+  },
+  "2026.17": {
+   "es": "Marzo de 2026",
+   "en": "March 2026"
+  },
+  "2026.25": {
+   "es": "Abril de 2026",
+   "en": "April 2026"
+  },
+  "2026.33": {
+   "es": "Mayo de 2026",
+   "en": "May 2026"
+  },
+  "2026.42": {
+   "es": "Junio de 2026",
+   "en": "June 2026"
+  },
+  "2026.5": {
+   "es": "Julio de 2026",
+   "en": "July 2026"
+  },
+  "2026.58": {
+   "es": "Agosto de 2026",
+   "en": "August 2026"
+  },
+  "2026.67": {
+   "es": "Septiembre de 2026",
+   "en": "September 2026"
+  },
+  "2026.75": {
+   "es": "Octubre de 2026",
+   "en": "October 2026"
+  },
+  "2026.83": {
+   "es": "Noviembre de 2026",
+   "en": "November 2026"
+  }
+ },
+ "jan_nov": {
+  "2015": {
+   "renewable_share": 36.29,
+   "renewable_gwh": 88270,
+   "total_gwh": 243262
+  },
+  "2016": {
+   "renewable_share": 40.36,
+   "renewable_gwh": 95670,
+   "total_gwh": 237049
+  },
+  "2017": {
+   "renewable_share": 32.45,
+   "renewable_gwh": 76608,
+   "total_gwh": 236075
+  },
+  "2018": {
+   "renewable_share": 38.98,
+   "renewable_gwh": 92569,
+   "total_gwh": 237463
+  },
+  "2019": {
+   "renewable_share": 36.62,
+   "renewable_gwh": 86833,
+   "total_gwh": 237140
+  },
+  "2020": {
+   "renewable_share": 43.81,
+   "renewable_gwh": 98654,
+   "total_gwh": 225201
+  },
+  "2021": {
+   "renewable_share": 47.21,
+   "renewable_gwh": 110365,
+   "total_gwh": 233756
+  },
+  "2022": {
+   "renewable_share": 42.57,
+   "renewable_gwh": 106779,
+   "total_gwh": 250846
+  },
+  "2023": {
+   "renewable_share": 50.92,
+   "renewable_gwh": 122870,
+   "total_gwh": 241302
+  },
+  "2024": {
+   "renewable_share": 57.65,
+   "renewable_gwh": 138324,
+   "total_gwh": 239953
+  },
+  "2025": {
+   "renewable_share": 56.22,
+   "renewable_gwh": 140448,
+   "total_gwh": 249799
+  },
+  "2026": {
+   "renewable_share": 56.35,
+   "renewable_gwh": 146613,
+   "total_gwh": 260186
+  }
+ },
+ "highest_year_jan_nov": 2024,
+ "month_high_2026": "2026-02",
+ "month_low_2026": "2026-10",
+ "months_2026_above_2025": [
+  "2026-01",
+  "2026-02",
+  "2026-03",
+  "2026-06",
+  "2026-08"
+ ],
+ "rows": [
+  {
+   "time": "2023",
+   "series": "renovables",
+   "value": 57.9,
+   "month": "2023-01",
+   "renewable_gwh": 13591,
+   "total_gwh": 23463
+  },
+  {
+   "time": "2023.08",
+   "series": "renovables",
+   "value": 46.0,
+   "month": "2023-02",
+   "renewable_gwh": 9942,
+   "total_gwh": 21621
+  },
+  {
+   "time": "2023.17",
+   "series": "renovables",
+   "value": 53.7,
+   "month": "2023-03",
+   "renewable_gwh": 12673,
+   "total_gwh": 23603
+  },
+  {
+   "time": "2023.25",
+   "series": "renovables",
+   "value": 53.4,
+   "month": "2023-04",
+   "renewable_gwh": 11215,
+   "total_gwh": 20995
+  },
+  {
+   "time": "2023.33",
+   "series": "renovables",
+   "value": 55.1,
+   "month": "2023-05",
+   "renewable_gwh": 11656,
+   "total_gwh": 21164
+  },
+  {
+   "time": "2023.42",
+   "series": "renovables",
+   "value": 46.5,
+   "month": "2023-06",
+   "renewable_gwh": 9834,
+   "total_gwh": 21154
+  },
+  {
+   "time": "2023.5",
+   "series": "renovables",
+   "value": 46.5,
+   "month": "2023-07",
+   "renewable_gwh": 10926,
+   "total_gwh": 23472
+  },
+  {
+   "time": "2023.58",
+   "series": "renovables",
+   "value": 46.8,
+   "month": "2023-08",
+   "renewable_gwh": 10904,
+   "total_gwh": 23286
+  },
+  {
+   "time": "2023.67",
+   "series": "renovables",
+   "value": 42.3,
+   "month": "2023-09",
+   "renewable_gwh": 8704,
+   "total_gwh": 20592
+  },
+  {
+   "time": "2023.75",
+   "series": "renovables",
+   "value": 50.9,
+   "month": "2023-10",
+   "renewable_gwh": 10502,
+   "total_gwh": 20632
+  },
+  {
+   "time": "2023.83",
+   "series": "renovables",
+   "value": 60.6,
+   "month": "2023-11",
+   "renewable_gwh": 12924,
+   "total_gwh": 21321
+  },
+  {
+   "time": "2023.92",
+   "series": "renovables",
+   "value": 54.6,
+   "month": "2023-12",
+   "renewable_gwh": 12176,
+   "total_gwh": 22310
+  },
+  {
+   "time": "2024",
+   "series": "renovables",
+   "value": 52.2,
+   "month": "2024-01",
+   "renewable_gwh": 12072,
+   "total_gwh": 23127
+  },
+  {
+   "time": "2024.08",
+   "series": "renovables",
+   "value": 60.2,
+   "month": "2024-02",
+   "renewable_gwh": 13108,
+   "total_gwh": 21781
+  },
+  {
+   "time": "2024.17",
+   "series": "renovables",
+   "value": 65.7,
+   "month": "2024-03",
+   "renewable_gwh": 14473,
+   "total_gwh": 22032
+  },
+  {
+   "time": "2024.25",
+   "series": "renovables",
+   "value": 65.6,
+   "month": "2024-04",
+   "renewable_gwh": 13599,
+   "total_gwh": 20725
+  },
+  {
+   "time": "2024.33",
+   "series": "renovables",
+   "value": 63.9,
+   "month": "2024-05",
+   "renewable_gwh": 13334,
+   "total_gwh": 20869
+  },
+  {
+   "time": "2024.42",
+   "series": "renovables",
+   "value": 59.3,
+   "month": "2024-06",
+   "renewable_gwh": 12554,
+   "total_gwh": 21168
+  },
+  {
+   "time": "2024.5",
+   "series": "renovables",
+   "value": 55.7,
+   "month": "2024-07",
+   "renewable_gwh": 13337,
+   "total_gwh": 23928
+  },
+  {
+   "time": "2024.58",
+   "series": "renovables",
+   "value": 53.0,
+   "month": "2024-08",
+   "renewable_gwh": 12232,
+   "total_gwh": 23092
+  },
+  {
+   "time": "2024.67",
+   "series": "renovables",
+   "value": 53.1,
+   "month": "2024-09",
+   "renewable_gwh": 11337,
+   "total_gwh": 21361
+  },
+  {
+   "time": "2024.75",
+   "series": "renovables",
+   "value": 55.5,
+   "month": "2024-10",
+   "renewable_gwh": 11888,
+   "total_gwh": 21417
+  },
+  {
+   "time": "2024.83",
+   "series": "renovables",
+   "value": 50.8,
+   "month": "2024-11",
+   "renewable_gwh": 10390,
+   "total_gwh": 20451
+  },
+  {
+   "time": "2024.92",
+   "series": "renovables",
+   "value": 48.0,
+   "month": "2024-12",
+   "renewable_gwh": 10794,
+   "total_gwh": 22487
+  },
+  {
+   "time": "2025",
+   "series": "renovables",
+   "value": 55.6,
+   "month": "2025-01",
+   "renewable_gwh": 13557,
+   "total_gwh": 24393
+  },
+  {
+   "time": "2025.08",
+   "series": "renovables",
+   "value": 54.1,
+   "month": "2025-02",
+   "renewable_gwh": 11708,
+   "total_gwh": 21642
+  },
+  {
+   "time": "2025.17",
+   "series": "renovables",
+   "value": 61.3,
+   "month": "2025-03",
+   "renewable_gwh": 14615,
+   "total_gwh": 23839
+  },
+  {
+   "time": "2025.25",
+   "series": "renovables",
+   "value": 64.5,
+   "month": "2025-04",
+   "renewable_gwh": 13108,
+   "total_gwh": 20308
+  },
+  {
+   "time": "2025.33",
+   "series": "renovables",
+   "value": 61.7,
+   "month": "2025-05",
+   "renewable_gwh": 12921,
+   "total_gwh": 20938
+  },
+  {
+   "time": "2025.42",
+   "series": "renovables",
+   "value": 54.3,
+   "month": "2025-06",
+   "renewable_gwh": 12599,
+   "total_gwh": 23182
+  },
+  {
+   "time": "2025.5",
+   "series": "renovables",
+   "value": 55.2,
+   "month": "2025-07",
+   "renewable_gwh": 13969,
+   "total_gwh": 25300
+  },
+  {
+   "time": "2025.58",
+   "series": "renovables",
+   "value": 52.4,
+   "month": "2025-08",
+   "renewable_gwh": 12374,
+   "total_gwh": 23612
+  },
+  {
+   "time": "2025.67",
+   "series": "renovables",
+   "value": 53.3,
+   "month": "2025-09",
+   "renewable_gwh": 11644,
+   "total_gwh": 21853
+  },
+  {
+   "time": "2025.75",
+   "series": "renovables",
+   "value": 50.1,
+   "month": "2025-10",
+   "renewable_gwh": 11076,
+   "total_gwh": 22087
+  },
+  {
+   "time": "2025.83",
+   "series": "renovables",
+   "value": 56.9,
+   "month": "2025-11",
+   "renewable_gwh": 12878,
+   "total_gwh": 22645
+  },
+  {
+   "time": "2025.92",
+   "series": "renovables",
+   "value": 49.1,
+   "month": "2025-12",
+   "renewable_gwh": 11477,
+   "total_gwh": 23396
+  },
+  {
+   "time": "2026",
+   "series": "renovables",
+   "value": 55.8,
+   "month": "2026-01",
+   "renewable_gwh": 14292,
+   "total_gwh": 25591
+  },
+  {
+   "time": "2026.08",
+   "series": "renovables",
+   "value": 63.4,
+   "month": "2026-02",
+   "renewable_gwh": 13832,
+   "total_gwh": 21820
+  },
+  {
+   "time": "2026.17",
+   "series": "renovables",
+   "value": 63.3,
+   "month": "2026-03",
+   "renewable_gwh": 14665,
+   "total_gwh": 23161
+  },
+  {
+   "time": "2026.25",
+   "series": "renovables",
+   "value": 59.6,
+   "month": "2026-04",
+   "renewable_gwh": 12202,
+   "total_gwh": 20479
+  },
+  {
+   "time": "2026.33",
+   "series": "renovables",
+   "value": 60.1,
+   "month": "2026-05",
+   "renewable_gwh": 13181,
+   "total_gwh": 21939
+  },
+  {
+   "time": "2026.42",
+   "series": "renovables",
+   "value": 58.6,
+   "month": "2026-06",
+   "renewable_gwh": 14246,
+   "total_gwh": 24310
+  },
+  {
+   "time": "2026.5",
+   "series": "renovables",
+   "value": 54.2,
+   "month": "2026-07",
+   "renewable_gwh": 14753,
+   "total_gwh": 27195
+  },
+  {
+   "time": "2026.58",
+   "series": "renovables",
+   "value": 53.0,
+   "month": "2026-08",
+   "renewable_gwh": 13464,
+   "total_gwh": 25424
+  },
+  {
+   "time": "2026.67",
+   "series": "renovables",
+   "value": 51.0,
+   "month": "2026-09",
+   "renewable_gwh": 12319,
+   "total_gwh": 24159
+  },
+  {
+   "time": "2026.75",
+   "series": "renovables",
+   "value": 48.6,
+   "month": "2026-10",
+   "renewable_gwh": 11138,
+   "total_gwh": 22898
+  },
+  {
+   "time": "2026.83",
+   "series": "renovables",
+   "value": 54.0,
+   "month": "2026-11",
+   "renewable_gwh": 12522,
+   "total_gwh": 23209
+  }
+ ]
+}

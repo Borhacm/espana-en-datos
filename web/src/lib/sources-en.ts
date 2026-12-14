@@ -82,6 +82,7 @@ const EXACT: Record<string, string> = {
   "Votaciones nominales del Pleno, XV legislatura": "Roll-call votes in the plenary, 15th parliament",
   "Votaciones nominales del Pleno, legislaturas X a XV": "Roll-call votes in the plenary, 10th to 15th parliaments",
   "rd_e_gerdfund, rd_e_gerdtot y rd_e_gerdreg": "rd_e_gerdfund, rd_e_gerdtot and rd_e_gerdreg",
+  "Estructura de la generación por tecnologías, sistema eléctrico nacional, mensual": "Generation mix by technology, national electricity system, monthly",
   // Licencias
   "Reutilización libre citando la fuente": "Free reuse with attribution",
   "Cita de un estudio publicado": "Citation of a published study",
