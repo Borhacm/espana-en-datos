@@ -159,7 +159,7 @@ export function tipRow(color: string, label: string, value: string, strong = fal
 // ---------- Leyenda ----------
 
 export function legend(el: HTMLElement, items: { color: string; label: string; kind?: "line" | "dot" | "swatch" }[]) {
-  el.innerHTML = "";
+  el.replaceChildren();
   for (const it of items) {
     const span = document.createElement("span");
     span.className = `lg lg-${it.kind ?? "line"}`;

@@ -66,7 +66,7 @@ function load(id: string): Promise<Chart> {
 
 function buildControls(el: HTMLElement, chart: Chart, id: string, lang: Lang, state: Record<string, string>, onChange: () => void) {
   const cfg = CHARTS[id];
-  el.innerHTML = "";
+  el.replaceChildren();
   for (const c of cfg.controls ?? []) {
     const options = c.options ?? Object.keys(chart.dimensions?.[c.dim] ?? {});
     if (options.length < 2) continue;

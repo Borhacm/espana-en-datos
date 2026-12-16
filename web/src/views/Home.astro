@@ -54,7 +54,7 @@ const copy = {
 
 // En portada caben los últimos temas; el resto, en el índice
 const MAX_HOME = 4;
-const latest = [...published().filter((t) => !t.hub)].sort((a, b) => (b.published ?? "").localeCompare(a.published ?? ""));
+const latest = published().filter((t) => !t.hub).sort((a, b) => (b.published ?? "").localeCompare(a.published ?? ""));
 const shown = latest.slice(0, MAX_HOME);
 const next = upcoming().slice(0, Math.max(0, MAX_HOME - shown.length));
 const latestNotes = NOTES.slice(0, 3);

@@ -124,7 +124,7 @@ export function renderPolls(ctx: RenderContext) {
   const ends: { party: string; y: number; v: number }[] = [];
   const lines: SVGPathElement[] = [];
   const endDots: SVGCircleElement[] = [];
-  for (const party of [...parties].reverse()) {
+  for (const party of parties.toReversed()) {
     const pts = byParty.get(party);
     if (!pts?.length) continue;
     pts.sort((a, b) => +a.x - +b.x);
