@@ -150,16 +150,17 @@ def europa_balance():
     return chart(
         id="tee2-europa-balance",
         lens="europa", theme="territorio",
-        title=bi(f"En las provincias rurales de España mueren casi tres personas por cada una que nace: "
-                 f"{dec(r('ESP', 'DEATH'), 'es')} defunciones y {dec(r('ESP', 'LBIRTH'), 'es')} nacimientos al año por cada "
-                 f"1.000 habitantes; en las regiones rurales de la UE, {dec(eu_ratio, 'es')} defunciones por cada nacimiento",
-                 f"In Spain's rural provinces almost three people die for every one born: {dec(r('ESP', 'DEATH'), 'en')} deaths "
-                 f"and {dec(r('ESP', 'LBIRTH'), 'en')} births a year per 1,000 inhabitants; in the EU's rural regions, "
-                 f"{dec(eu_ratio, 'en')} deaths for every birth"),
+        title=bi(f"En las provincias rurales de España mueren casi tres personas por cada nacimiento; en las de la UE, "
+                 f"{dec(eu_ratio, 'es')}",
+                 f"In Spain's rural provinces almost three people die for every birth; in the EU's rural regions, "
+                 f"{dec(eu_ratio, 'en')}"),
         subtitle=bi(f"Nacimientos, defunciones y saldo migratorio en las regiones predominantemente rurales y urbanas, media "
-                    f"{period}, por cada 1.000 habitantes. Punto hueco: UE; punto lleno: España",
+                    f"{period}, por cada 1.000 habitantes. Punto hueco: UE; punto lleno: España. En las rurales de España, "
+                    f"{dec(r('ESP', 'DEATH'), 'es')} defunciones y {dec(r('ESP', 'LBIRTH'), 'es')} nacimientos al año por cada "
+                    f"1.000 habitantes",
                     f"Births, deaths and net migration in predominantly rural and urban regions, {period} average, per 1,000 "
-                    f"inhabitants. Hollow dot: EU; solid dot: Spain"),
+                    f"inhabitants. Hollow dot: EU; solid dot: Spain. In Spain's rural provinces, {dec(r('ESP', 'DEATH'), 'en')} "
+                    f"deaths and {dec(r('ESP', 'LBIRTH'), 'en')} births a year per 1,000 inhabitants"),
         unit=bi("por cada 1.000 habitantes", "per 1,000 inhabitants"),
         source=_src("urt_gind3"),
         notes={"es": ["Tipología urbano-rural de Eurostat: clasifica cada región NUTS 3 (en España, cada provincia) según la parte "
@@ -266,14 +267,14 @@ def tamano():
     return chart(
         id="ted2-tamano-municipio",
         lens="dentro", theme="territorio",
-        title=bi(f"Desde {BASE_YEAR}, los municipios de {info[best['geo']]['es'].lower()} habitantes han crecido un "
-                 f"{dec(best['value'], 'es')} %; los de 101 a 500 han perdido el {dec(-by['s101']['value'], 'es')} % y las "
-                 f"ciudades de más de 100.000 solo han ganado un {dec(by['s100001']['value'], 'es')} %",
-                 f"Since {BASE_YEAR}, municipalities of {info[best['geo']]['en'].lower()} inhabitants have grown by "
-                 f"{dec(best['value'], 'en')}%; those of 101 to 500 have lost {dec(-by['s101']['value'], 'en')}% and cities of "
-                 f"over 100,000 have grown by only {dec(by['s100001']['value'], 'en')}%"),
-        subtitle=bi(f"Variación de la población entre {BASE_YEAR} y {last} según el tamaño del municipio en {BASE_YEAR}, en %",
-                    f"Population change between {BASE_YEAR} and {last} by size of municipality in {BASE_YEAR}, in %"),
+        title=bi(f"Desde {BASE_YEAR}, los municipios de {info[best['geo']]['es'].lower()} habitantes crecen un "
+                 f"{dec(best['value'], 'es')} % y los de 101 a 500 pierden el {dec(-by['s101']['value'], 'es')} %",
+                 f"Since {BASE_YEAR}, municipalities of {info[best['geo']]['en'].lower()} inhabitants have grown "
+                 f"{dec(best['value'], 'en')}% and those of 101 to 500 lost {dec(-by['s101']['value'], 'en')}%"),
+        subtitle=bi(f"Variación de la población entre {BASE_YEAR} y {last} según el tamaño del municipio en {BASE_YEAR}, en %. "
+                    f"Las ciudades de más de 100.000 solo han ganado un {dec(by['s100001']['value'], 'es')} %",
+                    f"Population change between {BASE_YEAR} and {last} by size of municipality in {BASE_YEAR}, in %. "
+                    f"Cities of over 100,000 have grown by only {dec(by['s100001']['value'], 'en')}%"),
         unit=bi("% de variación", "% change"),
         source=INE_PADRON,
         notes={"es": [PADRON_NOTE["es"],

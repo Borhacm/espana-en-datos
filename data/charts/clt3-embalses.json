@@ -3,12 +3,12 @@
  "lens": "tiempo",
  "theme": "clima",
  "title": {
-  "es": "Los embalses bajaron al 31,7 % en octubre de 2022, el mínimo desde la sequía de 1995; a 24 de noviembre de 2026 están al 58,6 %, lo más alto en esa semana desde 2014",
-  "en": "Reservoirs fell to 31.7% in October 2022, the lowest since the 1995 drought; on 24 November 2026 they stood at 58.6%, the highest for that week since 2014"
+  "es": "Los embalses están al 58,6 %, su máximo en esa semana desde 2014; en octubre de 2022 cayeron al 31,7 %",
+  "en": "Reservoirs stand at 58.6%, their highest for that week since 2014; in October 2022 they fell to 31.7%"
  },
  "subtitle": {
-  "es": "Agua embalsada en los embalses de la España peninsular, en % de su capacidad, media mensual, enero de 1988-noviembre de 2026. El último dato semanal, del 24 de noviembre, es del 58,6 %",
-  "en": "Water stored in mainland Spain's reservoirs, as % of capacity, monthly average, January 1988-November 2026. The latest weekly figure, for 24 November, is 58.6%"
+  "es": "Agua embalsada en los embalses de la España peninsular, en % de su capacidad, media mensual, enero de 1988-noviembre de 2026. El último dato semanal, del 24 de noviembre, es del 58,6 %. El 31,7 % de octubre de 2022 fue el mínimo desde la sequía de 1995",
+  "en": "Water stored in mainland Spain's reservoirs, as % of capacity, monthly average, January 1988-November 2026. The latest weekly figure, for 24 November, is 58.6%. The 31.7% of October 2022 was the lowest since the 1995 drought"
  },
  "unit": {
   "es": "% de la capacidad",

@@ -3,12 +3,12 @@
  "lens": "europa",
  "theme": "fiscalidad",
  "title": {
-  "es": "En impuestos sobre la renta y los beneficios, España ya recauda como la media de la UE; recauda menos en impuestos sobre el consumo (11,5 % del PIB frente a 12,9 %) y en cotizaciones",
-  "en": "In taxes on income and profits, Spain now collects as much as the EU average; it collects less in taxes on consumption (11.5% of GDP against 12.9%) and in social contributions"
+  "es": "España recauda menos que la UE en impuestos al consumo (11,5 % del PIB frente a 12,9 %) y en cotizaciones",
+  "en": "Spain collects less than the EU in consumption taxes (11.5% of GDP against 12.9%) and in social contributions"
  },
  "subtitle": {
-  "es": "Recaudación por tipo de impuesto, 2025, en % del PIB. Punto hueco: media de la UE; punto lleno: España",
-  "en": "Revenue by type of tax, 2025, as % of GDP. Hollow dot: EU average; solid dot: Spain"
+  "es": "Recaudación por tipo de impuesto, 2025, en % del PIB. Punto hueco: media de la UE; punto lleno: España. En impuestos sobre la renta y los beneficios, España ya recauda como la media de la UE",
+  "en": "Revenue by type of tax, 2025, as % of GDP. Hollow dot: EU average; solid dot: Spain. In taxes on income and profits, Spain now collects as much as the EU average"
  },
  "unit": {
   "es": "% del PIB",

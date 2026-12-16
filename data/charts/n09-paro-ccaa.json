@@ -1,0 +1,367 @@
+{
+ "id": "n09-paro-ccaa",
+ "lens": "dentro",
+ "theme": "empleo",
+ "title": {
+  "es": "El paro registrado apenas cambia en un año: sube en 14 de las 17 comunidades y baja un 10,8 % en Andalucía",
+  "en": "Registered unemployment barely moves in a year: it rises in 14 of 17 regions and falls 10.8% in Andalusia"
+ },
+ "subtitle": {
+  "es": "Variación del paro registrado entre noviembre de 2025 y noviembre de 2026, en %. En España, -0,3 %",
+  "en": "Change in registered unemployment between November 2025 and November 2026, %. In Spain, -0.3%"
+ },
+ "unit": {
+  "es": "% de variación interanual",
+  "en": "% year-on-year change"
+ },
+ "source": {
+  "name": "SEPE, Estadística de empleo (paro registrado)",
+  "dataset": "Tabla 6.2: demandantes parados por comunidad autónoma y provincia, noviembre de 2019, 2025 y 2026",
+  "url": "https://www.sepe.es/HomeSepe/que-es-el-sepe/estadisticas/empleo/estadisticas-nuevas.html",
+  "license": "Reutilización libre citando la fuente (Ley 37/2007)"
+ },
+ "notes": {
+  "es": [
+   "Paro registrado: personas inscritas como demandantes de empleo en los servicios públicos de empleo que no tienen trabajo y lo buscan, el último día del mes. No es el paro de la EPA, que sale de una encuesta y sigue la definición internacional.",
+   "Se compara con el mismo mes del año anterior para descontar la estacionalidad.",
+   "Cada comunidad gestiona su servicio de empleo: los cambios en la forma de inscribir, renovar o dar de baja a los demandantes también mueven esta cifra.",
+   "En los datos, paro_2019_11 y change_since_2019 dan el nivel de noviembre de 2019 y el cambio desde entonces."
+  ],
+  "en": [
+   "Registered unemployment: people registered as job seekers with the public employment services who have no job and are looking for one, on the last day of the month. It is not Labour Force Survey (EPA) unemployment, which comes from a survey and follows the international definition.",
+   "The comparison is with the same month a year earlier, to remove seasonality.",
+   "Each region runs its own employment service: changes in how job seekers are registered, renewed or removed also move this figure.",
+   "In the data, paro_2019_11 and change_since_2019 give the November 2019 level and the change since then."
+  ]
+ },
+ "retrieved": "2026-12-07",
+ "geos": {
+  "01": {
+   "es": "Andalucía",
+   "en": "Andalusia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "02": {
+   "es": "Aragón",
+   "en": "Aragon",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "03": {
+   "es": "Asturias",
+   "en": "Asturias",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "04": {
+   "es": "Baleares",
+   "en": "Balearic Is.",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "05": {
+   "es": "Canarias",
+   "en": "Canary Is.",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "06": {
+   "es": "Cantabria",
+   "en": "Cantabria",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "07": {
+   "es": "C. y León",
+   "en": "Castile-León",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "08": {
+   "es": "C.-La Mancha",
+   "en": "C.-La Mancha",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "09": {
+   "es": "Cataluña",
+   "en": "Catalonia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "10": {
+   "es": "C. Valenciana",
+   "en": "Valencian C.",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "11": {
+   "es": "Extremadura",
+   "en": "Extremadura",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "12": {
+   "es": "Galicia",
+   "en": "Galicia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "13": {
+   "es": "Madrid",
+   "en": "Madrid",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "14": {
+   "es": "Murcia",
+   "en": "Murcia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "15": {
+   "es": "Navarra",
+   "en": "Navarre",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "16": {
+   "es": "País Vasco",
+   "en": "Basque Country",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "17": {
+   "es": "La Rioja",
+   "en": "La Rioja",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "18": {
+   "es": "Ceuta",
+   "en": "Ceuta",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "19": {
+   "es": "Melilla",
+   "en": "Melilla",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "ES": {
+   "es": "España",
+   "en": "Spain",
+   "ccaa": false,
+   "aggregate": true
+  }
+ },
+ "facts": {
+  "up": [
+   "02",
+   "03",
+   "04",
+   "06",
+   "07",
+   "08",
+   "09",
+   "10",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17"
+  ],
+  "down": [
+   "01",
+   "05",
+   "11",
+   "18",
+   "19"
+  ]
+ },
+ "rows": [
+  {
+   "geo": "01",
+   "time": "2026-11",
+   "value": -10.8,
+   "paro_2026_11": 530849,
+   "paro_2025_11": 595328,
+   "paro_2019_11": 794615,
+   "change_since_2019": -33.2
+  },
+  {
+   "geo": "02",
+   "time": "2026-11",
+   "value": 7.5,
+   "paro_2026_11": 52385,
+   "paro_2025_11": 48722,
+   "paro_2019_11": 65223,
+   "change_since_2019": -19.7
+  },
+  {
+   "geo": "03",
+   "time": "2026-11",
+   "value": 0.8,
+   "paro_2026_11": 51428,
+   "paro_2025_11": 50996,
+   "paro_2019_11": 70877,
+   "change_since_2019": -27.4
+  },
+  {
+   "geo": "04",
+   "time": "2026-11",
+   "value": 11.2,
+   "paro_2026_11": 33603,
+   "paro_2025_11": 30219,
+   "paro_2019_11": 62143,
+   "change_since_2019": -45.9
+  },
+  {
+   "geo": "05",
+   "time": "2026-11",
+   "value": -3.9,
+   "paro_2026_11": 140959,
+   "paro_2025_11": 146649,
+   "paro_2019_11": 210893,
+   "change_since_2019": -33.2
+  },
+  {
+   "geo": "06",
+   "time": "2026-11",
+   "value": 0.5,
+   "paro_2026_11": 28057,
+   "paro_2025_11": 27919,
+   "paro_2019_11": 36699,
+   "change_since_2019": -23.5
+  },
+  {
+   "geo": "07",
+   "time": "2026-11",
+   "value": 5.3,
+   "paro_2026_11": 107038,
+   "paro_2025_11": 101603,
+   "paro_2019_11": 140973,
+   "change_since_2019": -24.1
+  },
+  {
+   "geo": "08",
+   "time": "2026-11",
+   "value": 0.4,
+   "paro_2026_11": 118277,
+   "paro_2025_11": 117792,
+   "paro_2019_11": 170609,
+   "change_since_2019": -30.7
+  },
+  {
+   "geo": "09",
+   "time": "2026-11",
+   "value": 5.5,
+   "paro_2026_11": 339195,
+   "paro_2025_11": 321376,
+   "paro_2019_11": 390182,
+   "change_since_2019": -13.1
+  },
+  {
+   "geo": "10",
+   "time": "2026-11",
+   "value": 3.9,
+   "paro_2026_11": 303590,
+   "paro_2025_11": 292116,
+   "paro_2019_11": 360507,
+   "change_since_2019": -15.8
+  },
+  {
+   "geo": "11",
+   "time": "2026-11",
+   "value": -3.9,
+   "paro_2026_11": 62265,
+   "paro_2025_11": 64813,
+   "paro_2019_11": 102202,
+   "change_since_2019": -39.1
+  },
+  {
+   "geo": "12",
+   "time": "2026-11",
+   "value": 2.8,
+   "paro_2026_11": 114743,
+   "paro_2025_11": 111572,
+   "paro_2019_11": 165659,
+   "change_since_2019": -30.7
+  },
+  {
+   "geo": "13",
+   "time": "2026-11",
+   "value": 3.8,
+   "paro_2026_11": 286909,
+   "paro_2025_11": 276434,
+   "paro_2019_11": 343131,
+   "change_since_2019": -16.4
+  },
+  {
+   "geo": "14",
+   "time": "2026-11",
+   "value": 4.9,
+   "paro_2026_11": 78190,
+   "paro_2025_11": 74520,
+   "paro_2019_11": 100624,
+   "change_since_2019": -22.3
+  },
+  {
+   "geo": "15",
+   "time": "2026-11",
+   "value": 6.5,
+   "paro_2026_11": 31111,
+   "paro_2025_11": 29212,
+   "paro_2019_11": 32416,
+   "change_since_2019": -4.0
+  },
+  {
+   "geo": "16",
+   "time": "2026-11",
+   "value": 4.5,
+   "paro_2026_11": 111312,
+   "paro_2025_11": 106486,
+   "paro_2019_11": 113777,
+   "change_since_2019": -2.2
+  },
+  {
+   "geo": "17",
+   "time": "2026-11",
+   "value": 7.0,
+   "paro_2026_11": 12933,
+   "paro_2025_11": 12089,
+   "paro_2019_11": 15733,
+   "change_since_2019": -17.8
+  },
+  {
+   "geo": "18",
+   "time": "2026-11",
+   "value": -15.2,
+   "paro_2026_11": 7744,
+   "paro_2025_11": 9128,
+   "paro_2019_11": 11869,
+   "change_since_2019": -34.8
+  },
+  {
+   "geo": "19",
+   "time": "2026-11",
+   "value": -2.2,
+   "paro_2026_11": 7811,
+   "paro_2025_11": 7987,
+   "paro_2019_11": 10052,
+   "change_since_2019": -22.3
+  },
+  {
+   "geo": "ES",
+   "time": "2026-11",
+   "value": -0.3,
+   "paro_2026_11": 2418399,
+   "paro_2025_11": 2424961,
+   "paro_2019_11": 3198184,
+   "change_since_2019": -24.4
+  }
+ ]
+}

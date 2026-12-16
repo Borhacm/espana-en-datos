@@ -8,8 +8,9 @@ export const ui = {
     siteName: "España en datos",
     siteDescription:
       "España contada con datos abiertos: economía, vivienda, empleo, política y territorio, comparados con Europa y entre comunidades.",
-    navElections: "Elecciones 29N",
+    navElections: "Elecciones",
     navCongress: "Congreso",
+    navRegions: "Comunidades",
     navThemes: "Temas",
     navNotes: "Notas",
     navLenses: "Miradas",
@@ -22,7 +23,9 @@ export const ui = {
     license: "Licencia",
     notes: "Notas",
     showTable: "Ver los datos en una tabla",
-    download: "Descargar los datos (JSON)",
+    method: "Cómo se ha calculado",
+    download: "Descargar los datos",
+    datasheet: "ficha (fuente, unidad y notas)",
     retrieved: "Datos descargados el",
     yourCountry: "Destacar una comunidad",
     none: "Ninguna",
@@ -44,8 +47,9 @@ export const ui = {
     siteName: "Spain in data",
     siteDescription:
       "Spain told with open data: the economy, housing, jobs, politics and the regions, compared with Europe and across regions.",
-    navElections: "29 Nov election",
+    navElections: "Election",
     navCongress: "Congress",
+    navRegions: "Regions",
     navThemes: "Themes",
     navNotes: "Notes",
     navLenses: "Lenses",
@@ -58,7 +62,9 @@ export const ui = {
     license: "Licence",
     notes: "Notes",
     showTable: "Show the data as a table",
-    download: "Download the data (JSON)",
+    method: "How it was calculated",
+    download: "Download the data",
+    datasheet: "data sheet (source, unit and notes)",
     retrieved: "Data retrieved on",
     yourCountry: "Highlight a region",
     none: "None",
@@ -88,14 +94,16 @@ export const paths = {
   notes: { es: "/notas/", en: "/en/notes/" },
   lenses: { es: "/miradas/", en: "/en/lenses/" },
   method: { es: "/metodologia/", en: "/en/methodology/" },
+  regions: { es: "/comunidades/", en: "/en/regions/" },
 } as const;
 
-export type Section = "home" | "elections" | "congress" | "themes" | "notes" | "lenses" | "method";
+export type Section = "home" | "elections" | "congress" | "themes" | "notes" | "lenses" | "method" | "regions";
 
 /** Rutas de un tema, una mirada o una nota en los dos idiomas, a partir de su slug. */
 export const themePath = (slug: Bi): Bi => ({ es: `/${slug.es}/`, en: `/en/${slug.en}/` });
 export const lensPath = (slug: Bi): Bi => ({ es: `/miradas/${slug.es}/`, en: `/en/lenses/${slug.en}/` });
 export const notePath = (slug: Bi): Bi => ({ es: `/notas/${slug.es}/`, en: `/en/notes/${slug.en}/` });
+export const regionPath = (slug: Bi): Bi => ({ es: `/comunidades/${slug.es}/`, en: `/en/regions/${slug.en}/` });
 
 export const locale = (lang: Lang) => (lang === "es" ? "es-ES" : "en-GB");
 

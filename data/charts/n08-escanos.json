@@ -1,0 +1,261 @@
+{
+ "id": "n08-escanos",
+ "lens": "dentro",
+ "theme": "elecciones",
+ "title": {
+  "es": "Vox pasa de 33 a 52 diputados y el PP y el PSOE suman 250, 9 menos que en 2023",
+  "en": "Vox goes from 33 to 52 deputies and the PP and PSOE add up to 250, 9 fewer than in 2023"
+ },
+ "subtitle": {
+  "es": "Escaños en el Congreso de cada candidatura con diputados en julio de 2023 (punto hueco) y en el escrutinio provisional del 29 de noviembre de 2026 (punto lleno)",
+  "en": "Seats in Congress for each list with deputies in July 2023 (hollow dot) and in the provisional count of 29 November 2026 (solid dot)"
+ },
+ "unit": {
+  "es": "escaños",
+  "en": "seats"
+ },
+ "source": {
+  "name": "Ministerio del Interior (resultados provisionales del 29N) e Infoelectoral (2023)",
+  "url": "https://resultados.29neleccionesgenerales.es/escrutinio/congreso",
+  "license": "Información pública (Ley 37/2007 de reutilización)",
+  "also": [
+   {
+    "name": "Resultados de 2023: Infoelectoral",
+    "url": "https://infoelectoral.interior.gob.es/es/elecciones-celebradas/resultados-electorales/"
+   }
+  ]
+ },
+ "notes": {
+  "es": [
+   "2023: resultados definitivos de Infoelectoral, con voto exterior (CERA). 2026: escrutinio provisional, sin voto exterior; el escrutinio definitivo de las juntas electorales puede mover algún escaño.",
+   "PP incluye a UPN en los dos años: en 2023 se presentaron por separado en Navarra y en 2026, en coalición. Adelante And.: Adelante Andalucía.",
+   "Sumar/FA: la coalición Sumar en 2023; Frente Amplio y Compromís–Front Valencià en 2026. No son la misma candidatura: Podemos, que formaba parte de Sumar en 2023, se presentó sola en 2026."
+  ],
+  "en": [
+   "2023: final results from Infoelectoral, including votes from abroad (CERA). 2026: provisional count, excluding votes from abroad; the final count by the electoral boards may shift a seat.",
+   "PP includes UPN in both years: in 2023 they stood separately in Navarre and in 2026 in coalition. Adelante And.: Adelante Andalucía.",
+   "Sumar/FA: the Sumar coalition in 2023; Frente Amplio and Compromís–Front Valencià in 2026. They are not the same list: Podemos, which was part of Sumar in 2023, stood alone in 2026."
+  ]
+ },
+ "retrieved": "2026-12-04",
+ "geos": {
+  "PP": {
+   "es": "PP",
+   "en": "PP",
+   "rank": true,
+   "party": true
+  },
+  "PSOE": {
+   "es": "PSOE",
+   "en": "PSOE",
+   "rank": true,
+   "party": true
+  },
+  "Vox": {
+   "es": "Vox",
+   "en": "Vox",
+   "rank": true,
+   "party": true
+  },
+  "Sumar": {
+   "es": "Sumar/FA",
+   "en": "Sumar/FA",
+   "rank": true,
+   "party": true
+  },
+  "ERC": {
+   "es": "ERC",
+   "en": "ERC",
+   "rank": true,
+   "party": true
+  },
+  "Junts": {
+   "es": "Junts",
+   "en": "Junts",
+   "rank": true,
+   "party": true
+  },
+  "EH Bildu": {
+   "es": "EH Bildu",
+   "en": "EH Bildu",
+   "rank": true,
+   "party": true
+  },
+  "PNV": {
+   "es": "PNV",
+   "en": "PNV",
+   "rank": true,
+   "party": true
+  },
+  "BNG": {
+   "es": "BNG",
+   "en": "BNG",
+   "rank": true,
+   "party": true
+  },
+  "CC": {
+   "es": "CC",
+   "en": "CC",
+   "rank": true,
+   "party": true
+  },
+  "AA": {
+   "es": "Adelante And.",
+   "en": "Adelante And.",
+   "rank": true,
+   "party": true
+  }
+ },
+ "dimensions": {
+  "time": {
+   "2023": {
+    "es": "2023",
+    "en": "2023"
+   },
+   "2026": {
+    "es": "2026",
+    "en": "2026"
+   }
+  }
+ },
+ "seats": {
+  "2023": {
+   "PP": 138,
+   "PSOE": 121,
+   "Vox": 33,
+   "Sumar": 31,
+   "ERC": 7,
+   "Junts": 7,
+   "EH Bildu": 6,
+   "PNV": 5,
+   "BNG": 1,
+   "CC": 1,
+   "AA": 0
+  },
+  "2026": {
+   "PP": 134,
+   "PSOE": 116,
+   "Vox": 52,
+   "Sumar": 13,
+   "ERC": 11,
+   "Junts": 5,
+   "EH Bildu": 7,
+   "PNV": 3,
+   "BNG": 3,
+   "CC": 2,
+   "AA": 4
+  }
+ },
+ "rows": [
+  {
+   "geo": "PP",
+   "time": "2023",
+   "value": 138
+  },
+  {
+   "geo": "PP",
+   "time": "2026",
+   "value": 134
+  },
+  {
+   "geo": "PSOE",
+   "time": "2023",
+   "value": 121
+  },
+  {
+   "geo": "PSOE",
+   "time": "2026",
+   "value": 116
+  },
+  {
+   "geo": "Vox",
+   "time": "2023",
+   "value": 33
+  },
+  {
+   "geo": "Vox",
+   "time": "2026",
+   "value": 52
+  },
+  {
+   "geo": "Sumar",
+   "time": "2023",
+   "value": 31
+  },
+  {
+   "geo": "Sumar",
+   "time": "2026",
+   "value": 13
+  },
+  {
+   "geo": "ERC",
+   "time": "2023",
+   "value": 7
+  },
+  {
+   "geo": "ERC",
+   "time": "2026",
+   "value": 11
+  },
+  {
+   "geo": "Junts",
+   "time": "2023",
+   "value": 7
+  },
+  {
+   "geo": "Junts",
+   "time": "2026",
+   "value": 5
+  },
+  {
+   "geo": "EH Bildu",
+   "time": "2023",
+   "value": 6
+  },
+  {
+   "geo": "EH Bildu",
+   "time": "2026",
+   "value": 7
+  },
+  {
+   "geo": "PNV",
+   "time": "2023",
+   "value": 5
+  },
+  {
+   "geo": "PNV",
+   "time": "2026",
+   "value": 3
+  },
+  {
+   "geo": "BNG",
+   "time": "2023",
+   "value": 1
+  },
+  {
+   "geo": "BNG",
+   "time": "2026",
+   "value": 3
+  },
+  {
+   "geo": "CC",
+   "time": "2023",
+   "value": 1
+  },
+  {
+   "geo": "CC",
+   "time": "2026",
+   "value": 2
+  },
+  {
+   "geo": "AA",
+   "time": "2023",
+   "value": 0
+  },
+  {
+   "geo": "AA",
+   "time": "2026",
+   "value": 4
+  }
+ ]
+}

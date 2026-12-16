@@ -1,0 +1,266 @@
+{
+ "id": "tut3-viviendas-turisticas",
+ "lens": "tiempo",
+ "theme": "turismo",
+ "title": {
+  "es": "Las viviendas turísticas anunciadas caen un 11 % en un año, hasta 341.000",
+  "en": "Advertised holiday lets fall by 11% in a year, to 341,000"
+ },
+ "subtitle": {
+  "es": "Viviendas turísticas anunciadas en las principales plataformas, en miles, de agosto de 2020 a mayo de 2026. Máximo: agosto de 2024",
+  "en": "Holiday lets advertised on the main platforms, in thousands, August 2020 to May 2026. Peak: August 2024"
+ },
+ "unit": {
+  "es": "Miles de viviendas",
+  "en": "Thousand homes"
+ },
+ "source": {
+  "name": "INE, Viviendas turísticas en España (estadística experimental)",
+  "dataset": "Tablas 39364 y 39365",
+  "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=39364",
+  "license": "Reutilización libre citando la fuente"
+ },
+ "notes": {
+  "es": [
+   "Estadística experimental del INE: cuenta las viviendas que se anuncian para alquiler turístico en las principales plataformas en línea, eliminando los anuncios repetidos, en una fecha de cada medición.",
+   "Las mediciones no son siempre del mismo mes (agosto y febrero hasta 2024; desde entonces, noviembre y mayo) y el turismo tiene temporadas: compárense meses iguales.",
+   "Una vivienda puede dejar de anunciarse sin dejar de alquilarse a turistas, por ejemplo si se alquila por otros canales."
+  ],
+  "en": [
+   "INE experimental statistic: it counts homes advertised for holiday rental on the main online platforms, removing duplicate listings, on one date in each measurement.",
+   "Measurements are not always taken in the same month (August and February until 2024; since then, November and May) and tourism is seasonal: compare like months.",
+   "A home may stop being advertised without ceasing to be let to tourists, for example if it is let through other channels."
+  ]
+ },
+ "retrieved": "2026-12-09",
+ "geos": {},
+ "dimensions": {
+  "series": {
+   "viviendas": {
+    "es": "Viviendas turísticas",
+    "en": "Holiday lets"
+   }
+  }
+ },
+ "short_labels": {
+  "viviendas": {
+   "es": "Viviendas",
+   "en": "Homes"
+  }
+ },
+ "time_labels": {
+  "2020.58": {
+   "es": "Agosto de 2020",
+   "en": "August 2020"
+  },
+  "2021.08": {
+   "es": "Febrero de 2021",
+   "en": "February 2021"
+  },
+  "2021.58": {
+   "es": "Agosto de 2021",
+   "en": "August 2021"
+  },
+  "2022.08": {
+   "es": "Febrero de 2022",
+   "en": "February 2022"
+  },
+  "2022.58": {
+   "es": "Agosto de 2022",
+   "en": "August 2022"
+  },
+  "2023.08": {
+   "es": "Febrero de 2023",
+   "en": "February 2023"
+  },
+  "2023.58": {
+   "es": "Agosto de 2023",
+   "en": "August 2023"
+  },
+  "2024.08": {
+   "es": "Febrero de 2024",
+   "en": "February 2024"
+  },
+  "2024.58": {
+   "es": "Agosto de 2024",
+   "en": "August 2024"
+  },
+  "2024.83": {
+   "es": "Noviembre de 2024",
+   "en": "November 2024"
+  },
+  "2025.33": {
+   "es": "Mayo de 2025",
+   "en": "May 2025"
+  },
+  "2025.83": {
+   "es": "Noviembre de 2025",
+   "en": "November 2025"
+  },
+  "2026.33": {
+   "es": "Mayo de 2026",
+   "en": "May 2026"
+  }
+ },
+ "events": [
+  {
+   "time": 2025.25,
+   "label": {
+    "es": "Nuevas viviendas turísticas: permiso de la comunidad de vecinos (abril de 2025)",
+    "en": "New holiday lets: residents' association approval (April 2025)"
+   }
+  },
+  {
+   "time": 2025.5,
+   "label": {
+    "es": "Registro único obligatorio para anunciarse (julio de 2025)",
+    "en": "Single register required to advertise (July 2025)"
+   }
+  }
+ ],
+ "last": "2026-05",
+ "previous": "2025-05",
+ "peak": "2024-08",
+ "change_year": -10.7,
+ "change_from_peak": -15.4,
+ "change_year_ccaa": {
+  "01": -5.7,
+  "02": -13.4,
+  "03": -10.2,
+  "04": -12.5,
+  "05": -4.6,
+  "06": -7.5,
+  "07": -7.9,
+  "08": -5.5,
+  "09": -9.8,
+  "10": -18.9,
+  "11": 14.4,
+  "12": -13.2,
+  "13": -27.6,
+  "14": -19.6,
+  "15": -6.9,
+  "16": -7.2,
+  "17": 0.8,
+  "18": -16.4,
+  "19": -12.2
+ },
+ "ccaa_falling": 17,
+ "ccaa_count": 19,
+ "share_of_dwellings_last": {
+  "01": 1.94,
+  "02": 0.48,
+  "03": 1.03,
+  "04": 3.27,
+  "05": 4.44,
+  "06": 1.86,
+  "07": 0.41,
+  "08": 0.37,
+  "09": 1.31,
+  "10": 1.56,
+  "11": 0.33,
+  "12": 0.99,
+  "13": 0.45,
+  "14": 0.76,
+  "15": 0.47,
+  "16": 0.47,
+  "17": 0.65,
+  "18": 0.16,
+  "19": 0.12,
+  "ES": 1.28
+ },
+ "homes": {
+  "2020-08": 321496,
+  "2021-02": 294698,
+  "2021-08": 306974,
+  "2022-02": 285868,
+  "2022-08": 311518,
+  "2023-02": 305136,
+  "2023-08": 340424,
+  "2024-02": 351389,
+  "2024-08": 403267,
+  "2024-11": 376463,
+  "2025-05": 381837,
+  "2025-11": 329764,
+  "2026-05": 341001
+ },
+ "rows": [
+  {
+   "time": "2020.58",
+   "series": "viviendas",
+   "value": 321.5,
+   "homes": 321496
+  },
+  {
+   "time": "2021.08",
+   "series": "viviendas",
+   "value": 294.7,
+   "homes": 294698
+  },
+  {
+   "time": "2021.58",
+   "series": "viviendas",
+   "value": 307.0,
+   "homes": 306974
+  },
+  {
+   "time": "2022.08",
+   "series": "viviendas",
+   "value": 285.9,
+   "homes": 285868
+  },
+  {
+   "time": "2022.58",
+   "series": "viviendas",
+   "value": 311.5,
+   "homes": 311518
+  },
+  {
+   "time": "2023.08",
+   "series": "viviendas",
+   "value": 305.1,
+   "homes": 305136
+  },
+  {
+   "time": "2023.58",
+   "series": "viviendas",
+   "value": 340.4,
+   "homes": 340424
+  },
+  {
+   "time": "2024.08",
+   "series": "viviendas",
+   "value": 351.4,
+   "homes": 351389
+  },
+  {
+   "time": "2024.58",
+   "series": "viviendas",
+   "value": 403.3,
+   "homes": 403267
+  },
+  {
+   "time": "2024.83",
+   "series": "viviendas",
+   "value": 376.5,
+   "homes": 376463
+  },
+  {
+   "time": "2025.33",
+   "series": "viviendas",
+   "value": 381.8,
+   "homes": 381837
+  },
+  {
+   "time": "2025.83",
+   "series": "viviendas",
+   "value": 329.8,
+   "homes": 329764
+  },
+  {
+   "time": "2026.33",
+   "series": "viviendas",
+   "value": 341.0,
+   "homes": 341001
+  }
+ ]
+}

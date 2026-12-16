@@ -3,12 +3,12 @@
  "lens": "europa",
  "theme": "productividad",
  "title": {
-  "es": "El PIB por habitante de España es el 91,4 % de la media de la UE, una vez descontadas las diferencias de precios: 14 de los otros 26 países están por encima",
-  "en": "Spain's GDP per person is 91.4% of the EU average once price differences are taken into account: 14 of the other 26 countries are above it"
+  "es": "El PIB por habitante de España es el 91,4 % de la media de la UE, descontadas las diferencias de precios",
+  "en": "Spain's GDP per person is 91.4% of the EU average once price differences are taken into account"
  },
  "subtitle": {
-  "es": "PIB por habitante en paridad de poder de compra, 2025. Índice: media de la UE = 100",
-  "en": "GDP per person in purchasing power standards, 2025. Index: EU average = 100"
+  "es": "PIB por habitante en paridad de poder de compra, 2025. Índice: media de la UE = 100. 14 de los otros 26 países están por encima",
+  "en": "GDP per person in purchasing power standards, 2025. Index: EU average = 100. 14 of the other 26 countries are above it"
  },
  "unit": {
   "es": "índice, UE = 100",

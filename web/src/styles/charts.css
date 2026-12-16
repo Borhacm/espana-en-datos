@@ -34,3 +34,20 @@ figure.veda .plot, figure.veda .legend, figure.veda .controls, figure.veda .tabl
 .matrix .matrix-val { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; }
 .matrix .matrix-cell { outline: none; }
 .matrix .matrix-cell:hover rect, .matrix .matrix-cell:focus-visible rect { stroke: var(--ink); stroke-width: 1.5; }
+
+/* Pestañas Gráfico / Mapa / Tabla y mapa de coropletas de los rankings */
+.map .map-ref { stroke: var(--ink); stroke-width: 2; }
+.map .map-credit { font-size: 11px; fill: var(--ink-3); }
+.map .region:focus { outline: none; stroke: var(--ink); stroke-width: 2; }
+@media (pointer: coarse) { .seg.views button { min-height: 44px; } }
+
+/* Añadido en main tras la adopción del DS (anotaciones, predicción del lector, pestañas y mapa de los rankings). */
+.guess-mark { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 3 2; }
+.guess-label { fill: var(--ink); font-size: 12px; font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.annotation-label { fill: var(--ink); font-size: 13px; font-weight: 600; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.seg button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.seg button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.map .map-ref { stroke: var(--ink); stroke-width: 2; }
+.map .map-credit { font-size: 11px; fill: var(--ink-3); }
+.map .region:focus { outline: none; stroke: var(--ink); stroke-width: 2; }
+@media (pointer: coarse) { .seg.views button { min-height: 44px; } }

@@ -1,7 +1,11 @@
 import type { ChartConfig } from "../../lib/charts-config";
 import { EXTRA_DIMENSIONS } from "../../lib/charts-config";
+import type { StoryView } from "../../lib/content-types";
+import { cssVar, LOCALE, type Lang } from "@bocalma/ds/dataviz";
 
-export type Lang = "es" | "en";
+// Primitivas comunes (SVG, números, tooltip, leyenda, ticks): en @bocalma/ds/dataviz. Aquí, lo propio de España en datos.
+export { svg, cssVar, nf, LOCALE, tooltip, tipRow, legend, niceTicks, type Lang } from "@bocalma/ds/dataviz";
+
 export type Row = Record<string, any> & { value: number };
 export type Bi = { es: string; en: string };
 
@@ -24,36 +28,10 @@ export interface RenderContext {
   plot: HTMLElement;
   legend: HTMLElement;
   width: number;
-}
-
-const SVG_NS = "http://www.w3.org/2000/svg";
-
-export function svg<K extends keyof SVGElementTagNameMap>(
-  tag: K,
-  attrs: Record<string, string | number | undefined> = {},
-  parent?: Element,
-): SVGElementTagNameMap[K] {
-  const el = document.createElementNS(SVG_NS, tag);
-  for (const [k, v] of Object.entries(attrs)) if (v !== undefined) el.setAttribute(k, String(v));
-  parent?.appendChild(el);
-  return el;
-}
-
-let probe: CanvasRenderingContext2D | null = null;
-
-/** Colour of a CSS variable as hex. Tokens from @bocalma/ds are oklch(), which d3-color can't parse.
- *  Paint it on a 1x1 canvas and read the pixel back (fillStyle alone keeps oklch() in recent Chrome). */
-export function cssVar(name: string): string {
-  const raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  if (!raw || raw.startsWith("#")) return raw;
-  probe ??= Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
-  if (!probe) return raw;
-  probe.clearRect(0, 0, 1, 1);
-  probe.fillStyle = "#000";
-  probe.fillStyle = raw;
-  probe.fillRect(0, 0, 1, 1);
-  const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
-  return "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("");
+  /** Estado pedido por el paso activo de una historia guiada (solo gráficos de líneas) */
+  view?: StoryView;
+  /** Estimación del lector (predicción antes del dato): territorio y valor */
+  guess?: { geo: string; value: number };
 }
 
 const BLOC_VAR: Record<string, string> = { ES: "--es", ESP: "--es", EU27: "--eu" };
@@ -80,13 +58,6 @@ export function colorFor(geo: string, focus: string | null): string {
 
 export function isHighlighted(geo: string, focus: string | null): boolean {
   return geo === "EU27" || geo === "ES" || geo === focus || geo in BLOC_VAR;
-}
-
-export const LOCALE: Record<Lang, string> = { es: "es-ES", en: "en-GB" };
-
-export function nf(lang: Lang, digits = 1) {
-  const f = new Intl.NumberFormat(LOCALE[lang], { maximumFractionDigits: digits });
-  return (v: number) => f.format(v);
 }
 
 /** Signo de porcentaje: con espacio en español (12 %), pegado en inglés (12%) */
@@ -125,57 +96,4 @@ export function slice(ctx: RenderContext, skip: string[] = []): Row[] {
     if (typeof value === "number") out.push({ ...r, value });
   }
   return out;
-}
-
-// ---------- Tooltip ----------
-
-export function tooltip(plot: HTMLElement) {
-  let tip = plot.querySelector<HTMLDivElement>(".tip");
-  if (!tip) {
-    tip = document.createElement("div");
-    tip.className = "tip";
-    tip.setAttribute("role", "status");
-    plot.appendChild(tip);
-  }
-  const el = tip;
-  return {
-    show(x: number, y: number, html: string) {
-      el.innerHTML = html;
-      el.style.display = "block";
-      const w = el.offsetWidth;
-      let left = x + 14;
-      if (left + w > plot.clientWidth) left = x - w - 14;
-      el.style.left = `${Math.max(left, 0)}px`;
-      el.style.top = `${Math.max(y - el.offsetHeight - 10, 0)}px`;
-    },
-    hide() { el.style.display = "none"; },
-  };
-}
-
-export function tipRow(color: string, label: string, value: string, strong = false): string {
-  return `<div class="tip-row${strong ? " strong" : ""}"><span class="key" style="background:${color}"></span><span>${label}</span><span class="v">${value}</span></div>`;
-}
-
-// ---------- Leyenda ----------
-
-export function legend(el: HTMLElement, items: { color: string; label: string; kind?: "line" | "dot" | "swatch" }[]) {
-  el.replaceChildren();
-  for (const it of items) {
-    const span = document.createElement("span");
-    span.className = `lg lg-${it.kind ?? "line"}`;
-    span.innerHTML = `<span class="key" style="background:${it.color}"></span>${it.label}`;
-    el.appendChild(span);
-  }
-}
-
-// ---------- Ejes ----------
-
-export function niceTicks(max: number, min = 0, count = 5): number[] {
-  const span = max - min;
-  const step0 = span / count;
-  const mag = 10 ** Math.floor(Math.log10(step0));
-  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => span / s <= count) ?? step0;
-  const ticks: number[] = [];
-  for (let v = Math.floor(min / step) * step; v < max + step - 1e-9; v += step) ticks.push(+v.toFixed(10));
-  return ticks;
 }

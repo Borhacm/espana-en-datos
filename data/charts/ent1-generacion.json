@@ -3,12 +3,12 @@
  "lens": "tiempo",
  "theme": "energia",
  "title": {
-  "es": "La solar ha pasado del 5,5 % de la electricidad generada en 2019 al 20,2 % en 2024; el carbón, que era la primera fuente en 2000 (35,2 %), ha caído al 0,9 %",
-  "en": "Solar has risen from 5.5% of electricity generated in 2019 to 20.2% in 2024; coal, the leading source in 2000 (35.2%), has fallen to 0.9%"
+  "es": "La solar pasa del 5,5 % de la electricidad en 2019 al 20,2 % en 2024; el carbón, del 35,2 % en 2000 al 0,9 %",
+  "en": "Solar has risen from 5.5% of electricity in 2019 to 20.2% in 2024; coal has fallen from 35.2% in 2000 to 0.9%"
  },
  "subtitle": {
-  "es": "Producción bruta de electricidad por fuente, en % del total, 2000-2024",
-  "en": "Gross electricity production by source, as % of the total, 2000-2024"
+  "es": "Producción bruta de electricidad por fuente, en % del total, 2000-2024. En 2000, el carbón era la primera fuente",
+  "en": "Gross electricity production by source, as % of the total, 2000-2024. In 2000, coal was the leading source"
  },
  "unit": {
   "es": "% de la producción",

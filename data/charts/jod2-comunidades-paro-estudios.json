@@ -3,12 +3,12 @@
  "lens": "dentro",
  "theme": "jovenes",
  "title": {
-  "es": "En todas las comunidades, el paro de los jóvenes que no pasaron de la ESO es más alto que el de los que tienen estudios superiores: en España, el 20,9 % frente al 8,8 %",
-  "en": "In every region, unemployment among young people with no more than lower secondary education is higher than among those with tertiary education: in Spain, 20.9% against 8.8%"
+  "es": "En todas las comunidades, los jóvenes que no pasaron de la ESO tienen más paro que los de estudios superiores",
+  "en": "In every region, young people with lower secondary at most have more unemployment than the tertiary-educated"
  },
  "subtitle": {
-  "es": "Tasa de paro de 25 a 34 años según el nivel de estudios, media 2023-2025, en %. Punto hueco: estudios superiores; punto lleno: como mucho la ESO",
-  "en": "Unemployment rate, aged 25 to 34, by level of education, 2023-2025 average, in %. Hollow dot: tertiary education; solid dot: lower secondary at most"
+  "es": "Tasa de paro de 25 a 34 años según el nivel de estudios, media 2023-2025, en %. Punto hueco: estudios superiores; punto lleno: como mucho la ESO. En España, el 20,9 % de los que no pasaron de la ESO y el 8,8 % de los que tienen estudios superiores",
+  "en": "Unemployment rate, aged 25 to 34, by level of education, 2023-2025 average, in %. Hollow dot: tertiary education; solid dot: lower secondary at most. In Spain, 20.9% of those with lower secondary at most and 8.8% of those with tertiary education"
  },
  "unit": {
   "es": "% de los activos",

@@ -75,13 +75,12 @@ def barrera_real():
         id="n07-barrera-real",
         lens="dentro", theme="elecciones",
         title=bi(f"En las provincias que eligen 2 o 3 diputados, candidaturas con hasta el {es1(s_val)} % del voto se "
-                 f"quedaron sin escaño; en Madrid y Barcelona, ninguna con más del {es1(b_val)} %",
-                 f"In provinces that elect 2 or 3 deputies, lists with up to {en1(s_val)}% of the vote won no seat; in "
-                 f"Madrid and Barcelona, none with more than {en1(b_val)}%"),
-        subtitle=bi("Porcentaje del voto válido de la candidatura más votada que no obtuvo escaño en cada provincia, "
-                    "generales de julio de 2023",
-                    "Share of the valid vote of the most-voted list that won no seat in each province, July 2023 general "
-                    "election"),
+                 f"quedaron sin escaño",
+                 f"In provinces that elect 2 or 3 deputies, lists with up to {en1(s_val)}% of the vote won no seat"),
+        subtitle=bi(f"Porcentaje del voto válido de la candidatura más votada que no obtuvo escaño en cada provincia, "
+                    f"generales de julio de 2023. En Madrid y Barcelona, ninguna con más del {es1(b_val)} % se quedó sin escaño",
+                    f"Share of the valid vote of the most-voted list that won no seat in each province, July 2023 general "
+                    f"election. In Madrid and Barcelona, none with more than {en1(b_val)}% won no seat"),
         unit=bi("% del voto válido", "% of valid vote"),
         source=base["source"],
         notes={"es": ["Voto válido: votos a candidaturas más voto en blanco. Votos agrupados por candidatura cabecera "
@@ -127,14 +126,14 @@ def desproporcion():
     return chart(
         id="n07-desproporcion",
         lens="dentro", theme="elecciones",
-        title=bi(f"El reparto se aleja más de los votos cuantos menos diputados elige la provincia: índice de {es1(small)} "
-                 f"con 2 o 3 escaños y de {es1(big)} en Madrid, Barcelona y Valencia",
-                 f"The allocation strays further from the votes the fewer deputies a province elects: an index of "
-                 f"{en1(small)} with 2 or 3 seats and {en1(big)} in Madrid, Barcelona and Valencia"),
-        subtitle=bi("Índice de desproporcionalidad de Gallagher por grupos de provincias según los diputados que eligen, "
-                    "generales de julio de 2023 (0 = escaños en la misma proporción que los votos)",
-                    "Gallagher disproportionality index by groups of provinces according to the deputies they elect, July "
-                    "2023 general election (0 = seats in the same proportion as votes)"),
+        title=bi("El reparto se aleja más de los votos cuantos menos diputados elige la provincia",
+                 "The allocation strays further from the votes the fewer deputies a province elects"),
+        subtitle=bi(f"Índice de desproporcionalidad de Gallagher por grupos de provincias según los diputados que eligen, "
+                    f"generales de julio de 2023 (0 = escaños en la misma proporción que los votos). Índice de {es1(small)} "
+                    f"con 2 o 3 escaños y de {es1(big)} en Madrid, Barcelona y Valencia",
+                    f"Gallagher disproportionality index by groups of provinces according to the deputies they elect, July "
+                    f"2023 general election (0 = seats in the same proportion as votes). An index of {en1(small)} with 2 or 3 "
+                    f"seats and {en1(big)} in Madrid, Barcelona and Valencia"),
         unit=bi("índice de Gallagher", "Gallagher index"),
         source=base["source"],
         notes={"es": ["Índice de Gallagher: raíz cuadrada de la mitad de la suma de los cuadrados de la diferencia, en "

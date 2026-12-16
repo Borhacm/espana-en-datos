@@ -80,8 +80,8 @@ for (const k of Object.keys(data.bloc_notes)) if (!(k in client.notes)) throw ne
       <div class="chips" data-ex-legs></div>
       <button type="button" class="linkbtn" data-ex-all>{copy.all}</button>
     </fieldset>
-    <div class="ctl"><span class="lbl">{copy.type}</span><div class="seg" data-ex-type></div></div>
-    <div class="ctl"><span class="lbl">{copy.view}</span><div class="seg" data-ex-view></div></div>
+    <div class="ctl"><span class="lbl" id="ex-type-lbl">{copy.type}</span><div class="seg" data-ex-type aria-labelledby="ex-type-lbl"></div></div>
+    <div class="ctl"><span class="lbl" id="ex-view-lbl">{copy.view}</span><div class="seg" data-ex-view aria-labelledby="ex-view-lbl"></div></div>
     <label class="ctl" data-ex-party-wrap hidden><span class="lbl">{copy.party}</span><select data-ex-party></select></label>
   </div>
 

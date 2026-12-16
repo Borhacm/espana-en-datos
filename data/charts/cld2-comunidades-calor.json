@@ -3,12 +3,12 @@
  "lens": "dentro",
  "theme": "clima",
  "title": {
-  "es": "Las necesidades de refrigeración han crecido en todas las comunidades: en España, de 156 grados-día al año en los años ochenta a 301 en la última década; donde más, en Murcia, Baleares y Andalucía",
-  "en": "Cooling needs have grown in every region: in Spain, from 156 degree days a year in the 1980s to 301 in the last decade; most in Murcia, the Balearic Islands and Andalusia"
+  "es": "Las necesidades de refrigeración crecen en todas las comunidades, sobre todo en Murcia, Baleares y Andalucía",
+  "en": "Cooling needs have grown in every region, most of all in Murcia, the Balearic Islands and Andalusia"
  },
  "subtitle": {
-  "es": "Grados-día de refrigeración, media anual de 1980-1989 y de 2016-2025. Punto hueco: 1980-1989; punto lleno: 2016-2025",
-  "en": "Cooling degree days, annual average for 1980-1989 and 2016-2025. Hollow dot: 1980-1989; solid dot: 2016-2025"
+  "es": "Grados-día de refrigeración, media anual de 1980-1989 y de 2016-2025. Punto hueco: 1980-1989; punto lleno: 2016-2025. En España, de 156 grados-día al año en 1980-1989 a 301 en 2016-2025",
+  "en": "Cooling degree days, annual average for 1980-1989 and 2016-2025. Hollow dot: 1980-1989; solid dot: 2016-2025. In Spain, from 156 degree days a year in 1980-1989 to 301 in 2016-2025"
  },
  "unit": {
   "es": "grados-día al año",

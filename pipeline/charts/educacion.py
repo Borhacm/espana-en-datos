@@ -159,11 +159,10 @@ def europa_nivel():
     return chart(
         id="ede3-europa-nivel",
         lens="europa", theme="educacion",
-        title=bi(f"Solo para el {dec(es, 'es')} % de los españoles de 25 a 34 años el título más alto es el bachillerato o la FP de grado medio; "
+        title=bi(f"Solo el {dec(es, 'es')} % de los españoles de 25 a 34 años se queda en bachillerato o FP media; "
                  f"en la UE, el {dec(eu, 'es')} %",
-                 f"Only {dec(es, 'en')}% of Spaniards aged 25 to 34 have upper secondary (bachillerato or intermediate vocational "
-                 f"training) as their highest qualification; in the EU, {dec(eu, 'en')}%"),
-        subtitle=bi(f"Población de 25 a 34 años cuyo nivel más alto es el medio, {year}, en %. "
+                 f"Only {dec(es, 'en')}% of Spaniards aged 25 to 34 stop at upper secondary education; in the EU, {dec(eu, 'en')}%"),
+        subtitle=bi(f"Población de 25 a 34 años cuyo nivel más alto es el medio (bachillerato o FP de grado medio), {year}, en %. "
                     + ("España es la última de la UE" if low_rank == 1 else f"España es la {low_rank}.ª por la cola de {n}"),
                     f"Population aged 25 to 34 whose highest level is upper secondary, {year}, in %. "
                     + ("Spain is last in the EU" if low_rank == 1 else f"Spain is {ordinal_en(low_rank)} from the bottom of {n}")),
@@ -350,10 +349,10 @@ def tiempo_fp_dual():
     return chart(
         id="edt3-fp-dual",
         lens="tiempo", theme="educacion",
-        title=bi(f"En el curso {course}, solo el {dec(es, 'es')} % de los alumnos de FP de grado básico y medio estudiaba en programas que "
-                 f"combinan centro y empresa; en la UE, el {dec(eu, 'es')} %",
-                 f"In the {course} school year, only {dec(es, 'en')}% of basic and intermediate vocational students were in programmes "
-                 f"combining school and workplace; in the EU, {dec(eu, 'en')}%"),
+        title=bi(f"Solo el {dec(es, 'es')} % de los alumnos de FP básica y media combina centro y empresa; en la UE, el "
+                 f"{dec(eu, 'es')} %",
+                 f"Only {dec(es, 'en')}% of basic and intermediate vocational students combine school and workplace; in the EU, "
+                 f"{dec(eu, 'en')}%"),
         subtitle=bi(f"Alumnos de FP de secundaria superior en programas combinados de centro y empresa, en % de los alumnos de FP de ese "
                     f"nivel. Cursos {FIRST}-{FIRST + 1} a {course}",
                     f"Upper-secondary vocational students in combined school- and work-based programmes, as % of vocational students "

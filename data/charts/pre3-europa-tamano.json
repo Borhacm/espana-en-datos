@@ -3,12 +3,12 @@
  "lens": "europa",
  "theme": "productividad",
  "title": {
-  "es": "Las empresas españolas producen menos por persona que las europeas de su mismo tamaño; si el empleo se repartiera por tamaños como en la UE, la distancia solo se reduciría un 8 %",
-  "en": "Spanish firms produce less per person than European firms of the same size; if employment were spread across firm sizes as in the EU, the gap would shrink by only 8%"
+  "es": "Las empresas españolas producen menos por persona que las europeas de su mismo tamaño",
+  "en": "Spanish firms produce less per person than European firms of the same size"
  },
  "subtitle": {
-  "es": "Valor añadido por persona ocupada según el tamaño de la empresa, 2023, miles de euros. Punto hueco: media de la UE; punto lleno: España",
-  "en": "Value added per person employed by firm size, 2023, thousand euros. Hollow dot: EU average; solid dot: Spain"
+  "es": "Valor añadido por persona ocupada según el tamaño de la empresa, 2023, miles de euros. Punto hueco: media de la UE; punto lleno: España. Si el empleo se repartiera por tamaños como en la UE, la distancia solo se reduciría un 8 %",
+  "en": "Value added per person employed by firm size, 2023, thousand euros. Hollow dot: EU average; solid dot: Spain. If employment were spread across firm sizes as in the EU, the gap would shrink by only 8%"
  },
  "unit": {
   "es": "miles de euros por ocupado",

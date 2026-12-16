@@ -1,0 +1,60 @@
+---
+// Índice de «Tu comunidad»: las 19 comunidades y ciudades autónomas. Si el lector ya eligió una para destacar en los
+// gráficos (preferencia guardada en este navegador), se le propone la suya primero.
+import Base from "../layouts/Base.astro";
+import RegionList from "../components/RegionList.astro";
+import { REGION_FIGS } from "../lib/region";
+import { paths, type Lang } from "../lib/i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const themes = new Set(REGION_FIGS.map((f) => f.theme)).size;
+const copy = {
+  es: {
+    h1: "Tu comunidad",
+    dek: `${REGION_FIGS.length} cifras de ${themes} temas para cada comunidad y ciudad autónoma: vivienda, empleo, educación, sanidad, impuestos y más, frente a España y con su posición entre las demás.`,
+    choose: "Elige una comunidad",
+    yours: "La que destacas en los gráficos:",
+  },
+  en: {
+    h1: "Your region",
+    dek: `${REGION_FIGS.length} figures from ${themes} themes for each of Spain's regions and autonomous cities: housing, jobs, education, health, taxes and more, compared with Spain and ranked among the others.`,
+    choose: "Choose a region",
+    yours: "The one you highlight in the charts:",
+  },
+}[lang];
+---
+<Base lang={lang} path={paths.regions} section="regions" title={copy.h1} description={copy.dek}>
+  <header class="wrap hero">
+    <h1>{copy.h1}</h1>
+    <p class="dek">{copy.dek}</p>
+    <p class="yours" data-yours hidden>{copy.yours} <a href="#"></a></p>
+  </header>
+  <section class="wrap" aria-labelledby="choose-h">
+    <h2 id="choose-h">{copy.choose}</h2>
+    <RegionList lang={lang} />
+  </section>
+  <script>
+    // Misma clave que el selector «Destacar» de los gráficos (scripts/main.ts)
+    const el = document.querySelector<HTMLElement>("[data-yours]");
+    try {
+      const code = localStorage.getItem("ead-focus");
+      const link = code ? document.querySelector<HTMLAnchorElement>(`a[data-region="${CSS.escape(code)}"]`) : null;
+      if (el && link) {
+        const a = el.querySelector("a")!;
+        a.href = link.href;
+        a.textContent = link.textContent;
+        el.hidden = false;
+      }
+    } catch { /* sin almacenamiento */ }
+  </script>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 5vw, 4rem) 1.5rem; }
+  h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1; }
+  .dek { margin-top: 1.1rem; max-width: 42rem; font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.45; color: var(--ink-2); }
+  .yours { margin-top: 1rem; font-family: var(--font-semi); font-size: 1.05rem; }
+  .yours a { font-weight: 700; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1rem; }
+</style>

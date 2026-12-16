@@ -13,14 +13,17 @@ interface Props {
   section?: Section;
   title?: string;
   description?: string;
+  /** Clave de la imagen para compartir (/og/<idioma>/<clave>.png, ver lib/og-specs.ts) */
+  image?: string;
 }
 
-const { lang, path, section, title, description } = Astro.props;
+const { lang, path, section, title, description, image = "default" } = Astro.props;
 const t = ui[lang];
 const fullTitle = title ? `${title} | ${t.siteName}` : t.siteName;
 const desc = description ?? t.siteDescription;
 const site = Astro.site ?? new URL("https://espanaendatos.bocal.online");
 const canonical = new URL(path[lang], site);
+const ogImage = new URL(`/og/${lang}/${image}.png`, site);
 const other: Lang = lang === "es" ? "en" : "es";
 ---
 <!doctype html>
@@ -43,7 +46,11 @@ const other: Lang = lang === "es" ? "en" : "es";
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === "es" ? "es_ES" : "en_GB"} />
     <meta property="og:locale:alternate" content={lang === "es" ? "en_GB" : "es_ES"} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={fullTitle} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -60,13 +67,14 @@ const other: Lang = lang === "es" ? "en" : "es";
           <span>{t.siteName}</span>
         </a>
         <nav aria-label={t.navLabel}>
-          <a class="hot" href={paths.elections[lang]} aria-current={section === "elections" ? "page" : undefined}>{t.navElections}</a>
-          <a class="secondary" href={paths.congress[lang]} aria-current={section === "congress" ? "page" : undefined}>{t.navCongress}</a>
           <a href={paths.themes[lang]} aria-current={section === "themes" ? "page" : undefined}>{t.navThemes}</a>
           <a class="tertiary" href={paths.notes[lang]} aria-current={section === "notes" ? "page" : undefined}>{t.navNotes}</a>
+          <a class="secondary" href={paths.regions[lang]} aria-current={section === "regions" ? "page" : undefined}>{t.navRegions}</a>
+          <a class="secondary" href={paths.elections[lang]} aria-current={section === "elections" ? "page" : undefined}>{t.navElections}</a>
+          <a class="secondary" href={paths.congress[lang]} aria-current={section === "congress" ? "page" : undefined}>{t.navCongress}</a>
           <a class="secondary" href={paths.lenses[lang]} aria-current={section === "lenses" ? "page" : undefined}>{t.navLenses}</a>
           <a class="secondary" href={paths.method[lang]} aria-current={section === "method" ? "page" : undefined}>{t.navMethod}</a>
-          <a class="lang" href={path[other]} hreflang={other} lang={other} aria-label={t.otherLangLabel}>{other.toUpperCase()}</a>
+          <a class="lang" href={path[other]} hreflang={other} lang={other} aria-label={`${other.toUpperCase()}: ${t.otherLangLabel}`}>{other.toUpperCase()}</a>
         </nav>
       </div>
     </header>
@@ -158,10 +166,8 @@ const other: Lang = lang === "es" ? "en" : "es";
   }
   nav a:hover { color: var(--h-ink); }
   nav a[aria-current="page"] { color: var(--h-ink); border-bottom-color: var(--ds-color-inverse-focus); }
-  nav .hot { color: var(--h-ink); font-weight: 600; }
   nav .lang { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; border: 1px solid var(--ds-color-inverse-border); border-radius: 4px; padding: 0.2rem 0.45rem; }
   nav .lang:hover { border-color: var(--h-ink-2); }
-  nav .hot::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ds-color-inverse-focus); margin-right: 0.45rem; vertical-align: 0.12em; }
 
   @media (max-width: 560px) {
     .brand span { font-size: 1.2rem; }

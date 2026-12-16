@@ -3,12 +3,12 @@
  "lens": "dentro",
  "theme": "clima",
  "title": {
-  "es": "En Asturias se emiten 15,9 toneladas por habitante, casi cinco veces más que en Madrid (3,2): más de dos tercios de lo que emite Asturias sale de sus centrales eléctricas y su industria",
-  "en": "In Asturias 15.9 tonnes are emitted per inhabitant, almost five times as much as in Madrid (3.2): more than two thirds of Asturias's emissions come from its power stations and its industry"
+  "es": "En Asturias se emiten 15,9 toneladas por habitante, casi cinco veces más que en Madrid (3,2)",
+  "en": "In Asturias 15.9 tonnes are emitted per inhabitant, almost five times as much as in Madrid (3.2)"
  },
  "subtitle": {
-  "es": "Emisiones de gases de efecto invernadero producidas en cada comunidad por habitante, 2024, en toneladas de CO₂ equivalente",
-  "en": "Greenhouse gas emissions produced in each region per inhabitant, 2024, in tonnes of CO₂ equivalent"
+  "es": "Emisiones de gases de efecto invernadero producidas en cada comunidad por habitante, 2024, en toneladas de CO₂ equivalente. Más de dos tercios de lo que emite Asturias sale de sus centrales eléctricas y su industria",
+  "en": "Greenhouse gas emissions produced in each region per inhabitant, 2024, in tonnes of CO₂ equivalent. More than two thirds of Asturias's emissions come from its power stations and its industry"
  },
  "unit": {
   "es": "toneladas por habitante",

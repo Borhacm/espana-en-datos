@@ -3,12 +3,12 @@
  "lens": "europa",
  "theme": "clima",
  "title": {
-  "es": "Las centrales eléctricas y las refinerías emiten menos de la mitad que en 1990, en España y en la UE; pero el transporte español emite un 54,1 % más, y también suben los edificios, la agricultura y los residuos",
-  "en": "Power stations and refineries emit less than half as much as in 1990, in Spain and in the EU; but Spanish transport emits 54.1% more, and buildings, agriculture and waste are also up"
+  "es": "Centrales eléctricas y refinerías emiten menos de la mitad que en 1990; el transporte español, un 54,1 % más",
+  "en": "Power stations and refineries emit less than half as much as in 1990; Spanish transport emits 54.1% more"
  },
  "subtitle": {
-  "es": "Emisiones de gases de efecto invernadero de cada sector en 2024, índice 1990 = 100. Punto hueco: UE; punto lleno: España",
-  "en": "Greenhouse gas emissions of each sector in 2024, index 1990 = 100. Hollow dot: EU; solid dot: Spain"
+  "es": "Emisiones de gases de efecto invernadero de cada sector en 2024, índice 1990 = 100. Punto hueco: UE; punto lleno: España. Centrales y refinerías bajan en España y en la UE; también suben los edificios, la agricultura y los residuos",
+  "en": "Greenhouse gas emissions of each sector in 2024, index 1990 = 100. Hollow dot: EU; solid dot: Spain. Power stations and refineries are down in Spain and in the EU; buildings, agriculture and waste are also up"
  },
  "unit": {
   "es": "índice, 1990 = 100",

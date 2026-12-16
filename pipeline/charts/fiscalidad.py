@@ -113,12 +113,14 @@ def europa_impuestos():
     return chart(
         id="fie2-europa-impuestos",
         lens="europa", theme="fiscalidad",
-        title=bi(f"En impuestos sobre la renta y los beneficios, España ya recauda como la media de la UE; recauda menos en impuestos "
-                 f"sobre el consumo ({dec(consumo['ESP'], 'es')} % del PIB frente a {dec(consumo['EU27'], 'es')} %) y en cotizaciones",
-                 f"In taxes on income and profits, Spain now collects as much as the EU average; it collects less in taxes on "
-                 f"consumption ({dec(consumo['ESP'], 'en')}% of GDP against {dec(consumo['EU27'], 'en')}%) and in social contributions"),
-        subtitle=bi(f"Recaudación por tipo de impuesto, {year}, en % del PIB. Punto hueco: media de la UE; punto lleno: España",
-                    f"Revenue by type of tax, {year}, as % of GDP. Hollow dot: EU average; solid dot: Spain"),
+        title=bi(f"España recauda menos que la UE en impuestos al consumo ({dec(consumo['ESP'], 'es')} % del PIB frente a "
+                 f"{dec(consumo['EU27'], 'es')} %) y en cotizaciones",
+                 f"Spain collects less than the EU in consumption taxes ({dec(consumo['ESP'], 'en')}% of GDP against "
+                 f"{dec(consumo['EU27'], 'en')}%) and in social contributions"),
+        subtitle=bi(f"Recaudación por tipo de impuesto, {year}, en % del PIB. Punto hueco: media de la UE; punto lleno: España. "
+                    f"En impuestos sobre la renta y los beneficios, España ya recauda como la media de la UE",
+                    f"Revenue by type of tax, {year}, as % of GDP. Hollow dot: EU average; solid dot: Spain. "
+                    f"In taxes on income and profits, Spain now collects as much as the EU average"),
         unit=bi("% del PIB", "% of GDP"),
         source=_src("gov_10a_taxag"),
         notes={"es": ["Otros al consumo: impuestos especiales (hidrocarburos, tabaco, alcohol, electricidad), "
@@ -245,12 +247,10 @@ def comunidades():
     d1 = chart(
         id="fid1-comunidades-saldo",
         lens="dentro", theme="fiscalidad",
-        title=bi(f"Los hogares de {geo.ccaa_name(top, 'es')} pagan en impuestos sobre la renta y cotizaciones {_int(saldo[top], 'es')} "
-                 f"euros por habitante más de lo que reciben en pensiones y prestaciones; los de {geo.ccaa_name(low, 'es')} reciben "
-                 f"{_int(-saldo[low], 'es')} euros más de lo que pagan",
-                 f"Households in {geo.ccaa_name(top, 'en')} pay {_int(saldo[top], 'en')} euros per inhabitant more in income taxes and "
-                 f"social contributions than they receive in pensions and benefits; those in {geo.ccaa_name(low, 'en')} receive "
-                 f"{_int(-saldo[low], 'en')} euros more than they pay"),
+        title=bi(f"Los hogares de {geo.ccaa_name(top, 'es')} pagan {_int(saldo[top], 'es')} euros por habitante más de lo que "
+                 f"reciben; los de {geo.ccaa_name(low, 'es')} reciben {_int(-saldo[low], 'es')} más",
+                 f"Households in {geo.ccaa_name(top, 'en')} pay {_int(saldo[top], 'en')} euros per person more than they receive; "
+                 f"those in {geo.ccaa_name(low, 'en')} receive {_int(-saldo[low], 'en')} more"),
         subtitle=bi(f"Impuestos sobre la renta y el patrimonio y cotizaciones sociales que pagan los hogares menos las prestaciones "
                     f"en dinero que reciben, euros por habitante, {year}. España: {_int(saldo['ES'], 'es')} euros",
                     f"Taxes on income and wealth and social contributions paid by households minus the cash benefits they receive, "
@@ -363,13 +363,13 @@ def tiempo_impuestos():
         id="fit2-impuestos",
         lens="tiempo", theme="fiscalidad",
         title=bi(f"Desde {base}, el IRPF ha pasado del {dec(s['irpf'][base], 'es')} % al {dec(s['irpf'][last], 'es')} % del PIB y "
-                 f"sociedades, del {dec(s['sociedades'][base], 'es')} % al {dec(s['sociedades'][last], 'es')} %; el resto de impuestos y "
-                 f"cotizaciones, en conjunto, apenas ha cambiado",
+                 f"sociedades, del {dec(s['sociedades'][base], 'es')} % al {dec(s['sociedades'][last], 'es')} %",
                  f"Since {base}, personal income tax has risen from {dec(s['irpf'][base], 'en')}% to {dec(s['irpf'][last], 'en')}% of GDP "
-                 f"and corporate tax from {dec(s['sociedades'][base], 'en')}% to {dec(s['sociedades'][last], 'en')}%; the rest of taxes and "
-                 f"contributions, taken together, has barely changed"),
-        subtitle=bi(f"Recaudación de los principales impuestos y de las cotizaciones sociales, en % del PIB, {years[0]}-{last}",
-                    f"Revenue from the main taxes and from social contributions, as % of GDP, {years[0]}-{last}"),
+                 f"and corporate tax from {dec(s['sociedades'][base], 'en')}% to {dec(s['sociedades'][last], 'en')}%"),
+        subtitle=bi(f"Recaudación de los principales impuestos y de las cotizaciones sociales, en % del PIB, {years[0]}-{last}. "
+                    f"El resto de impuestos y cotizaciones, en conjunto, apenas ha cambiado",
+                    f"Revenue from the main taxes and from social contributions, as % of GDP, {years[0]}-{last}. "
+                    f"The rest of taxes and contributions, taken together, has barely changed"),
         unit=bi("% del PIB", "% of GDP"),
         source=_src("gov_10a_taxag"),
         notes={"es": ["IRPF: impuestos sobre la renta de las personas, incluido el de no residentes. Sociedades: impuestos sobre los "

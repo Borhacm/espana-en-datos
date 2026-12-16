@@ -1,0 +1,2449 @@
+{
+ "id": "n08-provincias",
+ "lens": "dentro",
+ "theme": "elecciones",
+ "title": {
+  "es": "Vox sube en las 49 provincias en las que se presentó en 2023 y el PSOE baja en 33 de las 52 circunscripciones",
+  "en": "Vox rises in all 49 provinces where it stood in 2023 and the PSOE falls in 33 of the 52 constituencies"
+ },
+ "subtitle": {
+  "es": "Porcentaje del voto válido de cada partido en cada provincia, julio de 2023 (punto hueco) y escrutinio provisional del 29 de noviembre de 2026 (punto lleno)",
+  "en": "Each party's share of the valid vote in each province, July 2023 (hollow dot) and provisional count of 29 November 2026 (solid dot)"
+ },
+ "unit": {
+  "es": "% del voto válido",
+  "en": "% of valid vote"
+ },
+ "source": {
+  "name": "Ministerio del Interior (resultados provisionales del 29N, por circunscripción) e Infoelectoral (2023)",
+  "url": "https://es.wikipedia.org/wiki/Elecciones_generales_de_Espa%C3%B1a_de_2026#Por_circunscripciones",
+  "license": "CC BY-SA 4.0 (tabla de Wikipedia); Información pública (Infoelectoral)",
+  "also": [
+   {
+    "name": "Resultados de 2023: Infoelectoral",
+    "url": "https://infoelectoral.interior.gob.es/es/elecciones-celebradas/resultados-electorales/"
+   }
+  ]
+ },
+ "notes": {
+  "es": [
+   "Voto válido: a candidaturas y en blanco. 2023 incluye el voto exterior (CERA), el 0,8 % de los votos a candidaturas; 2026 no lo incluye. La diferencia cambia los porcentajes nacionales en menos de una décima.",
+   "PP incluye a UPN en Navarra en los dos años.",
+   "Vox no presentó candidatura en Santa Cruz de Tenerife en 2023: su 0 % de ese año no es comparable.",
+   "Ceuta y Melilla eligen un diputado cada una y sus porcentajes varían mucho de una elección a otra."
+  ],
+  "en": [
+   "Valid vote: votes for lists plus blank ballots. 2023 includes votes from abroad (CERA), 0.8% of votes for lists; 2026 does not. The difference changes national shares by less than a tenth of a point.",
+   "PP includes UPN in Navarre in both years.",
+   "Vox did not stand in Santa Cruz de Tenerife in 2023: its 0% that year is not comparable.",
+   "Ceuta and Melilla elect one deputy each and their shares vary a lot from one election to the next."
+  ]
+ },
+ "retrieved": "2026-12-04",
+ "geos": {
+  "01": {
+   "es": "Álava",
+   "en": "Álava",
+   "rank": true
+  },
+  "02": {
+   "es": "Albacete",
+   "en": "Albacete",
+   "rank": true
+  },
+  "03": {
+   "es": "Alicante",
+   "en": "Alicante",
+   "rank": true
+  },
+  "04": {
+   "es": "Almería",
+   "en": "Almería",
+   "rank": true
+  },
+  "05": {
+   "es": "Ávila",
+   "en": "Ávila",
+   "rank": true
+  },
+  "06": {
+   "es": "Badajoz",
+   "en": "Badajoz",
+   "rank": true
+  },
+  "07": {
+   "es": "Baleares",
+   "en": "Balearic Is.",
+   "rank": true
+  },
+  "08": {
+   "es": "Barcelona",
+   "en": "Barcelona",
+   "rank": true
+  },
+  "09": {
+   "es": "Burgos",
+   "en": "Burgos",
+   "rank": true
+  },
+  "10": {
+   "es": "Cáceres",
+   "en": "Cáceres",
+   "rank": true
+  },
+  "11": {
+   "es": "Cádiz",
+   "en": "Cádiz",
+   "rank": true
+  },
+  "12": {
+   "es": "Castellón",
+   "en": "Castellón",
+   "rank": true
+  },
+  "13": {
+   "es": "Ciudad Real",
+   "en": "Ciudad Real",
+   "rank": true
+  },
+  "14": {
+   "es": "Córdoba",
+   "en": "Córdoba",
+   "rank": true
+  },
+  "15": {
+   "es": "A Coruña",
+   "en": "A Coruña",
+   "rank": true
+  },
+  "16": {
+   "es": "Cuenca",
+   "en": "Cuenca",
+   "rank": true
+  },
+  "17": {
+   "es": "Girona",
+   "en": "Girona",
+   "rank": true
+  },
+  "18": {
+   "es": "Granada",
+   "en": "Granada",
+   "rank": true
+  },
+  "19": {
+   "es": "Guadalajara",
+   "en": "Guadalajara",
+   "rank": true
+  },
+  "20": {
+   "es": "Gipuzkoa",
+   "en": "Gipuzkoa",
+   "rank": true
+  },
+  "21": {
+   "es": "Huelva",
+   "en": "Huelva",
+   "rank": true
+  },
+  "22": {
+   "es": "Huesca",
+   "en": "Huesca",
+   "rank": true
+  },
+  "23": {
+   "es": "Jaén",
+   "en": "Jaén",
+   "rank": true
+  },
+  "24": {
+   "es": "León",
+   "en": "León",
+   "rank": true
+  },
+  "25": {
+   "es": "Lleida",
+   "en": "Lleida",
+   "rank": true
+  },
+  "26": {
+   "es": "La Rioja",
+   "en": "La Rioja",
+   "rank": true
+  },
+  "27": {
+   "es": "Lugo",
+   "en": "Lugo",
+   "rank": true
+  },
+  "28": {
+   "es": "Madrid",
+   "en": "Madrid",
+   "rank": true
+  },
+  "29": {
+   "es": "Málaga",
+   "en": "Málaga",
+   "rank": true
+  },
+  "30": {
+   "es": "Murcia",
+   "en": "Murcia",
+   "rank": true
+  },
+  "31": {
+   "es": "Navarra",
+   "en": "Navarra",
+   "rank": true
+  },
+  "32": {
+   "es": "Ourense",
+   "en": "Ourense",
+   "rank": true
+  },
+  "33": {
+   "es": "Asturias",
+   "en": "Asturias",
+   "rank": true
+  },
+  "34": {
+   "es": "Palencia",
+   "en": "Palencia",
+   "rank": true
+  },
+  "35": {
+   "es": "Las Palmas",
+   "en": "Las Palmas",
+   "rank": true
+  },
+  "36": {
+   "es": "Pontevedra",
+   "en": "Pontevedra",
+   "rank": true
+  },
+  "37": {
+   "es": "Salamanca",
+   "en": "Salamanca",
+   "rank": true
+  },
+  "38": {
+   "es": "S.C. Tenerife",
+   "en": "S.C. Tenerife",
+   "rank": true
+  },
+  "39": {
+   "es": "Cantabria",
+   "en": "Cantabria",
+   "rank": true
+  },
+  "40": {
+   "es": "Segovia",
+   "en": "Segovia",
+   "rank": true
+  },
+  "41": {
+   "es": "Sevilla",
+   "en": "Sevilla",
+   "rank": true
+  },
+  "42": {
+   "es": "Soria",
+   "en": "Soria",
+   "rank": true
+  },
+  "43": {
+   "es": "Tarragona",
+   "en": "Tarragona",
+   "rank": true
+  },
+  "44": {
+   "es": "Teruel",
+   "en": "Teruel",
+   "rank": true
+  },
+  "45": {
+   "es": "Toledo",
+   "en": "Toledo",
+   "rank": true
+  },
+  "46": {
+   "es": "Valencia",
+   "en": "Valencia",
+   "rank": true
+  },
+  "47": {
+   "es": "Valladolid",
+   "en": "Valladolid",
+   "rank": true
+  },
+  "48": {
+   "es": "Bizkaia",
+   "en": "Bizkaia",
+   "rank": true
+  },
+  "49": {
+   "es": "Zamora",
+   "en": "Zamora",
+   "rank": true
+  },
+  "50": {
+   "es": "Zaragoza",
+   "en": "Zaragoza",
+   "rank": true
+  },
+  "51": {
+   "es": "Ceuta",
+   "en": "Ceuta",
+   "rank": true
+  },
+  "52": {
+   "es": "Melilla",
+   "en": "Melilla",
+   "rank": true
+  },
+  "ES": {
+   "es": "España",
+   "en": "Spain",
+   "aggregate": true
+  }
+ },
+ "dimensions": {
+  "time": {
+   "2023": {
+    "es": "2023",
+    "en": "2023"
+   },
+   "2026": {
+    "es": "2026",
+    "en": "2026"
+   }
+  },
+  "party": {
+   "PP": {
+    "es": "PP",
+    "en": "PP"
+   },
+   "PSOE": {
+    "es": "PSOE",
+    "en": "PSOE"
+   },
+   "Vox": {
+    "es": "Vox",
+    "en": "Vox"
+   }
+  }
+ },
+ "stats": {
+  "PP": {
+   "national": {
+    "2023": 33.27,
+    "2026": 32.95
+   },
+   "up": 23,
+   "down": 29,
+   "measured": 52,
+   "up_provinces": 22,
+   "provinces": 50,
+   "max": "42",
+   "min": "26",
+   "change": {
+    "01": 2.11,
+    "02": 0.78,
+    "03": -0.4,
+    "04": -1.95,
+    "05": 1.76,
+    "06": 1.22,
+    "07": -1.09,
+    "08": 3.39,
+    "09": -0.44,
+    "10": 0.09,
+    "11": -2.83,
+    "12": -1.43,
+    "13": 2.08,
+    "14": -1.11,
+    "15": -1.55,
+    "16": -0.35,
+    "17": 2.82,
+    "18": -2.12,
+    "19": -0.26,
+    "20": 2.31,
+    "21": -2.44,
+    "22": -0.24,
+    "23": -0.94,
+    "24": 2.73,
+    "25": 4.21,
+    "26": -6.45,
+    "27": -0.31,
+    "28": -0.51,
+    "29": -2.71,
+    "30": -0.79,
+    "31": -2.06,
+    "32": 0.28,
+    "33": -1.79,
+    "34": 0.47,
+    "35": 2.24,
+    "36": -0.63,
+    "37": 0.34,
+    "38": -5.6,
+    "39": 1.29,
+    "40": -1.43,
+    "41": -1.47,
+    "42": 7.19,
+    "43": 1.79,
+    "44": 1.12,
+    "45": -0.22,
+    "46": -0.65,
+    "47": 2.79,
+    "48": 2.71,
+    "49": -0.2,
+    "50": 0.37,
+    "51": 5.88,
+    "52": -10.87
+   }
+  },
+  "PSOE": {
+   "national": {
+    "2023": 31.68,
+    "2026": 28.88
+   },
+   "up": 19,
+   "down": 33,
+   "measured": 52,
+   "up_provinces": 17,
+   "provinces": 50,
+   "max": "31",
+   "min": "41",
+   "change": {
+    "01": 1.75,
+    "02": -2.6,
+    "03": -4.35,
+    "04": -1.5,
+    "05": 1.89,
+    "06": -1.56,
+    "07": -2.73,
+    "08": -6.03,
+    "09": 0.57,
+    "10": -0.66,
+    "11": -7.35,
+    "12": -3.06,
+    "13": -2.51,
+    "14": -4.31,
+    "15": -0.7,
+    "16": -2.34,
+    "17": -0.53,
+    "18": -3.11,
+    "19": -0.87,
+    "20": 1.96,
+    "21": -3.86,
+    "22": 0.69,
+    "23": -2.09,
+    "24": 2.88,
+    "25": -2.11,
+    "26": 1.14,
+    "27": -0.55,
+    "28": -2.65,
+    "29": -6.83,
+    "30": 1.0,
+    "31": 4.32,
+    "32": -0.71,
+    "33": -1.4,
+    "34": -0.32,
+    "35": -4.31,
+    "36": 0.46,
+    "37": -0.53,
+    "38": -3.46,
+    "39": 1.38,
+    "40": 1.15,
+    "41": -7.8,
+    "42": 2.61,
+    "43": -3.44,
+    "44": 3.31,
+    "45": -0.8,
+    "46": -5.68,
+    "47": 0.09,
+    "48": 2.67,
+    "49": 0.14,
+    "50": -4.02,
+    "51": 3.67,
+    "52": 24.62
+   }
+  },
+  "Vox": {
+   "national": {
+    "2023": 12.38,
+    "2026": 16.1
+   },
+   "up": 49,
+   "down": 2,
+   "measured": 51,
+   "up_provinces": 49,
+   "provinces": 49,
+   "max": "26",
+   "min": "20",
+   "change": {
+    "01": 1.32,
+    "02": 4.22,
+    "03": 4.76,
+    "04": 4.8,
+    "05": 4.7,
+    "06": 3.13,
+    "07": 5.04,
+    "08": 2.67,
+    "09": 4.34,
+    "10": 3.79,
+    "11": 4.61,
+    "12": 4.48,
+    "13": 3.39,
+    "14": 3.92,
+    "15": 3.07,
+    "16": 4.43,
+    "17": 5.3,
+    "18": 4.85,
+    "19": 3.5,
+    "20": 0.53,
+    "21": 5.76,
+    "22": 4.32,
+    "23": 5.31,
+    "24": 4.07,
+    "25": 3.41,
+    "26": 7.88,
+    "27": 1.21,
+    "28": 2.11,
+    "29": 5.45,
+    "30": 3.11,
+    "31": 2.38,
+    "32": 0.88,
+    "33": 5.26,
+    "34": 4.0,
+    "35": 4.48,
+    "36": 2.11,
+    "37": 2.77,
+    "39": 2.52,
+    "40": 3.58,
+    "41": 3.5,
+    "42": 1.59,
+    "43": 4.4,
+    "44": 5.86,
+    "45": 4.01,
+    "46": 4.47,
+    "47": 0.94,
+    "48": 0.84,
+    "49": 4.13,
+    "50": 3.65,
+    "51": -8.12,
+    "52": -6.74
+   }
+  }
+ },
+ "cera_2023": 0.83,
+ "rows": [
+  {
+   "geo": "01",
+   "party": "PP",
+   "time": "2023",
+   "value": 17.87
+  },
+  {
+   "geo": "01",
+   "party": "PP",
+   "time": "2026",
+   "value": 19.98
+  },
+  {
+   "geo": "02",
+   "party": "PP",
+   "time": "2023",
+   "value": 39.92
+  },
+  {
+   "geo": "02",
+   "party": "PP",
+   "time": "2026",
+   "value": 40.7
+  },
+  {
+   "geo": "03",
+   "party": "PP",
+   "time": "2023",
+   "value": 36.73
+  },
+  {
+   "geo": "03",
+   "party": "PP",
+   "time": "2026",
+   "value": 36.33
+  },
+  {
+   "geo": "04",
+   "party": "PP",
+   "time": "2023",
+   "value": 40.94
+  },
+  {
+   "geo": "04",
+   "party": "PP",
+   "time": "2026",
+   "value": 38.99
+  },
+  {
+   "geo": "05",
+   "party": "PP",
+   "time": "2023",
+   "value": 43.25
+  },
+  {
+   "geo": "05",
+   "party": "PP",
+   "time": "2026",
+   "value": 45.01
+  },
+  {
+   "geo": "06",
+   "party": "PP",
+   "time": "2023",
+   "value": 37.82
+  },
+  {
+   "geo": "06",
+   "party": "PP",
+   "time": "2026",
+   "value": 39.04
+  },
+  {
+   "geo": "07",
+   "party": "PP",
+   "time": "2023",
+   "value": 35.63
+  },
+  {
+   "geo": "07",
+   "party": "PP",
+   "time": "2026",
+   "value": 34.54
+  },
+  {
+   "geo": "08",
+   "party": "PP",
+   "time": "2023",
+   "value": 13.78
+  },
+  {
+   "geo": "08",
+   "party": "PP",
+   "time": "2026",
+   "value": 17.17
+  },
+  {
+   "geo": "09",
+   "party": "PP",
+   "time": "2023",
+   "value": 40.64
+  },
+  {
+   "geo": "09",
+   "party": "PP",
+   "time": "2026",
+   "value": 40.2
+  },
+  {
+   "geo": "10",
+   "party": "PP",
+   "time": "2023",
+   "value": 38.0
+  },
+  {
+   "geo": "10",
+   "party": "PP",
+   "time": "2026",
+   "value": 38.09
+  },
+  {
+   "geo": "11",
+   "party": "PP",
+   "time": "2023",
+   "value": 34.8
+  },
+  {
+   "geo": "11",
+   "party": "PP",
+   "time": "2026",
+   "value": 31.97
+  },
+  {
+   "geo": "12",
+   "party": "PP",
+   "time": "2023",
+   "value": 35.17
+  },
+  {
+   "geo": "12",
+   "party": "PP",
+   "time": "2026",
+   "value": 33.74
+  },
+  {
+   "geo": "13",
+   "party": "PP",
+   "time": "2023",
+   "value": 40.54
+  },
+  {
+   "geo": "13",
+   "party": "PP",
+   "time": "2026",
+   "value": 42.62
+  },
+  {
+   "geo": "14",
+   "party": "PP",
+   "time": "2023",
+   "value": 37.89
+  },
+  {
+   "geo": "14",
+   "party": "PP",
+   "time": "2026",
+   "value": 36.78
+  },
+  {
+   "geo": "15",
+   "party": "PP",
+   "time": "2023",
+   "value": 43.13
+  },
+  {
+   "geo": "15",
+   "party": "PP",
+   "time": "2026",
+   "value": 41.58
+  },
+  {
+   "geo": "16",
+   "party": "PP",
+   "time": "2023",
+   "value": 39.76
+  },
+  {
+   "geo": "16",
+   "party": "PP",
+   "time": "2026",
+   "value": 39.41
+  },
+  {
+   "geo": "17",
+   "party": "PP",
+   "time": "2023",
+   "value": 9.7
+  },
+  {
+   "geo": "17",
+   "party": "PP",
+   "time": "2026",
+   "value": 12.52
+  },
+  {
+   "geo": "18",
+   "party": "PP",
+   "time": "2023",
+   "value": 36.99
+  },
+  {
+   "geo": "18",
+   "party": "PP",
+   "time": "2026",
+   "value": 34.87
+  },
+  {
+   "geo": "19",
+   "party": "PP",
+   "time": "2023",
+   "value": 36.33
+  },
+  {
+   "geo": "19",
+   "party": "PP",
+   "time": "2026",
+   "value": 36.07
+  },
+  {
+   "geo": "20",
+   "party": "PP",
+   "time": "2023",
+   "value": 8.69
+  },
+  {
+   "geo": "20",
+   "party": "PP",
+   "time": "2026",
+   "value": 11.0
+  },
+  {
+   "geo": "21",
+   "party": "PP",
+   "time": "2023",
+   "value": 36.43
+  },
+  {
+   "geo": "21",
+   "party": "PP",
+   "time": "2026",
+   "value": 33.99
+  },
+  {
+   "geo": "22",
+   "party": "PP",
+   "time": "2023",
+   "value": 38.19
+  },
+  {
+   "geo": "22",
+   "party": "PP",
+   "time": "2026",
+   "value": 37.95
+  },
+  {
+   "geo": "23",
+   "party": "PP",
+   "time": "2023",
+   "value": 37.32
+  },
+  {
+   "geo": "23",
+   "party": "PP",
+   "time": "2026",
+   "value": 36.38
+  },
+  {
+   "geo": "24",
+   "party": "PP",
+   "time": "2023",
+   "value": 36.92
+  },
+  {
+   "geo": "24",
+   "party": "PP",
+   "time": "2026",
+   "value": 39.65
+  },
+  {
+   "geo": "25",
+   "party": "PP",
+   "time": "2023",
+   "value": 12.84
+  },
+  {
+   "geo": "25",
+   "party": "PP",
+   "time": "2026",
+   "value": 17.05
+  },
+  {
+   "geo": "26",
+   "party": "PP",
+   "time": "2023",
+   "value": 45.64
+  },
+  {
+   "geo": "26",
+   "party": "PP",
+   "time": "2026",
+   "value": 39.19
+  },
+  {
+   "geo": "27",
+   "party": "PP",
+   "time": "2023",
+   "value": 50.24
+  },
+  {
+   "geo": "27",
+   "party": "PP",
+   "time": "2026",
+   "value": 49.93
+  },
+  {
+   "geo": "28",
+   "party": "PP",
+   "time": "2023",
+   "value": 40.55
+  },
+  {
+   "geo": "28",
+   "party": "PP",
+   "time": "2026",
+   "value": 40.04
+  },
+  {
+   "geo": "29",
+   "party": "PP",
+   "time": "2023",
+   "value": 38.31
+  },
+  {
+   "geo": "29",
+   "party": "PP",
+   "time": "2026",
+   "value": 35.6
+  },
+  {
+   "geo": "30",
+   "party": "PP",
+   "time": "2023",
+   "value": 41.18
+  },
+  {
+   "geo": "30",
+   "party": "PP",
+   "time": "2026",
+   "value": 40.39
+  },
+  {
+   "geo": "31",
+   "party": "PP",
+   "time": "2023",
+   "value": 31.98
+  },
+  {
+   "geo": "31",
+   "party": "PP",
+   "time": "2026",
+   "value": 29.92
+  },
+  {
+   "geo": "32",
+   "party": "PP",
+   "time": "2023",
+   "value": 50.02
+  },
+  {
+   "geo": "32",
+   "party": "PP",
+   "time": "2026",
+   "value": 50.3
+  },
+  {
+   "geo": "33",
+   "party": "PP",
+   "time": "2023",
+   "value": 35.65
+  },
+  {
+   "geo": "33",
+   "party": "PP",
+   "time": "2026",
+   "value": 33.86
+  },
+  {
+   "geo": "34",
+   "party": "PP",
+   "time": "2023",
+   "value": 41.98
+  },
+  {
+   "geo": "34",
+   "party": "PP",
+   "time": "2026",
+   "value": 42.45
+  },
+  {
+   "geo": "35",
+   "party": "PP",
+   "time": "2023",
+   "value": 25.85
+  },
+  {
+   "geo": "35",
+   "party": "PP",
+   "time": "2026",
+   "value": 28.09
+  },
+  {
+   "geo": "36",
+   "party": "PP",
+   "time": "2023",
+   "value": 39.72
+  },
+  {
+   "geo": "36",
+   "party": "PP",
+   "time": "2026",
+   "value": 39.09
+  },
+  {
+   "geo": "37",
+   "party": "PP",
+   "time": "2023",
+   "value": 46.87
+  },
+  {
+   "geo": "37",
+   "party": "PP",
+   "time": "2026",
+   "value": 47.21
+  },
+  {
+   "geo": "38",
+   "party": "PP",
+   "time": "2023",
+   "value": 35.35
+  },
+  {
+   "geo": "38",
+   "party": "PP",
+   "time": "2026",
+   "value": 29.75
+  },
+  {
+   "geo": "39",
+   "party": "PP",
+   "time": "2023",
+   "value": 42.08
+  },
+  {
+   "geo": "39",
+   "party": "PP",
+   "time": "2026",
+   "value": 43.37
+  },
+  {
+   "geo": "40",
+   "party": "PP",
+   "time": "2023",
+   "value": 45.02
+  },
+  {
+   "geo": "40",
+   "party": "PP",
+   "time": "2026",
+   "value": 43.59
+  },
+  {
+   "geo": "41",
+   "party": "PP",
+   "time": "2023",
+   "value": 33.38
+  },
+  {
+   "geo": "41",
+   "party": "PP",
+   "time": "2026",
+   "value": 31.91
+  },
+  {
+   "geo": "42",
+   "party": "PP",
+   "time": "2023",
+   "value": 37.22
+  },
+  {
+   "geo": "42",
+   "party": "PP",
+   "time": "2026",
+   "value": 44.41
+  },
+  {
+   "geo": "43",
+   "party": "PP",
+   "time": "2023",
+   "value": 13.87
+  },
+  {
+   "geo": "43",
+   "party": "PP",
+   "time": "2026",
+   "value": 15.66
+  },
+  {
+   "geo": "44",
+   "party": "PP",
+   "time": "2023",
+   "value": 35.02
+  },
+  {
+   "geo": "44",
+   "party": "PP",
+   "time": "2026",
+   "value": 36.14
+  },
+  {
+   "geo": "45",
+   "party": "PP",
+   "time": "2023",
+   "value": 37.84
+  },
+  {
+   "geo": "45",
+   "party": "PP",
+   "time": "2026",
+   "value": 37.62
+  },
+  {
+   "geo": "46",
+   "party": "PP",
+   "time": "2023",
+   "value": 33.64
+  },
+  {
+   "geo": "46",
+   "party": "PP",
+   "time": "2026",
+   "value": 32.99
+  },
+  {
+   "geo": "47",
+   "party": "PP",
+   "time": "2023",
+   "value": 40.84
+  },
+  {
+   "geo": "47",
+   "party": "PP",
+   "time": "2026",
+   "value": 43.63
+  },
+  {
+   "geo": "48",
+   "party": "PP",
+   "time": "2023",
+   "value": 11.57
+  },
+  {
+   "geo": "48",
+   "party": "PP",
+   "time": "2026",
+   "value": 14.28
+  },
+  {
+   "geo": "49",
+   "party": "PP",
+   "time": "2023",
+   "value": 44.67
+  },
+  {
+   "geo": "49",
+   "party": "PP",
+   "time": "2026",
+   "value": 44.47
+  },
+  {
+   "geo": "50",
+   "party": "PP",
+   "time": "2023",
+   "value": 36.01
+  },
+  {
+   "geo": "50",
+   "party": "PP",
+   "time": "2026",
+   "value": 36.38
+  },
+  {
+   "geo": "51",
+   "party": "PP",
+   "time": "2023",
+   "value": 38.77
+  },
+  {
+   "geo": "51",
+   "party": "PP",
+   "time": "2026",
+   "value": 44.65
+  },
+  {
+   "geo": "52",
+   "party": "PP",
+   "time": "2023",
+   "value": 49.16
+  },
+  {
+   "geo": "52",
+   "party": "PP",
+   "time": "2026",
+   "value": 38.29
+  },
+  {
+   "geo": "ES",
+   "party": "PP",
+   "time": "2023",
+   "value": 33.27
+  },
+  {
+   "geo": "ES",
+   "party": "PP",
+   "time": "2026",
+   "value": 32.95
+  },
+  {
+   "geo": "01",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 27.66
+  },
+  {
+   "geo": "01",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 29.41
+  },
+  {
+   "geo": "02",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 34.51
+  },
+  {
+   "geo": "02",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 31.91
+  },
+  {
+   "geo": "03",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 32.0
+  },
+  {
+   "geo": "03",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 27.65
+  },
+  {
+   "geo": "04",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 29.04
+  },
+  {
+   "geo": "04",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 27.54
+  },
+  {
+   "geo": "05",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 27.39
+  },
+  {
+   "geo": "05",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 29.28
+  },
+  {
+   "geo": "06",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 39.21
+  },
+  {
+   "geo": "06",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 37.65
+  },
+  {
+   "geo": "07",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 30.16
+  },
+  {
+   "geo": "07",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 27.43
+  },
+  {
+   "geo": "08",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 35.7
+  },
+  {
+   "geo": "08",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 29.67
+  },
+  {
+   "geo": "09",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 34.45
+  },
+  {
+   "geo": "09",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 35.02
+  },
+  {
+   "geo": "10",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 38.88
+  },
+  {
+   "geo": "10",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 38.22
+  },
+  {
+   "geo": "11",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 33.15
+  },
+  {
+   "geo": "11",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 25.8
+  },
+  {
+   "geo": "12",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 32.65
+  },
+  {
+   "geo": "12",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 29.59
+  },
+  {
+   "geo": "13",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 35.37
+  },
+  {
+   "geo": "13",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 32.86
+  },
+  {
+   "geo": "14",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 32.12
+  },
+  {
+   "geo": "14",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 27.81
+  },
+  {
+   "geo": "15",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 28.17
+  },
+  {
+   "geo": "15",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 27.47
+  },
+  {
+   "geo": "16",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 37.37
+  },
+  {
+   "geo": "16",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 35.03
+  },
+  {
+   "geo": "17",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 28.93
+  },
+  {
+   "geo": "17",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 28.4
+  },
+  {
+   "geo": "18",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 32.98
+  },
+  {
+   "geo": "18",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 29.87
+  },
+  {
+   "geo": "19",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 32.98
+  },
+  {
+   "geo": "19",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 32.11
+  },
+  {
+   "geo": "20",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 23.29
+  },
+  {
+   "geo": "20",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 25.25
+  },
+  {
+   "geo": "21",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 35.95
+  },
+  {
+   "geo": "21",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 32.09
+  },
+  {
+   "geo": "22",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 33.62
+  },
+  {
+   "geo": "22",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 34.31
+  },
+  {
+   "geo": "23",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 36.29
+  },
+  {
+   "geo": "23",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 34.2
+  },
+  {
+   "geo": "24",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 33.64
+  },
+  {
+   "geo": "24",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 36.52
+  },
+  {
+   "geo": "25",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 29.49
+  },
+  {
+   "geo": "25",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 27.38
+  },
+  {
+   "geo": "26",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 35.68
+  },
+  {
+   "geo": "26",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 36.82
+  },
+  {
+   "geo": "27",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 30.3
+  },
+  {
+   "geo": "27",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 29.75
+  },
+  {
+   "geo": "28",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 27.84
+  },
+  {
+   "geo": "28",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 25.19
+  },
+  {
+   "geo": "29",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 30.34
+  },
+  {
+   "geo": "29",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 23.51
+  },
+  {
+   "geo": "30",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 25.3
+  },
+  {
+   "geo": "30",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 26.3
+  },
+  {
+   "geo": "31",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 27.37
+  },
+  {
+   "geo": "31",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 31.69
+  },
+  {
+   "geo": "32",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 30.08
+  },
+  {
+   "geo": "32",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 29.37
+  },
+  {
+   "geo": "33",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 34.34
+  },
+  {
+   "geo": "33",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 32.94
+  },
+  {
+   "geo": "34",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 34.67
+  },
+  {
+   "geo": "34",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 34.35
+  },
+  {
+   "geo": "35",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 33.19
+  },
+  {
+   "geo": "35",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 28.88
+  },
+  {
+   "geo": "36",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 31.36
+  },
+  {
+   "geo": "36",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 31.82
+  },
+  {
+   "geo": "37",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 30.49
+  },
+  {
+   "geo": "37",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 29.96
+  },
+  {
+   "geo": "38",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 33.49
+  },
+  {
+   "geo": "38",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 30.03
+  },
+  {
+   "geo": "39",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 33.3
+  },
+  {
+   "geo": "39",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 34.68
+  },
+  {
+   "geo": "40",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 30.6
+  },
+  {
+   "geo": "40",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 31.75
+  },
+  {
+   "geo": "41",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 36.6
+  },
+  {
+   "geo": "41",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 28.8
+  },
+  {
+   "geo": "42",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 29.48
+  },
+  {
+   "geo": "42",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 32.09
+  },
+  {
+   "geo": "43",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 32.91
+  },
+  {
+   "geo": "43",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 29.47
+  },
+  {
+   "geo": "44",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 29.28
+  },
+  {
+   "geo": "44",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 32.59
+  },
+  {
+   "geo": "45",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 32.56
+  },
+  {
+   "geo": "45",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 31.76
+  },
+  {
+   "geo": "46",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 32.1
+  },
+  {
+   "geo": "46",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 26.42
+  },
+  {
+   "geo": "47",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 32.75
+  },
+  {
+   "geo": "47",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 32.84
+  },
+  {
+   "geo": "48",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 25.82
+  },
+  {
+   "geo": "48",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 28.49
+  },
+  {
+   "geo": "49",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 32.49
+  },
+  {
+   "geo": "49",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 32.63
+  },
+  {
+   "geo": "50",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 30.82
+  },
+  {
+   "geo": "50",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 26.8
+  },
+  {
+   "geo": "51",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 34.01
+  },
+  {
+   "geo": "51",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 37.68
+  },
+  {
+   "geo": "52",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 25.39
+  },
+  {
+   "geo": "52",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 50.01
+  },
+  {
+   "geo": "ES",
+   "party": "PSOE",
+   "time": "2023",
+   "value": 31.68
+  },
+  {
+   "geo": "ES",
+   "party": "PSOE",
+   "time": "2026",
+   "value": 28.88
+  },
+  {
+   "geo": "01",
+   "party": "Vox",
+   "time": "2023",
+   "value": 3.89
+  },
+  {
+   "geo": "01",
+   "party": "Vox",
+   "time": "2026",
+   "value": 5.21
+  },
+  {
+   "geo": "02",
+   "party": "Vox",
+   "time": "2023",
+   "value": 16.61
+  },
+  {
+   "geo": "02",
+   "party": "Vox",
+   "time": "2026",
+   "value": 20.83
+  },
+  {
+   "geo": "03",
+   "party": "Vox",
+   "time": "2023",
+   "value": 16.25
+  },
+  {
+   "geo": "03",
+   "party": "Vox",
+   "time": "2026",
+   "value": 21.01
+  },
+  {
+   "geo": "04",
+   "party": "Vox",
+   "time": "2023",
+   "value": 21.28
+  },
+  {
+   "geo": "04",
+   "party": "Vox",
+   "time": "2026",
+   "value": 26.08
+  },
+  {
+   "geo": "05",
+   "party": "Vox",
+   "time": "2023",
+   "value": 15.38
+  },
+  {
+   "geo": "05",
+   "party": "Vox",
+   "time": "2026",
+   "value": 20.08
+  },
+  {
+   "geo": "06",
+   "party": "Vox",
+   "time": "2023",
+   "value": 13.66
+  },
+  {
+   "geo": "06",
+   "party": "Vox",
+   "time": "2026",
+   "value": 16.79
+  },
+  {
+   "geo": "07",
+   "party": "Vox",
+   "time": "2023",
+   "value": 15.21
+  },
+  {
+   "geo": "07",
+   "party": "Vox",
+   "time": "2026",
+   "value": 20.25
+  },
+  {
+   "geo": "08",
+   "party": "Vox",
+   "time": "2023",
+   "value": 7.56
+  },
+  {
+   "geo": "08",
+   "party": "Vox",
+   "time": "2026",
+   "value": 10.23
+  },
+  {
+   "geo": "09",
+   "party": "Vox",
+   "time": "2023",
+   "value": 12.77
+  },
+  {
+   "geo": "09",
+   "party": "Vox",
+   "time": "2026",
+   "value": 17.11
+  },
+  {
+   "geo": "10",
+   "party": "Vox",
+   "time": "2023",
+   "value": 13.6
+  },
+  {
+   "geo": "10",
+   "party": "Vox",
+   "time": "2026",
+   "value": 17.39
+  },
+  {
+   "geo": "11",
+   "party": "Vox",
+   "time": "2023",
+   "value": 15.18
+  },
+  {
+   "geo": "11",
+   "party": "Vox",
+   "time": "2026",
+   "value": 19.79
+  },
+  {
+   "geo": "12",
+   "party": "Vox",
+   "time": "2023",
+   "value": 15.88
+  },
+  {
+   "geo": "12",
+   "party": "Vox",
+   "time": "2026",
+   "value": 20.36
+  },
+  {
+   "geo": "13",
+   "party": "Vox",
+   "time": "2023",
+   "value": 16.27
+  },
+  {
+   "geo": "13",
+   "party": "Vox",
+   "time": "2026",
+   "value": 19.66
+  },
+  {
+   "geo": "14",
+   "party": "Vox",
+   "time": "2023",
+   "value": 13.94
+  },
+  {
+   "geo": "14",
+   "party": "Vox",
+   "time": "2026",
+   "value": 17.86
+  },
+  {
+   "geo": "15",
+   "party": "Vox",
+   "time": "2023",
+   "value": 5.08
+  },
+  {
+   "geo": "15",
+   "party": "Vox",
+   "time": "2026",
+   "value": 8.15
+  },
+  {
+   "geo": "16",
+   "party": "Vox",
+   "time": "2023",
+   "value": 15.55
+  },
+  {
+   "geo": "16",
+   "party": "Vox",
+   "time": "2026",
+   "value": 19.98
+  },
+  {
+   "geo": "17",
+   "party": "Vox",
+   "time": "2023",
+   "value": 7.03
+  },
+  {
+   "geo": "17",
+   "party": "Vox",
+   "time": "2026",
+   "value": 12.33
+  },
+  {
+   "geo": "18",
+   "party": "Vox",
+   "time": "2023",
+   "value": 16.12
+  },
+  {
+   "geo": "18",
+   "party": "Vox",
+   "time": "2026",
+   "value": 20.97
+  },
+  {
+   "geo": "19",
+   "party": "Vox",
+   "time": "2023",
+   "value": 19.25
+  },
+  {
+   "geo": "19",
+   "party": "Vox",
+   "time": "2026",
+   "value": 22.75
+  },
+  {
+   "geo": "20",
+   "party": "Vox",
+   "time": "2023",
+   "value": 2.09
+  },
+  {
+   "geo": "20",
+   "party": "Vox",
+   "time": "2026",
+   "value": 2.62
+  },
+  {
+   "geo": "21",
+   "party": "Vox",
+   "time": "2023",
+   "value": 14.63
+  },
+  {
+   "geo": "21",
+   "party": "Vox",
+   "time": "2026",
+   "value": 20.39
+  },
+  {
+   "geo": "22",
+   "party": "Vox",
+   "time": "2023",
+   "value": 12.64
+  },
+  {
+   "geo": "22",
+   "party": "Vox",
+   "time": "2026",
+   "value": 16.96
+  },
+  {
+   "geo": "23",
+   "party": "Vox",
+   "time": "2023",
+   "value": 14.75
+  },
+  {
+   "geo": "23",
+   "party": "Vox",
+   "time": "2026",
+   "value": 20.06
+  },
+  {
+   "geo": "24",
+   "party": "Vox",
+   "time": "2023",
+   "value": 12.88
+  },
+  {
+   "geo": "24",
+   "party": "Vox",
+   "time": "2026",
+   "value": 16.95
+  },
+  {
+   "geo": "25",
+   "party": "Vox",
+   "time": "2023",
+   "value": 6.81
+  },
+  {
+   "geo": "25",
+   "party": "Vox",
+   "time": "2026",
+   "value": 10.22
+  },
+  {
+   "geo": "26",
+   "party": "Vox",
+   "time": "2023",
+   "value": 9.77
+  },
+  {
+   "geo": "26",
+   "party": "Vox",
+   "time": "2026",
+   "value": 17.65
+  },
+  {
+   "geo": "27",
+   "party": "Vox",
+   "time": "2023",
+   "value": 4.35
+  },
+  {
+   "geo": "27",
+   "party": "Vox",
+   "time": "2026",
+   "value": 5.56
+  },
+  {
+   "geo": "28",
+   "party": "Vox",
+   "time": "2023",
+   "value": 14.03
+  },
+  {
+   "geo": "28",
+   "party": "Vox",
+   "time": "2026",
+   "value": 16.14
+  },
+  {
+   "geo": "29",
+   "party": "Vox",
+   "time": "2023",
+   "value": 16.46
+  },
+  {
+   "geo": "29",
+   "party": "Vox",
+   "time": "2026",
+   "value": 21.91
+  },
+  {
+   "geo": "30",
+   "party": "Vox",
+   "time": "2023",
+   "value": 21.81
+  },
+  {
+   "geo": "30",
+   "party": "Vox",
+   "time": "2026",
+   "value": 24.92
+  },
+  {
+   "geo": "31",
+   "party": "Vox",
+   "time": "2023",
+   "value": 5.7
+  },
+  {
+   "geo": "31",
+   "party": "Vox",
+   "time": "2026",
+   "value": 8.08
+  },
+  {
+   "geo": "32",
+   "party": "Vox",
+   "time": "2023",
+   "value": 4.87
+  },
+  {
+   "geo": "32",
+   "party": "Vox",
+   "time": "2026",
+   "value": 5.75
+  },
+  {
+   "geo": "33",
+   "party": "Vox",
+   "time": "2023",
+   "value": 12.49
+  },
+  {
+   "geo": "33",
+   "party": "Vox",
+   "time": "2026",
+   "value": 17.75
+  },
+  {
+   "geo": "34",
+   "party": "Vox",
+   "time": "2023",
+   "value": 12.9
+  },
+  {
+   "geo": "34",
+   "party": "Vox",
+   "time": "2026",
+   "value": 16.9
+  },
+  {
+   "geo": "35",
+   "party": "Vox",
+   "time": "2023",
+   "value": 14.61
+  },
+  {
+   "geo": "35",
+   "party": "Vox",
+   "time": "2026",
+   "value": 19.09
+  },
+  {
+   "geo": "36",
+   "party": "Vox",
+   "time": "2023",
+   "value": 4.81
+  },
+  {
+   "geo": "36",
+   "party": "Vox",
+   "time": "2026",
+   "value": 6.92
+  },
+  {
+   "geo": "37",
+   "party": "Vox",
+   "time": "2023",
+   "value": 14.67
+  },
+  {
+   "geo": "37",
+   "party": "Vox",
+   "time": "2026",
+   "value": 17.44
+  },
+  {
+   "geo": "38",
+   "party": "Vox",
+   "time": "2023",
+   "value": 0.0
+  },
+  {
+   "geo": "38",
+   "party": "Vox",
+   "time": "2026",
+   "value": 19.48
+  },
+  {
+   "geo": "39",
+   "party": "Vox",
+   "time": "2023",
+   "value": 14.06
+  },
+  {
+   "geo": "39",
+   "party": "Vox",
+   "time": "2026",
+   "value": 16.58
+  },
+  {
+   "geo": "40",
+   "party": "Vox",
+   "time": "2023",
+   "value": 14.12
+  },
+  {
+   "geo": "40",
+   "party": "Vox",
+   "time": "2026",
+   "value": 17.7
+  },
+  {
+   "geo": "41",
+   "party": "Vox",
+   "time": "2023",
+   "value": 13.32
+  },
+  {
+   "geo": "41",
+   "party": "Vox",
+   "time": "2026",
+   "value": 16.82
+  },
+  {
+   "geo": "42",
+   "party": "Vox",
+   "time": "2023",
+   "value": 9.81
+  },
+  {
+   "geo": "42",
+   "party": "Vox",
+   "time": "2026",
+   "value": 11.4
+  },
+  {
+   "geo": "43",
+   "party": "Vox",
+   "time": "2023",
+   "value": 10.34
+  },
+  {
+   "geo": "43",
+   "party": "Vox",
+   "time": "2026",
+   "value": 14.74
+  },
+  {
+   "geo": "44",
+   "party": "Vox",
+   "time": "2023",
+   "value": 13.08
+  },
+  {
+   "geo": "44",
+   "party": "Vox",
+   "time": "2026",
+   "value": 18.94
+  },
+  {
+   "geo": "45",
+   "party": "Vox",
+   "time": "2023",
+   "value": 19.64
+  },
+  {
+   "geo": "45",
+   "party": "Vox",
+   "time": "2026",
+   "value": 23.65
+  },
+  {
+   "geo": "46",
+   "party": "Vox",
+   "time": "2023",
+   "value": 15.21
+  },
+  {
+   "geo": "46",
+   "party": "Vox",
+   "time": "2026",
+   "value": 19.68
+  },
+  {
+   "geo": "47",
+   "party": "Vox",
+   "time": "2023",
+   "value": 15.16
+  },
+  {
+   "geo": "47",
+   "party": "Vox",
+   "time": "2026",
+   "value": 16.1
+  },
+  {
+   "geo": "48",
+   "party": "Vox",
+   "time": "2023",
+   "value": 2.64
+  },
+  {
+   "geo": "48",
+   "party": "Vox",
+   "time": "2026",
+   "value": 3.48
+  },
+  {
+   "geo": "49",
+   "party": "Vox",
+   "time": "2023",
+   "value": 13.2
+  },
+  {
+   "geo": "49",
+   "party": "Vox",
+   "time": "2026",
+   "value": 17.33
+  },
+  {
+   "geo": "50",
+   "party": "Vox",
+   "time": "2023",
+   "value": 15.3
+  },
+  {
+   "geo": "50",
+   "party": "Vox",
+   "time": "2026",
+   "value": 18.95
+  },
+  {
+   "geo": "51",
+   "party": "Vox",
+   "time": "2023",
+   "value": 23.26
+  },
+  {
+   "geo": "51",
+   "party": "Vox",
+   "time": "2026",
+   "value": 15.14
+  },
+  {
+   "geo": "52",
+   "party": "Vox",
+   "time": "2023",
+   "value": 15.94
+  },
+  {
+   "geo": "52",
+   "party": "Vox",
+   "time": "2026",
+   "value": 9.2
+  },
+  {
+   "geo": "ES",
+   "party": "Vox",
+   "time": "2023",
+   "value": 12.38
+  },
+  {
+   "geo": "ES",
+   "party": "Vox",
+   "time": "2026",
+   "value": 16.1
+  }
+ ]
+}

@@ -1,0 +1,304 @@
+{
+ "id": "n09-afiliacion-ccaa",
+ "lens": "dentro",
+ "theme": "empleo",
+ "title": {
+  "es": "La afiliación a la Seguridad Social crece un 3,6 % en un año y sube en todas las comunidades",
+  "en": "Social Security registrations grow 3.6% in a year and rise in every region"
+ },
+ "subtitle": {
+  "es": "Variación de los afiliados medios entre noviembre de 2025 y noviembre de 2026, en %",
+  "en": "Change in average registered workers between November 2025 and November 2026, %"
+ },
+ "unit": {
+  "es": "% de variación interanual",
+  "en": "% year-on-year change"
+ },
+ "source": {
+  "name": "Seguridad Social, afiliados medios",
+  "dataset": "Afiliados medios por provincia y régimen, noviembre de 2025 y 2026",
+  "url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST8/EST10/EST290/EST291",
+  "license": "Reutilización libre citando la fuente (Ley 37/2007)"
+ },
+ "notes": {
+  "es": [
+   "Afiliados medios del mes: media de las personas dadas de alta en la Seguridad Social cada día del mes, por la provincia de su cuenta de cotización. Una persona con dos empleos cuenta dos veces.",
+   "No incluye a los cuidadores no profesionales (convenios especiales de quienes cuidan a un familiar dependiente): 110.856 en noviembre de 2026.",
+   "Se compara con el mismo mes del año anterior para descontar la estacionalidad. La Seguridad Social publica datos desestacionalizados solo para el total de España."
+  ],
+  "en": [
+   "Average registered workers in the month: the average number of people registered with Social Security on each day of the month, by the province of their contribution account. A person with two jobs counts twice.",
+   "It excludes non-professional carers (special agreements for people caring for a dependent relative): 110,856 in November 2026.",
+   "The comparison is with the same month a year earlier, to remove seasonality. Social Security publishes seasonally adjusted data only for Spain as a whole."
+  ]
+ },
+ "retrieved": "2026-12-07",
+ "geos": {
+  "01": {
+   "es": "Andalucía",
+   "en": "Andalusia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "02": {
+   "es": "Aragón",
+   "en": "Aragon",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "03": {
+   "es": "Asturias",
+   "en": "Asturias",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "04": {
+   "es": "Baleares",
+   "en": "Balearic Is.",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "05": {
+   "es": "Canarias",
+   "en": "Canary Is.",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "06": {
+   "es": "Cantabria",
+   "en": "Cantabria",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "07": {
+   "es": "C. y León",
+   "en": "Castile-León",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "08": {
+   "es": "C.-La Mancha",
+   "en": "C.-La Mancha",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "09": {
+   "es": "Cataluña",
+   "en": "Catalonia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "10": {
+   "es": "C. Valenciana",
+   "en": "Valencian C.",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "11": {
+   "es": "Extremadura",
+   "en": "Extremadura",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "12": {
+   "es": "Galicia",
+   "en": "Galicia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "13": {
+   "es": "Madrid",
+   "en": "Madrid",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "14": {
+   "es": "Murcia",
+   "en": "Murcia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "15": {
+   "es": "Navarra",
+   "en": "Navarre",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "16": {
+   "es": "País Vasco",
+   "en": "Basque Country",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "17": {
+   "es": "La Rioja",
+   "en": "La Rioja",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "18": {
+   "es": "Ceuta",
+   "en": "Ceuta",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "19": {
+   "es": "Melilla",
+   "en": "Melilla",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "ES": {
+   "es": "España",
+   "en": "Spain",
+   "ccaa": false,
+   "aggregate": true
+  }
+ },
+ "facts": {
+  "lowest": "11",
+  "highest": "18"
+ },
+ "rows": [
+  {
+   "geo": "01",
+   "time": "2026-11",
+   "value": 3.9,
+   "afiliados_2026_11": 3632596,
+   "afiliados_2025_11": 3495220
+  },
+  {
+   "geo": "02",
+   "time": "2026-11",
+   "value": 3.5,
+   "afiliados_2026_11": 651632,
+   "afiliados_2025_11": 629837
+  },
+  {
+   "geo": "03",
+   "time": "2026-11",
+   "value": 2.2,
+   "afiliados_2026_11": 402444,
+   "afiliados_2025_11": 393669
+  },
+  {
+   "geo": "04",
+   "time": "2026-11",
+   "value": 5.5,
+   "afiliados_2026_11": 551155,
+   "afiliados_2025_11": 522454
+  },
+  {
+   "geo": "05",
+   "time": "2026-11",
+   "value": 3.0,
+   "afiliados_2026_11": 988606,
+   "afiliados_2025_11": 959979
+  },
+  {
+   "geo": "06",
+   "time": "2026-11",
+   "value": 2.3,
+   "afiliados_2026_11": 239488,
+   "afiliados_2025_11": 234199
+  },
+  {
+   "geo": "07",
+   "time": "2026-11",
+   "value": 1.9,
+   "afiliados_2026_11": 1009396,
+   "afiliados_2025_11": 991032
+  },
+  {
+   "geo": "08",
+   "time": "2026-11",
+   "value": 3.6,
+   "afiliados_2026_11": 832236,
+   "afiliados_2025_11": 803502
+  },
+  {
+   "geo": "09",
+   "time": "2026-11",
+   "value": 3.9,
+   "afiliados_2026_11": 4019096,
+   "afiliados_2025_11": 3869890
+  },
+  {
+   "geo": "10",
+   "time": "2026-11",
+   "value": 4.5,
+   "afiliados_2026_11": 2346191,
+   "afiliados_2025_11": 2245509
+  },
+  {
+   "geo": "11",
+   "time": "2026-11",
+   "value": 1.1,
+   "afiliados_2026_11": 424340,
+   "afiliados_2025_11": 419604
+  },
+  {
+   "geo": "12",
+   "time": "2026-11",
+   "value": 2.1,
+   "afiliados_2026_11": 1116310,
+   "afiliados_2025_11": 1092956
+  },
+  {
+   "geo": "13",
+   "time": "2026-11",
+   "value": 3.9,
+   "afiliados_2026_11": 4006245,
+   "afiliados_2025_11": 3855029
+  },
+  {
+   "geo": "14",
+   "time": "2026-11",
+   "value": 3.9,
+   "afiliados_2026_11": 703063,
+   "afiliados_2025_11": 676717
+  },
+  {
+   "geo": "15",
+   "time": "2026-11",
+   "value": 3.2,
+   "afiliados_2026_11": 326230,
+   "afiliados_2025_11": 315974
+  },
+  {
+   "geo": "16",
+   "time": "2026-11",
+   "value": 2.4,
+   "afiliados_2026_11": 1054977,
+   "afiliados_2025_11": 1030325
+  },
+  {
+   "geo": "17",
+   "time": "2026-11",
+   "value": 2.4,
+   "afiliados_2026_11": 145255,
+   "afiliados_2025_11": 141836
+  },
+  {
+   "geo": "18",
+   "time": "2026-11",
+   "value": 9.6,
+   "afiliados_2026_11": 26789,
+   "afiliados_2025_11": 24432
+  },
+  {
+   "geo": "19",
+   "time": "2026-11",
+   "value": 3.0,
+   "afiliados_2026_11": 26223,
+   "afiliados_2025_11": 25471
+  },
+  {
+   "geo": "ES",
+   "time": "2026-11",
+   "value": 3.6,
+   "afiliados_2026_11": 22502273,
+   "afiliados_2025_11": 21727635
+  }
+ ]
+}

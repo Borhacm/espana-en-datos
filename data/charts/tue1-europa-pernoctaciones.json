@@ -1,0 +1,372 @@
+{
+ "id": "tue1-europa-pernoctaciones",
+ "lens": "europa",
+ "theme": "turismo",
+ "title": {
+  "es": "España recibe el 21,4 % de las noches que los turistas extranjeros pasan en la UE, más que ningún otro país",
+  "en": "Spain receives 21.4% of the nights foreign tourists spend in the EU, more than any other country"
+ },
+ "subtitle": {
+  "es": "Pernoctaciones de no residentes en hoteles, campings y apartamentos turísticos, 2025, en millones. Italia: 19,6 % del total de la UE",
+  "en": "Nights spent by non-residents in hotels, campsites and holiday apartments, 2025, in millions. Italy: 19.6% of the EU total"
+ },
+ "unit": {
+  "es": "Millones de noches",
+  "en": "Million nights"
+ },
+ "source": {
+  "name": "Eurostat, estadísticas de turismo",
+  "license": "CC BY 4.0",
+  "dataset": "tour_occ_ninat",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_ninat/default/table"
+ },
+ "notes": {
+  "es": [
+   "Noches que pasan en alojamientos turísticos de cada país las personas que residen en otro país, incluidos los de otros países de la UE. Hoteles, campings y apartamentos y otros alojamientos de corta estancia registrados.",
+   "No incluye las viviendas de particulares que se alquilan a turistas a través de plataformas si no figuran en los registros de alojamientos turísticos de cada país, ni las estancias en casas de amigos o familiares."
+  ],
+  "en": [
+   "Nights spent in each country's tourist accommodation by people who live in another country, including those from other EU countries. Hotels, campsites, holiday apartments and other registered short-stay accommodation.",
+   "It does not include private homes rented to tourists through platforms unless they appear in each country's registers of tourist accommodation, nor stays with friends or relatives."
+  ]
+ },
+ "retrieved": "2026-12-09",
+ "geos": {
+  "AUT": {
+   "es": "Austria",
+   "en": "Austria",
+   "eu": true,
+   "aggregate": false
+  },
+  "BEL": {
+   "es": "Bélgica",
+   "en": "Belgium",
+   "eu": true,
+   "aggregate": false
+  },
+  "BGR": {
+   "es": "Bulgaria",
+   "en": "Bulgaria",
+   "eu": true,
+   "aggregate": false
+  },
+  "CYP": {
+   "es": "Chipre",
+   "en": "Cyprus",
+   "eu": true,
+   "aggregate": false
+  },
+  "CZE": {
+   "es": "Chequia",
+   "en": "Czechia",
+   "eu": true,
+   "aggregate": false
+  },
+  "DEU": {
+   "es": "Alemania",
+   "en": "Germany",
+   "eu": true,
+   "aggregate": false
+  },
+  "DNK": {
+   "es": "Dinamarca",
+   "en": "Denmark",
+   "eu": true,
+   "aggregate": false
+  },
+  "ESP": {
+   "es": "España",
+   "en": "Spain",
+   "eu": true,
+   "aggregate": false
+  },
+  "EST": {
+   "es": "Estonia",
+   "en": "Estonia",
+   "eu": true,
+   "aggregate": false
+  },
+  "FIN": {
+   "es": "Finlandia",
+   "en": "Finland",
+   "eu": true,
+   "aggregate": false
+  },
+  "FRA": {
+   "es": "Francia",
+   "en": "France",
+   "eu": true,
+   "aggregate": false
+  },
+  "GRC": {
+   "es": "Grecia",
+   "en": "Greece",
+   "eu": true,
+   "aggregate": false
+  },
+  "HRV": {
+   "es": "Croacia",
+   "en": "Croatia",
+   "eu": true,
+   "aggregate": false
+  },
+  "HUN": {
+   "es": "Hungría",
+   "en": "Hungary",
+   "eu": true,
+   "aggregate": false
+  },
+  "IRL": {
+   "es": "Irlanda",
+   "en": "Ireland",
+   "eu": true,
+   "aggregate": false
+  },
+  "ITA": {
+   "es": "Italia",
+   "en": "Italy",
+   "eu": true,
+   "aggregate": false
+  },
+  "LTU": {
+   "es": "Lituania",
+   "en": "Lithuania",
+   "eu": true,
+   "aggregate": false
+  },
+  "LUX": {
+   "es": "Luxemburgo",
+   "en": "Luxembourg",
+   "eu": true,
+   "aggregate": false
+  },
+  "LVA": {
+   "es": "Letonia",
+   "en": "Latvia",
+   "eu": true,
+   "aggregate": false
+  },
+  "MLT": {
+   "es": "Malta",
+   "en": "Malta",
+   "eu": true,
+   "aggregate": false
+  },
+  "NLD": {
+   "es": "Países Bajos",
+   "en": "Netherlands",
+   "eu": true,
+   "aggregate": false
+  },
+  "POL": {
+   "es": "Polonia",
+   "en": "Poland",
+   "eu": true,
+   "aggregate": false
+  },
+  "PRT": {
+   "es": "Portugal",
+   "en": "Portugal",
+   "eu": true,
+   "aggregate": false
+  },
+  "ROU": {
+   "es": "Rumanía",
+   "en": "Romania",
+   "eu": true,
+   "aggregate": false
+  },
+  "SVK": {
+   "es": "Eslovaquia",
+   "en": "Slovakia",
+   "eu": true,
+   "aggregate": false
+  },
+  "SVN": {
+   "es": "Eslovenia",
+   "en": "Slovenia",
+   "eu": true,
+   "aggregate": false
+  },
+  "SWE": {
+   "es": "Suecia",
+   "en": "Sweden",
+   "eu": true,
+   "aggregate": false
+  }
+ },
+ "share_eu": {
+  "AUT": 6.3,
+  "BEL": 1.5,
+  "BGR": 1.0,
+  "HRV": 5.6,
+  "CYP": 1.2,
+  "CZE": 1.7,
+  "DNK": 1.1,
+  "EST": 0.2,
+  "FIN": 0.5,
+  "FRA": 9.8,
+  "DEU": 5.4,
+  "GRC": 8.5,
+  "HUN": 1.1,
+  "IRL": 1.6,
+  "ITA": 19.6,
+  "LVA": 0.2,
+  "LTU": 0.3,
+  "LUX": 0.2,
+  "MLT": 0.8,
+  "NLD": 4.1,
+  "POL": 1.3,
+  "PRT": 3.9,
+  "ROU": 0.3,
+  "SVK": 0.4,
+  "SVN": 0.9,
+  "ESP": 21.4,
+  "SWE": 1.1
+ },
+ "share_eu_2019": {
+  "ESP": 22.0
+ },
+ "rank": 1,
+ "foreign_share_of_nights": {
+  "ESP": 64.1,
+  "EU27": 48.9
+ },
+ "rows": [
+  {
+   "geo": "AUT",
+   "time": "2025",
+   "value": 97.0
+  },
+  {
+   "geo": "BEL",
+   "time": "2025",
+   "value": 23.4
+  },
+  {
+   "geo": "BGR",
+   "time": "2025",
+   "value": 16.1
+  },
+  {
+   "geo": "CYP",
+   "time": "2025",
+   "value": 17.7
+  },
+  {
+   "geo": "CZE",
+   "time": "2025",
+   "value": 26.7
+  },
+  {
+   "geo": "DEU",
+   "time": "2025",
+   "value": 83.1
+  },
+  {
+   "geo": "DNK",
+   "time": "2025",
+   "value": 17.1
+  },
+  {
+   "geo": "ESP",
+   "time": "2025",
+   "value": 328.9
+  },
+  {
+   "geo": "EST",
+   "time": "2025",
+   "value": 3.8
+  },
+  {
+   "geo": "FIN",
+   "time": "2025",
+   "value": 7.2
+  },
+  {
+   "geo": "FRA",
+   "time": "2025",
+   "value": 150.8
+  },
+  {
+   "geo": "GRC",
+   "time": "2025",
+   "value": 131.1
+  },
+  {
+   "geo": "HRV",
+   "time": "2025",
+   "value": 85.6
+  },
+  {
+   "geo": "HUN",
+   "time": "2025",
+   "value": 16.2
+  },
+  {
+   "geo": "IRL",
+   "time": "2025",
+   "value": 24.7
+  },
+  {
+   "geo": "ITA",
+   "time": "2025",
+   "value": 301.6
+  },
+  {
+   "geo": "LTU",
+   "time": "2025",
+   "value": 4.2
+  },
+  {
+   "geo": "LUX",
+   "time": "2025",
+   "value": 3.2
+  },
+  {
+   "geo": "LVA",
+   "time": "2025",
+   "value": 3.1
+  },
+  {
+   "geo": "MLT",
+   "time": "2025",
+   "value": 11.8
+  },
+  {
+   "geo": "NLD",
+   "time": "2025",
+   "value": 63.8
+  },
+  {
+   "geo": "POL",
+   "time": "2025",
+   "value": 20.2
+  },
+  {
+   "geo": "PRT",
+   "time": "2025",
+   "value": 60.0
+  },
+  {
+   "geo": "ROU",
+   "time": "2025",
+   "value": 5.3
+  },
+  {
+   "geo": "SVK",
+   "time": "2025",
+   "value": 5.4
+  },
+  {
+   "geo": "SVN",
+   "time": "2025",
+   "value": 13.3
+  },
+  {
+   "geo": "SWE",
+   "time": "2025",
+   "value": 17.4
+  }
+ ]
+}

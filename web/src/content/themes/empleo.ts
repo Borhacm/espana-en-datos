@@ -48,8 +48,67 @@ const theme: Theme = {
           { title: { es: "Qué debería pasar.", en: "What should happen." }, text: { es: "Menos contratos temporales y empleos más estables. El riesgo que señalaban sus críticos era que los temporales se convirtieran en indefinidos igual de inestables, en especial fijos discontinuos.", en: "Fewer temporary contracts and more stable jobs. The risk its critics pointed to was that temporary contracts would turn into permanent ones that were just as unstable, especially permanent seasonal ones." } },
           { title: { es: "Con qué lo comparamos.", en: "What we compare it with." }, text: { es: "Con el sector público, que contrata sobre todo con sus propias normas. No es una comparación perfecta: a la vez se aprobó la Ley 20/2021 para reducir la temporalidad de los interinos.", en: "With the public sector, which mostly hires under its own rules. It is not a perfect comparison: Law 20/2021 to reduce temporary employment among interim staff was passed at the same time." } },
         ] },
-        p("Entre 2008 y 2021, la temporalidad del sector privado subía y bajaba con el ciclo, pero no bajó del 21 % en ningún trimestre. En 2021, la media fue del 23,7 %. Desde que rigen los nuevos contratos ha caído con rapidez, y en el último año fue del 12,4 %, el nivel más bajo de la serie, que empieza en 2008. En el sector público, la temporalidad siguió subiendo hasta superar el 32 % en el año que acaba en el segundo trimestre de 2022, y desde entonces ha bajado al 27,0 %, un nivel parecido al de 2019. Entre 2021 y el último año, la temporalidad ha bajado 11,3 puntos en el sector privado y 4,2 en el público.", "Between 2008 and 2021, temporary employment in the private sector rose and fell with the cycle, but it did not drop below 21% in any quarter. In 2021, the average was 23.7%. Since the new contracts have applied it has fallen quickly, and in the last year it was 12.4%, the lowest level in the series, which starts in 2008. In the public sector, temporary employment kept rising to over 32% in the year ending in the second quarter of 2022, and has since fallen to 27.0%, a level similar to 2019. Between 2021 and the last year, temporary employment has fallen 11.3 points in the private sector and 4.2 in the public sector."),
-        { fig: "emt1-temporalidad-sectores", code: "T1" },
+        p(
+          "Entre 2021 y el último año, la temporalidad ha bajado 11,3 puntos en el sector privado, hasta el 12,4 %, el nivel más bajo de la serie, que empieza en 2008. En el sector público ha bajado 4,2 puntos, hasta el 27,0 %. El gráfico lo cuenta en cuatro pasos.",
+          "Between 2021 and the last year, temporary employment fell 11.3 points in the private sector, to 12.4%, the lowest level in the series, which starts in 2008. In the public sector it fell 4.2 points, to 27.0%. The chart tells it in four steps.",
+        ),
+        // Historia guiada. Cifras trimestrales de emt1: privado 2008T1 30,9 · mínimo antes de 2022 21,2 (2020T2) ·
+        // 2021T4 24,1 · 2022T2 20,0 · 2023T1 14,0 · 2026T2 12,3; público 2022T1 32,7 (máximo) · 2026T2 27,3.
+        {
+          fig: "emt1-temporalidad-sectores",
+          code: "T1",
+          story: [
+            {
+              text: {
+                es: "Entre 2008 y 2021, la temporalidad del sector privado subía y bajaba con el ciclo, pero no bajó del 21 % en ningún trimestre. A finales de 2021, uno de cada cuatro asalariados del sector privado tenía un contrato temporal.",
+                en: "Between 2008 and 2021, temporary employment in the private sector rose and fell with the cycle, but it did not drop below 21% in any quarter. At the end of 2021, one in four private-sector employees had a temporary contract.",
+              },
+              view: {
+                series: ["privado"],
+                upto: 2021.75,
+                marks: [
+                  { series: "privado", time: 2008, label: { es: "2008: 30,9 %", en: "2008: 30.9%" } },
+                  { series: "privado", time: 2021.75, label: { es: "Final de 2021: 24,1 %", en: "End of 2021: 24.1%" } },
+                ],
+              },
+            },
+            {
+              text: {
+                es: "Los nuevos contratos de la reforma laboral rigen desde el 30 de marzo de 2022. En menos de un año, la temporalidad del sector privado bajó 10 puntos: del 24,1 % a finales de 2021 al 14,0 % a comienzos de 2023.",
+                en: "The new contracts of the labour reform have applied since 30 March 2022. In less than a year, private-sector temporary employment fell 10 points: from 24.1% at the end of 2021 to 14.0% at the start of 2023.",
+              },
+              view: {
+                series: ["privado"],
+                from: 2020,
+                marks: [
+                  { series: "privado", time: 2021.75, label: { es: "24,1 %", en: "24.1%" } },
+                  { series: "privado", time: 2023, label: { es: "14,0 %", en: "14.0%" } },
+                ],
+              },
+            },
+            {
+              text: {
+                es: "En el sector público, que contrata sobre todo con sus propias normas, la temporalidad siguió subiendo hasta el 32,7 % a comienzos de 2022. Desde entonces ha bajado, pero mucho menos: en el segundo trimestre de 2026 estaba en el 27,3 %.",
+                en: "In the public sector, which mostly hires under its own rules, temporary employment kept rising to 32.7% at the start of 2022. It has fallen since, but much less: in the second quarter of 2026 it stood at 27.3%.",
+              },
+              view: {
+                series: ["privado", "publico"],
+                from: 2020,
+                marks: [
+                  { series: "publico", time: 2022, label: { es: "32,7 %", en: "32.7%" } },
+                  { series: "publico", time: 2026.25, label: { es: "27,3 %", en: "27.3%" } },
+                ],
+              },
+            },
+            {
+              text: {
+                es: "La serie completa: el sector privado está en su nivel más bajo desde, al menos, 2008, y el público, en un nivel parecido al de 2019.",
+                en: "The full series: the private sector is at its lowest level since at least 2008, and the public sector at a level similar to 2019.",
+              },
+              view: {},
+            },
+          ],
+        },
         p("Una parte del cambio ha ido a los fijos discontinuos, un contrato indefinido para trabajos de temporada o intermitentes en el que no se cobra entre un periodo de actividad y el siguiente. Eran el 2,5 % de los asalariados del sector privado en 2021 y el 4,1 % en el último año. Si se suman a los temporales, el porcentaje baja del 26,2 % al 16,5 %: casi 10 puntos, menos que la temporalidad sola, pero una caída grande.", "Part of the change has gone into permanent seasonal contracts (fijos discontinuos), a permanent contract for seasonal or intermittent work in which no wage is paid between one period of activity and the next. They were 2.5% of private-sector employees in 2021 and 4.1% in the last year. If they are added to temporary workers, the share falls from 26.2% to 16.5%: almost 10 points, less than temporary employment alone, but still a big drop."),
         { fig: "emt2-fijos-discontinuos", code: "T2" },
         p("Lo que dicen las evaluaciones independientes. El Banco de España (Informe Anual 2023) concluyó que la estabilidad del empleo en su conjunto había aumentado ligeramente, porque pesan mucho más los contratos indefinidos, aunque los nuevos indefinidos, y en especial los fijos discontinuos, duran algo menos que antes. De los contratos firmados en marzo de 2022, el 16,1 % seguía activo un año después, frente al 11 % de los firmados en marzo de 2017 y 2018. Advierte de que la comparación no es causal.", "What the independent evaluations say. The Bank of Spain (Annual Report 2023) concluded that job stability as a whole had increased slightly, because permanent contracts weigh much more, although new permanent contracts, and especially permanent seasonal ones, last somewhat less than before. Of the contracts signed in March 2022, 16.1% were still active a year later, against 11% of those signed in March 2017 and 2018. It warns that the comparison is not causal."),

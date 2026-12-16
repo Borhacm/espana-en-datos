@@ -48,11 +48,29 @@ const theme: Theme = {
         en: "The differences between regions show most clearly in who is left out of both work and education, and in how much education protects.",
       },
       body: [
+        // Predicción del lector: estima el dato de su comunidad antes de ver el gráfico; el párrafo con las cifras va después
+        {
+          fig: "jod1-comunidades-ninis",
+          code: "D1",
+          guess: {
+            question: {
+              es: "¿Qué porcentaje de los jóvenes de 15 a 29 años de tu comunidad crees que ni trabaja ni estudia?",
+              en: "What share of young people aged 15 to 29 in your region do you think are neither working nor studying?",
+            },
+            max: 30,
+            step: 0.5,
+            tolerance: 1.5,
+            digits: 1,
+            answer: {
+              es: "En {geo}, entre 2023 y 2025, era de media el {value} %[ (en el conjunto de España, el {ref} %)].",
+              en: "In {geo}, between 2023 and 2025, it averaged {value}%[ (Spain overall: {ref}%)].",
+            },
+          },
+        },
         p(
           "Entre 2023 y 2025, el 11,9 % de los jóvenes españoles de 15 a 29 años no trabajaba ni estudiaba ni se formaba, algo más que la media de la UE (11,2 %). Es un grupo variado: hay quien busca empleo, quien cuida de familiares y quien ha dejado de buscar. Por comunidades, va del 8,0 % de Cantabria y el 8,1 % del País Vasco al 14,4 % de Andalucía, el 14,1 % de Canarias y el 13,7 % de Murcia. Siete comunidades están por debajo de la media europea: Aragón, Cantabria, Castilla y León, Galicia, Madrid, Navarra y el País Vasco.",
           "Between 2023 and 2025, 11.9% of young Spaniards aged 15 to 29 were neither working nor in education or training, slightly more than the EU average (11.2%). It is a varied group: some are looking for work, some care for relatives and some have stopped looking. By region, it ranges from 8.0% in Cantabria and 8.1% in the Basque Country to 14.4% in Andalusia, 14.1% in the Canary Islands and 13.7% in Murcia. Seven regions are below the European average: Aragon, Cantabria, Castile and León, Galicia, Madrid, Navarre and the Basque Country.",
         ),
-        { fig: "jod1-comunidades-ninis", code: "D1" },
         p(
           "Una parte de esas diferencias tiene que ver con los estudios. Entre los jóvenes de 25 a 34 años, que en su mayoría ya han terminado de estudiar, la tasa de paro de los que no pasaron de la ESO fue del 20,9 % entre 2023 y 2025, más del doble que la de los que tienen estudios superiores (8,8 %). Ocurre en todas las comunidades, pero con distinta intensidad: en el País Vasco el paro de los menos formados (21,6 %) triplica con creces el de los que tienen estudios superiores (6,4 %); en Extremadura la distancia es menor porque el paro de los titulados también es alto (25,0 % frente a 15,7 %). Un joven con estudios superiores en Extremadura tiene casi la misma tasa de paro que uno que no pasó de la ESO en Cantabria (15,8 %).",
           "Part of those differences has to do with education. Among people aged 25 to 34, most of whom have finished studying, the unemployment rate of those with no more than lower secondary education was 20.9% between 2023 and 2025, more than double that of those with tertiary education (8.8%). This is the case in every region, but to different degrees: in the Basque Country, unemployment among the least educated (21.6%) is more than three times that of those with tertiary education (6.4%); in Extremadura the gap is smaller because unemployment among graduates is also high (25.0% against 15.7%). A young person with tertiary education in Extremadura has almost the same unemployment rate as one with no more than lower secondary education in Cantabria (15.8%).",

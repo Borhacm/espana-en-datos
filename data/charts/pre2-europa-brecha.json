@@ -3,12 +3,12 @@
  "lens": "europa",
  "theme": "productividad",
  "title": {
-  "es": "La distancia con la UE se reparte casi a partes iguales: España produce un 4,7 % menos por hora trabajada y trabaja un 4,1 % menos horas por habitante, porque hay menos ocupados",
-  "en": "The gap with the EU is split almost evenly: Spain produces 4.7% less per hour worked and works 4.1% fewer hours per person, because fewer people are in work"
+  "es": "España produce un 4,7 % menos por hora trabajada que la UE y trabaja un 4,1 % menos horas por habitante",
+  "en": "Spain produces 4.7% less per hour worked than the EU and works 4.1% fewer hours per person"
  },
  "subtitle": {
-  "es": "España frente a la media de la UE (= 100), 2025: PIB por habitante y por hora trabajada, horas trabajadas por habitante, ocupados por habitante y horas por ocupado. Punto hueco: UE; punto lleno: España",
-  "en": "Spain compared with the EU average (= 100), 2025: GDP per person and per hour worked, hours worked per person, workers per person and hours per worker. Hollow dot: EU; solid dot: Spain"
+  "es": "España frente a la media de la UE (= 100), 2025: PIB por habitante y por hora trabajada, horas trabajadas por habitante, ocupados por habitante y horas por ocupado. Punto hueco: UE; punto lleno: España. La distancia se reparte casi a partes iguales; se trabajan menos horas porque hay menos ocupados",
+  "en": "Spain compared with the EU average (= 100), 2025: GDP per person and per hour worked, hours worked per person, workers per person and hours per worker. Hollow dot: EU; solid dot: Spain. The gap is split almost evenly; fewer hours are worked because fewer people are in work"
  },
  "unit": {
   "es": "índice, UE = 100",

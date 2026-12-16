@@ -3,6 +3,8 @@
 export type Renderer = "line" | "rank" | "paired" | "dumbbell" | "stack" | "map" | "polls" | "govtimeline" | "spainmap" | "matrix";
 
 export interface Control {
+  /** Nombre del grupo de opciones para lectores de pantalla (por defecto, el de DIM_NAMES en main.ts) */
+  label?: { es: string; en: string };
   dim: string;
   default: string;
   /** Solo estas opciones, en este orden (por defecto: todas las de `dimensions`) */
@@ -10,6 +12,8 @@ export interface Control {
 }
 
 export interface ChartConfig {
+  /** Ranking de territorios sin pestaña «Mapa» (ver scripts/charts/mapgeo.ts) */
+  noMap?: boolean;
   renderer: Renderer;
   controls?: Control[];
   /** Filtro fijo, además de los controles */

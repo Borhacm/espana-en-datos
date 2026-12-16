@@ -24,6 +24,8 @@
   --context-strong: var(--ds-viz-context-strong);
   --seq-0: var(--ds-viz-seq-0);
   --seq-1: var(--ds-viz-seq-1);
+  --div-neg: #b5532a;      /* mapas divergentes: valores negativos (dato, no token) */
+  --div-mid: var(--ds-color-bg-subtle);
 
   --font-sans: var(--ds-font-body);
   --font-semi: var(--ds-font-data);
@@ -79,6 +81,7 @@
     --vote-yes: #8476ea;
     --vote-no: #cc7a35;
     --vote-abst: #3d4259;
+    --div-neg: #e28a62;
   }
 }
 :root[data-mode="dark"] {
@@ -98,6 +101,7 @@
   --p-other: #5a6075;
   --vote-yes: #8476ea;
   --vote-no: #cc7a35;
+  --div-neg: #e28a62;
   --vote-abst: #3d4259;
 }
 

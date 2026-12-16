@@ -25,7 +25,7 @@ const label = isAnalysis ? (lang === "es" ? "Análisis" : "Analysis") : copy.not
 // Índice de un análisis: sus subtítulos
 const toc = note.body.filter((b): b is { h: Bi; id: string } => "h" in b);
 ---
-<Base lang={lang} path={notePath(note.slug)} section="notes" title={note.title[lang]} description={note.dek[lang]}>
+<Base lang={lang} path={notePath(note.slug)} section="notes" title={note.title[lang]} description={note.dek[lang]} image={`note-${note.id}`}>
   <article class="wrap note">
     <header class="note-head">
       <p class="kicker">

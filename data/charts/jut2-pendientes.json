@@ -1,0 +1,364 @@
+{
+ "id": "jut2-pendientes",
+ "lens": "tiempo",
+ "theme": "justicia",
+ "title": {
+  "es": "Los asuntos pendientes al cerrar el año pasan de 2,2 a 4,7 millones desde 2016; el 57 % son civiles",
+  "en": "Cases pending at year-end rise from 2.2 to 4.7 million since 2016; 57% are civil"
+ },
+ "subtitle": {
+  "es": "Asuntos en trámite al final de cada año por jurisdicción, 2016-2025, en millones",
+  "en": "Cases pending at the end of each year by jurisdiction, 2016-2025, in millions"
+ },
+ "unit": {
+  "es": "millones de asuntos",
+  "en": "millions of cases"
+ },
+ "source": {
+  "name": "CGPJ, Estadística Judicial",
+  "license": "Reutilización libre citando la fuente",
+  "dataset": "Series estadísticas de asuntos y series de características de los jueces 2006-2026",
+  "url": "https://www.poderjudicial.es/cgpj/es/Temas/Estadistica-Judicial/Estadistica-por-temas/Actividad-de-los-organos-judiciales/Juzgados-y-Tribunales/Series-estadisticas-de-actividad-de-los-organos/"
+ },
+ "notes": {
+  "es": [
+   "Asuntos que siguen abiertos el 31 de diciembre de cada año en todos los juzgados y tribunales, por jurisdicción.",
+   "Un asunto pendiente no está necesariamente parado: incluye los que esperan juicio, los recurridos y los que están en ejecución de sentencia, según cómo los registra cada órgano."
+  ],
+  "en": [
+   "Cases still open on 31 December each year in all courts, by jurisdiction.",
+   "A pending case is not necessarily stalled: it includes cases awaiting trial, appealed cases and those in enforcement of judgment, depending on how each court records them."
+  ]
+ },
+ "retrieved": "2026-12-16",
+ "geos": {},
+ "dimensions": {
+  "series": {
+   "civil": {
+    "es": "Civil",
+    "en": "Civil"
+   },
+   "penal": {
+    "es": "Penal",
+    "en": "Criminal"
+   },
+   "contencioso": {
+    "es": "Contencioso-administrativo",
+    "en": "Administrative"
+   },
+   "social": {
+    "es": "Social (laboral)",
+    "en": "Labour"
+   }
+  }
+ },
+ "short_labels": {
+  "civil": {
+   "es": "Civil",
+   "en": "Civil"
+  },
+  "penal": {
+   "es": "Penal",
+   "en": "Criminal"
+  },
+  "contencioso": {
+   "es": "Contencioso-administrativo",
+   "en": "Administrative"
+  },
+  "social": {
+   "es": "Social (laboral)",
+   "en": "Labour"
+  }
+ },
+ "total": {
+  "2016": 2234331,
+  "2017": 2380706,
+  "2018": 2611468,
+  "2019": 2835149,
+  "2020": 3161755,
+  "2021": 3144583,
+  "2022": 3396066,
+  "2023": 3976329,
+  "2024": 4519343,
+  "2025": 4673596
+ },
+ "ratio_last_first": 2.09,
+ "civil_share_pct": 57.2,
+ "judges_1_jan": {
+  "2016": 5366,
+  "2017": 5367,
+  "2018": 5377,
+  "2019": 5419,
+  "2020": 5341,
+  "2021": 5320,
+  "2022": 5408,
+  "2023": 5343,
+  "2024": 5416,
+  "2025": 5431,
+  "2026": 5510
+ },
+ "pending_per_judge": {
+  "2016": 416.0,
+  "2017": 444.0,
+  "2018": 486.0,
+  "2019": 523.0,
+  "2020": 592.0,
+  "2021": 591.0,
+  "2022": 628.0,
+  "2023": 744.0,
+  "2024": 834.0,
+  "2025": 861.0
+ },
+ "by_jurisdiction": {
+  "civil": {
+   "2016": 1037266,
+   "2017": 1206678,
+   "2018": 1422476,
+   "2019": 1564183,
+   "2020": 1740341,
+   "2021": 1743864,
+   "2022": 1917991,
+   "2023": 2273359,
+   "2024": 2688587,
+   "2025": 2672464
+  },
+  "penal": {
+   "2016": 722455,
+   "2017": 705304,
+   "2018": 713479,
+   "2019": 741124,
+   "2020": 828123,
+   "2021": 817484,
+   "2022": 891682,
+   "2023": 1050010,
+   "2024": 1124429,
+   "2025": 1255950
+  },
+  "social": {
+   "2016": 282754,
+   "2017": 282384,
+   "2018": 287357,
+   "2019": 318148,
+   "2020": 377301,
+   "2021": 362266,
+   "2022": 367136,
+   "2023": 425977,
+   "2024": 480656,
+   "2025": 525652
+  },
+  "contencioso": {
+   "2016": 191781,
+   "2017": 186272,
+   "2018": 188054,
+   "2019": 211616,
+   "2020": 215876,
+   "2021": 220878,
+   "2022": 219173,
+   "2023": 226942,
+   "2024": 225647,
+   "2025": 219492
+  }
+ },
+ "rows": [
+  {
+   "time": "2016",
+   "series": "civil",
+   "value": 1.037
+  },
+  {
+   "time": "2017",
+   "series": "civil",
+   "value": 1.207
+  },
+  {
+   "time": "2018",
+   "series": "civil",
+   "value": 1.422
+  },
+  {
+   "time": "2019",
+   "series": "civil",
+   "value": 1.564
+  },
+  {
+   "time": "2020",
+   "series": "civil",
+   "value": 1.74
+  },
+  {
+   "time": "2021",
+   "series": "civil",
+   "value": 1.744
+  },
+  {
+   "time": "2022",
+   "series": "civil",
+   "value": 1.918
+  },
+  {
+   "time": "2023",
+   "series": "civil",
+   "value": 2.273
+  },
+  {
+   "time": "2024",
+   "series": "civil",
+   "value": 2.689
+  },
+  {
+   "time": "2025",
+   "series": "civil",
+   "value": 2.672
+  },
+  {
+   "time": "2016",
+   "series": "penal",
+   "value": 0.722
+  },
+  {
+   "time": "2017",
+   "series": "penal",
+   "value": 0.705
+  },
+  {
+   "time": "2018",
+   "series": "penal",
+   "value": 0.713
+  },
+  {
+   "time": "2019",
+   "series": "penal",
+   "value": 0.741
+  },
+  {
+   "time": "2020",
+   "series": "penal",
+   "value": 0.828
+  },
+  {
+   "time": "2021",
+   "series": "penal",
+   "value": 0.817
+  },
+  {
+   "time": "2022",
+   "series": "penal",
+   "value": 0.892
+  },
+  {
+   "time": "2023",
+   "series": "penal",
+   "value": 1.05
+  },
+  {
+   "time": "2024",
+   "series": "penal",
+   "value": 1.124
+  },
+  {
+   "time": "2025",
+   "series": "penal",
+   "value": 1.256
+  },
+  {
+   "time": "2016",
+   "series": "social",
+   "value": 0.283
+  },
+  {
+   "time": "2017",
+   "series": "social",
+   "value": 0.282
+  },
+  {
+   "time": "2018",
+   "series": "social",
+   "value": 0.287
+  },
+  {
+   "time": "2019",
+   "series": "social",
+   "value": 0.318
+  },
+  {
+   "time": "2020",
+   "series": "social",
+   "value": 0.377
+  },
+  {
+   "time": "2021",
+   "series": "social",
+   "value": 0.362
+  },
+  {
+   "time": "2022",
+   "series": "social",
+   "value": 0.367
+  },
+  {
+   "time": "2023",
+   "series": "social",
+   "value": 0.426
+  },
+  {
+   "time": "2024",
+   "series": "social",
+   "value": 0.481
+  },
+  {
+   "time": "2025",
+   "series": "social",
+   "value": 0.526
+  },
+  {
+   "time": "2016",
+   "series": "contencioso",
+   "value": 0.192
+  },
+  {
+   "time": "2017",
+   "series": "contencioso",
+   "value": 0.186
+  },
+  {
+   "time": "2018",
+   "series": "contencioso",
+   "value": 0.188
+  },
+  {
+   "time": "2019",
+   "series": "contencioso",
+   "value": 0.212
+  },
+  {
+   "time": "2020",
+   "series": "contencioso",
+   "value": 0.216
+  },
+  {
+   "time": "2021",
+   "series": "contencioso",
+   "value": 0.221
+  },
+  {
+   "time": "2022",
+   "series": "contencioso",
+   "value": 0.219
+  },
+  {
+   "time": "2023",
+   "series": "contencioso",
+   "value": 0.227
+  },
+  {
+   "time": "2024",
+   "series": "contencioso",
+   "value": 0.226
+  },
+  {
+   "time": "2025",
+   "series": "contencioso",
+   "value": 0.219
+  }
+ ]
+}

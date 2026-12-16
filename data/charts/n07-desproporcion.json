@@ -3,12 +3,12 @@
  "lens": "dentro",
  "theme": "elecciones",
  "title": {
-  "es": "El reparto se aleja más de los votos cuantos menos diputados elige la provincia: índice de 17,7 con 2 o 3 escaños y de 2,3 en Madrid, Barcelona y Valencia",
-  "en": "The allocation strays further from the votes the fewer deputies a province elects: an index of 17.7 with 2 or 3 seats and 2.3 in Madrid, Barcelona and Valencia"
+  "es": "El reparto se aleja más de los votos cuantos menos diputados elige la provincia",
+  "en": "The allocation strays further from the votes the fewer deputies a province elects"
  },
  "subtitle": {
-  "es": "Índice de desproporcionalidad de Gallagher por grupos de provincias según los diputados que eligen, generales de julio de 2023 (0 = escaños en la misma proporción que los votos)",
-  "en": "Gallagher disproportionality index by groups of provinces according to the deputies they elect, July 2023 general election (0 = seats in the same proportion as votes)"
+  "es": "Índice de desproporcionalidad de Gallagher por grupos de provincias según los diputados que eligen, generales de julio de 2023 (0 = escaños en la misma proporción que los votos). Índice de 17,7 con 2 o 3 escaños y de 2,3 en Madrid, Barcelona y Valencia",
+  "en": "Gallagher disproportionality index by groups of provinces according to the deputies they elect, July 2023 general election (0 = seats in the same proportion as votes). An index of 17.7 with 2 or 3 seats and 2.3 in Madrid, Barcelona and Valencia"
  },
  "unit": {
   "es": "índice de Gallagher",

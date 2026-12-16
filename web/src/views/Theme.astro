@@ -21,7 +21,7 @@ const nFigs = figuresOf(theme).length;
 const others = published().filter((t) => t.id !== theme.id);
 const notes = notesOf(theme.id);
 ---
-<Base lang={lang} path={themePath(theme.slug)} section="themes" title={theme.title[lang]} description={theme.dek?.[lang]}>
+<Base lang={lang} path={themePath(theme.slug)} section="themes" title={theme.title[lang]} description={theme.dek?.[lang]} image={`theme-${theme.id}`}>
   <PageHead
     title={theme.title[lang]}
     dek={theme.dek?.[lang]}

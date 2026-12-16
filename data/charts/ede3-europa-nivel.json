@@ -3,11 +3,11 @@
  "lens": "europa",
  "theme": "educacion",
  "title": {
-  "es": "Solo para el 23,0 % de los españoles de 25 a 34 años el título más alto es el bachillerato o la FP de grado medio; en la UE, el 41,7 %",
-  "en": "Only 23.0% of Spaniards aged 25 to 34 have upper secondary (bachillerato or intermediate vocational training) as their highest qualification; in the EU, 41.7%"
+  "es": "Solo el 23,0 % de los españoles de 25 a 34 años se queda en bachillerato o FP media; en la UE, el 41,7 %",
+  "en": "Only 23.0% of Spaniards aged 25 to 34 stop at upper secondary education; in the EU, 41.7%"
  },
  "subtitle": {
-  "es": "Población de 25 a 34 años cuyo nivel más alto es el medio, 2025, en %. España es la última de la UE",
+  "es": "Población de 25 a 34 años cuyo nivel más alto es el medio (bachillerato o FP de grado medio), 2025, en %. España es la última de la UE",
   "en": "Population aged 25 to 34 whose highest level is upper secondary, 2025, in %. Spain is last in the EU"
  },
  "unit": {

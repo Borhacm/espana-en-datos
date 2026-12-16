@@ -1,0 +1,322 @@
+{
+ "id": "dst2-gini",
+ "lens": "tiempo",
+ "theme": "desigualdad",
+ "title": {
+  "es": "El índice de Gini de España baja a 30,8, el más bajo desde que empieza la serie en 2005; en la UE, 29,2",
+  "en": "Spain's Gini index falls to 30.8, the lowest since the series began in 2005; in the EU, 29.2"
+ },
+ "subtitle": {
+  "es": "Coeficiente de Gini de la renta disponible equivalente (0: todos tienen la misma renta; 100: una persona la tiene toda), 2008-2025",
+  "en": "Gini coefficient of equivalised disposable income (0: everyone has the same income; 100: one person has it all), 2008-2025"
+ },
+ "unit": {
+  "es": "Índice de Gini",
+  "en": "Gini index"
+ },
+ "source": {
+  "name": "Eurostat, encuesta de condiciones de vida (EU-SILC)",
+  "license": "CC BY 4.0",
+  "dataset": "ilc_di12 e ilc_di11",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di12/default/table"
+ },
+ "notes": {
+  "es": [
+   "Mide cuánto se aleja el reparto de la renta disponible de los hogares, ajustada por su tamaño, de un reparto igual. Incluye las prestaciones y descuenta impuestos y cotizaciones.",
+   "La renta es la del año anterior a la encuesta. No incluye la riqueza (viviendas, ahorros) ni el valor de los servicios públicos como la sanidad o la educación.",
+   "La serie de la UE de 27 países empieza en 2010."
+  ],
+  "en": [
+   "It measures how far the distribution of households' disposable income, adjusted for household size, is from an equal distribution. It includes benefits and deducts taxes and contributions.",
+   "Income is that of the year before the survey. It does not include wealth (homes, savings) or the value of public services such as health or education.",
+   "The 27-country EU series starts in 2010."
+  ]
+ },
+ "retrieved": "2026-12-11",
+ "geos": {
+  "ESP": {
+   "es": "España",
+   "en": "Spain",
+   "eu": true,
+   "aggregate": false
+  },
+  "EU27": {
+   "es": "Unión Europea",
+   "en": "European Union",
+   "eu": true,
+   "aggregate": true
+  }
+ },
+ "rank": 9,
+ "peak": {
+  "year": "2014",
+  "value": 34.7
+ },
+ "gini_es": {
+  "2005": 32.2,
+  "2006": 31.9,
+  "2007": 31.9,
+  "2008": 32.4,
+  "2009": 32.9,
+  "2010": 33.5,
+  "2011": 34.0,
+  "2012": 34.2,
+  "2013": 33.7,
+  "2014": 34.7,
+  "2015": 34.6,
+  "2016": 34.5,
+  "2017": 34.1,
+  "2018": 33.2,
+  "2019": 33.0,
+  "2020": 32.1,
+  "2021": 33.0,
+  "2022": 32.0,
+  "2023": 31.5,
+  "2024": 31.2,
+  "2025": 30.8
+ },
+ "s80s20": {
+  "ESP": {
+   "2005": 5.55,
+   "2006": 5.52,
+   "2007": 5.48,
+   "2008": 5.59,
+   "2009": 5.87,
+   "2010": 6.16,
+   "2011": 6.28,
+   "2012": 6.47,
+   "2013": 6.29,
+   "2014": 6.81,
+   "2015": 6.87,
+   "2016": 6.6,
+   "2017": 6.59,
+   "2018": 6.03,
+   "2019": 5.94,
+   "2020": 5.77,
+   "2021": 6.19,
+   "2022": 5.63,
+   "2023": 5.5,
+   "2024": 5.39,
+   "2025": 5.24
+  },
+  "EU27": {
+   "2010": 4.89,
+   "2011": 4.99,
+   "2012": 4.98,
+   "2013": 5.05,
+   "2014": 5.22,
+   "2015": 5.22,
+   "2016": 5.16,
+   "2017": 5.03,
+   "2018": 5.05,
+   "2019": 4.99,
+   "2020": 4.89,
+   "2021": 4.98,
+   "2022": 4.74,
+   "2023": 4.72,
+   "2024": 4.66,
+   "2025": 4.62
+  }
+ },
+ "gini_eu_last": {
+  "AUT": 27.4,
+  "BEL": 23.4,
+  "BGR": 37.7,
+  "HRV": 28.5,
+  "CYP": 31.2,
+  "CZE": 24.0,
+  "DNK": 28.2,
+  "EST": 30.9,
+  "FIN": 27.1,
+  "FRA": 30.4,
+  "DEU": 30.1,
+  "GRC": 31.6,
+  "HUN": 29.5,
+  "IRL": 27.2,
+  "ITA": 31.0,
+  "LVA": 35.6,
+  "LTU": 35.5,
+  "LUX": 30.5,
+  "MLT": 29.2,
+  "NLD": 25.9,
+  "POL": 24.9,
+  "PRT": 30.9,
+  "ROU": 27.3,
+  "SVK": 23.0,
+  "SVN": 24.6,
+  "ESP": 30.8,
+  "SWE": 28.6
+ },
+ "rows": [
+  {
+   "geo": "ESP",
+   "time": "2008",
+   "value": 32.4
+  },
+  {
+   "geo": "ESP",
+   "time": "2009",
+   "value": 32.9
+  },
+  {
+   "geo": "ESP",
+   "time": "2010",
+   "value": 33.5
+  },
+  {
+   "geo": "ESP",
+   "time": "2011",
+   "value": 34.0
+  },
+  {
+   "geo": "ESP",
+   "time": "2012",
+   "value": 34.2
+  },
+  {
+   "geo": "ESP",
+   "time": "2013",
+   "value": 33.7
+  },
+  {
+   "geo": "ESP",
+   "time": "2014",
+   "value": 34.7
+  },
+  {
+   "geo": "ESP",
+   "time": "2015",
+   "value": 34.6
+  },
+  {
+   "geo": "ESP",
+   "time": "2016",
+   "value": 34.5
+  },
+  {
+   "geo": "ESP",
+   "time": "2017",
+   "value": 34.1
+  },
+  {
+   "geo": "ESP",
+   "time": "2018",
+   "value": 33.2
+  },
+  {
+   "geo": "ESP",
+   "time": "2019",
+   "value": 33.0
+  },
+  {
+   "geo": "ESP",
+   "time": "2020",
+   "value": 32.1
+  },
+  {
+   "geo": "ESP",
+   "time": "2021",
+   "value": 33.0
+  },
+  {
+   "geo": "ESP",
+   "time": "2022",
+   "value": 32.0
+  },
+  {
+   "geo": "ESP",
+   "time": "2023",
+   "value": 31.5
+  },
+  {
+   "geo": "ESP",
+   "time": "2024",
+   "value": 31.2
+  },
+  {
+   "geo": "ESP",
+   "time": "2025",
+   "value": 30.8
+  },
+  {
+   "geo": "EU27",
+   "time": "2010",
+   "value": 30.2
+  },
+  {
+   "geo": "EU27",
+   "time": "2011",
+   "value": 30.5
+  },
+  {
+   "geo": "EU27",
+   "time": "2012",
+   "value": 30.4
+  },
+  {
+   "geo": "EU27",
+   "time": "2013",
+   "value": 30.6
+  },
+  {
+   "geo": "EU27",
+   "time": "2014",
+   "value": 30.9
+  },
+  {
+   "geo": "EU27",
+   "time": "2015",
+   "value": 30.8
+  },
+  {
+   "geo": "EU27",
+   "time": "2016",
+   "value": 30.6
+  },
+  {
+   "geo": "EU27",
+   "time": "2017",
+   "value": 30.3
+  },
+  {
+   "geo": "EU27",
+   "time": "2018",
+   "value": 30.4
+  },
+  {
+   "geo": "EU27",
+   "time": "2019",
+   "value": 30.1
+  },
+  {
+   "geo": "EU27",
+   "time": "2020",
+   "value": 30.0
+  },
+  {
+   "geo": "EU27",
+   "time": "2021",
+   "value": 30.2
+  },
+  {
+   "geo": "EU27",
+   "time": "2022",
+   "value": 29.6
+  },
+  {
+   "geo": "EU27",
+   "time": "2023",
+   "value": 29.6
+  },
+  {
+   "geo": "EU27",
+   "time": "2024",
+   "value": 29.4
+  },
+  {
+   "geo": "EU27",
+   "time": "2025",
+   "value": 29.2
+  }
+ ]
+}

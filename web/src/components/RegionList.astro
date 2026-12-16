@@ -1,0 +1,21 @@
+---
+// Enlaces a las 19 páginas de comunidad, ordenadas por nombre. La actual, si la hay, va marcada y sin enlace.
+import { regions } from "../lib/region";
+import { regionPath, type Lang } from "../lib/i18n";
+
+interface Props { lang: Lang; current?: string }
+const { lang, current } = Astro.props;
+const list = regions().sort((a, b) => a.name[lang].localeCompare(b.name[lang], lang));
+---
+<ul class="region-list">
+  {list.map((r) => (
+    <li>{r.code === current ? <span aria-current="page">{r.name[lang]}</span> : <a href={regionPath(r.slug)[lang]} data-region={r.code}>{r.name[lang]}</a>}</li>
+  ))}
+</ul>
+
+<style>
+  .region-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .region-list a, .region-list span { display: inline-flex; align-items: center; min-height: 44px; padding: 0.35rem 0.85rem; border: 1px solid var(--rule-strong); border-radius: 999px; font-family: var(--font-semi); font-weight: 600; font-size: 0.95rem; color: var(--ink); text-decoration: none; background: var(--paper-raised); }
+  .region-list a:hover { border-color: var(--brand); }
+  .region-list span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+</style>

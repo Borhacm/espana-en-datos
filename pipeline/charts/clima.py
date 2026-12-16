@@ -147,14 +147,15 @@ def europa_sectores():
     return chart(
         id="cle2-europa-sectores",
         lens="europa", theme="clima",
-        title=bi(f"Las centrales eléctricas y las refinerías emiten menos de la mitad que en 1990, en España y en la UE; pero "
-                 f"el transporte español emite un {dec(tr('ES'), 'es')} % más, y también suben los edificios, la agricultura y "
-                 f"los residuos",
-                 f"Power stations and refineries emit less than half as much as in 1990, in Spain and in the EU; but Spanish "
-                 f"transport emits {dec(tr('ES'), 'en')}% more, and buildings, agriculture and waste are also up"),
+        title=bi(f"Centrales eléctricas y refinerías emiten menos de la mitad que en 1990; el transporte español, un "
+                 f"{dec(tr('ES'), 'es')} % más",
+                 f"Power stations and refineries emit less than half as much as in 1990; Spanish transport emits "
+                 f"{dec(tr('ES'), 'en')}% more"),
         subtitle=bi(f"Emisiones de gases de efecto invernadero de cada sector en {year}, índice 1990 = 100. Punto hueco: UE; "
-                    f"punto lleno: España",
-                    f"Greenhouse gas emissions of each sector in {year}, index 1990 = 100. Hollow dot: EU; solid dot: Spain"),
+                    f"punto lleno: España. Centrales y refinerías bajan en España y en la UE; también suben los edificios, la "
+                    f"agricultura y los residuos",
+                    f"Greenhouse gas emissions of each sector in {year}, index 1990 = 100. Hollow dot: EU; solid dot: Spain. "
+                    f"Power stations and refineries are down in Spain and in the EU; buildings, agriculture and waste are also up"),
         unit=bi("índice, 1990 = 100", "index, 1990 = 100"),
         source=_src("env_air_gge", EUROSTAT_GHG),
         notes={"es": ["Por debajo de 100, el sector emite menos que en 1990; por encima, más.",
@@ -258,14 +259,14 @@ def comunidades():
         id="cld1-comunidades-habitante",
         lens="dentro", theme="clima",
         title=bi(f"En {geo.ccaa_name(hi, 'es')} se emiten {dec(pc[hi], 'es')} toneladas por habitante, casi cinco veces más que "
-                 f"en {geo.ccaa_name(lo, 'es')} ({dec(pc[lo], 'es')}): más de dos tercios de lo que emite {geo.ccaa_name(hi, 'es')} sale "
-                 f"de sus centrales eléctricas y su industria",
+                 f"en {geo.ccaa_name(lo, 'es')} ({dec(pc[lo], 'es')})",
                  f"In {_en(hi)} {dec(pc[hi], 'en')} tonnes are emitted per inhabitant, almost five times as much as in "
-                 f"{_en(lo)} ({dec(pc[lo], 'en')}): more than two thirds of {_en(hi)}'s emissions come from its power stations and "
-                 f"its industry"),
+                 f"{_en(lo)} ({dec(pc[lo], 'en')})"),
         subtitle=bi(f"Emisiones de gases de efecto invernadero producidas en cada comunidad por habitante, {year}, en toneladas "
-                    f"de CO₂ equivalente",
-                    f"Greenhouse gas emissions produced in each region per inhabitant, {year}, in tonnes of CO₂ equivalent"),
+                    f"de CO₂ equivalente. Más de dos tercios de lo que emite {geo.ccaa_name(hi, 'es')} sale de sus centrales "
+                    f"eléctricas y su industria",
+                    f"Greenhouse gas emissions produced in each region per inhabitant, {year}, in tonnes of CO₂ equivalent. "
+                    f"More than two thirds of {_en(hi)}'s emissions come from its power stations and its industry"),
         unit=bi("toneladas por habitante", "tonnes per inhabitant"),
         source={**MITECO_CCAA, "also": [_src("demo_r_d2jan", EUROSTAT_POP)]},
         notes={"es": ["Las emisiones se asignan a la comunidad donde se producen, no a la que consume: la electricidad de una "
@@ -326,13 +327,13 @@ def calor():
     return chart(
         id="cld2-comunidades-calor",
         lens="dentro", theme="clima",
-        title=bi(f"Las necesidades de refrigeración han crecido en todas las comunidades: en España, de {es[0]} grados-día al "
-                 f"año en los años ochenta a {es[1]} en la última década; donde más, en {geo.ccaa_name(top[0], 'es')}, "
+        title=bi(f"Las necesidades de refrigeración crecen en todas las comunidades, sobre todo en {geo.ccaa_name(top[0], 'es')}, "
                  f"{geo.ccaa_name(top[1], 'es')} y {geo.ccaa_name(top[2], 'es')}",
-                 f"Cooling needs have grown in every region: in Spain, from {es[0]} degree days a year in the 1980s to "
-                 f"{es[1]} in the last decade; most in {_en(top[0])}, {_en(top[1])} and {_en(top[2])}"),
-        subtitle=bi(f"Grados-día de refrigeración, media anual de {t0} y de {t1}. Punto hueco: {t0}; punto lleno: {t1}",
-                    f"Cooling degree days, annual average for {t0} and {t1}. Hollow dot: {t0}; solid dot: {t1}"),
+                 f"Cooling needs have grown in every region, most of all in {_en(top[0])}, {_en(top[1])} and {_en(top[2])}"),
+        subtitle=bi(f"Grados-día de refrigeración, media anual de {t0} y de {t1}. Punto hueco: {t0}; punto lleno: {t1}. "
+                    f"En España, de {es[0]} grados-día al año en {t0} a {es[1]} en {t1}",
+                    f"Cooling degree days, annual average for {t0} and {t1}. Hollow dot: {t0}; solid dot: {t1}. "
+                    f"In Spain, from {es[0]} degree days a year in {t0} to {es[1]} in {t1}"),
         unit=bi("grados-día al año", "degree days a year"),
         source=_src("nrg_chddr2_a", EUROSTAT_DD),
         notes={"es": ["Grados-día de refrigeración: cada día con una temperatura media de 24 °C o más suma los grados que "
@@ -530,18 +531,18 @@ def embalses():
     return chart(
         id="clt3-embalses",
         lens="tiempo", theme="clima",
-        title=bi(f"Los embalses bajaron al {dec(low_after_95[1], 'es')} % en {full(low_after_95[0])[0]}, el mínimo desde la "
-                 f"sequía de 1995; a {int(last_day[8:])} de {MONTHS_ES[lm - 1]} de {ly} están al {dec(same_week[ly], 'es')} %, "
-                 f"lo más alto en esa semana desde {higher_since}",
-                 f"Reservoirs fell to {dec(low_after_95[1], 'en')}% in {full(low_after_95[0])[1]}, the lowest since the 1995 "
-                 f"drought; on {int(last_day[8:])} {MONTHS_EN[lm - 1]} {ly} they stood at {dec(same_week[ly], 'en')}%, the "
-                 f"highest for that week since {higher_since}"),
+        title=bi(f"Los embalses están al {dec(same_week[ly], 'es')} %, su máximo en esa semana desde {higher_since}; en "
+                 f"{full(low_after_95[0])[0]} cayeron al {dec(low_after_95[1], 'es')} %",
+                 f"Reservoirs stand at {dec(same_week[ly], 'en')}%, their highest for that week since {higher_since}; in "
+                 f"{full(low_after_95[0])[1]} they fell to {dec(low_after_95[1], 'en')}%"),
         subtitle=bi(f"Agua embalsada en los embalses de la España peninsular, en % de su capacidad, media mensual, "
                     f"enero de {EMB_FIRST}-{MONTHS_ES[lm - 1]} de {ly}. El último dato semanal, del {int(last_day[8:])} de "
-                    f"{MONTHS_ES[lm - 1]}, es del {dec(same_week[ly], 'es')} %",
+                    f"{MONTHS_ES[lm - 1]}, es del {dec(same_week[ly], 'es')} %. El {dec(low_after_95[1], 'es')} % de "
+                    f"{full(low_after_95[0])[0]} fue el mínimo desde la sequía de 1995",
                     f"Water stored in mainland Spain's reservoirs, as % of capacity, monthly average, January {EMB_FIRST}-"
                     f"{MONTHS_EN[lm - 1]} {ly}. The latest weekly figure, for {int(last_day[8:])} {MONTHS_EN[lm - 1]}, is "
-                    f"{dec(same_week[ly], 'en')}%"),
+                    f"{dec(same_week[ly], 'en')}%. The {dec(low_after_95[1], 'en')}% of {full(low_after_95[0])[1]} was the "
+                    f"lowest since the 1995 drought"),
         unit=bi("% de la capacidad", "% of capacity"),
         source=MITECO_EMB,
         notes={"es": ["Reserva semanal que publica el Boletín Hidrológico para los embalses de más de 5 hm³, de uso consuntivo "

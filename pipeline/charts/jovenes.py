@@ -179,14 +179,14 @@ def comunidades_paro_estudios():
     return chart(
         id="jod2-comunidades-paro-estudios",
         lens="dentro", theme="jovenes",
-        title=bi(f"En todas las comunidades, el paro de los jóvenes que no pasaron de la ESO es más alto que el de los "
-                 f"que tienen estudios superiores: en España, el {dec(es[0], 'es')} % frente al {dec(es[1], 'es')} %",
-                 f"In every region, unemployment among young people with no more than lower secondary education is higher than "
-                 f"among those with tertiary education: in Spain, {dec(es[0], 'en')}% against {dec(es[1], 'en')}%"),
+        title=bi("En todas las comunidades, los jóvenes que no pasaron de la ESO tienen más paro que los de estudios superiores",
+                 "In every region, young people with lower secondary at most have more unemployment than the tertiary-educated"),
         subtitle=bi(f"Tasa de paro de 25 a 34 años según el nivel de estudios, media {period}, en %. Punto hueco: estudios "
-                    f"superiores; punto lleno: como mucho la ESO",
+                    f"superiores; punto lleno: como mucho la ESO. En España, el {dec(es[0], 'es')} % de los que no pasaron de la "
+                    f"ESO y el {dec(es[1], 'es')} % de los que tienen estudios superiores",
                     f"Unemployment rate, aged 25 to 34, by level of education, {period} average, in %. Hollow dot: tertiary "
-                    f"education; solid dot: lower secondary at most"),
+                    f"education; solid dot: lower secondary at most. In Spain, {dec(es[0], 'en')}% of those with lower secondary "
+                    f"at most and {dec(es[1], 'en')}% of those with tertiary education"),
         unit=bi("% de los activos", "% of the labour force"),
         source=_src("lfst_r_lfu3rt"),
         notes={"es": ["Encuesta de Población Activa. Tasa de paro: parados sobre activos (los que trabajan o buscan empleo) de "

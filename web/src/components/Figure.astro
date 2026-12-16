@@ -4,9 +4,16 @@ import { pivot } from "../lib/table";
 import { inVedaAt } from "../lib/veda";
 import { ui, formatDate, type Lang } from "../lib/i18n";
 import { srcText } from "../lib/sources-en";
+import type { StoryStep, Guess } from "../lib/content-types";
+import { CCAA, CCAA_EN } from "../lib/geo";
 
-interface Props { id: string; lang: Lang; code: string }
-const { id, lang, code } = Astro.props;
+interface Props { id: string; lang: Lang; code: string; story?: StoryStep[]; guess?: Guess }
+const { id, lang, code, story, guess } = Astro.props;
+// Predicción: comunidades por nombre, y España (en conjunto) como opción por defecto
+const regions = Object.entries(lang === "es" ? CCAA : CCAA_EN).map(([v, name]) => ({ v, name })).sort((a, b) => a.name.localeCompare(b.name, lang));
+const pctUnit = lang === "es" ? "\u00a0%" : "%";
+// Valor inicial del control: la mitad de la escala, para no sugerir una respuesta
+const mid = guess ? Math.round(guess.max / 2) : 0;
 const t = ui[lang];
 // Veda electoral (LOREG art. 69.7): si se compila durante la veda, el gráfico de encuestas no lleva datos en el HTML
 // (ni tabla ni descarga; sync-data también retira su JSON). Solo el aviso.
@@ -14,6 +21,14 @@ const veda = id === "el1-encuestas" && inVedaAt();
 const chart = veda ? null : loadChart(id);
 const table = chart ? pivot(chart, lang, t.table) : null;
 const notes = chart ? chart.notes[lang] ?? [] : [];
+// Notas largas: la primera (qué se mide) a la vista; el resto, plegado en «Cómo se ha calculado» (MANUAL, B6)
+const foldNotes = notes.length > 1 && notes.join("").length > 240;
+const shownNotes = foldNotes ? notes.slice(0, 1) : notes;
+const methodNotes = foldNotes ? notes.slice(1) : [];
+// Historia guiada: la cabecera y el gráfico quedan fijos y los pasos pasan al lado (debajo, en móvil). La cabecera
+// deja de ser figcaption (tiene que ser hija directa de la figura) y nombra la figura con aria-labelledby.
+const Head = story ? "div" : "figcaption";
+const headId = `${id}-title`;
 ---
 {veda && (
   <figure class="fig" id={id}>
@@ -25,17 +40,64 @@ const notes = chart ? chart.notes[lang] ?? [] : [];
   </figure>
 )}
 {chart && table && (
-<figure class="fig" id={id} data-chart={id} data-lang={lang} data-error={t.loadError} data-veda={t.vedaNote}>
-  <figcaption class="fig-head">
-    <span class="code">{code}</span>
-    <h3>{chart.title[lang]}</h3>
+<figure class:list={["fig", { story: !!story }]} id={id} data-chart={id} data-lang={lang} data-error={t.loadError} data-veda={t.vedaNote}
+  data-story={story ? "" : undefined} aria-labelledby={story ? headId : undefined}>
+  <div class:list={{ "story-track": !!story }}>
+  <div class:list={{ "story-graphic": !!story }}>
+  {story && <div class="story-progress" aria-hidden="true"><span></span></div>}
+  <Head class="fig-head">
+    <div class="fig-tag">
+      <a class="code" href={`#${id}`} aria-label={lang === "es" ? `${code}, enlace a este gráfico` : `${code}, link to this chart`}>{code}</a>
+      <button type="button" class="copy-link" data-copy-link hidden
+      data-done={lang === "es" ? "Enlace copiado" : "Link copied"} data-fail={lang === "es" ? "No se ha podido copiar" : "Could not copy"}
+      ><span data-copy-label>{lang === "es" ? "Copiar enlace" : "Copy link"}</span><span class="visually-hidden">{lang === "es" ? ` a ${code}` : ` to ${code}`}</span></button>
+      <span class="visually-hidden" data-copy-msg aria-live="polite"></span>
+    </div>
+    <h3 id={headId}>{chart.title[lang]}</h3>
     <p class="sub">{chart.subtitle[lang]}</p>
-  </figcaption>
+  </Head>
+
+  {guess && (
+    <form class="guess" data-guess hidden aria-labelledby={`${id}-q`} data-answer={guess.answer[lang]}
+      data-tolerance={guess.tolerance ?? 5} data-digits={guess.digits ?? 0}>
+      <p class="guess-q" id={`${id}-q`}>{guess.question[lang]}</p>
+      <div class="guess-row">
+        <label class="guess-field">
+          <span>{lang === "es" ? "Tu comunidad" : "Your region"}</span>
+          <select data-focus-select data-guess-geo>
+            <option value="">{lang === "es" ? "España, en conjunto" : "Spain, overall"}</option>
+            {regions.map((o) => <option value={o.v}>{o.name}</option>)}
+          </select>
+        </label>
+        <label class="guess-field guess-range">
+          <span>{lang === "es" ? "Tu estimación" : "Your guess"}: <output data-guess-out>{mid}</output>{pctUnit}</span>
+          <input type="range" min="0" max={guess.max} step={guess.step ?? 1} value={mid} data-guess-input />
+        </label>
+      </div>
+      <div class="guess-actions">
+        <button type="submit" class="guess-go">{lang === "es" ? "Ver el dato" : "Show the data"}</button>
+        <button type="button" class="guess-skip" data-guess-skip>{lang === "es" ? "Ver sin estimar" : "Skip and show"}</button>
+      </div>
+    </form>
+  )}
+  {guess && <p class="guess-verdict" data-guess-verdict aria-live="polite"></p>}
 
   <div class="controls" data-controls></div>
   <div class="legend" data-legend></div>
-  <div class="plot" data-plot role="img" aria-label={`${chart.title[lang]}. ${chart.subtitle[lang]}`}>
+  <div class="plot" data-plot role="group" aria-label={`${chart.title[lang]}. ${chart.subtitle[lang]}`}>
     <p class="plot-status" data-status>{t.loading}</p>
+  </div>
+  </div>
+  {story && (
+    <ol class="story-steps">
+      {story.map((s, i) => (
+        <li class="story-step" data-view={JSON.stringify(s.view)}>
+          <span class="step-n" aria-hidden="true">{i + 1}/{story.length}</span>
+          <p>{s.text[lang]}</p>
+        </li>
+      ))}
+    </ol>
+  )}
   </div>
 
   <footer class="fig-foot">
@@ -45,11 +107,17 @@ const notes = chart ? chart.notes[lang] ?? [] : [];
       {t.license} {srcText(chart.source.license, lang)}. {t.retrieved} {formatDate(chart.retrieved, lang)}.
     </p>
     {notes.length > 0 && (
-      <ul class="notes">{notes.map((n) => <li>{n}</li>)}</ul>
+      <ul class="notes">{shownNotes.map((n) => <li>{n}</li>)}</ul>
     )}
-    <details class="table-view">
+    {methodNotes.length > 0 && (
+      <details class="method">
+        <summary>{t.method}</summary>
+        <ul class="notes">{methodNotes.map((n) => <li>{n}</li>)}</ul>
+      </details>
+    )}
+    <details class="table-view" id={`${id}-table`}>
       <summary>{t.showTable}</summary>
-      <div class="table-scroll">
+      <div class="table-scroll" tabindex="0" role="region" aria-label={`${t.showTable}: ${chart.title[lang]}`}>
         <table>
           <thead>
             <tr><th scope="col">{table.rowHeader}</th>{table.cols.map((c) => <th scope="col">{c.label}</th>)}</tr>
@@ -61,7 +129,11 @@ const notes = chart ? chart.notes[lang] ?? [] : [];
           </tbody>
         </table>
       </div>
-      <a class="download" href={`/data/charts/${id}.json`} download>{t.download}</a>
+      <p class="download">{t.download}:{" "}
+        <a href={`/data/${lang}/${id}.csv`} download={`${id}.csv`}>CSV</a> ·{" "}
+        <a href={`/data/${lang}/${id}.txt`} download={`${id}.txt`}>{t.datasheet}</a> ·{" "}
+        <a href={`/data/charts/${id}.json`} download>JSON</a>
+      </p>
     </details>
   </footer>
 </figure>
@@ -70,6 +142,8 @@ const notes = chart ? chart.notes[lang] ?? [] : [];
 <style>
   .fig {
     margin: 0;
+    /* Al abrir un enlace a un gráfico (#id), que no quede bajo la cabecera y la barra de secciones fijas */
+    scroll-margin-top: 8.5rem;
     padding-block: 2.5rem 0;
     border-top: 1px solid var(--rule-strong);
   }
@@ -79,7 +153,17 @@ const notes = chart ? chart.notes[lang] ?? [] : [];
     font-weight: 700;
     font-size: 0.95rem;
     color: var(--brand-ink);
+    text-decoration: none;
+    width: fit-content;
   }
+  .code:hover { text-decoration: underline; }
+  .fig-tag { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; }
+  .copy-link { font: inherit; font-family: var(--font-semi); font-size: 0.85rem; color: var(--ink-3); background: none; border: 0; padding: 0.25rem 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
+  .copy-link:hover { color: var(--ink); text-decoration-color: currentColor; }
+  .copy-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  @media (pointer: coarse) { .copy-link { min-height: 44px; padding-block: 0.6rem; } }
+  .code:hover::after, .code:focus-visible::after { content: " #"; color: var(--ink-3); }
+  @media (max-width: 640px) { .fig { scroll-margin-top: 12rem; } }
   .fig-head h3 {
     font-size: clamp(1.75rem, 3.2vw, 2.4rem);
     line-height: 1;
@@ -87,6 +171,10 @@ const notes = chart ? chart.notes[lang] ?? [] : [];
   .sub { margin: 0; color: var(--ink-2); font-size: 1rem; line-height: 1.45; }
 
   .controls:empty, .legend:empty { display: none; }
+  /* Vista «Tabla»: la tabla ocupa el sitio del gráfico; los controles del gráfico no la cambian */
+  .fig:global(.view-table) .plot, .fig:global(.view-table) .legend,
+  .fig:global(.view-table) .controls > :global(:not(.views)), .fig:global(.view-table) .table-view > summary { display: none; }
+  .fig:global(.view-table) .table-view { margin-top: 1rem; }
   .controls { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
   .legend { margin-top: 1rem; }
 
@@ -99,6 +187,10 @@ const notes = chart ? chart.notes[lang] ?? [] : [];
   .notes { margin: 0 0 0.5rem; padding-left: 1.1rem; }
   .notes li { margin-bottom: 0.2rem; }
 
+  .method { margin: 0 0 0.5rem; }
+  .method summary { cursor: pointer; color: var(--ink-2); font-family: var(--font-semi); font-weight: 600; font-size: 0.88rem; padding-block: 0.3rem; width: fit-content; }
+  .method summary:focus-visible, .table-view summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .method .notes { margin-top: 0.25rem; }
   .table-view summary {
     cursor: pointer;
     color: var(--brand-ink);
@@ -109,10 +201,105 @@ const notes = chart ? chart.notes[lang] ?? [] : [];
     width: fit-content;
   }
   .table-scroll { overflow-x: auto; max-height: 26rem; margin-top: 0.5rem; border: 1px solid var(--rule); }
+  .table-scroll:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   table { border-collapse: collapse; width: 100%; font-family: var(--font-semi); font-size: 0.92rem; color: var(--ink); }
   th, td { padding: 0.35rem 0.75rem; text-align: right; border-bottom: 1px solid var(--rule); white-space: nowrap; }
   th:first-child { text-align: left; }
   thead th { position: sticky; top: 0; background: var(--paper-raised); font-weight: 600; }
   tbody th { font-weight: 500; }
-  .download { display: inline-block; margin-top: 0.6rem; font-size: 0.92rem; }
+  .download { margin: 0.6rem 0 0; font-size: 0.92rem; color: var(--ink-2); }
+  /* ---------- Historia guiada ---------- */
+  /* Sin JavaScript o sin espacio, los pasos se leen como texto antes de las notas; el gráfico muestra el estado final */
+  .story { --story-top: 8.75rem; }
+  .story-track { display: grid; grid-template-columns: minmax(15rem, 21rem) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+  .story-graphic {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: var(--story-top);
+    padding-top: 0.5rem;
+  }
+  .story .fig-head h3 { font-size: clamp(1.45rem, 2.3vw, 1.9rem); line-height: 1.05; }
+  .story-steps { grid-column: 1; grid-row: 1; list-style: none; margin: 0; padding: 0.5rem 0 1rem; display: grid; gap: 1rem; }
+  /* Con JavaScript (main.ts añade .story-live), los pasos se separan para que el gráfico cambie entre uno y otro */
+  .story:global(.story-live) .story-steps { padding: 30vh 0 40vh; gap: 55vh; }
+  .story-step {
+    padding: 1.1rem 1.25rem 1.2rem;
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--rule-strong);
+    transition: border-color 0.2s ease-out, color 0.2s ease-out;
+  }
+  /* El paso activo se marca con el filete de color; los demás, en tinta secundaria (sin transparencia: contraste AA) */
+  .story:global(.story-live) .story-step { color: var(--ink-2); }
+  .story:global(.story-live) .story-step:global(.active) { border-left-color: var(--brand); color: var(--ink); }
+  .story-step p { margin: 0; font-size: 1.08rem; line-height: 1.5; }
+  .step-n { display: block; margin-bottom: 0.35rem; font-family: var(--font-semi); font-size: 0.8rem; font-weight: 700; color: var(--ink-3); }
+  /* Barra de avance de la historia (decorativa: el «2/4» de cada paso ya lo dice) */
+  .story-progress { display: none; }
+  .story:global(.story-live) .story-progress { display: block; height: 3px; margin-bottom: 0.35rem; background: var(--rule); }
+  .story-progress span { display: block; height: 100%; background: var(--brand); transform-origin: 0 50%; transform: scaleX(var(--story-progress, 0)); transition: transform 0.3s ease-out; }
+  @media (prefers-reduced-motion: reduce) { .story-step, .story-progress span { transition: none; } }
+  /* Con animaciones ligadas al scroll (main.ts añade .story-sda si el navegador las tiene y no se pide menos
+     movimiento), el paso se marca a medida que cruza la línea de lectura y la barra avanza con el scroll. Solo
+     decoración: el estado del gráfico sigue cambiando paso a paso. --story-inset es la franja de lectura. */
+  @supports (animation-timeline: view()) {
+    .story:global(.story-sda) { timeline-scope: --story; }
+    .story:global(.story-sda) .story-steps { view-timeline: --story block; }
+    .story:global(.story-sda) .story-progress span { transition: none; animation-name: story-progress; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --story; animation-range: contain 0% contain 100%; }
+    .story:global(.story-sda) .story-step {
+      view-timeline: --step block;
+      view-timeline-inset: var(--story-inset, 48% 48%);
+      /* Propiedades sueltas: el minificador juntaría el atajo `animation` con la línea de tiempo, y Chromium lo descarta */
+      animation-name: story-step;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --step;
+      animation-range: cover -25vh cover calc(100% + 25vh);
+    }
+  }
+  @keyframes story-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes story-step {
+    0%, 15% { color: var(--ink-2); border-left-color: var(--rule-strong); translate: 0 0; }
+    40%, 60% { color: var(--ink); border-left-color: var(--brand); translate: 6px 0; }
+    85%, 100% { color: var(--ink-2); border-left-color: var(--rule-strong); translate: 0 0; }
+  }
+
+  /* Móvil: el gráfico, compacto, fijo arriba; los pasos suben por debajo de él */
+  @media (max-width: 800px) {
+    .story { --story-top: 6.75rem; }
+    .story-track { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .story-graphic {
+      grid-column: 1;
+      z-index: 2;
+      background: var(--paper);
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .story .sub { display: none; }
+    .story .fig-head h3 { font-size: 1.2rem; }
+    .story .legend, .story .plot { margin-top: 0.6rem; }
+    .story .plot { min-height: 12rem; }
+    .story-steps { grid-column: 1; grid-row: 2; }
+    .story:global(.story-live) .story-steps { padding: 2rem 0 45svh; gap: 60svh; }
+  }
+
+  /* ---------- Predicción del lector ---------- */
+  .guess { margin-top: 1.25rem; padding: 1.1rem 1.25rem 1.25rem; background: var(--paper-raised); border: 1px solid var(--rule); border-left: 3px solid var(--brand); max-width: 46rem; }
+  .guess-q { margin: 0 0 0.9rem; font-family: var(--font-display); font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.1; font-weight: 700; text-wrap: balance; }
+  .guess-row { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1rem 1.5rem; align-items: end; }
+  .guess-field { display: grid; gap: 0.35rem; font-family: var(--font-semi); font-size: 0.9rem; color: var(--ink-2); }
+  .guess-field select { font: 600 1rem var(--font-semi); color: var(--ink); background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 0.5rem 0.6rem; min-height: 44px; }
+  .guess-field output { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .guess-range input { width: 100%; min-height: 44px; accent-color: var(--brand); }
+  .guess-actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; margin-top: 1rem; }
+  .guess-go { font: 700 1rem var(--font-semi); color: var(--paper); background: var(--ink); border: 0; border-radius: 999px; padding: 0.7rem 1.3rem; min-height: 44px; cursor: pointer; }
+  .guess-skip { font: 600 0.95rem var(--font-semi); color: var(--ink-2); background: none; border: 0; padding: 0.5rem 0; min-height: 44px; text-decoration: underline; cursor: pointer; }
+  .guess-go:focus-visible, .guess-skip:focus-visible, .guess-field select:focus-visible, .guess-range input:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .guess-verdict:empty { display: none; }
+  .guess-verdict { margin: 1.1rem 0 0; max-width: 46rem; font-size: 1.08rem; line-height: 1.5; padding-left: 1rem; border-left: 3px solid var(--brand); }
+  /* Hasta que el lector estima, el titular y el gráfico (que dan la respuesta) no se muestran */
+  .fig:global(.guess-pending) .fig-head h3, .fig:global(.guess-pending) .sub,
+  .fig:global(.guess-pending) .controls, .fig:global(.guess-pending) .legend, .fig:global(.guess-pending) .plot { display: none; }
+  @media (max-width: 600px) { .guess-row { grid-template-columns: minmax(0, 1fr); } }
 </style>

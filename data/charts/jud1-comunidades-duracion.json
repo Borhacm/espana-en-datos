@@ -1,0 +1,343 @@
+{
+ "id": "jud1-comunidades-duracion",
+ "lens": "dentro",
+ "theme": "justicia",
+ "title": {
+  "es": "Los asuntos civiles pendientes tardarían 531 días en resolverse en Murcia y 137 en Asturias",
+  "en": "Pending civil cases would take 531 days to resolve in Murcia and 137 in Asturias"
+ },
+ "subtitle": {
+  "es": "Tiempo estimado para resolver los asuntos civiles en trámite al final de 2025, en días. España: 295 días",
+  "en": "Estimated time to resolve the civil cases pending at the end of 2025, in days. Spain: 295 days"
+ },
+ "unit": {
+  "es": "días",
+  "en": "days"
+ },
+ "source": {
+  "name": "CGPJ, Estadística Judicial",
+  "license": "Reutilización libre citando la fuente",
+  "dataset": "Series estadísticas: asuntos ingresados, resueltos y en trámite",
+  "url": "https://www.poderjudicial.es/cgpj/es/Temas/Estadistica-Judicial/Estadistica-por-temas/Actividad-de-los-organos-judiciales/Juzgados-y-Tribunales/Series-estadisticas-de-actividad-de-los-organos/"
+ },
+ "notes": {
+  "es": [
+   "Asuntos civiles en trámite al final de 2025 divididos entre los resueltos en el año, por 365: el mismo cálculo que usa la Comisión Europea para comparar países. Incluye todos los órganos de la jurisdicción civil de cada comunidad, en todas las instancias, y todo tipo de asuntos civiles, no solo los pleitos.",
+   "Por eso la cifra de España no coincide con la del gráfico europeo, que solo cuenta los pleitos en primera instancia. Ceuta y Melilla están incluidas en Andalucía, cuyo Tribunal Superior de Justicia las abarca."
+  ],
+  "en": [
+   "Civil cases pending at the end of 2025 divided by those resolved during the year, times 365: the same calculation the European Commission uses to compare countries. It covers every civil court in each region, at all instances, and all types of civil case, not only disputes.",
+   "That is why the figure for Spain differs from the one in the European chart, which only counts disputes at first instance. Ceuta and Melilla are included in Andalusia, whose High Court of Justice covers them."
+  ]
+ },
+ "retrieved": "2026-12-16",
+ "geos": {
+  "01": {
+   "es": "Andalucía",
+   "en": "Andalusia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "02": {
+   "es": "Aragón",
+   "en": "Aragon",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "03": {
+   "es": "Asturias",
+   "en": "Asturias",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "04": {
+   "es": "Baleares",
+   "en": "Balearic Islands",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "05": {
+   "es": "Canarias",
+   "en": "Canary Islands",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "06": {
+   "es": "Cantabria",
+   "en": "Cantabria",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "07": {
+   "es": "Castilla y León",
+   "en": "Castile and León",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "08": {
+   "es": "Castilla-La Mancha",
+   "en": "Castile-La Mancha",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "09": {
+   "es": "Cataluña",
+   "en": "Catalonia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "10": {
+   "es": "Comunidad Valenciana",
+   "en": "Valencian Community",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "11": {
+   "es": "Extremadura",
+   "en": "Extremadura",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "12": {
+   "es": "Galicia",
+   "en": "Galicia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "13": {
+   "es": "Madrid",
+   "en": "Madrid",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "14": {
+   "es": "Murcia",
+   "en": "Murcia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "15": {
+   "es": "Navarra",
+   "en": "Navarre",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "16": {
+   "es": "País Vasco",
+   "en": "Basque Country",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "17": {
+   "es": "La Rioja",
+   "en": "La Rioja",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "ES": {
+   "es": "España",
+   "en": "Spain",
+   "ccaa": false,
+   "aggregate": true
+  }
+ },
+ "above_spain": [
+  "14",
+  "08",
+  "13",
+  "05",
+  "01"
+ ],
+ "days_2019": {
+  "01": 288.0,
+  "02": 178.0,
+  "03": 139.0,
+  "04": 266.0,
+  "05": 227.0,
+  "06": 195.0,
+  "07": 188.0,
+  "08": 316.0,
+  "09": 301.0,
+  "10": 224.0,
+  "11": 257.0,
+  "12": 224.0,
+  "13": 245.0,
+  "14": 364.0,
+  "15": 181.0,
+  "16": 196.0,
+  "17": 184.0,
+  "ES": 254.0
+ },
+ "days_all_jurisdictions": {
+  "01": 228.0,
+  "02": 141.0,
+  "03": 137.0,
+  "04": 228.0,
+  "05": 220.0,
+  "06": 166.0,
+  "07": 182.0,
+  "08": 304.0,
+  "09": 219.0,
+  "10": 227.0,
+  "11": 188.0,
+  "12": 203.0,
+  "13": 268.0,
+  "14": 346.0,
+  "15": 140.0,
+  "16": 225.0,
+  "17": 190.0,
+  "ES": 229.0
+ },
+ "pending": {
+  "01": 461486,
+  "02": 40075,
+  "03": 29853,
+  "04": 69398,
+  "05": 165630,
+  "06": 20796,
+  "07": 86731,
+  "08": 130198,
+  "09": 405801,
+  "10": 268357,
+  "11": 36801,
+  "12": 118471,
+  "13": 564957,
+  "14": 137301,
+  "15": 15145,
+  "16": 84986,
+  "17": 8614,
+  "ES": 2672464
+ },
+ "resolved": {
+  "01": 564746,
+  "02": 77753,
+  "03": 79270,
+  "04": 86145,
+  "05": 198449,
+  "06": 40001,
+  "07": 159435,
+  "08": 119552,
+  "09": 549205,
+  "10": 359175,
+  "11": 61685,
+  "12": 188001,
+  "13": 551639,
+  "14": 94303,
+  "15": 33053,
+  "16": 112732,
+  "17": 21208,
+  "ES": 3308215
+ },
+ "incoming": {
+  "01": 545702,
+  "02": 72338,
+  "03": 74467,
+  "04": 88635,
+  "05": 204853,
+  "06": 36534,
+  "07": 144659,
+  "08": 125100,
+  "09": 543595,
+  "10": 354632,
+  "11": 60206,
+  "12": 180443,
+  "13": 592189,
+  "14": 101890,
+  "15": 30243,
+  "16": 101918,
+  "17": 17568,
+  "ES": 3287980
+ },
+ "rows": [
+  {
+   "geo": "01",
+   "time": "2025",
+   "value": 298.0
+  },
+  {
+   "geo": "02",
+   "time": "2025",
+   "value": 188.0
+  },
+  {
+   "geo": "03",
+   "time": "2025",
+   "value": 137.0
+  },
+  {
+   "geo": "04",
+   "time": "2025",
+   "value": 294.0
+  },
+  {
+   "geo": "05",
+   "time": "2025",
+   "value": 305.0
+  },
+  {
+   "geo": "06",
+   "time": "2025",
+   "value": 190.0
+  },
+  {
+   "geo": "07",
+   "time": "2025",
+   "value": 199.0
+  },
+  {
+   "geo": "08",
+   "time": "2025",
+   "value": 398.0
+  },
+  {
+   "geo": "09",
+   "time": "2025",
+   "value": 270.0
+  },
+  {
+   "geo": "10",
+   "time": "2025",
+   "value": 273.0
+  },
+  {
+   "geo": "11",
+   "time": "2025",
+   "value": 218.0
+  },
+  {
+   "geo": "12",
+   "time": "2025",
+   "value": 230.0
+  },
+  {
+   "geo": "13",
+   "time": "2025",
+   "value": 374.0
+  },
+  {
+   "geo": "14",
+   "time": "2025",
+   "value": 531.0
+  },
+  {
+   "geo": "15",
+   "time": "2025",
+   "value": 167.0
+  },
+  {
+   "geo": "16",
+   "time": "2025",
+   "value": 275.0
+  },
+  {
+   "geo": "17",
+   "time": "2025",
+   "value": 148.0
+  },
+  {
+   "geo": "ES",
+   "time": "2025",
+   "value": 295.0
+  }
+ ]
+}

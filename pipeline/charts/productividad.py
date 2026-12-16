@@ -71,12 +71,13 @@ def europa_pib():
     return chart(
         id="pre1-europa-pib",
         lens="europa", theme="productividad",
-        title=bi(f"El PIB por habitante de España es el {dec(es, 'es')} % de la media de la UE, una vez descontadas las diferencias "
-                 f"de precios: {len(above)} de los otros {n - 1} países están por encima",
-                 f"Spain's GDP per person is {dec(es, 'en')}% of the EU average once price differences are taken into account: "
-                 f"{len(above)} of the other {n - 1} countries are above it"),
-        subtitle=bi(f"PIB por habitante en paridad de poder de compra, {year}. Índice: media de la UE = 100",
-                    f"GDP per person in purchasing power standards, {year}. Index: EU average = 100"),
+        title=bi(f"El PIB por habitante de España es el {dec(es, 'es')} % de la media de la UE, descontadas las diferencias "
+                 f"de precios",
+                 f"Spain's GDP per person is {dec(es, 'en')}% of the EU average once price differences are taken into account"),
+        subtitle=bi(f"PIB por habitante en paridad de poder de compra, {year}. Índice: media de la UE = 100. {len(above)} de los "
+                    f"otros {n - 1} países están por encima",
+                    f"GDP per person in purchasing power standards, {year}. Index: EU average = 100. {len(above)} of the other "
+                    f"{n - 1} countries are above it"),
         unit=bi("índice, UE = 100", "index, EU = 100"),
         source=_src("nama_10_pc", EUROSTAT_NA),
         notes={"es": [PPS_NOTE["es"],
@@ -128,14 +129,16 @@ def europa_brecha():
     return chart(
         id="pre2-europa-brecha",
         lens="europa", theme="productividad",
-        title=bi(f"La distancia con la UE se reparte casi a partes iguales: España produce un {dec(less_h, 'es')} % menos por hora "
-                 f"trabajada y trabaja un {dec(less_hh, 'es')} % menos horas por habitante, porque hay menos ocupados",
-                 f"The gap with the EU is split almost evenly: Spain produces {dec(less_h, 'en')}% less per hour worked and works "
-                 f"{dec(less_hh, 'en')}% fewer hours per person, because fewer people are in work"),
+        title=bi(f"España produce un {dec(less_h, 'es')} % menos por hora trabajada que la UE y trabaja un "
+                 f"{dec(less_hh, 'es')} % menos horas por habitante",
+                 f"Spain produces {dec(less_h, 'en')}% less per hour worked than the EU and works {dec(less_hh, 'en')}% fewer "
+                 f"hours per person"),
         subtitle=bi(f"España frente a la media de la UE (= 100), {year}: PIB por habitante y por hora trabajada, horas trabajadas por "
-                    f"habitante, ocupados por habitante y horas por ocupado. Punto hueco: UE; punto lleno: España",
+                    f"habitante, ocupados por habitante y horas por ocupado. Punto hueco: UE; punto lleno: España. La distancia "
+                    f"se reparte casi a partes iguales; se trabajan menos horas porque hay menos ocupados",
                     f"Spain compared with the EU average (= 100), {year}: GDP per person and per hour worked, hours worked per "
-                    f"person, workers per person and hours per worker. Hollow dot: EU; solid dot: Spain"),
+                    f"person, workers per person and hours per worker. Hollow dot: EU; solid dot: Spain. The gap is split almost "
+                    f"evenly; fewer hours are worked because fewer people are in work"),
         unit=bi("índice, UE = 100", "index, EU = 100"),
         source=_src("nama_10_lp_ulc", EUROSTAT_NA),
         notes={"es": ["El PIB por habitante es igual a la productividad por hora multiplicada por las horas trabajadas por habitante; "
@@ -184,13 +187,14 @@ def europa_tamano():
     return chart(
         id="pre3-europa-tamano",
         lens="europa", theme="productividad",
-        title=bi(f"Las empresas españolas producen menos por persona que las europeas de su mismo tamaño; si el empleo se repartiera "
-                 f"por tamaños como en la UE, la distancia solo se reduciría un {dec(explained, 'es', 0)} %",
-                 f"Spanish firms produce less per person than European firms of the same size; if employment were spread across "
-                 f"firm sizes as in the EU, the gap would shrink by only {dec(explained, 'en', 0)}%"),
+        title=bi("Las empresas españolas producen menos por persona que las europeas de su mismo tamaño",
+                 "Spanish firms produce less per person than European firms of the same size"),
         subtitle=bi(f"Valor añadido por persona ocupada según el tamaño de la empresa, {year}, miles de euros. Punto hueco: media de "
-                    f"la UE; punto lleno: España",
-                    f"Value added per person employed by firm size, {year}, thousand euros. Hollow dot: EU average; solid dot: Spain"),
+                    f"la UE; punto lleno: España. Si el empleo se repartiera por tamaños como en la UE, la distancia solo se "
+                    f"reduciría un {dec(explained, 'es', 0)} %",
+                    f"Value added per person employed by firm size, {year}, thousand euros. Hollow dot: EU average; solid dot: "
+                    f"Spain. If employment were spread across firm sizes as in the EU, the gap would shrink by only "
+                    f"{dec(explained, 'en', 0)}%"),
         unit=bi("miles de euros por ocupado", "thousand euros per person employed"),
         source=_src("sbs_sc_ovw", EUROSTAT_SBS),
         notes={"es": ["Empresas de la industria, la construcción y los servicios de mercado. No incluye la agricultura, las "

@@ -1,0 +1,300 @@
+{
+ "id": "tud2-comunidades-extranjeros",
+ "lens": "dentro",
+ "theme": "turismo",
+ "title": {
+  "es": "En Baleares, el 91 % de las noches de turistas son de extranjeros; en Castilla-La Mancha, el 15 %",
+  "en": "In the Balearic Islands, 91% of tourist nights are spent by foreigners; in Castile-La Mancha, 15%"
+ },
+ "subtitle": {
+  "es": "Pernoctaciones de no residentes en España sobre el total, en hoteles, campings y apartamentos turísticos, 2025, en %. España: 64,1 %",
+  "en": "Nights spent by non-residents of Spain as a share of the total, in hotels, campsites and holiday apartments, 2025, in %. Spain: 64.1%"
+ },
+ "unit": {
+  "es": "% de las noches",
+  "en": "% of nights"
+ },
+ "source": {
+  "name": "Eurostat, estadísticas de turismo",
+  "license": "CC BY 4.0",
+  "dataset": "tour_occ_nin2",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2/default/table"
+ },
+ "notes": {
+  "es": [
+   "Parte de las noches en alojamientos turísticos registrados que pasan personas que no residen en España. El resto son de residentes en España, de la misma comunidad o de otra.",
+   "Se clasifica por el país de residencia, no por la nacionalidad."
+  ],
+  "en": [
+   "Share of nights in registered tourist accommodation spent by people who do not live in Spain. The rest are spent by residents of Spain, from the same region or another.",
+   "Classified by country of residence, not nationality."
+  ]
+ },
+ "retrieved": "2026-12-09",
+ "geos": {
+  "01": {
+   "es": "Andalucía",
+   "en": "Andalusia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "02": {
+   "es": "Aragón",
+   "en": "Aragon",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "03": {
+   "es": "Asturias",
+   "en": "Asturias",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "04": {
+   "es": "Baleares",
+   "en": "Balearic Islands",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "05": {
+   "es": "Canarias",
+   "en": "Canary Islands",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "06": {
+   "es": "Cantabria",
+   "en": "Cantabria",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "07": {
+   "es": "Castilla y León",
+   "en": "Castile and León",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "08": {
+   "es": "Castilla-La Mancha",
+   "en": "Castile-La Mancha",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "09": {
+   "es": "Cataluña",
+   "en": "Catalonia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "10": {
+   "es": "Comunidad Valenciana",
+   "en": "Valencian Community",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "11": {
+   "es": "Extremadura",
+   "en": "Extremadura",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "12": {
+   "es": "Galicia",
+   "en": "Galicia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "13": {
+   "es": "Madrid",
+   "en": "Madrid",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "14": {
+   "es": "Murcia",
+   "en": "Murcia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "15": {
+   "es": "Navarra",
+   "en": "Navarre",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "16": {
+   "es": "País Vasco",
+   "en": "Basque Country",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "17": {
+   "es": "La Rioja",
+   "en": "La Rioja",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "18": {
+   "es": "Ceuta",
+   "en": "Ceuta",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "19": {
+   "es": "Melilla",
+   "en": "Melilla",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "ES": {
+   "es": "España",
+   "en": "Spain",
+   "ccaa": false,
+   "aggregate": true
+  }
+ },
+ "foreign_nights_distribution": {
+  "01": 12.9,
+  "02": 0.6,
+  "03": 0.4,
+  "04": 20.3,
+  "05": 27.3,
+  "06": 0.4,
+  "07": 0.9,
+  "08": 0.3,
+  "09": 18.0,
+  "10": 9.3,
+  "11": 0.2,
+  "12": 1.2,
+  "13": 5.8,
+  "14": 0.6,
+  "15": 0.3,
+  "16": 1.5,
+  "17": 0.1,
+  "18": 0.0,
+  "19": 0.0
+ },
+ "resident_nights_distribution": {
+  "01": 19.2,
+  "02": 3.8,
+  "03": 2.9,
+  "04": 3.6,
+  "05": 6.9,
+  "06": 2.7,
+  "07": 5.7,
+  "08": 2.9,
+  "09": 16.7,
+  "10": 13.2,
+  "11": 1.8,
+  "12": 5.2,
+  "13": 7.6,
+  "14": 2.1,
+  "15": 1.7,
+  "16": 3.0,
+  "17": 0.8,
+  "18": 0.1,
+  "19": 0.1
+ },
+ "rows": [
+  {
+   "geo": "01",
+   "time": "2025",
+   "value": 54.6
+  },
+  {
+   "geo": "02",
+   "time": "2025",
+   "value": 21.6
+  },
+  {
+   "geo": "03",
+   "time": "2025",
+   "value": 18.8
+  },
+  {
+   "geo": "04",
+   "time": "2025",
+   "value": 90.9
+  },
+  {
+   "geo": "05",
+   "time": "2025",
+   "value": 87.7
+  },
+  {
+   "geo": "06",
+   "time": "2025",
+   "value": 19.2
+  },
+  {
+   "geo": "07",
+   "time": "2025",
+   "value": 21.7
+  },
+  {
+   "geo": "08",
+   "time": "2025",
+   "value": 14.6
+  },
+  {
+   "geo": "09",
+   "time": "2025",
+   "value": 65.8
+  },
+  {
+   "geo": "10",
+   "time": "2025",
+   "value": 55.7
+  },
+  {
+   "geo": "11",
+   "time": "2025",
+   "value": 17.4
+  },
+  {
+   "geo": "12",
+   "time": "2025",
+   "value": 29.3
+  },
+  {
+   "geo": "13",
+   "time": "2025",
+   "value": 57.5
+  },
+  {
+   "geo": "14",
+   "time": "2025",
+   "value": 34.8
+  },
+  {
+   "geo": "15",
+   "time": "2025",
+   "value": 25.5
+  },
+  {
+   "geo": "16",
+   "time": "2025",
+   "value": 47.7
+  },
+  {
+   "geo": "17",
+   "time": "2025",
+   "value": 20.2
+  },
+  {
+   "geo": "18",
+   "time": "2025",
+   "value": 34.9
+  },
+  {
+   "geo": "19",
+   "time": "2025",
+   "value": 19.3
+  },
+  {
+   "geo": "ES",
+   "time": "2025",
+   "value": 64.1
+  }
+ ]
+}
