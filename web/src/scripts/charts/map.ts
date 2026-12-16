@@ -125,7 +125,7 @@ export async function renderMap(ctx: RenderContext) {
   const nd = svg("text", { x: lw + 30, y: 25, class: "tick" }, lg);
   nd.textContent = lang === "es" ? "Sin datos" : "No data";
 
-  ctx.legend.innerHTML = "";
+  ctx.legend.replaceChildren();
   if (focus && !focusCode) return;
   if (focus && focusCode) {
     const lgd = document.createElement("span");

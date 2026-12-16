@@ -135,7 +135,7 @@ export function renderRank(ctx: RenderContext) {
     const txt = svg("text", { x: x(t.value), y: height - 6, class: "target-label", "text-anchor": "middle" }, root);
     txt.textContent = `${t.label[lang]}: ${fmt(t.value)}${pct}`;
   }
-  ctx.legend.innerHTML = "";
+  ctx.legend.replaceChildren();
 }
 
 /** UE frente al país destacado, por categoría (e1). */

@@ -185,7 +185,7 @@ export function renderLine(ctx: RenderContext) {
   }
 
   // Leyenda: siempre con dos o más series
-  legend(ctx.legend, [...shown].reverse().map((s) => ({ color: s.color, label: s.label })));
+  legend(ctx.legend, shown.toReversed().map((s) => ({ color: s.color, label: s.label })));
 
   // Crosshair y tooltip
   const tip = tooltip(plot);

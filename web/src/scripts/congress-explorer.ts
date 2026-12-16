@@ -108,11 +108,11 @@ async function init(root: HTMLElement) {
     partySel.innerHTML = present.map((x) => `<option value="${x.b}"${x.b === state.party ? " selected" : ""}>${x.b}</option>`).join("");
     partyWrap.hidden = state.view !== "partido";
 
-    plot.innerHTML = "";
-    legend.innerHTML = "";
+    plot.replaceChildren();
+    legend.replaceChildren();
     plot.parentElement?.querySelectorAll(":scope > .event-list").forEach((n) => n.remove());
     const width = Math.floor(plot.clientWidth);
-    if (!votes.length || !width) { table.innerHTML = ""; return; }
+    if (!votes.length || !width) { table.replaceChildren(); return; }
 
     // Coincidencia entre dos partidos sobre las votaciones en que ambos tienen posición
     const pair = (a: number, b: number) => {
@@ -185,7 +185,7 @@ async function init(root: HTMLElement) {
 }
 
 function segmented(el: HTMLElement, options: [string, string][], get: () => string, set: (v: string) => void) {
-  el.innerHTML = "";
+  el.replaceChildren();
   el.setAttribute("role", "radiogroup");
   for (const [value, label] of options) {
     const b = document.createElement("button");

@@ -1,4 +1,6 @@
 ---
+import "@bocalma/ds/tokens.css";
+import "@bocalma/ds/dataviz.css";
 import "../styles/global.css";
 import Mark from "../components/Mark.astro";
 import Consent from "../components/Consent.astro";
@@ -25,7 +27,7 @@ const ogImage = new URL(`/og/${lang}/${image}.png`, site);
 const other: Lang = lang === "es" ? "en" : "es";
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-theme="espana-en-datos" data-mode="system">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -35,6 +37,7 @@ const other: Lang = lang === "es" ? "en" : "es";
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(path[l], site)} />)}
     <link rel="alternate" hreflang="x-default" href={new URL(path.es, site)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#151826" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#12141f" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
@@ -52,7 +55,7 @@ const other: Lang = lang === "es" ? "en" : "es";
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap"
     />
   </head>
   <body>
@@ -126,10 +129,10 @@ const other: Lang = lang === "es" ? "en" : "es";
     position: sticky;
     top: 0;
     z-index: 10;
-    background: #151826;
-    border-bottom: 1px solid #2a2e40;
-    --h-ink: #f5f6f8;
-    --h-ink-2: #b7bccb;
+    background: var(--ds-color-inverse-bg);
+    border-bottom: 1px solid var(--ds-color-inverse-border);
+    --h-ink: var(--ds-color-inverse-fg);
+    --h-ink-2: var(--ds-color-inverse-fg-muted);
   }
   .bar {
     display: flex;
@@ -150,7 +153,7 @@ const other: Lang = lang === "es" ? "en" : "es";
     line-height: 1;
     letter-spacing: -0.02em;
   }
-  .brand :global(.brand-mark) { color: #8b7ef0; flex: none; }
+  .brand :global(.brand-mark) { color: var(--ds-color-inverse-focus); flex: none; }
   nav { display: flex; gap: clamp(0.9rem, 2.5vw, 1.75rem); align-items: center; }
   nav a {
     color: var(--h-ink-2);
@@ -162,8 +165,8 @@ const other: Lang = lang === "es" ? "en" : "es";
     border-bottom: 2px solid transparent;
   }
   nav a:hover { color: var(--h-ink); }
-  nav a[aria-current="page"] { color: var(--h-ink); border-bottom-color: #8b7ef0; }
-  nav .lang { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; border: 1px solid #3a3f55; border-radius: 4px; padding: 0.2rem 0.45rem; }
+  nav a[aria-current="page"] { color: var(--h-ink); border-bottom-color: var(--ds-color-inverse-focus); }
+  nav .lang { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; border: 1px solid var(--ds-color-inverse-border); border-radius: 4px; padding: 0.2rem 0.45rem; }
   nav .lang:hover { border-color: var(--h-ink-2); }
 
   @media (max-width: 560px) {

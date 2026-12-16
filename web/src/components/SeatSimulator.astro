@@ -167,7 +167,7 @@ const copy = {
       bar.innerHTML = parties.map((p) =>
         `<span style="flex:${total[p]};background:${css(VAR[p] ?? "--p-other")}" title="${L(p)}: ${total[p]}"></span>`).join("");
 
-      const sorted = [...parties].sort((a, b) => total[b] - total[a]);
+      const sorted = parties.toSorted((a, b) => total[b] - total[a]);
       root.querySelector("[data-table]")!.innerHTML = sorted.map((p) => {
         const d = total[p] - (base2023[p] ?? 0);
         return `<tr><th scope="row"><i style="background:${css(VAR[p] ?? "--p-other")}"></i>${L(p)}</th><td>${total[p]}</td><td>${d > 0 ? "+" : ""}${d === 0 ? "=" : d}</td></tr>`;

@@ -1,5 +1,6 @@
-// Eventos de Google Analytics (propiedad común de bocal.online). gtag ya respeta el consentimiento
+// Analítica con @bocalma/ds (propiedad GA4 común de bocal.online). gtag ya respeta el consentimiento
 // (Consent Mode v2, ver components/Consent.astro): sin consentimiento solo se envían pings sin cookies.
+// Cada evento lleva brand, page_path y locale (los añade el DS).
 //
 //   chart_control     cambio en un control de un gráfico (chart_id, control_value)
 //   chart_table_open  abre la tabla de datos de un gráfico (chart_id)
@@ -8,13 +9,18 @@
 //   focus_region      elige una comunidad para destacar (region)
 //   simulator_use     primera interacción con el simulador en la página (action)
 //   simulator_preset  pulsa «Media de encuestas» o «Resultado de 2023» (preset)
+// Del DS, sin configurar nada: web_vital, js_error, outbound_click, page_not_found (página 404).
+import {
+  configureAnalytics, ga4Adapter, track, installDelegatedTracking, installErrorTracking, reportWebVitals,
+  type EventParams,
+} from "@bocalma/ds/analytics/core";
 
-type Params = Record<string, string | number | undefined>;
+configureAnalytics({ brand: "espana-en-datos", adapters: [ga4Adapter()] });
+installDelegatedTracking();
+installErrorTracking();
+reportWebVitals();
 
-function send(name: string, params: Params = {}) {
-  const gtag = (window as any).gtag;
-  if (typeof gtag === "function") gtag("event", name, params);
-}
+const send = (name: string, params: EventParams = {}) => track(name, params);
 
 const chartOf = (el: Element) => el.closest<HTMLElement>("figure[id]")?.id;
 
