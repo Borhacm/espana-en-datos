@@ -289,7 +289,7 @@ piezas:
     tema: justicia
     titulo: "Justicia: cuántos jueces hay y cuánto tardan los asuntos"
     idea: "España frente a Europa: jueces y personal de justicia por habitante (Eurostat crim_just_job, hasta 2024) y duración estimada de los procedimientos (Cuadro de Indicadores de la Justicia en la UE, Comisión Europea, edición 2026). Comunidades: tasas de resolución, pendencia y congestión por comunidad (CGPJ, Estadística Judicial, poderjudicial.es, anual hasta 2025 y trimestral en 2026). En el tiempo: asuntos ingresados y resueltos desde 2015. Ficha de política posible: la Ley Orgánica 1/2025 de eficiencia del Servicio Público de Justicia (BOE), sin juzgar su resultado si aún no hay datos suficientes. Descriptivo."
-    estado: pendiente
+    estado: hecha
 
   - id: a22
     tipo: articulo

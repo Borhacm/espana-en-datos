@@ -1,0 +1,278 @@
+{
+ "id": "jut1-ingresados-resueltos",
+ "lens": "tiempo",
+ "theme": "justicia",
+ "title": {
+  "es": "Los juzgados resuelven un 24 % más asuntos que en 2016, pero reciben un 30 % más",
+  "en": "The courts resolve 24% more cases than in 2016, but receive 30% more"
+ },
+ "subtitle": {
+  "es": "Asuntos ingresados y resueltos en todos los órganos judiciales, 2016-2025, en millones",
+  "en": "Cases received and resolved by all courts, 2016-2025, in millions"
+ },
+ "unit": {
+  "es": "millones de asuntos",
+  "en": "millions of cases"
+ },
+ "source": {
+  "name": "CGPJ, Estadística Judicial",
+  "license": "Reutilización libre citando la fuente",
+  "dataset": "Series estadísticas: asuntos ingresados, resueltos y en trámite",
+  "url": "https://www.poderjudicial.es/cgpj/es/Temas/Estadistica-Judicial/Estadistica-por-temas/Actividad-de-los-organos-judiciales/Juzgados-y-Tribunales/Series-estadisticas-de-actividad-de-los-organos/"
+ },
+ "notes": {
+  "es": [
+   "Asuntos que entran en los juzgados y tribunales cada año y asuntos que terminan, en todas las jurisdicciones e instancias.",
+   "La serie empieza en 2016 porque, desde ese año, la policía deja de remitir a los juzgados los atestados de delitos sin autor conocido (Ley 41/2015): los asuntos penales ingresados cayeron casi a la mitad y los años anteriores no son comparables."
+  ],
+  "en": [
+   "Cases entering the courts each year and cases completed, in all jurisdictions and instances.",
+   "The series starts in 2016 because, from that year, the police stopped sending the courts reports of offences with no known perpetrator (Law 41/2015): incoming criminal cases fell by almost half and earlier years are not comparable."
+  ]
+ },
+ "retrieved": "2026-12-16",
+ "geos": {},
+ "dimensions": {
+  "series": {
+   "ingresados": {
+    "es": "Ingresados",
+    "en": "Received"
+   },
+   "resueltos": {
+    "es": "Resueltos",
+    "en": "Resolved"
+   }
+  }
+ },
+ "short_labels": {
+  "ingresados": {
+   "es": "Ingresados",
+   "en": "Received"
+  },
+  "resueltos": {
+   "es": "Resueltos",
+   "en": "Resolved"
+  }
+ },
+ "years_more_incoming": [
+  2017,
+  2018,
+  2019,
+  2020,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "civil_incoming_peak_since_2001": 2024,
+ "growth_incoming_pct": 29.9,
+ "growth_resolved_pct": 23.7,
+ "by_jurisdiction": {
+  "civil": {
+   "in": {
+    "2016": 1868228,
+    "2017": 2041667,
+    "2018": 2227531,
+    "2019": 2384147,
+    "2020": 2215172,
+    "2021": 2587127,
+    "2022": 2809693,
+    "2023": 2985083,
+    "2024": 3563053,
+    "2025": 3287980
+   },
+   "res": {
+    "2016": 1906265,
+    "2017": 1874193,
+    "2018": 2014361,
+    "2019": 2245773,
+    "2020": 2043837,
+    "2021": 2588065,
+    "2022": 2637463,
+    "2023": 2627924,
+    "2024": 3153313,
+    "2025": 3308215
+   }
+  },
+  "penal": {
+   "in": {
+    "2016": 3365941,
+    "2017": 3233197,
+    "2018": 3151698,
+    "2019": 3213114,
+    "2020": 2720222,
+    "2021": 3015318,
+    "2022": 3216590,
+    "2023": 3342849,
+    "2024": 3500524,
+    "2025": 3550118
+   },
+   "res": {
+    "2016": 3489381,
+    "2017": 3276509,
+    "2018": 3166822,
+    "2019": 3211832,
+    "2020": 2656531,
+    "2021": 3056683,
+    "2022": 3167861,
+    "2023": 3210980,
+    "2024": 3452030,
+    "2025": 3451206
+   }
+  },
+  "contencioso": {
+   "in": {
+    "2016": 196176,
+    "2017": 195938,
+    "2018": 208724,
+    "2019": 249367,
+    "2020": 194204,
+    "2021": 224622,
+    "2022": 219265,
+    "2023": 207978,
+    "2024": 207581,
+    "2025": 198961
+   },
+   "res": {
+    "2016": 213742,
+    "2017": 205427,
+    "2018": 210212,
+    "2019": 226620,
+    "2020": 192026,
+    "2021": 224516,
+    "2022": 223686,
+    "2023": 204268,
+    "2024": 216410,
+    "2025": 212680
+   }
+  },
+  "social": {
+   "in": {
+    "2016": 382579,
+    "2017": 404860,
+    "2018": 405946,
+    "2019": 432489,
+    "2020": 400184,
+    "2021": 445837,
+    "2022": 439583,
+    "2023": 463307,
+    "2024": 528533,
+    "2025": 513628
+   },
+   "res": {
+    "2016": 400868,
+    "2017": 392954,
+    "2018": 390103,
+    "2019": 394703,
+    "2020": 335501,
+    "2021": 454344,
+    "2022": 431068,
+    "2023": 397803,
+    "2024": 469686,
+    "2025": 464827
+   }
+  }
+ },
+ "rows": [
+  {
+   "time": "2016",
+   "series": "ingresados",
+   "value": 5.813
+  },
+  {
+   "time": "2017",
+   "series": "ingresados",
+   "value": 5.876
+  },
+  {
+   "time": "2018",
+   "series": "ingresados",
+   "value": 5.994
+  },
+  {
+   "time": "2019",
+   "series": "ingresados",
+   "value": 6.279
+  },
+  {
+   "time": "2020",
+   "series": "ingresados",
+   "value": 5.53
+  },
+  {
+   "time": "2021",
+   "series": "ingresados",
+   "value": 6.273
+  },
+  {
+   "time": "2022",
+   "series": "ingresados",
+   "value": 6.685
+  },
+  {
+   "time": "2023",
+   "series": "ingresados",
+   "value": 6.999
+  },
+  {
+   "time": "2024",
+   "series": "ingresados",
+   "value": 7.8
+  },
+  {
+   "time": "2025",
+   "series": "ingresados",
+   "value": 7.551
+  },
+  {
+   "time": "2016",
+   "series": "resueltos",
+   "value": 6.011
+  },
+  {
+   "time": "2017",
+   "series": "resueltos",
+   "value": 5.749
+  },
+  {
+   "time": "2018",
+   "series": "resueltos",
+   "value": 5.782
+  },
+  {
+   "time": "2019",
+   "series": "resueltos",
+   "value": 6.079
+  },
+  {
+   "time": "2020",
+   "series": "resueltos",
+   "value": 5.228
+  },
+  {
+   "time": "2021",
+   "series": "resueltos",
+   "value": 6.324
+  },
+  {
+   "time": "2022",
+   "series": "resueltos",
+   "value": 6.46
+  },
+  {
+   "time": "2023",
+   "series": "resueltos",
+   "value": 6.441
+  },
+  {
+   "time": "2024",
+   "series": "resueltos",
+   "value": 7.292
+  },
+  {
+   "time": "2025",
+   "series": "resueltos",
+   "value": 7.437
+  }
+ ]
+}

@@ -1,0 +1,322 @@
+{
+ "id": "jud2-comunidades-carga",
+ "lens": "dentro",
+ "theme": "justicia",
+ "title": {
+  "es": "Cada juez de Cataluña recibió 1.715 asuntos nuevos en 2025; en Cantabria, 1.002",
+  "en": "Each judge in Catalonia received 1,715 new cases in 2025; in Cantabria, 1,002"
+ },
+ "subtitle": {
+  "es": "Asuntos ingresados en todas las jurisdicciones por juez o magistrado en activo, 2025. España: 1.415",
+  "en": "Incoming cases in all jurisdictions per serving judge, 2025. Spain: 1,415"
+ },
+ "unit": {
+  "es": "asuntos por juez",
+  "en": "cases per judge"
+ },
+ "source": {
+  "name": "CGPJ, Estadística Judicial",
+  "license": "Reutilización libre citando la fuente",
+  "dataset": "Series estadísticas de asuntos y series de características de los jueces 2006-2026",
+  "url": "https://www.poderjudicial.es/cgpj/es/Temas/Estadistica-Judicial/Estadistica-por-temas/Actividad-de-los-organos-judiciales/Juzgados-y-Tribunales/Series-estadisticas-de-actividad-de-los-organos/"
+ },
+ "notes": {
+  "es": [
+   "Asuntos ingresados en 2025 en los órganos judiciales de cada comunidad (civiles, penales, contencioso-administrativos y sociales) divididos entre los jueces y magistrados en activo en esa comunidad el 1 de enero de 2025. Sin los órganos centrales (Tribunal Supremo y Audiencia Nacional), también en el dato de España.",
+   "Es una medida de demanda, no de productividad: un asunto penal de un juzgado de guardia y un pleito civil complejo cuentan lo mismo, y la proporción de cada tipo cambia entre comunidades. No incluye a los jueces sustitutos ni al resto del personal de los juzgados."
+  ],
+  "en": [
+   "Cases received in 2025 by the courts of each region (civil, criminal, administrative and labour) divided by the judges serving in that region on 1 January 2025. Excludes the central courts (Supreme Court and National High Court), also in the figure for Spain.",
+   "It is a measure of demand, not of productivity: a criminal matter at a duty court and a complex civil lawsuit count the same, and the mix of cases differs between regions. It does not include substitute judges or other court staff."
+  ]
+ },
+ "retrieved": "2026-12-16",
+ "geos": {
+  "01": {
+   "es": "Andalucía",
+   "en": "Andalusia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "02": {
+   "es": "Aragón",
+   "en": "Aragon",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "03": {
+   "es": "Asturias",
+   "en": "Asturias",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "04": {
+   "es": "Baleares",
+   "en": "Balearic Islands",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "05": {
+   "es": "Canarias",
+   "en": "Canary Islands",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "06": {
+   "es": "Cantabria",
+   "en": "Cantabria",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "07": {
+   "es": "Castilla y León",
+   "en": "Castile and León",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "08": {
+   "es": "Castilla-La Mancha",
+   "en": "Castile-La Mancha",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "09": {
+   "es": "Cataluña",
+   "en": "Catalonia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "10": {
+   "es": "Comunidad Valenciana",
+   "en": "Valencian Community",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "11": {
+   "es": "Extremadura",
+   "en": "Extremadura",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "12": {
+   "es": "Galicia",
+   "en": "Galicia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "13": {
+   "es": "Madrid",
+   "en": "Madrid",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "14": {
+   "es": "Murcia",
+   "en": "Murcia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "15": {
+   "es": "Navarra",
+   "en": "Navarre",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "16": {
+   "es": "País Vasco",
+   "en": "Basque Country",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "17": {
+   "es": "La Rioja",
+   "en": "La Rioja",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "ES": {
+   "es": "España",
+   "en": "Spain",
+   "ccaa": false,
+   "aggregate": true
+  }
+ },
+ "judges": {
+  "01": 994,
+  "02": 140,
+  "03": 153,
+  "04": 131,
+  "05": 276,
+  "06": 81,
+  "07": 309,
+  "08": 195,
+  "09": 756,
+  "10": 577,
+  "11": 112,
+  "12": 348,
+  "13": 732,
+  "14": 157,
+  "15": 67,
+  "16": 225,
+  "17": 37,
+  "ES": 5290
+ },
+ "judges_central": 141,
+ "judges_total_cgpj": 5431,
+ "judges_per_100k": {
+  "year": 2026,
+  "values": {
+   "01": 11.4,
+   "02": 10.9,
+   "03": 15.1,
+   "04": 10.6,
+   "05": 12.6,
+   "06": 12.8,
+   "07": 13.2,
+   "08": 9.0,
+   "09": 9.2,
+   "10": 10.6,
+   "11": 11.1,
+   "12": 12.9,
+   "13": 10.5,
+   "14": 10.1,
+   "15": 10.2,
+   "16": 10.2,
+   "17": 11.9,
+   "ES": 11.2
+  }
+ },
+ "incoming": {
+  "01": 1399188,
+  "02": 181917,
+  "03": 164879,
+  "04": 200020,
+  "05": 456421,
+  "06": 81196,
+  "07": 333864,
+  "08": 276394,
+  "09": 1296269,
+  "10": 789466,
+  "11": 131718,
+  "12": 374550,
+  "13": 1184151,
+  "14": 248093,
+  "15": 84956,
+  "16": 246529,
+  "17": 38205,
+  "ES": 7487816
+ },
+ "incoming_spain_with_central_courts": 7550806,
+ "correlation_load_vs_days_all_jurisdictions": 0.58,
+ "days_all_jurisdictions": {
+  "01": 228.0,
+  "02": 141.0,
+  "03": 137.0,
+  "04": 228.0,
+  "05": 220.0,
+  "06": 166.0,
+  "07": 182.0,
+  "08": 304.0,
+  "09": 219.0,
+  "10": 227.0,
+  "11": 188.0,
+  "12": 203.0,
+  "13": 268.0,
+  "14": 346.0,
+  "15": 140.0,
+  "16": 225.0,
+  "17": 190.0
+ },
+ "rows": [
+  {
+   "geo": "01",
+   "time": "2025",
+   "value": 1408.0
+  },
+  {
+   "geo": "02",
+   "time": "2025",
+   "value": 1299.0
+  },
+  {
+   "geo": "03",
+   "time": "2025",
+   "value": 1078.0
+  },
+  {
+   "geo": "04",
+   "time": "2025",
+   "value": 1527.0
+  },
+  {
+   "geo": "05",
+   "time": "2025",
+   "value": 1654.0
+  },
+  {
+   "geo": "06",
+   "time": "2025",
+   "value": 1002.0
+  },
+  {
+   "geo": "07",
+   "time": "2025",
+   "value": 1080.0
+  },
+  {
+   "geo": "08",
+   "time": "2025",
+   "value": 1417.0
+  },
+  {
+   "geo": "09",
+   "time": "2025",
+   "value": 1715.0
+  },
+  {
+   "geo": "10",
+   "time": "2025",
+   "value": 1368.0
+  },
+  {
+   "geo": "11",
+   "time": "2025",
+   "value": 1176.0
+  },
+  {
+   "geo": "12",
+   "time": "2025",
+   "value": 1076.0
+  },
+  {
+   "geo": "13",
+   "time": "2025",
+   "value": 1618.0
+  },
+  {
+   "geo": "14",
+   "time": "2025",
+   "value": 1580.0
+  },
+  {
+   "geo": "15",
+   "time": "2025",
+   "value": 1268.0
+  },
+  {
+   "geo": "16",
+   "time": "2025",
+   "value": 1096.0
+  },
+  {
+   "geo": "17",
+   "time": "2025",
+   "value": 1033.0
+  },
+  {
+   "geo": "ES",
+   "time": "2025",
+   "value": 1415.0
+  }
+ ]
+}

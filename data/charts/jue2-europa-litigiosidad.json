@@ -1,0 +1,437 @@
+{
+ "id": "jue2-europa-litigiosidad",
+ "lens": "europa",
+ "theme": "justicia",
+ "title": {
+  "es": "España recibe 4,1 pleitos civiles nuevos por cada 100 habitantes, la 3.ª cifra más alta de la UE",
+  "en": "Spain receives 4.1 new civil lawsuits per 100 inhabitants, the 3rd highest figure in the EU"
+ },
+ "subtitle": {
+  "es": "Asuntos civiles y mercantiles contenciosos ingresados en primera instancia por cada 100 habitantes, 2024. Mediana de los 27 países: 1,8",
+  "en": "Incoming litigious civil and commercial cases at first instance per 100 inhabitants, 2024. Median of the 27 countries: 1.8"
+ },
+ "unit": {
+  "es": "asuntos por 100 habitantes",
+  "en": "cases per 100 inhabitants"
+ },
+ "source": {
+  "name": "Comisión Europea, Cuadro de Indicadores de la Justicia en la UE 2026 (estudio de la CEPEJ)",
+  "license": "Reutilización libre citando la fuente (Decisión 2011/833/UE)",
+  "url": "https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/upholding-rule-law/eu-justice-scoreboard_en",
+  "dataset": "Gráficos 2, 10 y 13"
+ },
+ "notes": {
+  "es": [
+   "Demandas nuevas en pleitos civiles y mercantiles en primera instancia en el año, por cada 100 habitantes.",
+   "Cuántos asuntos llegan a los tribunales depende también de qué se tramita en ellos en cada país: en unos, reclamaciones como los procesos monitorios o los desahucios se resuelven fuera de los juzgados o se cuentan de otra forma. Las comparaciones entre países deben leerse con cautela."
+  ],
+  "en": [
+   "New lawsuits in civil and commercial disputes at first instance during the year, per 100 inhabitants.",
+   "How many cases reach the courts also depends on what is handled there in each country: in some, claims such as payment orders or evictions are dealt with outside the courts or counted differently. Comparisons between countries should be read with caution."
+  ]
+ },
+ "retrieved": "2026-12-16",
+ "geos": {
+  "AUT": {
+   "es": "Austria",
+   "en": "Austria",
+   "eu": true,
+   "aggregate": false
+  },
+  "BEL": {
+   "es": "Bélgica",
+   "en": "Belgium",
+   "eu": true,
+   "aggregate": false
+  },
+  "BGR": {
+   "es": "Bulgaria",
+   "en": "Bulgaria",
+   "eu": true,
+   "aggregate": false
+  },
+  "CYP": {
+   "es": "Chipre",
+   "en": "Cyprus",
+   "eu": true,
+   "aggregate": false
+  },
+  "CZE": {
+   "es": "Chequia",
+   "en": "Czechia",
+   "eu": true,
+   "aggregate": false
+  },
+  "DEU": {
+   "es": "Alemania",
+   "en": "Germany",
+   "eu": true,
+   "aggregate": false
+  },
+  "DNK": {
+   "es": "Dinamarca",
+   "en": "Denmark",
+   "eu": true,
+   "aggregate": false
+  },
+  "ESP": {
+   "es": "España",
+   "en": "Spain",
+   "eu": true,
+   "aggregate": false
+  },
+  "EST": {
+   "es": "Estonia",
+   "en": "Estonia",
+   "eu": true,
+   "aggregate": false
+  },
+  "FIN": {
+   "es": "Finlandia",
+   "en": "Finland",
+   "eu": true,
+   "aggregate": false
+  },
+  "FRA": {
+   "es": "Francia",
+   "en": "France",
+   "eu": true,
+   "aggregate": false
+  },
+  "GRC": {
+   "es": "Grecia",
+   "en": "Greece",
+   "eu": true,
+   "aggregate": false
+  },
+  "HRV": {
+   "es": "Croacia",
+   "en": "Croatia",
+   "eu": true,
+   "aggregate": false
+  },
+  "HUN": {
+   "es": "Hungría",
+   "en": "Hungary",
+   "eu": true,
+   "aggregate": false
+  },
+  "IRL": {
+   "es": "Irlanda",
+   "en": "Ireland",
+   "eu": true,
+   "aggregate": false
+  },
+  "ITA": {
+   "es": "Italia",
+   "en": "Italy",
+   "eu": true,
+   "aggregate": false
+  },
+  "LTU": {
+   "es": "Lituania",
+   "en": "Lithuania",
+   "eu": true,
+   "aggregate": false
+  },
+  "LUX": {
+   "es": "Luxemburgo",
+   "en": "Luxembourg",
+   "eu": true,
+   "aggregate": false
+  },
+  "LVA": {
+   "es": "Letonia",
+   "en": "Latvia",
+   "eu": true,
+   "aggregate": false
+  },
+  "MLT": {
+   "es": "Malta",
+   "en": "Malta",
+   "eu": true,
+   "aggregate": false
+  },
+  "NLD": {
+   "es": "Países Bajos",
+   "en": "Netherlands",
+   "eu": true,
+   "aggregate": false
+  },
+  "POL": {
+   "es": "Polonia",
+   "en": "Poland",
+   "eu": true,
+   "aggregate": false
+  },
+  "PRT": {
+   "es": "Portugal",
+   "en": "Portugal",
+   "eu": true,
+   "aggregate": false
+  },
+  "ROU": {
+   "es": "Rumanía",
+   "en": "Romania",
+   "eu": true,
+   "aggregate": false
+  },
+  "SVK": {
+   "es": "Eslovaquia",
+   "en": "Slovakia",
+   "eu": true,
+   "aggregate": false
+  },
+  "SVN": {
+   "es": "Eslovenia",
+   "en": "Slovenia",
+   "eu": true,
+   "aggregate": false
+  },
+  "SWE": {
+   "es": "Suecia",
+   "en": "Sweden",
+   "eu": true,
+   "aggregate": false
+  }
+ },
+ "rank": 3,
+ "countries": 27,
+ "above_spain": [
+  "ROU",
+  "BEL"
+ ],
+ "median": 1.84,
+ "spain_series": {
+  "2010": 2.26,
+  "2012": 3.83,
+  "2014": 2.16,
+  "2016": 2.15,
+  "2019": 2.73,
+  "2020": 2.55,
+  "2021": 2.85,
+  "2022": 2.85,
+  "2023": 3.13,
+  "2024": 4.13
+ },
+ "pending_per_100": {
+  "BEL": 4.09,
+  "BGR": 1.11,
+  "CZE": 1.1,
+  "DNK": 0.62,
+  "DEU": 0.85,
+  "EST": 0.65,
+  "GRC": 3.37,
+  "ESP": 3.9,
+  "FRA": 2.47,
+  "HRV": 3.81,
+  "ITA": 3.54,
+  "CYP": 3.71,
+  "LVA": 1.1,
+  "LTU": 0.96,
+  "LUX": 0.63,
+  "HUN": 0.5,
+  "MLT": 2.27,
+  "NLD": 0.23,
+  "AUT": 0.33,
+  "POL": 2.59,
+  "PRT": 1.82,
+  "ROU": 4.11,
+  "SVN": 1.34,
+  "SVK": 0.71,
+  "FIN": 0.24,
+  "SWE": 0.28
+ },
+ "pending_rank": 3,
+ "pending_spain_series": {
+  "2010": 1.8,
+  "2012": 2.76,
+  "2014": 1.85,
+  "2016": 1.71,
+  "2019": 2.48,
+  "2020": 2.82,
+  "2021": 2.75,
+  "2022": 2.75,
+  "2023": 3.2,
+  "2024": 3.9
+ },
+ "clearance_rate_pct": {
+  "BEL": 105.0,
+  "BGR": 97.0,
+  "CZE": 100.0,
+  "DNK": 99.0,
+  "DEU": 100.0,
+  "EST": 110.0,
+  "IRL": 72.0,
+  "GRC": 81.0,
+  "ESP": 82.0,
+  "FRA": 95.0,
+  "HRV": 112.0,
+  "ITA": 95.0,
+  "CYP": 156.0,
+  "LVA": 90.0,
+  "LTU": 100.0,
+  "LUX": 93.0,
+  "HUN": 99.0,
+  "MLT": 94.0,
+  "NLD": 102.0,
+  "AUT": 100.0,
+  "POL": 94.0,
+  "PRT": 97.0,
+  "ROU": 99.0,
+  "SVN": 96.0,
+  "SVK": 108.0,
+  "FIN": 75.0,
+  "SWE": 98.0
+ },
+ "clearance_rank_lowest": 4,
+ "clearance_spain_series": {
+  "2010": 93.0,
+  "2012": 100.0,
+  "2014": 98.0,
+  "2016": 103.0,
+  "2019": 94.0,
+  "2020": 86.0,
+  "2021": 102.0,
+  "2022": 98.0,
+  "2023": 84.0,
+  "2024": 82.0
+ },
+ "rows": [
+  {
+   "geo": "AUT",
+   "time": "2024",
+   "value": 0.91
+  },
+  {
+   "geo": "BEL",
+   "time": "2024",
+   "value": 5.79
+  },
+  {
+   "geo": "BGR",
+   "time": "2024",
+   "value": 2.19
+  },
+  {
+   "geo": "CYP",
+   "time": "2024",
+   "value": 1.27
+  },
+  {
+   "geo": "CZE",
+   "time": "2024",
+   "value": 3.18
+  },
+  {
+   "geo": "DEU",
+   "time": "2024",
+   "value": 1.34
+  },
+  {
+   "geo": "DNK",
+   "time": "2024",
+   "value": 0.92
+  },
+  {
+   "geo": "ESP",
+   "time": "2024",
+   "value": 4.13
+  },
+  {
+   "geo": "EST",
+   "time": "2024",
+   "value": 1.17
+  },
+  {
+   "geo": "FIN",
+   "time": "2024",
+   "value": 0.25
+  },
+  {
+   "geo": "FRA",
+   "time": "2024",
+   "value": 2.18
+  },
+  {
+   "geo": "GRC",
+   "time": "2024",
+   "value": 2.06
+  },
+  {
+   "geo": "HRV",
+   "time": "2024",
+   "value": 2.66
+  },
+  {
+   "geo": "HUN",
+   "time": "2024",
+   "value": 1.31
+  },
+  {
+   "geo": "IRL",
+   "time": "2024",
+   "value": 2.21
+  },
+  {
+   "geo": "ITA",
+   "time": "2024",
+   "value": 2.33
+  },
+  {
+   "geo": "LTU",
+   "time": "2024",
+   "value": 2.78
+  },
+  {
+   "geo": "LUX",
+   "time": "2024",
+   "value": 0.98
+  },
+  {
+   "geo": "LVA",
+   "time": "2024",
+   "value": 1.84
+  },
+  {
+   "geo": "MLT",
+   "time": "2024",
+   "value": 1.81
+  },
+  {
+   "geo": "NLD",
+   "time": "2024",
+   "value": 0.66
+  },
+  {
+   "geo": "POL",
+   "time": "2024",
+   "value": 2.79
+  },
+  {
+   "geo": "PRT",
+   "time": "2024",
+   "value": 2.61
+  },
+  {
+   "geo": "ROU",
+   "time": "2024",
+   "value": 8.42
+  },
+  {
+   "geo": "SVK",
+   "time": "2024",
+   "value": 1.6
+  },
+  {
+   "geo": "SVN",
+   "time": "2024",
+   "value": 1.44
+  },
+  {
+   "geo": "SWE",
+   "time": "2024",
+   "value": 0.7
+  }
+ ]
+}

@@ -63,7 +63,13 @@ const EXACT: Record<string, string> = {
   "IGN, vía es-atlas (geometrías)": "IGN (National Geographic Institute), via es-atlas (boundaries)",
   "BOE, Real Decreto 806/2026 de convocatoria (diputados por circunscripción)": "BOE (official gazette), Royal Decree 806/2026 calling the election (deputies per constituency)",
   "BOE, Real Decreto 126/2026 (salario mínimo de 2026: 1.221 euros al mes en 14 pagas)": "BOE (official gazette), Royal Decree 126/2026 (2026 minimum wage: 1,221 euros a month in 14 payments)",
+  "Comisión Europea, Cuadro de Indicadores de la Justicia en la UE 2026 (estudio de la CEPEJ)": "European Commission, 2026 EU Justice Scoreboard (CEPEJ study)",
+  "CGPJ, Estadística Judicial": "CGPJ (General Council of the Judiciary), Judicial Statistics",
   // Conjuntos de datos
+  "Gráfico 5": "Figure 5",
+  "Gráficos 2, 10 y 13": "Figures 2, 10 and 13",
+  "Series estadísticas: asuntos ingresados, resueltos y en trámite": "Statistical series: cases received, resolved and pending",
+  "Series estadísticas de asuntos y series de características de los jueces 2006-2026": "Statistical series on cases and on the characteristics of judges, 2006-2026",
   "Tabla 6.2: demandantes parados por comunidad autónoma y provincia, noviembre de 2019, 2025 y 2026": "Table 6.2: unemployed job seekers by region and province, November 2019, 2025 and 2026",
   "Afiliados medios por provincia y régimen, noviembre de 2025 y 2026": "Average registered workers by province and scheme, November 2025 and 2026",
   "Pregunta sobre los tres principales problemas de España (marginales de cada barómetro)": "Question on Spain's three main problems (results tables of each barometer)",
@@ -86,6 +92,7 @@ const EXACT: Record<string, string> = {
   // Licencias
   "Reutilización libre citando la fuente": "Free reuse with attribution",
   "Cita de un estudio publicado": "Citation of a published study",
+  "Reutilización libre citando la fuente (Decisión 2011/833/UE)": "Free reuse with attribution (Decision 2011/833/EU)",
   "Reutilización libre citando la fuente (Ley 37/2007)": "Free reuse with attribution (Law 37/2007)",
   "Reutilización libre citando la fuente (aviso legal del Congreso)": "Free reuse with attribution (Congress legal notice)",
   "Información pública (Ley 37/2007 de reutilización)": "Public information (Law 37/2007 on re-use)",

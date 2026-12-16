@@ -1,0 +1,367 @@
+{
+ "id": "jue1-europa-duracion",
+ "lens": "europa",
+ "theme": "justicia",
+ "title": {
+  "es": "Un pleito civil tarda 423 días en primera instancia en España, el 8.º plazo más largo de 26 países de la UE",
+  "en": "A civil lawsuit takes 423 days at first instance in Spain, the 8th longest of 26 EU countries"
+ },
+ "subtitle": {
+  "es": "Tiempo estimado para resolver los asuntos civiles y mercantiles contenciosos en primera instancia, 2024, en días. Mediana de los 26 países: 248 días",
+  "en": "Estimated time to resolve litigious civil and commercial cases at first instance, 2024, in days. Median of the 26 countries: 248 days"
+ },
+ "unit": {
+  "es": "días",
+  "en": "days"
+ },
+ "source": {
+  "name": "Comisión Europea, Cuadro de Indicadores de la Justicia en la UE 2026 (estudio de la CEPEJ)",
+  "license": "Reutilización libre citando la fuente (Decisión 2011/833/UE)",
+  "url": "https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/upholding-rule-law/eu-justice-scoreboard_en",
+  "dataset": "Gráfico 5"
+ },
+ "notes": {
+  "es": [
+   "Días que se tardaría en resolver los asuntos pendientes al final del año al ritmo de resolución de ese año: asuntos pendientes divididos entre asuntos resueltos, por 365. No es la duración media de los asuntos terminados, sino una estimación que la CEPEJ calcula igual para todos los países.",
+   "Pleitos entre partes en materia civil y mercantil (reclamaciones de dinero, contratos, arrendamientos...); excluye los asuntos no contenciosos y los registros. Irlanda no da el dato."
+  ],
+  "en": [
+   "Days it would take to resolve the cases pending at the end of the year at that year's resolution rate: pending cases divided by resolved cases, times 365. It is not the average length of completed cases, but an estimate that CEPEJ calculates in the same way for every country.",
+   "Disputes between parties in civil and commercial matters (money claims, contracts, tenancies...); excludes non-litigious cases and registry matters. Ireland does not provide the figure."
+  ]
+ },
+ "retrieved": "2026-12-16",
+ "geos": {
+  "AUT": {
+   "es": "Austria",
+   "en": "Austria",
+   "eu": true,
+   "aggregate": false
+  },
+  "BEL": {
+   "es": "Bélgica",
+   "en": "Belgium",
+   "eu": true,
+   "aggregate": false
+  },
+  "BGR": {
+   "es": "Bulgaria",
+   "en": "Bulgaria",
+   "eu": true,
+   "aggregate": false
+  },
+  "CYP": {
+   "es": "Chipre",
+   "en": "Cyprus",
+   "eu": true,
+   "aggregate": false
+  },
+  "CZE": {
+   "es": "Chequia",
+   "en": "Czechia",
+   "eu": true,
+   "aggregate": false
+  },
+  "DEU": {
+   "es": "Alemania",
+   "en": "Germany",
+   "eu": true,
+   "aggregate": false
+  },
+  "DNK": {
+   "es": "Dinamarca",
+   "en": "Denmark",
+   "eu": true,
+   "aggregate": false
+  },
+  "ESP": {
+   "es": "España",
+   "en": "Spain",
+   "eu": true,
+   "aggregate": false
+  },
+  "EST": {
+   "es": "Estonia",
+   "en": "Estonia",
+   "eu": true,
+   "aggregate": false
+  },
+  "FIN": {
+   "es": "Finlandia",
+   "en": "Finland",
+   "eu": true,
+   "aggregate": false
+  },
+  "FRA": {
+   "es": "Francia",
+   "en": "France",
+   "eu": true,
+   "aggregate": false
+  },
+  "GRC": {
+   "es": "Grecia",
+   "en": "Greece",
+   "eu": true,
+   "aggregate": false
+  },
+  "HRV": {
+   "es": "Croacia",
+   "en": "Croatia",
+   "eu": true,
+   "aggregate": false
+  },
+  "HUN": {
+   "es": "Hungría",
+   "en": "Hungary",
+   "eu": true,
+   "aggregate": false
+  },
+  "ITA": {
+   "es": "Italia",
+   "en": "Italy",
+   "eu": true,
+   "aggregate": false
+  },
+  "LTU": {
+   "es": "Lituania",
+   "en": "Lithuania",
+   "eu": true,
+   "aggregate": false
+  },
+  "LUX": {
+   "es": "Luxemburgo",
+   "en": "Luxembourg",
+   "eu": true,
+   "aggregate": false
+  },
+  "LVA": {
+   "es": "Letonia",
+   "en": "Latvia",
+   "eu": true,
+   "aggregate": false
+  },
+  "MLT": {
+   "es": "Malta",
+   "en": "Malta",
+   "eu": true,
+   "aggregate": false
+  },
+  "NLD": {
+   "es": "Países Bajos",
+   "en": "Netherlands",
+   "eu": true,
+   "aggregate": false
+  },
+  "POL": {
+   "es": "Polonia",
+   "en": "Poland",
+   "eu": true,
+   "aggregate": false
+  },
+  "PRT": {
+   "es": "Portugal",
+   "en": "Portugal",
+   "eu": true,
+   "aggregate": false
+  },
+  "ROU": {
+   "es": "Rumanía",
+   "en": "Romania",
+   "eu": true,
+   "aggregate": false
+  },
+  "SVK": {
+   "es": "Eslovaquia",
+   "en": "Slovakia",
+   "eu": true,
+   "aggregate": false
+  },
+  "SVN": {
+   "es": "Eslovenia",
+   "en": "Slovenia",
+   "eu": true,
+   "aggregate": false
+  },
+  "SWE": {
+   "es": "Suecia",
+   "en": "Sweden",
+   "eu": true,
+   "aggregate": false
+  }
+ },
+ "rank_slowest": 8,
+ "countries": 26,
+ "slower_than_spain": [
+  "GRC",
+  "CYP",
+  "ITA",
+  "MLT",
+  "HRV",
+  "FIN",
+  "FRA"
+ ],
+ "median": 248.0,
+ "big_countries": {
+  "DEU": 232.0,
+  "FRA": 434.0,
+  "ITA": 584.0,
+  "PRT": 263.0
+ },
+ "spain_series": {
+  "2010": 314.0,
+  "2012": 264.0,
+  "2014": 318.0,
+  "2016": 282.0,
+  "2019": 353.0,
+  "2020": 468.0,
+  "2021": 344.0,
+  "2022": 359.0,
+  "2023": 444.0,
+  "2024": 423.0
+ },
+ "spain_administrative_first_instance": {
+  "2010": 473.0,
+  "2012": 427.0,
+  "2014": 361.0,
+  "2016": 312.0,
+  "2019": 338.0,
+  "2020": 406.0,
+  "2021": 352.0,
+  "2022": 369.0,
+  "2023": 414.0,
+  "2024": 386.0
+ },
+ "administrative_median": 327.10020142975634,
+ "rows": [
+  {
+   "geo": "AUT",
+   "time": "2024",
+   "value": 132.0
+  },
+  {
+   "geo": "BEL",
+   "time": "2024",
+   "value": 246.0
+  },
+  {
+   "geo": "BGR",
+   "time": "2024",
+   "value": 189.0
+  },
+  {
+   "geo": "CYP",
+   "time": "2024",
+   "value": 682.0
+  },
+  {
+   "geo": "CZE",
+   "time": "2024",
+   "value": 126.0
+  },
+  {
+   "geo": "DEU",
+   "time": "2024",
+   "value": 232.0
+  },
+  {
+   "geo": "DNK",
+   "time": "2024",
+   "value": 250.0
+  },
+  {
+   "geo": "ESP",
+   "time": "2024",
+   "value": 423.0
+  },
+  {
+   "geo": "EST",
+   "time": "2024",
+   "value": 185.0
+  },
+  {
+   "geo": "FIN",
+   "time": "2024",
+   "value": 464.0
+  },
+  {
+   "geo": "FRA",
+   "time": "2024",
+   "value": 434.0
+  },
+  {
+   "geo": "GRC",
+   "time": "2024",
+   "value": 737.0
+  },
+  {
+   "geo": "HRV",
+   "time": "2024",
+   "value": 465.0
+  },
+  {
+   "geo": "HUN",
+   "time": "2024",
+   "value": 140.0
+  },
+  {
+   "geo": "ITA",
+   "time": "2024",
+   "value": 584.0
+  },
+  {
+   "geo": "LTU",
+   "time": "2024",
+   "value": 127.0
+  },
+  {
+   "geo": "LUX",
+   "time": "2024",
+   "value": 251.0
+  },
+  {
+   "geo": "LVA",
+   "time": "2024",
+   "value": 244.0
+  },
+  {
+   "geo": "MLT",
+   "time": "2024",
+   "value": 491.0
+  },
+  {
+   "geo": "NLD",
+   "time": "2024",
+   "value": 124.0
+  },
+  {
+   "geo": "POL",
+   "time": "2024",
+   "value": 360.0
+  },
+  {
+   "geo": "PRT",
+   "time": "2024",
+   "value": 263.0
+  },
+  {
+   "geo": "ROU",
+   "time": "2024",
+   "value": 180.0
+  },
+  {
+   "geo": "SVK",
+   "time": "2024",
+   "value": 151.0
+  },
+  {
+   "geo": "SVN",
+   "time": "2024",
+   "value": 355.0
+  },
+  {
+   "geo": "SWE",
+   "time": "2024",
+   "value": 150.0
+  }
+ ]
+}
