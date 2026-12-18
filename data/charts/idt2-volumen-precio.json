@@ -1,0 +1,277 @@
+{
+ "id": "idt2-volumen-precio",
+ "lens": "tiempo",
+ "theme": "industria",
+ "title": {
+  "es": "Las exportaciones de bienes valen un 32 % más que en 2019, pero en volumen son un 5,5 % menores",
+  "en": "Goods exports are worth 32% more than in 2019, but in volume they are 5.5% lower"
+ },
+ "subtitle": {
+  "es": "Exportaciones de bienes de España: valor en euros corrientes, volumen y valor unitario (precio), índice 2019 = 100, 2015-2025",
+  "en": "Spain's goods exports: value in current euros, volume and unit value (price), index 2019 = 100, 2015-2025"
+ },
+ "unit": {
+  "es": "Índice (2019 = 100)",
+  "en": "Index (2019 = 100)"
+ },
+ "source": {
+  "name": "Eurostat, comercio internacional de bienes",
+  "dataset": "ext_lt_intertrd",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/ext_lt_intertrd/default/table",
+  "license": "CC BY 4.0"
+ },
+ "notes": {
+  "es": [
+   "Valor: exportaciones de bienes en euros corrientes. Volumen: cantidades exportadas, sin el efecto de los precios. Valor unitario: precio medio por unidad exportada.",
+   "El valor unitario es una aproximación al precio: también sube si se venden productos más caros dentro de cada grupo. Volumen y precio no multiplican exactamente el valor porque Eurostat los encadena por separado."
+  ],
+  "en": [
+   "Value: goods exports in current euros. Volume: quantities exported, excluding the effect of prices. Unit value: average price per unit exported.",
+   "Unit value is an approximation of price: it also rises if more expensive products are sold within each group. Volume and price do not multiply exactly to value because Eurostat chains them separately."
+  ]
+ },
+ "retrieved": "2026-12-18",
+ "geos": {},
+ "dimensions": {
+  "series": {
+   "valor": {
+    "es": "Valor (euros corrientes)",
+    "en": "Value (current euros)"
+   },
+   "volumen": {
+    "es": "Volumen",
+    "en": "Volume"
+   },
+   "precio": {
+    "es": "Valor unitario (precio)",
+    "en": "Unit value (price)"
+   }
+  }
+ },
+ "short_labels": {
+  "valor": {
+   "es": "Valor",
+   "en": "Value"
+  },
+  "volumen": {
+   "es": "Volumen",
+   "en": "Volume"
+  },
+  "precio": {
+   "es": "Precio",
+   "en": "Price"
+  }
+ },
+ "ref_line": {
+  "value": 100,
+  "label": {
+   "es": "2019",
+   "en": "2019"
+  }
+ },
+ "change": {
+  "valor": 32.2,
+  "volumen": -5.5,
+  "precio": 41.7
+ },
+ "change_by_group": {
+  "SITC0_1": {
+   "valor": 47.6,
+   "volumen": -4.5,
+   "precio": 54.7
+  },
+  "SITC2_4": {
+   "valor": 46.6,
+   "volumen": -1.9,
+   "precio": 50.4
+  },
+  "SITC3": {
+   "valor": 18.6,
+   "volumen": 17.2,
+   "precio": 26.9
+  },
+  "SITC5": {
+   "valor": 55.4,
+   "volumen": 18.4,
+   "precio": 31.4
+  },
+  "SITC6_8": {
+   "valor": 26.4,
+   "volumen": -13.1,
+   "precio": 45.8
+  },
+  "SITC7": {
+   "valor": 19.8,
+   "volumen": -14.3,
+   "precio": 40.1
+  }
+ },
+ "volume_peak": "2017",
+ "rows": [
+  {
+   "time": "2015",
+   "series": "valor",
+   "value": 85.3
+  },
+  {
+   "time": "2016",
+   "series": "valor",
+   "value": 87.8
+  },
+  {
+   "time": "2017",
+   "series": "valor",
+   "value": 94.9
+  },
+  {
+   "time": "2018",
+   "series": "valor",
+   "value": 98.4
+  },
+  {
+   "time": "2019",
+   "series": "valor",
+   "value": 100.0
+  },
+  {
+   "time": "2020",
+   "series": "valor",
+   "value": 90.3
+  },
+  {
+   "time": "2021",
+   "series": "valor",
+   "value": 107.7
+  },
+  {
+   "time": "2022",
+   "series": "valor",
+   "value": 132.4
+  },
+  {
+   "time": "2023",
+   "series": "valor",
+   "value": 131.0
+  },
+  {
+   "time": "2024",
+   "series": "valor",
+   "value": 132.8
+  },
+  {
+   "time": "2025",
+   "series": "valor",
+   "value": 132.2
+  },
+  {
+   "time": "2015",
+   "series": "volumen",
+   "value": 96.8
+  },
+  {
+   "time": "2016",
+   "series": "volumen",
+   "value": 99.1
+  },
+  {
+   "time": "2017",
+   "series": "volumen",
+   "value": 100.7
+  },
+  {
+   "time": "2018",
+   "series": "volumen",
+   "value": 100.7
+  },
+  {
+   "time": "2019",
+   "series": "volumen",
+   "value": 100.0
+  },
+  {
+   "time": "2020",
+   "series": "volumen",
+   "value": 89.3
+  },
+  {
+   "time": "2021",
+   "series": "volumen",
+   "value": 96.6
+  },
+  {
+   "time": "2022",
+   "series": "volumen",
+   "value": 98.2
+  },
+  {
+   "time": "2023",
+   "series": "volumen",
+   "value": 94.6
+  },
+  {
+   "time": "2024",
+   "series": "volumen",
+   "value": 96.0
+  },
+  {
+   "time": "2025",
+   "series": "volumen",
+   "value": 94.5
+  },
+  {
+   "time": "2015",
+   "series": "precio",
+   "value": 88.2
+  },
+  {
+   "time": "2016",
+   "series": "precio",
+   "value": 88.6
+  },
+  {
+   "time": "2017",
+   "series": "precio",
+   "value": 94.2
+  },
+  {
+   "time": "2018",
+   "series": "precio",
+   "value": 97.7
+  },
+  {
+   "time": "2019",
+   "series": "precio",
+   "value": 100.0
+  },
+  {
+   "time": "2020",
+   "series": "precio",
+   "value": 101.1
+  },
+  {
+   "time": "2021",
+   "series": "precio",
+   "value": 111.5
+  },
+  {
+   "time": "2022",
+   "series": "precio",
+   "value": 134.8
+  },
+  {
+   "time": "2023",
+   "series": "precio",
+   "value": 138.5
+  },
+  {
+   "time": "2024",
+   "series": "precio",
+   "value": 140.1
+  },
+  {
+   "time": "2025",
+   "series": "precio",
+   "value": 141.7
+  }
+ ]
+}

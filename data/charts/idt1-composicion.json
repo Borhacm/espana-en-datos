@@ -1,0 +1,850 @@
+{
+ "id": "idt1-composicion",
+ "lens": "tiempo",
+ "theme": "industria",
+ "title": {
+  "es": "Maquinaria y vehículos pasan del 40 % de lo que exporta España en 2002 al 29 % en 2025",
+  "en": "Machinery and vehicles fall from 40% of Spain's exports in 2002 to 29% in 2025"
+ },
+ "subtitle": {
+  "es": "Exportaciones de bienes de España por grupo de productos, en % del total, 2002-2025",
+  "en": "Spain's goods exports by product group, as % of the total, 2002-2025"
+ },
+ "unit": {
+  "es": "% de las exportaciones",
+  "en": "% of exports"
+ },
+ "source": {
+  "name": "Eurostat, comercio internacional de bienes",
+  "dataset": "ext_lt_intertrd",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/ext_lt_intertrd/default/table",
+  "license": "CC BY 4.0"
+ },
+ "notes": {
+  "es": [
+   "Parte del valor de las exportaciones de bienes de España, a todos los destinos, que corresponde a cada grupo de la Clasificación Uniforme para el Comercio Internacional (CUCI). No incluye los servicios.",
+   "Maquinaria y material de transporte incluye automóviles y sus piezas. Otras manufacturas: productos clasificados por material (acero, papel, textiles...) y artículos diversos (ropa, calzado, muebles...). Materias primas y otros: materias primas no comestibles, aceites y grasas, y operaciones sin clasificar."
+  ],
+  "en": [
+   "Share of the value of Spain's goods exports, to all destinations, accounted for by each group of the Standard International Trade Classification (SITC). Services are not included.",
+   "Machinery and transport equipment includes cars and car parts. Other manufactured goods: goods classified by material (steel, paper, textiles...) and miscellaneous articles (clothing, footwear, furniture...). Raw materials and other: inedible raw materials, oils and fats, and unclassified transactions."
+  ]
+ },
+ "retrieved": "2026-12-18",
+ "geos": {},
+ "dimensions": {
+  "series": {
+   "maq": {
+    "es": "Maquinaria y material de transporte",
+    "en": "Machinery and transport equipment"
+   },
+   "manuf": {
+    "es": "Otras manufacturas",
+    "en": "Other manufactured goods"
+   },
+   "alim": {
+    "es": "Alimentos, bebidas y tabaco",
+    "en": "Food, drinks and tobacco"
+   },
+   "quim": {
+    "es": "Productos químicos",
+    "en": "Chemicals"
+   },
+   "energia": {
+    "es": "Combustibles y energía",
+    "en": "Fuels and energy"
+   },
+   "otros": {
+    "es": "Materias primas y otros",
+    "en": "Raw materials and other"
+   }
+  }
+ },
+ "short_labels": {
+  "maq": {
+   "es": "Maquinaria",
+   "en": "Machinery"
+  },
+  "manuf": {
+   "es": "Otras manuf.",
+   "en": "Other manuf."
+  },
+  "alim": {
+   "es": "Alimentos",
+   "en": "Food"
+  },
+  "quim": {
+   "es": "Química",
+   "en": "Chemicals"
+  },
+  "energia": {
+   "es": "Energía",
+   "en": "Energy"
+  },
+  "otros": {
+   "es": "Otros",
+   "en": "Other"
+  }
+ },
+ "snapshot": {
+  "2002": {
+   "maq": 40.4,
+   "manuf": 27.4,
+   "alim": 13.9,
+   "quim": 10.8,
+   "energia": 3.0,
+   "otros": 4.5
+  },
+  "2008": {
+   "maq": 35.6,
+   "manuf": 26.7,
+   "alim": 12.9,
+   "quim": 12.9,
+   "energia": 7.4,
+   "otros": 4.4
+  },
+  "2019": {
+   "maq": 32.2,
+   "manuf": 26.0,
+   "alim": 15.7,
+   "quim": 13.6,
+   "energia": 7.0,
+   "otros": 5.5
+  },
+  "2025": {
+   "maq": 29.2,
+   "manuf": 24.8,
+   "alim": 17.5,
+   "quim": 15.9,
+   "energia": 6.3,
+   "otros": 6.2
+  }
+ },
+ "exports_bn_eur": {
+  "2002": 132.9,
+  "2019": 298.3,
+  "2025": 394.4
+ },
+ "rows": [
+  {
+   "time": "2002",
+   "series": "maq",
+   "value": 40.4
+  },
+  {
+   "time": "2003",
+   "series": "maq",
+   "value": 41.2
+  },
+  {
+   "time": "2004",
+   "series": "maq",
+   "value": 41.5
+  },
+  {
+   "time": "2005",
+   "series": "maq",
+   "value": 40.3
+  },
+  {
+   "time": "2006",
+   "series": "maq",
+   "value": 39.7
+  },
+  {
+   "time": "2007",
+   "series": "maq",
+   "value": 38.6
+  },
+  {
+   "time": "2008",
+   "series": "maq",
+   "value": 35.6
+  },
+  {
+   "time": "2009",
+   "series": "maq",
+   "value": 35.3
+  },
+  {
+   "time": "2010",
+   "series": "maq",
+   "value": 33.9
+  },
+  {
+   "time": "2011",
+   "series": "maq",
+   "value": 33.7
+  },
+  {
+   "time": "2012",
+   "series": "maq",
+   "value": 30.6
+  },
+  {
+   "time": "2013",
+   "series": "maq",
+   "value": 32.4
+  },
+  {
+   "time": "2014",
+   "series": "maq",
+   "value": 31.9
+  },
+  {
+   "time": "2015",
+   "series": "maq",
+   "value": 34.0
+  },
+  {
+   "time": "2016",
+   "series": "maq",
+   "value": 35.4
+  },
+  {
+   "time": "2017",
+   "series": "maq",
+   "value": 33.2
+  },
+  {
+   "time": "2018",
+   "series": "maq",
+   "value": 32.6
+  },
+  {
+   "time": "2019",
+   "series": "maq",
+   "value": 32.2
+  },
+  {
+   "time": "2020",
+   "series": "maq",
+   "value": 31.8
+  },
+  {
+   "time": "2021",
+   "series": "maq",
+   "value": 28.3
+  },
+  {
+   "time": "2022",
+   "series": "maq",
+   "value": 26.4
+  },
+  {
+   "time": "2023",
+   "series": "maq",
+   "value": 30.3
+  },
+  {
+   "time": "2024",
+   "series": "maq",
+   "value": 29.6
+  },
+  {
+   "time": "2025",
+   "series": "maq",
+   "value": 29.2
+  },
+  {
+   "time": "2002",
+   "series": "manuf",
+   "value": 27.4
+  },
+  {
+   "time": "2003",
+   "series": "manuf",
+   "value": 26.1
+  },
+  {
+   "time": "2004",
+   "series": "manuf",
+   "value": 25.8
+  },
+  {
+   "time": "2005",
+   "series": "manuf",
+   "value": 25.7
+  },
+  {
+   "time": "2006",
+   "series": "manuf",
+   "value": 26.3
+  },
+  {
+   "time": "2007",
+   "series": "manuf",
+   "value": 26.4
+  },
+  {
+   "time": "2008",
+   "series": "manuf",
+   "value": 26.7
+  },
+  {
+   "time": "2009",
+   "series": "manuf",
+   "value": 25.9
+  },
+  {
+   "time": "2010",
+   "series": "manuf",
+   "value": 25.7
+  },
+  {
+   "time": "2011",
+   "series": "manuf",
+   "value": 25.5
+  },
+  {
+   "time": "2012",
+   "series": "manuf",
+   "value": 24.8
+  },
+  {
+   "time": "2013",
+   "series": "manuf",
+   "value": 24.6
+  },
+  {
+   "time": "2014",
+   "series": "manuf",
+   "value": 25.1
+  },
+  {
+   "time": "2015",
+   "series": "manuf",
+   "value": 25.5
+  },
+  {
+   "time": "2016",
+   "series": "manuf",
+   "value": 25.5
+  },
+  {
+   "time": "2017",
+   "series": "manuf",
+   "value": 26.0
+  },
+  {
+   "time": "2018",
+   "series": "manuf",
+   "value": 25.8
+  },
+  {
+   "time": "2019",
+   "series": "manuf",
+   "value": 26.0
+  },
+  {
+   "time": "2020",
+   "series": "manuf",
+   "value": 25.4
+  },
+  {
+   "time": "2021",
+   "series": "manuf",
+   "value": 26.6
+  },
+  {
+   "time": "2022",
+   "series": "manuf",
+   "value": 25.4
+  },
+  {
+   "time": "2023",
+   "series": "manuf",
+   "value": 24.6
+  },
+  {
+   "time": "2024",
+   "series": "manuf",
+   "value": 24.3
+  },
+  {
+   "time": "2025",
+   "series": "manuf",
+   "value": 24.8
+  },
+  {
+   "time": "2002",
+   "series": "alim",
+   "value": 13.9
+  },
+  {
+   "time": "2003",
+   "series": "alim",
+   "value": 14.1
+  },
+  {
+   "time": "2004",
+   "series": "alim",
+   "value": 13.2
+  },
+  {
+   "time": "2005",
+   "series": "alim",
+   "value": 12.9
+  },
+  {
+   "time": "2006",
+   "series": "alim",
+   "value": 12.4
+  },
+  {
+   "time": "2007",
+   "series": "alim",
+   "value": 12.3
+  },
+  {
+   "time": "2008",
+   "series": "alim",
+   "value": 12.9
+  },
+  {
+   "time": "2009",
+   "series": "alim",
+   "value": 14.6
+  },
+  {
+   "time": "2010",
+   "series": "alim",
+   "value": 13.9
+  },
+  {
+   "time": "2011",
+   "series": "alim",
+   "value": 13.3
+  },
+  {
+   "time": "2012",
+   "series": "alim",
+   "value": 13.9
+  },
+  {
+   "time": "2013",
+   "series": "alim",
+   "value": 14.0
+  },
+  {
+   "time": "2014",
+   "series": "alim",
+   "value": 14.1
+  },
+  {
+   "time": "2015",
+   "series": "alim",
+   "value": 14.9
+  },
+  {
+   "time": "2016",
+   "series": "alim",
+   "value": 15.3
+  },
+  {
+   "time": "2017",
+   "series": "alim",
+   "value": 14.9
+  },
+  {
+   "time": "2018",
+   "series": "alim",
+   "value": 14.8
+  },
+  {
+   "time": "2019",
+   "series": "alim",
+   "value": 15.7
+  },
+  {
+   "time": "2020",
+   "series": "alim",
+   "value": 18.0
+  },
+  {
+   "time": "2021",
+   "series": "alim",
+   "value": 16.5
+  },
+  {
+   "time": "2022",
+   "series": "alim",
+   "value": 15.0
+  },
+  {
+   "time": "2023",
+   "series": "alim",
+   "value": 16.0
+  },
+  {
+   "time": "2024",
+   "series": "alim",
+   "value": 16.6
+  },
+  {
+   "time": "2025",
+   "series": "alim",
+   "value": 17.5
+  },
+  {
+   "time": "2002",
+   "series": "quim",
+   "value": 10.8
+  },
+  {
+   "time": "2003",
+   "series": "quim",
+   "value": 11.0
+  },
+  {
+   "time": "2004",
+   "series": "quim",
+   "value": 10.9
+  },
+  {
+   "time": "2005",
+   "series": "quim",
+   "value": 12.3
+  },
+  {
+   "time": "2006",
+   "series": "quim",
+   "value": 12.3
+  },
+  {
+   "time": "2007",
+   "series": "quim",
+   "value": 12.9
+  },
+  {
+   "time": "2008",
+   "series": "quim",
+   "value": 12.9
+  },
+  {
+   "time": "2009",
+   "series": "quim",
+   "value": 13.9
+  },
+  {
+   "time": "2010",
+   "series": "quim",
+   "value": 14.4
+  },
+  {
+   "time": "2011",
+   "series": "quim",
+   "value": 13.3
+  },
+  {
+   "time": "2012",
+   "series": "quim",
+   "value": 13.5
+  },
+  {
+   "time": "2013",
+   "series": "quim",
+   "value": 13.4
+  },
+  {
+   "time": "2014",
+   "series": "quim",
+   "value": 13.4
+  },
+  {
+   "time": "2015",
+   "series": "quim",
+   "value": 13.6
+  },
+  {
+   "time": "2016",
+   "series": "quim",
+   "value": 13.2
+  },
+  {
+   "time": "2017",
+   "series": "quim",
+   "value": 13.2
+  },
+  {
+   "time": "2018",
+   "series": "quim",
+   "value": 13.3
+  },
+  {
+   "time": "2019",
+   "series": "quim",
+   "value": 13.6
+  },
+  {
+   "time": "2020",
+   "series": "quim",
+   "value": 14.4
+  },
+  {
+   "time": "2021",
+   "series": "quim",
+   "value": 16.2
+  },
+  {
+   "time": "2022",
+   "series": "quim",
+   "value": 18.1
+  },
+  {
+   "time": "2023",
+   "series": "quim",
+   "value": 15.8
+  },
+  {
+   "time": "2024",
+   "series": "quim",
+   "value": 15.9
+  },
+  {
+   "time": "2025",
+   "series": "quim",
+   "value": 15.9
+  },
+  {
+   "time": "2002",
+   "series": "energia",
+   "value": 3.0
+  },
+  {
+   "time": "2003",
+   "series": "energia",
+   "value": 3.4
+  },
+  {
+   "time": "2004",
+   "series": "energia",
+   "value": 4.1
+  },
+  {
+   "time": "2005",
+   "series": "energia",
+   "value": 4.7
+  },
+  {
+   "time": "2006",
+   "series": "energia",
+   "value": 5.2
+  },
+  {
+   "time": "2007",
+   "series": "energia",
+   "value": 5.5
+  },
+  {
+   "time": "2008",
+   "series": "energia",
+   "value": 7.4
+  },
+  {
+   "time": "2009",
+   "series": "energia",
+   "value": 5.6
+  },
+  {
+   "time": "2010",
+   "series": "energia",
+   "value": 6.6
+  },
+  {
+   "time": "2011",
+   "series": "energia",
+   "value": 7.5
+  },
+  {
+   "time": "2012",
+   "series": "energia",
+   "value": 10.0
+  },
+  {
+   "time": "2013",
+   "series": "energia",
+   "value": 9.5
+  },
+  {
+   "time": "2014",
+   "series": "energia",
+   "value": 10.0
+  },
+  {
+   "time": "2015",
+   "series": "energia",
+   "value": 6.7
+  },
+  {
+   "time": "2016",
+   "series": "energia",
+   "value": 5.3
+  },
+  {
+   "time": "2017",
+   "series": "energia",
+   "value": 7.0
+  },
+  {
+   "time": "2018",
+   "series": "energia",
+   "value": 7.9
+  },
+  {
+   "time": "2019",
+   "series": "energia",
+   "value": 7.0
+  },
+  {
+   "time": "2020",
+   "series": "energia",
+   "value": 4.6
+  },
+  {
+   "time": "2021",
+   "series": "energia",
+   "value": 6.1
+  },
+  {
+   "time": "2022",
+   "series": "energia",
+   "value": 9.8
+  },
+  {
+   "time": "2023",
+   "series": "energia",
+   "value": 8.2
+  },
+  {
+   "time": "2024",
+   "series": "energia",
+   "value": 7.6
+  },
+  {
+   "time": "2025",
+   "series": "energia",
+   "value": 6.3
+  },
+  {
+   "time": "2002",
+   "series": "otros",
+   "value": 4.5
+  },
+  {
+   "time": "2003",
+   "series": "otros",
+   "value": 4.3
+  },
+  {
+   "time": "2004",
+   "series": "otros",
+   "value": 4.5
+  },
+  {
+   "time": "2005",
+   "series": "otros",
+   "value": 4.1
+  },
+  {
+   "time": "2006",
+   "series": "otros",
+   "value": 4.2
+  },
+  {
+   "time": "2007",
+   "series": "otros",
+   "value": 4.3
+  },
+  {
+   "time": "2008",
+   "series": "otros",
+   "value": 4.4
+  },
+  {
+   "time": "2009",
+   "series": "otros",
+   "value": 4.7
+  },
+  {
+   "time": "2010",
+   "series": "otros",
+   "value": 5.6
+  },
+  {
+   "time": "2011",
+   "series": "otros",
+   "value": 6.6
+  },
+  {
+   "time": "2012",
+   "series": "otros",
+   "value": 7.1
+  },
+  {
+   "time": "2013",
+   "series": "otros",
+   "value": 6.2
+  },
+  {
+   "time": "2014",
+   "series": "otros",
+   "value": 5.5
+  },
+  {
+   "time": "2015",
+   "series": "otros",
+   "value": 5.4
+  },
+  {
+   "time": "2016",
+   "series": "otros",
+   "value": 5.4
+  },
+  {
+   "time": "2017",
+   "series": "otros",
+   "value": 5.7
+  },
+  {
+   "time": "2018",
+   "series": "otros",
+   "value": 5.6
+  },
+  {
+   "time": "2019",
+   "series": "otros",
+   "value": 5.5
+  },
+  {
+   "time": "2020",
+   "series": "otros",
+   "value": 5.8
+  },
+  {
+   "time": "2021",
+   "series": "otros",
+   "value": 6.3
+  },
+  {
+   "time": "2022",
+   "series": "otros",
+   "value": 5.4
+  },
+  {
+   "time": "2023",
+   "series": "otros",
+   "value": 5.1
+  },
+  {
+   "time": "2024",
+   "series": "otros",
+   "value": 5.9
+  },
+  {
+   "time": "2025",
+   "series": "otros",
+   "value": 6.2
+  }
+ ]
+}

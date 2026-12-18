@@ -18,7 +18,22 @@ def eurostat(dataset: str, **filters) -> list[dict]:
     for dim, val in filters.items():
         for v in val if isinstance(val, (list, tuple)) else [val]:
             params.append((dim, v))
-    url = f"{EUROSTAT_API}/{dataset}?{urllib.parse.urlencode(params)}"
+    return _jsonstat(f"{EUROSTAT_API}/{dataset}?{urllib.parse.urlencode(params)}", dataset)
+
+
+COMEXT_API = "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data"
+
+
+def comext(dataset: str, **filters) -> list[dict]:
+    """Base de datos de comercio exterior de Eurostat (Comext), p. ej. DS-059341. Mismo formato que eurostat()."""
+    params = [("format", "JSON"), ("lang", "en")]
+    for dim, val in filters.items():
+        for v in val if isinstance(val, (list, tuple)) else [val]:
+            params.append((dim, v))
+    return _jsonstat(f"{COMEXT_API}/{dataset}?{urllib.parse.urlencode(params)}", dataset)
+
+
+def _jsonstat(url: str, dataset: str) -> list[dict]:
     d = json.loads(fetch(url, ".json").read_text())
     if "error" in d:
         raise RuntimeError(f"Eurostat {dataset}: {d['error']}")

@@ -1,0 +1,384 @@
+{
+ "id": "ide2-europa-eeuu",
+ "lens": "europa",
+ "theme": "industria",
+ "title": {
+  "es": "El 4,3 % de las exportaciones españolas de bienes va a Estados Unidos; en la UE, el 8,2 %",
+  "en": "4.3% of Spain's goods exports go to the United States; in the EU, 8.2%"
+ },
+ "subtitle": {
+  "es": "Exportaciones de bienes a Estados Unidos, 2025, en % de las exportaciones totales de bienes de cada país. España es el 15.º de 27",
+  "en": "Goods exports to the United States, 2025, as % of each country's total goods exports. Spain ranks 15th of 27"
+ },
+ "unit": {
+  "es": "% de las exportaciones",
+  "en": "% of exports"
+ },
+ "source": {
+  "name": "Eurostat, comercio internacional de bienes (Comext)",
+  "dataset": "DS-059341",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/ds-059341/default/table",
+  "license": "CC BY 4.0"
+ },
+ "notes": {
+  "es": [
+   "Valor de las mercancías que cada país exporta a Estados Unidos dividido por el valor de todas sus exportaciones de mercancías, incluidas las que van a otros países de la UE. No incluye los servicios.",
+   "Media de la UE: exportaciones de los 27 a Estados Unidos entre la suma de sus exportaciones totales.",
+   "Irlanda exporta sobre todo medicamentos y productos químicos de multinacionales estadounidenses."
+  ],
+  "en": [
+   "Value of the goods each country exports to the United States divided by the value of all its goods exports, including those to other EU countries. Services are not included.",
+   "EU average: exports of the 27 to the United States divided by the sum of their total exports.",
+   "Ireland mainly exports medicines and chemicals made by US multinationals."
+  ]
+ },
+ "retrieved": "2026-12-18",
+ "geos": {
+  "AUT": {
+   "es": "Austria",
+   "en": "Austria",
+   "eu": true,
+   "aggregate": false
+  },
+  "BEL": {
+   "es": "Bélgica",
+   "en": "Belgium",
+   "eu": true,
+   "aggregate": false
+  },
+  "BGR": {
+   "es": "Bulgaria",
+   "en": "Bulgaria",
+   "eu": true,
+   "aggregate": false
+  },
+  "CYP": {
+   "es": "Chipre",
+   "en": "Cyprus",
+   "eu": true,
+   "aggregate": false
+  },
+  "CZE": {
+   "es": "Chequia",
+   "en": "Czechia",
+   "eu": true,
+   "aggregate": false
+  },
+  "DEU": {
+   "es": "Alemania",
+   "en": "Germany",
+   "eu": true,
+   "aggregate": false
+  },
+  "DNK": {
+   "es": "Dinamarca",
+   "en": "Denmark",
+   "eu": true,
+   "aggregate": false
+  },
+  "ESP": {
+   "es": "España",
+   "en": "Spain",
+   "eu": true,
+   "aggregate": false
+  },
+  "EST": {
+   "es": "Estonia",
+   "en": "Estonia",
+   "eu": true,
+   "aggregate": false
+  },
+  "EU27": {
+   "es": "Unión Europea",
+   "en": "European Union",
+   "eu": true,
+   "aggregate": true
+  },
+  "FIN": {
+   "es": "Finlandia",
+   "en": "Finland",
+   "eu": true,
+   "aggregate": false
+  },
+  "FRA": {
+   "es": "Francia",
+   "en": "France",
+   "eu": true,
+   "aggregate": false
+  },
+  "GRC": {
+   "es": "Grecia",
+   "en": "Greece",
+   "eu": true,
+   "aggregate": false
+  },
+  "HRV": {
+   "es": "Croacia",
+   "en": "Croatia",
+   "eu": true,
+   "aggregate": false
+  },
+  "HUN": {
+   "es": "Hungría",
+   "en": "Hungary",
+   "eu": true,
+   "aggregate": false
+  },
+  "IRL": {
+   "es": "Irlanda",
+   "en": "Ireland",
+   "eu": true,
+   "aggregate": false
+  },
+  "ITA": {
+   "es": "Italia",
+   "en": "Italy",
+   "eu": true,
+   "aggregate": false
+  },
+  "LTU": {
+   "es": "Lituania",
+   "en": "Lithuania",
+   "eu": true,
+   "aggregate": false
+  },
+  "LUX": {
+   "es": "Luxemburgo",
+   "en": "Luxembourg",
+   "eu": true,
+   "aggregate": false
+  },
+  "LVA": {
+   "es": "Letonia",
+   "en": "Latvia",
+   "eu": true,
+   "aggregate": false
+  },
+  "MLT": {
+   "es": "Malta",
+   "en": "Malta",
+   "eu": true,
+   "aggregate": false
+  },
+  "NLD": {
+   "es": "Países Bajos",
+   "en": "Netherlands",
+   "eu": true,
+   "aggregate": false
+  },
+  "POL": {
+   "es": "Polonia",
+   "en": "Poland",
+   "eu": true,
+   "aggregate": false
+  },
+  "PRT": {
+   "es": "Portugal",
+   "en": "Portugal",
+   "eu": true,
+   "aggregate": false
+  },
+  "ROU": {
+   "es": "Rumanía",
+   "en": "Romania",
+   "eu": true,
+   "aggregate": false
+  },
+  "SVK": {
+   "es": "Eslovaquia",
+   "en": "Slovakia",
+   "eu": true,
+   "aggregate": false
+  },
+  "SVN": {
+   "es": "Eslovenia",
+   "en": "Slovenia",
+   "eu": true,
+   "aggregate": false
+  },
+  "SWE": {
+   "es": "Suecia",
+   "en": "Sweden",
+   "eu": true,
+   "aggregate": false
+  }
+ },
+ "rank": 15,
+ "share_2019": {
+  "ESP": 4.6
+ },
+ "us_bn_eur": {
+  "2019": 13.7,
+  "2025": 17.1
+ },
+ "world_bn_eur": {
+  "2019": 298.3,
+  "2025": 394.4
+ },
+ "extra_eu_share": {
+  "ESP": 38.2
+ },
+ "us_share_of_extra_eu": {
+  "ESP": 11.3
+ },
+ "ytd": {
+  "year": 2026,
+  "last_month": 10,
+  "us_bn": {
+   "2025": 14.29,
+   "2026": 15.16
+  },
+  "world_bn": {
+   "2025": 330.82,
+   "2026": 343.31
+  },
+  "us_change": 6.1,
+  "world_change": 3.8,
+  "us_share": {
+   "2025": 4.3,
+   "2026": 4.4
+  }
+ },
+ "rows": [
+  {
+   "geo": "AUT",
+   "time": "2025",
+   "value": 6.5
+  },
+  {
+   "geo": "BEL",
+   "time": "2025",
+   "value": 6.3
+  },
+  {
+   "geo": "BGR",
+   "time": "2025",
+   "value": 2.1
+  },
+  {
+   "geo": "CYP",
+   "time": "2025",
+   "value": 1.4
+  },
+  {
+   "geo": "CZE",
+   "time": "2025",
+   "value": 2.8
+  },
+  {
+   "geo": "DEU",
+   "time": "2025",
+   "value": 9.3
+  },
+  {
+   "geo": "DNK",
+   "time": "2025",
+   "value": 7.2
+  },
+  {
+   "geo": "ESP",
+   "time": "2025",
+   "value": 4.3
+  },
+  {
+   "geo": "EST",
+   "time": "2025",
+   "value": 3.0
+  },
+  {
+   "geo": "EU27",
+   "time": "2025",
+   "value": 8.2
+  },
+  {
+   "geo": "FIN",
+   "time": "2025",
+   "value": 10.4
+  },
+  {
+   "geo": "FRA",
+   "time": "2025",
+   "value": 7.7
+  },
+  {
+   "geo": "GRC",
+   "time": "2025",
+   "value": 4.9
+  },
+  {
+   "geo": "HRV",
+   "time": "2025",
+   "value": 2.6
+  },
+  {
+   "geo": "HUN",
+   "time": "2025",
+   "value": 3.8
+  },
+  {
+   "geo": "IRL",
+   "time": "2025",
+   "value": 43.4
+  },
+  {
+   "geo": "ITA",
+   "time": "2025",
+   "value": 10.8
+  },
+  {
+   "geo": "LTU",
+   "time": "2025",
+   "value": 4.7
+  },
+  {
+   "geo": "LUX",
+   "time": "2025",
+   "value": 2.6
+  },
+  {
+   "geo": "LVA",
+   "time": "2025",
+   "value": 2.5
+  },
+  {
+   "geo": "MLT",
+   "time": "2025",
+   "value": 4.6
+  },
+  {
+   "geo": "NLD",
+   "time": "2025",
+   "value": 5.1
+  },
+  {
+   "geo": "POL",
+   "time": "2025",
+   "value": 3.2
+  },
+  {
+   "geo": "PRT",
+   "time": "2025",
+   "value": 5.9
+  },
+  {
+   "geo": "ROU",
+   "time": "2025",
+   "value": 2.2
+  },
+  {
+   "geo": "SVK",
+   "time": "2025",
+   "value": 3.3
+  },
+  {
+   "geo": "SVN",
+   "time": "2025",
+   "value": 1.0
+  },
+  {
+   "geo": "SWE",
+   "time": "2025",
+   "value": 8.1
+  }
+ ]
+}

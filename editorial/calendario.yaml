@@ -297,7 +297,7 @@ piezas:
     tema: industria
     titulo: "Industria y exportaciones: qué fabrica y qué vende España"
     idea: "España frente a Europa: peso de la industria manufacturera en el valor añadido (Eurostat nama_10_a10, hasta 2025) y producción industrial desde 2019 (sts_inpr_a, hasta 2025). Comunidades: peso de la industria por comunidad (INE Contabilidad Regional) y exportaciones por comunidad (DataComex, Ministerio de Economía). En el tiempo: exportaciones por grupo de productos y destino (Eurostat ext_lt_intertrd, hasta 2025). Explicativos: composición de las exportaciones y descomposición del cambio por sectores. No repetir la productividad del tema Productividad: enlazarlo. Descriptivo."
-    estado: pendiente
+    estado: hecha
 
   # Añadidas por la supervisión semanal del 7/12/2026 (fuentes comprobadas ese día).
   - id: n11

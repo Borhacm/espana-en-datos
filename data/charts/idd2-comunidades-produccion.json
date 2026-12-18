@@ -1,0 +1,270 @@
+{
+ "id": "idd2-comunidades-produccion",
+ "lens": "dentro",
+ "theme": "industria",
+ "title": {
+  "es": "Desde 2019, la producción industrial crece un 10 % en Extremadura y cae un 11 % en La Rioja",
+  "en": "Since 2019, industrial output has grown by 10% in Extremadura and fallen by 11% in La Rioja"
+ },
+ "subtitle": {
+  "es": "Variación del Índice de Producción Industrial entre 2019 y 2025, media anual, en %. España: -0,1 %",
+  "en": "Change in the Industrial Production Index between 2019 and 2025, annual average, in %. Spain: -0.1%"
+ },
+ "unit": {
+  "es": "% de variación desde 2019",
+  "en": "% change since 2019"
+ },
+ "source": {
+  "name": "INE, Índice de Producción Industrial",
+  "dataset": "Tabla 70177",
+  "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=70177",
+  "license": "Reutilización libre citando la fuente"
+ },
+ "notes": {
+  "es": [
+   "Variación del volumen de producción de la industria (minería, manufacturas y energía) de cada comunidad, media de los doce meses de 2025 frente a la de 2019. Mide cantidades, no precios ni empleo.",
+   "Índice sin corregir de efectos de calendario. Incluye la producción de electricidad, que pesa más en comunidades con mucha generación.",
+   "El INE no publica el índice de Ceuta y Melilla."
+  ],
+  "en": [
+   "Change in the volume of industrial output (mining, manufacturing and energy) in each region, average of the twelve months of 2025 against that of 2019. It measures quantities, not prices or jobs.",
+   "Index not adjusted for calendar effects. It includes electricity generation, which weighs more in regions with a lot of power generation.",
+   "INE does not publish the index for Ceuta and Melilla."
+  ]
+ },
+ "retrieved": "2026-12-18",
+ "geos": {
+  "01": {
+   "es": "Andalucía",
+   "en": "Andalusia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "02": {
+   "es": "Aragón",
+   "en": "Aragon",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "03": {
+   "es": "Asturias",
+   "en": "Asturias",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "04": {
+   "es": "Baleares",
+   "en": "Balearic Islands",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "05": {
+   "es": "Canarias",
+   "en": "Canary Islands",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "06": {
+   "es": "Cantabria",
+   "en": "Cantabria",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "07": {
+   "es": "Castilla y León",
+   "en": "Castile and León",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "08": {
+   "es": "Castilla-La Mancha",
+   "en": "Castile-La Mancha",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "09": {
+   "es": "Cataluña",
+   "en": "Catalonia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "10": {
+   "es": "Comunidad Valenciana",
+   "en": "Valencian Community",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "11": {
+   "es": "Extremadura",
+   "en": "Extremadura",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "12": {
+   "es": "Galicia",
+   "en": "Galicia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "13": {
+   "es": "Madrid",
+   "en": "Madrid",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "14": {
+   "es": "Murcia",
+   "en": "Murcia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "15": {
+   "es": "Navarra",
+   "en": "Navarre",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "16": {
+   "es": "País Vasco",
+   "en": "Basque Country",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "17": {
+   "es": "La Rioja",
+   "en": "La Rioja",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "ES": {
+   "es": "España",
+   "en": "Spain",
+   "ccaa": false,
+   "aggregate": true
+  }
+ },
+ "growing": [
+  "11",
+  "02",
+  "13",
+  "05",
+  "07",
+  "09",
+  "08"
+ ],
+ "destination_change": {
+  "Bienes de consumo": 4.5,
+  "Bienes de consumo duradero": 7.0,
+  "Bienes de consumo no duradero": 4.2,
+  "Bienes de equipo": 0.3,
+  "Bienes intermedios": -3.6,
+  "Energía": -0.5
+ },
+ "ytd": {
+  "year": 2026,
+  "last_month": 10,
+  "change": 1.1
+ },
+ "eu_manufacturing_change": {
+  "ESP": -0.3,
+  "EU27": 2.7,
+  "DEU": -11.3,
+  "FRA": -3.8,
+  "ITA": -6.1,
+  "POL": 27.5,
+  "PRT": -6.6
+ },
+ "eu_last": "2025",
+ "rows": [
+  {
+   "geo": "01",
+   "time": "2025",
+   "value": -0.8
+  },
+  {
+   "geo": "02",
+   "time": "2025",
+   "value": 6.8
+  },
+  {
+   "geo": "03",
+   "time": "2025",
+   "value": -7.3
+  },
+  {
+   "geo": "04",
+   "time": "2025",
+   "value": -3.1
+  },
+  {
+   "geo": "05",
+   "time": "2025",
+   "value": 5.1
+  },
+  {
+   "geo": "06",
+   "time": "2025",
+   "value": -8.4
+  },
+  {
+   "geo": "07",
+   "time": "2025",
+   "value": 4.9
+  },
+  {
+   "geo": "08",
+   "time": "2025",
+   "value": 1.8
+  },
+  {
+   "geo": "09",
+   "time": "2025",
+   "value": 2.1
+  },
+  {
+   "geo": "10",
+   "time": "2025",
+   "value": -7.3
+  },
+  {
+   "geo": "11",
+   "time": "2025",
+   "value": 10.3
+  },
+  {
+   "geo": "12",
+   "time": "2025",
+   "value": -1.8
+  },
+  {
+   "geo": "13",
+   "time": "2025",
+   "value": 6.7
+  },
+  {
+   "geo": "14",
+   "time": "2025",
+   "value": -1.2
+  },
+  {
+   "geo": "15",
+   "time": "2025",
+   "value": -4.0
+  },
+  {
+   "geo": "16",
+   "time": "2025",
+   "value": -7.9
+  },
+  {
+   "geo": "17",
+   "time": "2025",
+   "value": -10.7
+  },
+  {
+   "geo": "ES",
+   "time": "2025",
+   "value": -0.1
+  }
+ ]
+}

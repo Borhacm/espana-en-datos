@@ -1,0 +1,382 @@
+"""Tema Industria y exportaciones (código ID): cuánto pesa la industria frente a Europa, cuánto depende de Estados Unidos,
+dónde está dentro de España, cómo ha evolucionado su producción y qué vende España y a qué precio."""
+
+from collections import defaultdict
+
+from lib import geo, sources
+from lib.output import THEMES, chart
+
+from .common import annual, bi, dec, es_num, ine_ccaa, ordinal_en, pct
+
+THEMES["industria"] = {"code": "ID", "title": "Industria y exportaciones"}
+
+CRE_TABLE = 80148   # INE, Contabilidad Regional: VAB por ramas de actividad y comunidad, precios corrientes
+IPI_TABLE = 70177   # INE, Índice de Producción Industrial por comunidad y destino económico de los bienes (mensual)
+COMEXT = "DS-059341"  # Eurostat Comext: comercio de los países de la UE por socio y producto (HS)
+
+INE_CRE = {"name": "INE, Contabilidad Regional de España", "dataset": f"Tabla {CRE_TABLE}",
+           "url": f"https://www.ine.es/jaxiT3/Tabla.htm?t={CRE_TABLE}", "license": "Reutilización libre citando la fuente"}
+INE_IPI = {"name": "INE, Índice de Producción Industrial", "dataset": f"Tabla {IPI_TABLE}",
+           "url": f"https://www.ine.es/jaxiT3/Tabla.htm?t={IPI_TABLE}", "license": "Reutilización libre citando la fuente"}
+EUROSTAT_COMEXT = {"name": "Eurostat, comercio internacional de bienes (Comext)", "dataset": COMEXT,
+                   "url": "https://ec.europa.eu/eurostat/databrowser/view/ds-059341/default/table", "license": "CC BY 4.0"}
+EUROSTAT_TRADE = {"name": "Eurostat, comercio internacional de bienes", "dataset": "ext_lt_intertrd",
+                  "url": "https://ec.europa.eu/eurostat/databrowser/view/ext_lt_intertrd/default/table", "license": "CC BY 4.0"}
+
+SMALL = ("18", "19")   # Ceuta y Melilla: casi sin industria, no protagonizan titulares
+MONTHS_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre",
+             "diciembre"]
+MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November",
+             "December"]
+
+
+def _eu_rank(values: dict, iso3: str = "ESP") -> int:
+    return sorted((c for c in values if c != "EU27"), key=lambda c: -values[c]).index(iso3) + 1
+
+
+# ---------- España frente a Europa ----------
+
+def europa_peso():
+    """Peso de la industria manufacturera en el valor añadido de cada país de la UE."""
+    raw = sources.eurostat("nama_10_a10", unit="PC_TOT", na_item="B1G", nace_r2="C", sinceTimePeriod="2000")
+    v = {(geo.from_eurostat(r["geo"]), r["time"]): r["value"] for r in raw if geo.from_eurostat(r["geo"])}
+    last = max(t for (c, t) in v if c == "ESP")
+    members = [c for c in geo.EU27 if (c, last) in v]
+    assert len(members) == 27 and ("EU27", last) in v, members
+    share = {c: v[(c, last)] for c in [*members, "EU27"]}
+    rank = 1 + sum(1 for c in members if share[c] > share["ESP"])   # con empates, el mejor puesto
+    below = sorted((c for c in members if share[c] < share["ESP"]), key=lambda c: share[c])
+    series = {c: {t: v[(c, t)] for t in ("2000", "2008", "2019", last) if (c, t) in v} for c in ("ESP", "EU27", "DEU", "ITA", "FRA")}
+    assert share["ESP"] < share["EU27"], share
+    rows = [{"geo": c, "time": last, "value": share[c]} for c in [*members, "EU27"]]
+    return chart(
+        id="ide1-europa-peso",
+        lens="europa", theme="industria",
+        title=bi(f"La industria manufacturera genera el {dec(share['ESP'], 'es')} % del valor añadido en España; "
+                 f"en la UE, el {dec(share['EU27'], 'es')} %",
+                 f"Manufacturing generates {dec(share['ESP'], 'en')}% of value added in Spain; "
+                 f"in the EU, {dec(share['EU27'], 'en')}%"),
+        subtitle=bi(f"Valor añadido bruto de la industria manufacturera, {last}, en % del valor añadido total. "
+                    f"Por debajo de España hay {len(below)} de los 27 países",
+                    f"Gross value added of manufacturing, {last}, as % of total value added. "
+                    f"There are {len(below)} of the 27 countries below Spain"),
+        unit=bi("% del valor añadido", "% of value added"),
+        source={"name": "Eurostat, cuentas nacionales por rama de actividad", "dataset": "nama_10_a10",
+                "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_a10/default/table", "license": "CC BY 4.0"},
+        notes={"es": ["Parte del valor añadido bruto de cada país, a precios corrientes, que genera la industria manufacturera "
+                      "(sección C de la CNAE): alimentación, química, automóvil, metal, textil, etc. No incluye la minería, la "
+                      "energía ni el agua.",
+                      f"Los datos de {last} son provisionales.",
+                      "En Irlanda, la cifra está muy influida por las multinacionales que contabilizan allí su producción."],
+               "en": ["Share of each country's gross value added, at current prices, generated by manufacturing (NACE section "
+                      "C): food, chemicals, cars, metals, textiles, etc. It excludes mining, energy and water.",
+                      f"Data for {last} are provisional.",
+                      "In Ireland, the figure is heavily influenced by multinationals that book their output there."]},
+        rows=sorted(rows, key=lambda r: r["geo"]),
+        geos=geo.country_table(r["geo"] for r in rows),
+        extra={"rank": rank, "below_spain": below, "series": series},
+    )
+
+
+def _comext_code(iso3: str) -> str:
+    code = geo.COUNTRIES[iso3][0]
+    return {"EL": "GR"}.get(code, code)   # Comext usa GR para Grecia
+
+
+def europa_eeuu():
+    """Parte de las exportaciones de bienes de cada país de la UE que va a Estados Unidos."""
+    codes = {_comext_code(c): c for c in geo.EU27}
+    raw = sources.comext(COMEXT, freq="A", reporter=list(codes), partner=["US", "WORLD", "EXT_EU27_2020"], product="TOTAL",
+                         flow="2", indicators="VALUE_EUR", time=["2019", "2024", "2025"])
+    v = {(codes[r["reporter"]], r["partner"], r["time"]): r["value"] for r in raw if r["reporter"] in codes}
+    last = "2025"
+    members = [c for c in geo.EU27 if (c, "US", last) in v and (c, "WORLD", last) in v]
+    assert len(members) == 27, members
+    share = {c: round(100 * v[(c, "US", last)] / v[(c, "WORLD", last)], 1) for c in members}
+    # Media de la UE: exportaciones de los 27 a EE. UU. entre sus exportaciones totales (incluido el comercio entre ellos)
+    share["EU27"] = round(100 * sum(v[(c, "US", last)] for c in members) / sum(v[(c, "WORLD", last)] for c in members), 1)
+    rank = _eu_rank(share)
+    big = {c: share[c] for c in ("DEU", "ITA", "FRA")}
+    assert share["ESP"] < min(big.values()), big
+    us_bn = {t: round(v[("ESP", "US", t)] / 1e9, 1) for t in ("2019", last)}
+    world_bn = {t: round(v[("ESP", "WORLD", t)] / 1e9, 1) for t in ("2019", last)}
+    extra_eu = round(100 * v[("ESP", "EXT_EU27_2020", last)] / v[("ESP", "WORLD", last)], 1)
+    us_of_extra = round(100 * v[("ESP", "US", last)] / v[("ESP", "EXT_EU27_2020", last)], 1)
+    share_2019 = round(100 * v[("ESP", "US", "2019")] / v[("ESP", "WORLD", "2019")], 1)
+    # Año en curso: de enero al último mes publicado, frente a los mismos meses del año anterior
+    m = sources.comext(COMEXT, freq="M", reporter="ES", partner=["US", "WORLD"], product="TOTAL", flow="2", indicators="VALUE_EUR")
+    mv = {(r["partner"], r["time"]): r["value"] for r in m}
+    cur = max(t for (p, t) in mv if p == "US")
+    cy, lm = int(cur[:4]), int(cur[5:])
+    ytd = {p: {y: sum(mv[(p, f"{y}-{i:02d}")] for i in range(1, lm + 1)) for y in (cy - 1, cy)} for p in ("US", "WORLD")}
+    rows = [{"geo": c, "time": last, "value": share[c]} for c in [*members, "EU27"]]
+    return chart(
+        id="ide2-europa-eeuu",
+        lens="europa", theme="industria",
+        title=bi(f"El {dec(share['ESP'], 'es')} % de las exportaciones españolas de bienes va a Estados Unidos; "
+                 f"en la UE, el {dec(share['EU27'], 'es')} %",
+                 f"{dec(share['ESP'], 'en')}% of Spain's goods exports go to the United States; "
+                 f"in the EU, {dec(share['EU27'], 'en')}%"),
+        subtitle=bi(f"Exportaciones de bienes a Estados Unidos, {last}, en % de las exportaciones totales de bienes de cada país. "
+                    f"España es el {rank}.º de 27",
+                    f"Goods exports to the United States, {last}, as % of each country's total goods exports. "
+                    f"Spain ranks {ordinal_en(rank)} of 27"),
+        unit=bi("% de las exportaciones", "% of exports"),
+        source=EUROSTAT_COMEXT,
+        notes={"es": ["Valor de las mercancías que cada país exporta a Estados Unidos dividido por el valor de todas sus "
+                      "exportaciones de mercancías, incluidas las que van a otros países de la UE. No incluye los servicios.",
+                      "Media de la UE: exportaciones de los 27 a Estados Unidos entre la suma de sus exportaciones totales.",
+                      "Irlanda exporta sobre todo medicamentos y productos químicos de multinacionales estadounidenses."],
+               "en": ["Value of the goods each country exports to the United States divided by the value of all its goods "
+                      "exports, including those to other EU countries. Services are not included.",
+                      "EU average: exports of the 27 to the United States divided by the sum of their total exports.",
+                      "Ireland mainly exports medicines and chemicals made by US multinationals."]},
+        rows=sorted(rows, key=lambda r: r["geo"]),
+        geos=geo.country_table(r["geo"] for r in rows),
+        extra={"rank": rank, "share_2019": {"ESP": share_2019}, "us_bn_eur": us_bn, "world_bn_eur": world_bn,
+               "extra_eu_share": {"ESP": extra_eu}, "us_share_of_extra_eu": {"ESP": us_of_extra},
+               "ytd": {"year": cy, "last_month": lm,
+                       "us_bn": {str(y): round(ytd["US"][y] / 1e9, 2) for y in (cy - 1, cy)},
+                       "world_bn": {str(y): round(ytd["WORLD"][y] / 1e9, 2) for y in (cy - 1, cy)},
+                       "us_change": pct(ytd["US"][cy - 1], ytd["US"][cy]),
+                       "world_change": pct(ytd["WORLD"][cy - 1], ytd["WORLD"][cy]),
+                       "us_share": {str(y): round(100 * ytd["US"][y] / ytd["WORLD"][y], 1) for y in (cy - 1, cy)}}},
+    )
+
+
+# ---------- España por dentro ----------
+
+def _cre():
+    """VAB de la industria manufacturera y VAB total por comunidad (precios corrientes)."""
+    out = defaultdict(dict)
+    for r in sources.ine_table(CRE_TABLE):
+        parts = r["series"].split(". ")
+        if not r["series"].endswith("Dato base. Precios corrientes"):
+            continue
+        code = ine_ccaa(parts[0])
+        if code is None:
+            continue
+        branch = parts[1]
+        if branch == "De las cuales: Industria manufacturera":
+            out[("manuf", code)][r["period"]] = r["value"]
+        elif branch.startswith("Industrias extractivas"):
+            out[("ind", code)][r["period"]] = r["value"]
+        elif branch == "Total CNAE":
+            out[("vab", code)][r["period"]] = r["value"]
+    return out
+
+
+def comunidades_peso():
+    d = _cre()
+    codes = sorted({c for (k, c) in d if k == "manuf"})
+    assert len(codes) == 20, codes
+    last = max(d[("manuf", "ES")])
+    share = {c: round(100 * d[("manuf", c)][last] / d[("vab", c)][last], 1) for c in codes}
+    share_2000 = {c: round(100 * d[("manuf", c)]["2000"] / d[("vab", c)]["2000"], 1) for c in codes}
+    share_2019 = {c: round(100 * d[("manuf", c)]["2019"] / d[("vab", c)]["2019"], 1) for c in codes}
+    ind_share = {c: round(100 * d[("ind", c)][last] / d[("vab", c)][last], 1) for c in codes}
+    # Reparto del VAB manufacturero de España entre comunidades
+    dist = {c: round(100 * d[("manuf", c)][last] / d[("manuf", "ES")][last], 1) for c in codes if c != "ES"}
+    main = [c for c in codes if c not in ("ES", *SMALL)]
+    hi, lo = max(main, key=share.get), min(main, key=share.get)
+    rows = [{"geo": c, "time": last, "value": share[c]} for c in codes]
+    return chart(
+        id="idd1-comunidades-peso",
+        lens="dentro", theme="industria",
+        title=bi(f"En {geo.ccaa_name(hi, 'es')}, la industria manufacturera genera el {es_num(share[hi])} % del valor añadido; "
+                 f"en {geo.ccaa_name(lo, 'es')}, el {es_num(share[lo])} %",
+                 f"In {geo.ccaa_name(hi, 'en')}, manufacturing generates {es_num(share[hi])}% of value added; "
+                 f"in the {geo.ccaa_name(lo, 'en')}, {es_num(share[lo])}%"),
+        subtitle=bi(f"Valor añadido bruto de la industria manufacturera, {last}, en % del valor añadido total de cada comunidad. "
+                    f"España: {dec(share['ES'], 'es')} %",
+                    f"Gross value added of manufacturing, {last}, as % of each region's total value added. "
+                    f"Spain: {dec(share['ES'], 'en')}%"),
+        unit=bi("% del valor añadido", "% of value added"),
+        source=INE_CRE,
+        notes={"es": ["Parte del valor añadido bruto de cada comunidad, a precios corrientes, que genera la industria "
+                      "manufacturera. No incluye la minería, la energía ni el agua.",
+                      f"Los datos de {last} son una primera estimación del INE. Ceuta y Melilla apenas tienen industria."],
+               "en": ["Share of each region's gross value added, at current prices, generated by manufacturing. It excludes "
+                      "mining, energy and water.",
+                      f"Data for {last} are INE's first estimate. Ceuta and Melilla have hardly any industry."]},
+        rows=sorted(rows, key=lambda r: r["geo"]),
+        geos=geo.ccaa_table(r["geo"] for r in rows),
+        extra={"share_2000": share_2000, "share_2019": share_2019, "industry_bde_share": ind_share,
+               "manufacturing_distribution": dist},
+    )
+
+
+def comunidades_produccion():
+    by = defaultdict(list)
+    dest = defaultdict(list)
+    for r in sources.ine_table(IPI_TABLE):
+        name, _, rest = r["series"].partition(". ")
+        if not rest.endswith("Índice"):
+            continue
+        code = ine_ccaa(name)
+        if rest == "Total industria. Índice":
+            by[code].append(r)
+        elif code == "ES":
+            dest[rest.removesuffix(". Índice")].append(r)
+    BASE = 2019
+    a = {c: annual(rows) for c, rows in by.items()}
+    last = max(y for y in a["ES"])
+    codes = sorted(a)
+    assert len(codes) == 18, codes   # 17 comunidades y España: el INE no publica Ceuta ni Melilla
+    ch = {c: pct(a[c][BASE], a[c][last]) for c in codes}
+    main = [c for c in codes if c != "ES"]
+    hi, lo = max(main, key=ch.get), min(main, key=ch.get)
+    up = sorted((c for c in main if ch[c] > 0), key=lambda c: -ch[c])
+    da = {k: annual(rows) for k, rows in dest.items()}
+    dest_ch = {k: pct(s[BASE], s[last]) for k, s in da.items()}
+    # Año en curso: media de enero al último mes publicado frente a los mismos meses del año anterior
+    es_rows = {r["period"]: r["value"] for r in by["ES"]}
+    cy = max(int(p[:4]) for p in es_rows)
+    lm = max(int(p[5:]) for p in es_rows if p.startswith(str(cy)))
+    ytd = pct(sum(es_rows[f"{cy - 1}-{m:02d}"] for m in range(1, lm + 1)), sum(es_rows[f"{cy}-{m:02d}"] for m in range(1, lm + 1)))
+    # España y la UE: producción manufacturera (Eurostat, corregida de efectos de calendario)
+    eu = sources.eurostat("sts_inpr_a", unit="I21", s_adj="CA", nace_r2="C",
+                          geo=["ES", "EU27_2020", "DE", "FR", "IT", "PL", "PT"], sinceTimePeriod=str(BASE))
+    ev = {(geo.from_eurostat(r["geo"]), r["time"]): r["value"] for r in eu}
+    eu_last = max(t for (c, t) in ev if c == "ESP")
+    eu_ch = {c: pct(ev[(c, str(BASE))], ev[(c, eu_last)]) for c in ("ESP", "EU27", "DEU", "FRA", "ITA", "POL", "PRT")}
+    rows = [{"geo": c, "time": str(last), "value": ch[c]} for c in codes]
+    return chart(
+        id="idd2-comunidades-produccion",
+        lens="dentro", theme="industria",
+        title=bi(f"Desde {BASE}, la producción industrial crece un {es_num(ch[hi])} % en {geo.ccaa_name(hi, 'es')} y cae un "
+                 f"{es_num(-ch[lo])} % en {geo.ccaa_name(lo, 'es')}",
+                 f"Since {BASE}, industrial output has grown by {es_num(ch[hi])}% in {geo.ccaa_name(hi, 'en')} and fallen by "
+                 f"{es_num(-ch[lo])}% in {geo.ccaa_name(lo, 'en')}"),
+        subtitle=bi(f"Variación del Índice de Producción Industrial entre {BASE} y {last}, media anual, en %. "
+                    f"España: {dec(ch['ES'], 'es')} %",
+                    f"Change in the Industrial Production Index between {BASE} and {last}, annual average, in %. "
+                    f"Spain: {dec(ch['ES'], 'en')}%"),
+        unit=bi(f"% de variación desde {BASE}", f"% change since {BASE}"),
+        source=INE_IPI,
+        notes={"es": ["Variación del volumen de producción de la industria (minería, manufacturas y energía) de cada comunidad, "
+                      f"media de los doce meses de {last} frente a la de {BASE}. Mide cantidades, no precios ni empleo.",
+                      "Índice sin corregir de efectos de calendario. Incluye la producción de electricidad, que pesa más en "
+                      "comunidades con mucha generación.",
+                      "El INE no publica el índice de Ceuta y Melilla."],
+               "en": ["Change in the volume of industrial output (mining, manufacturing and energy) in each region, average of the "
+                      f"twelve months of {last} against that of {BASE}. It measures quantities, not prices or jobs.",
+                      "Index not adjusted for calendar effects. It includes electricity generation, which weighs more in regions "
+                      "with a lot of power generation.",
+                      "INE does not publish the index for Ceuta and Melilla."]},
+        rows=sorted(rows, key=lambda r: r["geo"]),
+        geos=geo.ccaa_table(r["geo"] for r in rows),
+        extra={"growing": up, "destination_change": dest_ch, "ytd": {"year": cy, "last_month": lm, "change": ytd},
+               "eu_manufacturing_change": eu_ch, "eu_last": eu_last},
+    )
+
+
+# ---------- España en el tiempo ----------
+
+GROUPS = {
+    "maq": (["SITC7"], bi("Maquinaria y material de transporte", "Machinery and transport equipment")),
+    "manuf": (["SITC6_8"], bi("Otras manufacturas", "Other manufactured goods")),
+    "alim": (["SITC0_1"], bi("Alimentos, bebidas y tabaco", "Food, drinks and tobacco")),
+    "quim": (["SITC5"], bi("Productos químicos", "Chemicals")),
+    "energia": (["SITC3"], bi("Combustibles y energía", "Fuels and energy")),
+    "otros": (["SITC2_4", "SITC9"], bi("Materias primas y otros", "Raw materials and other")),
+}
+SHORT = {"maq": bi("Maquinaria", "Machinery"), "manuf": bi("Otras manuf.", "Other manuf."), "alim": bi("Alimentos", "Food"),
+         "quim": bi("Química", "Chemicals"), "energia": bi("Energía", "Energy"), "otros": bi("Otros", "Other")}
+
+
+def _trade():
+    raw = sources.eurostat("ext_lt_intertrd", geo="ES", partner="WORLD",
+                           indic_et=["MIO_EXP_VAL", "IVOL_EXP", "IVU_EXP"], sinceTimePeriod="2002")
+    return {(r["indic_et"], r["sitc06"], r["time"]): r["value"] for r in raw}
+
+
+def composicion():
+    v = _trade()
+    years = sorted({t for (k, s, t) in v if k == "MIO_EXP_VAL" and s == "TOTAL"})
+    first, last = years[0], years[-1]
+    share = {g: {t: 100 * sum(v[("MIO_EXP_VAL", s, t)] for s in sitc) / v[("MIO_EXP_VAL", "TOTAL", t)] for t in years}
+             for g, (sitc, _) in GROUPS.items()}
+    for t in years:   # los grupos suman el total
+        assert abs(sum(share[g][t] for g in GROUPS) - 100) < 0.5, t
+    rows = [{"time": t, "series": g, "value": round(share[g][t], 1)} for g in GROUPS for t in years]
+    r1 = lambda g, t: round(share[g][t], 1)
+    snap = {t: {g: r1(g, t) for g in GROUPS} for t in (first, "2008", "2019", last)}
+    value_bn = {t: round(v[("MIO_EXP_VAL", "TOTAL", t)] / 1000, 1) for t in (first, "2019", last)}
+    assert r1("maq", last) < r1("maq", first) and r1("alim", last) > r1("alim", first) and r1("quim", last) > r1("quim", first)
+    return chart(
+        id="idt1-composicion",
+        lens="tiempo", theme="industria",
+        title=bi(f"Maquinaria y vehículos pasan del {es_num(share['maq'][first])} % de lo que exporta España en {first} al "
+                 f"{es_num(share['maq'][last])} % en {last}",
+                 f"Machinery and vehicles fall from {es_num(share['maq'][first])}% of Spain's exports in {first} to "
+                 f"{es_num(share['maq'][last])}% in {last}"),
+        subtitle=bi(f"Exportaciones de bienes de España por grupo de productos, en % del total, {first}-{last}",
+                    f"Spain's goods exports by product group, as % of the total, {first}-{last}"),
+        unit=bi("% de las exportaciones", "% of exports"),
+        source=EUROSTAT_TRADE,
+        notes={"es": ["Parte del valor de las exportaciones de bienes de España, a todos los destinos, que corresponde a cada grupo "
+                      "de la Clasificación Uniforme para el Comercio Internacional (CUCI). No incluye los servicios.",
+                      "Maquinaria y material de transporte incluye automóviles y sus piezas. Otras manufacturas: productos "
+                      "clasificados por material (acero, papel, textiles...) y artículos diversos (ropa, calzado, muebles...). "
+                      "Materias primas y otros: materias primas no comestibles, aceites y grasas, y operaciones sin clasificar."],
+               "en": ["Share of the value of Spain's goods exports, to all destinations, accounted for by each group of the Standard "
+                      "International Trade Classification (SITC). Services are not included.",
+                      "Machinery and transport equipment includes cars and car parts. Other manufactured goods: goods classified "
+                      "by material (steel, paper, textiles...) and miscellaneous articles (clothing, footwear, furniture...). Raw "
+                      "materials and other: inedible raw materials, oils and fats, and unclassified transactions."]},
+        rows=rows,
+        extra={"dimensions": {"series": {g: lab for g, (_, lab) in GROUPS.items()}}, "short_labels": SHORT,
+               "snapshot": snap, "exports_bn_eur": value_bn},
+    )
+
+
+def volumen_precio():
+    v = _trade()
+    years = sorted(t for (k, s, t) in v if k == "IVOL_EXP" and s == "TOTAL" and t >= "2015" and ("IVU_EXP", s, t) in v)
+    BASE, last = "2019", years[-1]
+    idx = lambda k, s, t: 100 * v[(k, s, t)] / v[(k, s, BASE)]
+    rows = [{"time": t, "series": name, "value": round(idx(k, "TOTAL", t), 1)}
+            for name, k in (("valor", "MIO_EXP_VAL"), ("volumen", "IVOL_EXP"), ("precio", "IVU_EXP")) for t in years]
+    ch = {name: pct(v[(k, "TOTAL", BASE)], v[(k, "TOTAL", last)])
+          for name, k in (("valor", "MIO_EXP_VAL"), ("volumen", "IVOL_EXP"), ("precio", "IVU_EXP"))}
+    by_group = {s: {name: pct(v[(k, s, BASE)], v[(k, s, last)]) for name, k in
+                    (("valor", "MIO_EXP_VAL"), ("volumen", "IVOL_EXP"), ("precio", "IVU_EXP"))}
+                for s in ("SITC0_1", "SITC2_4", "SITC3", "SITC5", "SITC6_8", "SITC7")}
+    # Volumen: año más alto de la serie desde 2015
+    vol_peak = max(years, key=lambda t: v[("IVOL_EXP", "TOTAL", t)])
+    assert ch["volumen"] < 0 < ch["valor"], ch
+    return chart(
+        id="idt2-volumen-precio",
+        lens="tiempo", theme="industria",
+        title=bi(f"Las exportaciones de bienes valen un {es_num(ch['valor'])} % más que en {BASE}, pero en volumen son un "
+                 f"{dec(-ch['volumen'], 'es')} % menores",
+                 f"Goods exports are worth {es_num(ch['valor'])}% more than in {BASE}, but in volume they are "
+                 f"{dec(-ch['volumen'], 'en')}% lower"),
+        subtitle=bi(f"Exportaciones de bienes de España: valor en euros corrientes, volumen y valor unitario (precio), "
+                    f"índice {BASE} = 100, {years[0]}-{last}",
+                    f"Spain's goods exports: value in current euros, volume and unit value (price), index {BASE} = 100, "
+                    f"{years[0]}-{last}"),
+        unit=bi(f"Índice ({BASE} = 100)", f"Index ({BASE} = 100)"),
+        source=EUROSTAT_TRADE,
+        notes={"es": ["Valor: exportaciones de bienes en euros corrientes. Volumen: cantidades exportadas, sin el efecto de los "
+                      "precios. Valor unitario: precio medio por unidad exportada.",
+                      "El valor unitario es una aproximación al precio: también sube si se venden productos más caros dentro de "
+                      "cada grupo. Volumen y precio no multiplican exactamente el valor porque Eurostat los encadena por "
+                      "separado."],
+               "en": ["Value: goods exports in current euros. Volume: quantities exported, excluding the effect of prices. Unit "
+                      "value: average price per unit exported.",
+                      "Unit value is an approximation of price: it also rises if more expensive products are sold within each "
+                      "group. Volume and price do not multiply exactly to value because Eurostat chains them separately."]},
+        rows=rows,
+        extra={"dimensions": {"series": {"valor": bi("Valor (euros corrientes)", "Value (current euros)"),
+                                         "volumen": bi("Volumen", "Volume"),
+                                         "precio": bi("Valor unitario (precio)", "Unit value (price)")}},
+               "short_labels": {"valor": bi("Valor", "Value"), "volumen": bi("Volumen", "Volume"),
+                                "precio": bi("Precio", "Price")},
+               "ref_line": {"value": 100, "label": bi(BASE, BASE)},
+               "change": ch, "change_by_group": by_group, "volume_peak": vol_peak},
+    )
+
+
+BUILDERS = [europa_peso, europa_eeuu, comunidades_peso, comunidades_produccion, composicion, volumen_precio]
