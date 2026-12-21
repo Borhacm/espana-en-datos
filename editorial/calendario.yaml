@@ -307,7 +307,7 @@ piezas:
     mirada: dentro
     titulo: "El precio de la vivienda en el tercer trimestre de 2026, por comunidad"
     idea: "variación interanual del Índice de Precios de Vivienda (INE, IPV, tabla 79563, trimestral, comprobada el 7/12/2026 con datos hasta el tercer trimestre de 2026, publicado el 4/12) por comunidad, separando vivienda nueva y de segunda mano, frente al mismo trimestre de 2025. El tema Vivienda usa la serie anual: esta nota solo actualiza el último trimestre y no repite sus titulares. Descriptivo: el IPV mide precios de compraventa, no alquileres."
-    estado: pendiente
+    estado: hecha
 
   - id: a23
     tipo: articulo

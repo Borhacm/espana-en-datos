@@ -1,0 +1,340 @@
+{
+ "id": "n11-nueva-usada",
+ "lens": "dentro",
+ "theme": "vivienda",
+ "title": {
+  "es": "La vivienda de segunda mano se encarece más que la nueva en 15 de las 17 comunidades",
+  "en": "Existing homes become more expensive than new ones in 15 of the 17 regions"
+ },
+ "subtitle": {
+  "es": "Variación del precio entre el tercer trimestre de 2025 y el de 2026, en %. En España, vivienda nueva 10,4 % y de segunda mano 12,1 %",
+  "en": "Price change between the third quarter of 2025 and that of 2026, %. In Spain, new homes 10.4% and existing homes 12.1%"
+ },
+ "unit": {
+  "es": "% de variación interanual",
+  "en": "% year-on-year change"
+ },
+ "source": {
+  "name": "INE, Índice de Precios de Vivienda",
+  "dataset": "Tabla 79563: índices por comunidad autónoma, general, vivienda nueva y de segunda mano",
+  "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=79563",
+  "license": "Reutilización libre citando la fuente"
+ },
+ "notes": {
+  "es": [
+   "Variación anual del Índice de Precios de Vivienda para la vivienda nueva y para la de segunda mano, por comunidad.",
+   "La vivienda nueva es una parte pequeña de las compraventas y su índice cambia mucho de un trimestre a otro: en algunas comunidades, la diferencia con la de segunda mano se invierte de un trimestre al siguiente.",
+   "El INE no publica el índice de vivienda nueva de Ceuta y Melilla."
+  ],
+  "en": [
+   "Year-on-year change in the House Price Index for new homes and for existing homes, by region.",
+   "New homes are a small share of sales and their index changes a lot from one quarter to the next: in some regions the gap with existing homes reverses from one quarter to the next.",
+   "INE does not publish the new-home index for Ceuta and Melilla."
+  ]
+ },
+ "retrieved": "2026-12-21",
+ "geos": {
+  "01": {
+   "es": "Andalucía",
+   "en": "Andalusia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "02": {
+   "es": "Aragón",
+   "en": "Aragon",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "03": {
+   "es": "Asturias",
+   "en": "Asturias",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "04": {
+   "es": "Baleares",
+   "en": "Balearic Is.",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "05": {
+   "es": "Canarias",
+   "en": "Canary Is.",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "06": {
+   "es": "Cantabria",
+   "en": "Cantabria",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "07": {
+   "es": "C. y León",
+   "en": "Castile-León",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "08": {
+   "es": "C.-La Mancha",
+   "en": "C.-La Mancha",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "09": {
+   "es": "Cataluña",
+   "en": "Catalonia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "10": {
+   "es": "C. Valenciana",
+   "en": "Valencian C.",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "11": {
+   "es": "Extremadura",
+   "en": "Extremadura",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "12": {
+   "es": "Galicia",
+   "en": "Galicia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "13": {
+   "es": "Madrid",
+   "en": "Madrid",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "14": {
+   "es": "Murcia",
+   "en": "Murcia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "15": {
+   "es": "Navarra",
+   "en": "Navarre",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "16": {
+   "es": "País Vasco",
+   "en": "Basque Country",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "17": {
+   "es": "La Rioja",
+   "en": "La Rioja",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "ES": {
+   "es": "España",
+   "en": "Spain",
+   "ccaa": false,
+   "aggregate": true
+  }
+ },
+ "dimensions": {
+  "time": {
+   "nueva": {
+    "es": "Vivienda nueva",
+    "en": "New homes"
+   },
+   "usada": {
+    "es": "Segunda mano",
+    "en": "Existing homes"
+   }
+  }
+ },
+ "rows": [
+  {
+   "geo": "01",
+   "time": "nueva",
+   "value": 12.0
+  },
+  {
+   "geo": "01",
+   "time": "usada",
+   "value": 12.6
+  },
+  {
+   "geo": "02",
+   "time": "nueva",
+   "value": 13.1
+  },
+  {
+   "geo": "02",
+   "time": "usada",
+   "value": 14.4
+  },
+  {
+   "geo": "03",
+   "time": "nueva",
+   "value": 13.2
+  },
+  {
+   "geo": "03",
+   "time": "usada",
+   "value": 16.1
+  },
+  {
+   "geo": "04",
+   "time": "nueva",
+   "value": 5.4
+  },
+  {
+   "geo": "04",
+   "time": "usada",
+   "value": 11.1
+  },
+  {
+   "geo": "05",
+   "time": "nueva",
+   "value": 14.7
+  },
+  {
+   "geo": "05",
+   "time": "usada",
+   "value": 11.8
+  },
+  {
+   "geo": "06",
+   "time": "nueva",
+   "value": 8.8
+  },
+  {
+   "geo": "06",
+   "time": "usada",
+   "value": 11.4
+  },
+  {
+   "geo": "07",
+   "time": "nueva",
+   "value": 13.6
+  },
+  {
+   "geo": "07",
+   "time": "usada",
+   "value": 15.1
+  },
+  {
+   "geo": "08",
+   "time": "nueva",
+   "value": 11.9
+  },
+  {
+   "geo": "08",
+   "time": "usada",
+   "value": 11.1
+  },
+  {
+   "geo": "09",
+   "time": "nueva",
+   "value": 8.8
+  },
+  {
+   "geo": "09",
+   "time": "usada",
+   "value": 10.1
+  },
+  {
+   "geo": "10",
+   "time": "nueva",
+   "value": 12.0
+  },
+  {
+   "geo": "10",
+   "time": "usada",
+   "value": 12.9
+  },
+  {
+   "geo": "11",
+   "time": "nueva",
+   "value": 3.9
+  },
+  {
+   "geo": "11",
+   "time": "usada",
+   "value": 13.1
+  },
+  {
+   "geo": "12",
+   "time": "nueva",
+   "value": 10.6
+  },
+  {
+   "geo": "12",
+   "time": "usada",
+   "value": 13.6
+  },
+  {
+   "geo": "13",
+   "time": "nueva",
+   "value": 8.8
+  },
+  {
+   "geo": "13",
+   "time": "usada",
+   "value": 12.1
+  },
+  {
+   "geo": "14",
+   "time": "nueva",
+   "value": 14.4
+  },
+  {
+   "geo": "14",
+   "time": "usada",
+   "value": 14.6
+  },
+  {
+   "geo": "15",
+   "time": "nueva",
+   "value": 6.8
+  },
+  {
+   "geo": "15",
+   "time": "usada",
+   "value": 10.8
+  },
+  {
+   "geo": "16",
+   "time": "nueva",
+   "value": 5.3
+  },
+  {
+   "geo": "16",
+   "time": "usada",
+   "value": 9.9
+  },
+  {
+   "geo": "17",
+   "time": "nueva",
+   "value": 13.3
+  },
+  {
+   "geo": "17",
+   "time": "usada",
+   "value": 14.5
+  },
+  {
+   "geo": "ES",
+   "time": "nueva",
+   "value": 10.4
+  },
+  {
+   "geo": "ES",
+   "time": "usada",
+   "value": 12.1
+  }
+ ]
+}
