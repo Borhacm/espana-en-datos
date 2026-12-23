@@ -1,0 +1,365 @@
+{
+ "id": "cie1-europa-investigadores",
+ "lens": "europa",
+ "theme": "ciencia",
+ "title": {
+  "es": "España tiene 8,8 investigadores por cada mil ocupados; la UE, 11,2",
+  "en": "Spain has 8.8 researchers per thousand people in work; the EU, 11.2"
+ },
+ "subtitle": {
+  "es": "Investigadores en equivalencia a jornada completa por cada mil ocupados, 2025. España es la 18.ª de 27",
+  "en": "Researchers in full-time equivalents per thousand people in employment, 2025. Spain ranks 18th of 27"
+ },
+ "unit": {
+  "es": "investigadores por mil ocupados",
+  "en": "researchers per thousand employed"
+ },
+ "source": {
+  "name": "Eurostat, estadísticas de I+D",
+  "license": "CC BY 4.0",
+  "dataset": "rd_p_perslf",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/rd_p_perslf/default/table"
+ },
+ "notes": {
+  "es": [
+   "Personas que se dedican a crear conocimiento nuevo en empresas, universidades, administraciones e instituciones sin fines de lucro, contadas en jornadas completas (dos investigadores a media jornada cuentan como uno), por cada mil ocupados. No incluye a técnicos ni a personal de apoyo.",
+   "Los datos de 2025 son provisionales o estimados en varios países."
+  ],
+  "en": [
+   "People engaged in creating new knowledge in businesses, universities, government and non-profit institutions, counted in full-time equivalents (two half-time researchers count as one), per thousand people in employment. It excludes technicians and support staff.",
+   "Data for 2025 are provisional or estimated in several countries."
+  ]
+ },
+ "retrieved": "2026-12-23",
+ "geos": {
+  "AUT": {
+   "es": "Austria",
+   "en": "Austria",
+   "eu": true,
+   "aggregate": false
+  },
+  "BEL": {
+   "es": "Bélgica",
+   "en": "Belgium",
+   "eu": true,
+   "aggregate": false
+  },
+  "BGR": {
+   "es": "Bulgaria",
+   "en": "Bulgaria",
+   "eu": true,
+   "aggregate": false
+  },
+  "CYP": {
+   "es": "Chipre",
+   "en": "Cyprus",
+   "eu": true,
+   "aggregate": false
+  },
+  "CZE": {
+   "es": "Chequia",
+   "en": "Czechia",
+   "eu": true,
+   "aggregate": false
+  },
+  "DEU": {
+   "es": "Alemania",
+   "en": "Germany",
+   "eu": true,
+   "aggregate": false
+  },
+  "DNK": {
+   "es": "Dinamarca",
+   "en": "Denmark",
+   "eu": true,
+   "aggregate": false
+  },
+  "ESP": {
+   "es": "España",
+   "en": "Spain",
+   "eu": true,
+   "aggregate": false
+  },
+  "EST": {
+   "es": "Estonia",
+   "en": "Estonia",
+   "eu": true,
+   "aggregate": false
+  },
+  "EU27": {
+   "es": "Unión Europea",
+   "en": "European Union",
+   "eu": true,
+   "aggregate": true
+  },
+  "FIN": {
+   "es": "Finlandia",
+   "en": "Finland",
+   "eu": true,
+   "aggregate": false
+  },
+  "FRA": {
+   "es": "Francia",
+   "en": "France",
+   "eu": true,
+   "aggregate": false
+  },
+  "GRC": {
+   "es": "Grecia",
+   "en": "Greece",
+   "eu": true,
+   "aggregate": false
+  },
+  "HRV": {
+   "es": "Croacia",
+   "en": "Croatia",
+   "eu": true,
+   "aggregate": false
+  },
+  "HUN": {
+   "es": "Hungría",
+   "en": "Hungary",
+   "eu": true,
+   "aggregate": false
+  },
+  "IRL": {
+   "es": "Irlanda",
+   "en": "Ireland",
+   "eu": true,
+   "aggregate": false
+  },
+  "ITA": {
+   "es": "Italia",
+   "en": "Italy",
+   "eu": true,
+   "aggregate": false
+  },
+  "LTU": {
+   "es": "Lituania",
+   "en": "Lithuania",
+   "eu": true,
+   "aggregate": false
+  },
+  "LUX": {
+   "es": "Luxemburgo",
+   "en": "Luxembourg",
+   "eu": true,
+   "aggregate": false
+  },
+  "LVA": {
+   "es": "Letonia",
+   "en": "Latvia",
+   "eu": true,
+   "aggregate": false
+  },
+  "MLT": {
+   "es": "Malta",
+   "en": "Malta",
+   "eu": true,
+   "aggregate": false
+  },
+  "NLD": {
+   "es": "Países Bajos",
+   "en": "Netherlands",
+   "eu": true,
+   "aggregate": false
+  },
+  "POL": {
+   "es": "Polonia",
+   "en": "Poland",
+   "eu": true,
+   "aggregate": false
+  },
+  "PRT": {
+   "es": "Portugal",
+   "en": "Portugal",
+   "eu": true,
+   "aggregate": false
+  },
+  "ROU": {
+   "es": "Rumanía",
+   "en": "Romania",
+   "eu": true,
+   "aggregate": false
+  },
+  "SVK": {
+   "es": "Eslovaquia",
+   "en": "Slovakia",
+   "eu": true,
+   "aggregate": false
+  },
+  "SVN": {
+   "es": "Eslovenia",
+   "en": "Slovenia",
+   "eu": true,
+   "aggregate": false
+  },
+  "SWE": {
+   "es": "Suecia",
+   "en": "Sweden",
+   "eu": true,
+   "aggregate": false
+  }
+ },
+ "rank": 18,
+ "countries_above": 17,
+ "series": {
+  "ESP": {
+   "2015": 6.9,
+   "2019": 7.4,
+   "2025": 8.8
+  },
+  "EU27": {
+   "2015": 8.5,
+   "2019": 9.6,
+   "2025": 11.2
+  }
+ },
+ "spend_per_researcher_kpps": {
+  "year": "2024",
+  "ESP": 145,
+  "EU27": 174
+ },
+ "rows": [
+  {
+   "geo": "AUT",
+   "time": "2025",
+   "value": 14.5
+  },
+  {
+   "geo": "BEL",
+   "time": "2025",
+   "value": 16.1
+  },
+  {
+   "geo": "BGR",
+   "time": "2025",
+   "value": 6.1
+  },
+  {
+   "geo": "CYP",
+   "time": "2025",
+   "value": 3.5
+  },
+  {
+   "geo": "CZE",
+   "time": "2025",
+   "value": 9.9
+  },
+  {
+   "geo": "DEU",
+   "time": "2025",
+   "value": 12.5
+  },
+  {
+   "geo": "DNK",
+   "time": "2025",
+   "value": 18.6
+  },
+  {
+   "geo": "ESP",
+   "time": "2025",
+   "value": 8.8
+  },
+  {
+   "geo": "EST",
+   "time": "2025",
+   "value": 11.8
+  },
+  {
+   "geo": "EU27",
+   "time": "2025",
+   "value": 11.2
+  },
+  {
+   "geo": "FIN",
+   "time": "2025",
+   "value": 20.9
+  },
+  {
+   "geo": "FRA",
+   "time": "2025",
+   "value": 13.2
+  },
+  {
+   "geo": "GRC",
+   "time": "2025",
+   "value": 12.4
+  },
+  {
+   "geo": "HRV",
+   "time": "2025",
+   "value": 6.9
+  },
+  {
+   "geo": "HUN",
+   "time": "2025",
+   "value": 9.7
+  },
+  {
+   "geo": "IRL",
+   "time": "2025",
+   "value": 12.6
+  },
+  {
+   "geo": "ITA",
+   "time": "2025",
+   "value": 7.7
+  },
+  {
+   "geo": "LTU",
+   "time": "2025",
+   "value": 8.1
+  },
+  {
+   "geo": "LUX",
+   "time": "2025",
+   "value": 11.9
+  },
+  {
+   "geo": "LVA",
+   "time": "2025",
+   "value": 5.2
+  },
+  {
+   "geo": "MLT",
+   "time": "2025",
+   "value": 3.8
+  },
+  {
+   "geo": "NLD",
+   "time": "2025",
+   "value": 13.8
+  },
+  {
+   "geo": "POL",
+   "time": "2025",
+   "value": 9.0
+  },
+  {
+   "geo": "PRT",
+   "time": "2025",
+   "value": 13.2
+  },
+  {
+   "geo": "ROU",
+   "time": "2025",
+   "value": 2.9
+  },
+  {
+   "geo": "SVK",
+   "time": "2025",
+   "value": 8.2
+  },
+  {
+   "geo": "SVN",
+   "time": "2025",
+   "value": 12.3
+  },
+  {
+   "geo": "SWE",
+   "time": "2025",
+   "value": 21.9
+  }
+ ]
+}

@@ -315,7 +315,7 @@ piezas:
     tema: ciencia
     titulo: "Ciencia e I+D: cuánto invierte España y quién lo paga"
     idea: "España frente a Europa: gasto en I+D sobre el PIB por sector de ejecución (Eurostat rd_e_gerdtot, comprobado el 7/12/2026 con datos hasta 2025) e investigadores por habitante (rd_p_persocc). Comunidades: gasto en I+D sobre el PIB regional (INE Estadística sobre Actividades de I+D, anual hasta 2024). En el tiempo: evolución desde 2008 y caída tras la crisis. Explicativos: reparto entre empresas, administraciones y universidades. No repetir la productividad del tema Productividad: enlazarlo. Descriptivo."
-    estado: pendiente
+    estado: hecha
 
   - id: a24
     tipo: articulo

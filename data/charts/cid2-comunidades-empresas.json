@@ -1,0 +1,287 @@
+{
+ "id": "cid2-comunidades-empresas",
+ "lens": "dentro",
+ "theme": "ciencia",
+ "title": {
+  "es": "Las empresas hacen el 75,5 % de la I+D en el País Vasco y el 27,6 % en Extremadura",
+  "en": "Businesses carry out 75.5% of R&D in the Basque Country and 27.6% in Extremadura"
+ },
+ "subtitle": {
+  "es": "Parte del gasto en I+D de cada comunidad que ejecutan las empresas, 2024, en %. España: 55,7 %",
+  "en": "Share of each region's R&D spending carried out by businesses, 2024, in %. Spain: 55.7%"
+ },
+ "unit": {
+  "es": "% del gasto en I+D",
+  "en": "% of R&D spending"
+ },
+ "source": {
+  "name": "Eurostat, estadísticas de I+D",
+  "license": "CC BY 4.0",
+  "dataset": "rd_e_gerdreg",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/rd_e_gerdreg/default/table"
+ },
+ "notes": {
+  "es": [
+   "Gasto en I+D que hacen las empresas en cada comunidad, en % de todo el gasto en I+D de la comunidad. El resto lo hacen universidades, administraciones e instituciones sin fines de lucro.",
+   "Mide quién hace la investigación, no quién la paga: una empresa que investiga con una subvención pública cuenta como empresa. Eurostat no publica el dato de Ceuta y Melilla."
+  ],
+  "en": [
+   "R&D spending by businesses in each region, as % of all the region's R&D spending. The rest is done by universities, government and non-profit institutions.",
+   "It measures who carries out the research, not who pays for it: a business doing research with a public grant counts as a business. Eurostat does not publish the figure for Ceuta and Melilla."
+  ]
+ },
+ "retrieved": "2026-12-23",
+ "geos": {
+  "01": {
+   "es": "Andalucía",
+   "en": "Andalusia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "02": {
+   "es": "Aragón",
+   "en": "Aragon",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "03": {
+   "es": "Asturias",
+   "en": "Asturias",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "04": {
+   "es": "Baleares",
+   "en": "Balearic Islands",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "05": {
+   "es": "Canarias",
+   "en": "Canary Islands",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "06": {
+   "es": "Cantabria",
+   "en": "Cantabria",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "07": {
+   "es": "Castilla y León",
+   "en": "Castile and León",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "08": {
+   "es": "Castilla-La Mancha",
+   "en": "Castile-La Mancha",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "09": {
+   "es": "Cataluña",
+   "en": "Catalonia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "10": {
+   "es": "Comunidad Valenciana",
+   "en": "Valencian Community",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "11": {
+   "es": "Extremadura",
+   "en": "Extremadura",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "12": {
+   "es": "Galicia",
+   "en": "Galicia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "13": {
+   "es": "Madrid",
+   "en": "Madrid",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "14": {
+   "es": "Murcia",
+   "en": "Murcia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "15": {
+   "es": "Navarra",
+   "en": "Navarre",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "16": {
+   "es": "País Vasco",
+   "en": "Basque Country",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "17": {
+   "es": "La Rioja",
+   "en": "La Rioja",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "ES": {
+   "es": "España",
+   "en": "Spain",
+   "ccaa": false,
+   "aggregate": true
+  }
+ },
+ "share_2008": {
+  "01": 33.5,
+  "02": 58.6,
+  "03": 43.1,
+  "04": 20.6,
+  "05": 22.5,
+  "06": 38.3,
+  "07": 62.0,
+  "08": 56.1,
+  "09": 60.9,
+  "10": 43.5,
+  "11": 19.3,
+  "12": 48.1,
+  "13": 57.5,
+  "14": 39.1,
+  "15": 69.0,
+  "16": 80.9,
+  "17": 56.3,
+  "ES": 54.9
+ },
+ "over_half": [
+  "16",
+  "15",
+  "09",
+  "07",
+  "03",
+  "02",
+  "13",
+  "08",
+  "14"
+ ],
+ "government_share": {
+  "01": 18.6,
+  "02": 21.9,
+  "03": 14.0,
+  "04": 33.4,
+  "05": 32.0,
+  "06": 18.8,
+  "07": 8.4,
+  "08": 14.9,
+  "09": 18.3,
+  "10": 11.4,
+  "11": 27.6,
+  "12": 12.7,
+  "13": 28.3,
+  "14": 14.6,
+  "15": 6.5,
+  "16": 7.6,
+  "17": 25.9,
+  "ES": 19.1
+ },
+ "rows": [
+  {
+   "geo": "01",
+   "time": "2024",
+   "value": 37.3
+  },
+  {
+   "geo": "02",
+   "time": "2024",
+   "value": 56.5
+  },
+  {
+   "geo": "03",
+   "time": "2024",
+   "value": 59.8
+  },
+  {
+   "geo": "04",
+   "time": "2024",
+   "value": 40.0
+  },
+  {
+   "geo": "05",
+   "time": "2024",
+   "value": 28.5
+  },
+  {
+   "geo": "06",
+   "time": "2024",
+   "value": 35.2
+  },
+  {
+   "geo": "07",
+   "time": "2024",
+   "value": 60.0
+  },
+  {
+   "geo": "08",
+   "time": "2024",
+   "value": 53.5
+  },
+  {
+   "geo": "09",
+   "time": "2024",
+   "value": 60.8
+  },
+  {
+   "geo": "10",
+   "time": "2024",
+   "value": 48.5
+  },
+  {
+   "geo": "11",
+   "time": "2024",
+   "value": 27.6
+  },
+  {
+   "geo": "12",
+   "time": "2024",
+   "value": 48.0
+  },
+  {
+   "geo": "13",
+   "time": "2024",
+   "value": 56.1
+  },
+  {
+   "geo": "14",
+   "time": "2024",
+   "value": 52.0
+  },
+  {
+   "geo": "15",
+   "time": "2024",
+   "value": 73.1
+  },
+  {
+   "geo": "16",
+   "time": "2024",
+   "value": 75.5
+  },
+  {
+   "geo": "17",
+   "time": "2024",
+   "value": 38.7
+  },
+  {
+   "geo": "ES",
+   "time": "2024",
+   "value": 55.7
+  }
+ ]
+}

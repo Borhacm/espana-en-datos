@@ -1,0 +1,353 @@
+{
+ "id": "cit1-gasto-real",
+ "lens": "tiempo",
+ "theme": "ciencia",
+ "title": {
+  "es": "El gasto real en I+D cayó un 13,1 % entre 2008 y 2014 y no recuperó el nivel de 2008 hasta 2019",
+  "en": "Real R&D spending fell by 13.1% between 2008 and 2014 and did not regain its 2008 level until 2019"
+ },
+ "subtitle": {
+  "es": "Gasto en I+D a precios constantes, índice 2008 = 100, España y UE, 2000-2025",
+  "en": "R&D spending at constant prices, index 2008 = 100, Spain and EU, 2000-2025"
+ },
+ "unit": {
+  "es": "Índice (2008 = 100)",
+  "en": "Index (2008 = 100)"
+ },
+ "source": {
+  "name": "Eurostat, estadísticas de I+D",
+  "license": "CC BY 4.0",
+  "dataset": "rd_e_gerdtot",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/rd_e_gerdtot/default/table"
+ },
+ "notes": {
+  "es": [
+   "Gasto total en I+D ejecutado en el país, descontada la inflación: en estándares de poder de compra a precios de 2005, la medida de volumen que publica Eurostat.",
+   "Los datos de 2025 son provisionales."
+  ],
+  "en": [
+   "Total R&D spending carried out in the country, adjusted for inflation: in purchasing power standards at 2005 prices, the volume measure published by Eurostat.",
+   "Data for 2025 are provisional."
+  ]
+ },
+ "retrieved": "2026-12-23",
+ "geos": {
+  "ESP": {
+   "es": "España",
+   "en": "Spain",
+   "eu": true,
+   "aggregate": false
+  },
+  "EU27": {
+   "es": "Unión Europea",
+   "en": "European Union",
+   "eu": true,
+   "aggregate": true
+  }
+ },
+ "ref_line": {
+  "value": 100,
+  "label": {
+   "es": "2008",
+   "en": "2008"
+  }
+ },
+ "short_labels": {
+  "ESP": {
+   "es": "España",
+   "en": "Spain"
+  },
+  "EU27": {
+   "es": "UE",
+   "en": "EU"
+  }
+ },
+ "low": {
+  "year": 2014,
+  "change": -13.1
+ },
+ "recovered": 2019,
+ "eu_years_below_base": [
+  2009
+ ],
+ "change_since_base": {
+  "ESP": 33.5,
+  "EU27": 46.9
+ },
+ "change_since_2019": {
+  "ESP": 32.7,
+  "EU27": 10.1
+ },
+ "sectors_since_base": {
+  "BES": 39.1,
+  "GOV": 26.2,
+  "HES": 25.2
+ },
+ "sectors_low": {
+  "BES": -16.3,
+  "GOV": -10.2,
+  "HES": -8.7
+ },
+ "rows": [
+  {
+   "geo": "ESP",
+   "time": "2000",
+   "value": 52.5
+  },
+  {
+   "geo": "ESP",
+   "time": "2001",
+   "value": 54.8
+  },
+  {
+   "geo": "ESP",
+   "time": "2002",
+   "value": 60.9
+  },
+  {
+   "geo": "ESP",
+   "time": "2003",
+   "value": 66.8
+  },
+  {
+   "geo": "ESP",
+   "time": "2004",
+   "value": 70.0
+  },
+  {
+   "geo": "ESP",
+   "time": "2005",
+   "value": 76.6
+  },
+  {
+   "geo": "ESP",
+   "time": "2006",
+   "value": 85.3
+  },
+  {
+   "geo": "ESP",
+   "time": "2007",
+   "value": 93.0
+  },
+  {
+   "geo": "ESP",
+   "time": "2008",
+   "value": 100.0
+  },
+  {
+   "geo": "ESP",
+   "time": "2009",
+   "value": 99.0
+  },
+  {
+   "geo": "ESP",
+   "time": "2010",
+   "value": 98.7
+  },
+  {
+   "geo": "ESP",
+   "time": "2011",
+   "value": 96.1
+  },
+  {
+   "geo": "ESP",
+   "time": "2012",
+   "value": 90.9
+  },
+  {
+   "geo": "ESP",
+   "time": "2013",
+   "value": 88.0
+  },
+  {
+   "geo": "ESP",
+   "time": "2014",
+   "value": 86.9
+  },
+  {
+   "geo": "ESP",
+   "time": "2015",
+   "value": 88.8
+  },
+  {
+   "geo": "ESP",
+   "time": "2016",
+   "value": 89.0
+  },
+  {
+   "geo": "ESP",
+   "time": "2017",
+   "value": 93.2
+  },
+  {
+   "geo": "ESP",
+   "time": "2018",
+   "value": 97.9
+  },
+  {
+   "geo": "ESP",
+   "time": "2019",
+   "value": 100.6
+  },
+  {
+   "geo": "ESP",
+   "time": "2020",
+   "value": 100.7
+  },
+  {
+   "geo": "ESP",
+   "time": "2021",
+   "value": 107.4
+  },
+  {
+   "geo": "ESP",
+   "time": "2022",
+   "value": 115.0
+  },
+  {
+   "geo": "ESP",
+   "time": "2023",
+   "value": 125.3
+  },
+  {
+   "geo": "ESP",
+   "time": "2024",
+   "value": 130.1
+  },
+  {
+   "geo": "ESP",
+   "time": "2025",
+   "value": 133.5
+  },
+  {
+   "geo": "EU27",
+   "time": "2000",
+   "value": 78.9
+  },
+  {
+   "geo": "EU27",
+   "time": "2001",
+   "value": 81.8
+  },
+  {
+   "geo": "EU27",
+   "time": "2002",
+   "value": 83.3
+  },
+  {
+   "geo": "EU27",
+   "time": "2003",
+   "value": 84.0
+  },
+  {
+   "geo": "EU27",
+   "time": "2004",
+   "value": 85.1
+  },
+  {
+   "geo": "EU27",
+   "time": "2005",
+   "value": 86.9
+  },
+  {
+   "geo": "EU27",
+   "time": "2006",
+   "value": 91.5
+  },
+  {
+   "geo": "EU27",
+   "time": "2007",
+   "value": 94.7
+  },
+  {
+   "geo": "EU27",
+   "time": "2008",
+   "value": 100.0
+  },
+  {
+   "geo": "EU27",
+   "time": "2009",
+   "value": 100.0
+  },
+  {
+   "geo": "EU27",
+   "time": "2010",
+   "value": 102.3
+  },
+  {
+   "geo": "EU27",
+   "time": "2011",
+   "value": 106.6
+  },
+  {
+   "geo": "EU27",
+   "time": "2012",
+   "value": 109.1
+  },
+  {
+   "geo": "EU27",
+   "time": "2013",
+   "value": 109.9
+  },
+  {
+   "geo": "EU27",
+   "time": "2014",
+   "value": 112.4
+  },
+  {
+   "geo": "EU27",
+   "time": "2015",
+   "value": 115.8
+  },
+  {
+   "geo": "EU27",
+   "time": "2016",
+   "value": 117.5
+  },
+  {
+   "geo": "EU27",
+   "time": "2017",
+   "value": 123.2
+  },
+  {
+   "geo": "EU27",
+   "time": "2018",
+   "value": 128.3
+  },
+  {
+   "geo": "EU27",
+   "time": "2019",
+   "value": 133.4
+  },
+  {
+   "geo": "EU27",
+   "time": "2020",
+   "value": 130.2
+  },
+  {
+   "geo": "EU27",
+   "time": "2021",
+   "value": 136.1
+  },
+  {
+   "geo": "EU27",
+   "time": "2022",
+   "value": 140.3
+  },
+  {
+   "geo": "EU27",
+   "time": "2023",
+   "value": 143.6
+  },
+  {
+   "geo": "EU27",
+   "time": "2024",
+   "value": 145.8
+  },
+  {
+   "geo": "EU27",
+   "time": "2025",
+   "value": 146.9
+  }
+ ]
+}

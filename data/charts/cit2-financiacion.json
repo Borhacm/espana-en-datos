@@ -1,0 +1,619 @@
+{
+ "id": "cit2-financiacion",
+ "lens": "tiempo",
+ "theme": "ciencia",
+ "title": {
+  "es": "Las empresas pagan el 47,7 % de la I+D que se hace en España; en 2009, el 43,4 %",
+  "en": "Businesses pay for 47.7% of the R&D done in Spain; in 2009, 43.4%"
+ },
+ "subtitle": {
+  "es": "Gasto en I+D ejecutado en España según quién lo financia, en % del total, 2000-2024",
+  "en": "R&D spending carried out in Spain by source of funds, as % of the total, 2000-2024"
+ },
+ "unit": {
+  "es": "% del gasto en I+D",
+  "en": "% of R&D spending"
+ },
+ "source": {
+  "name": "Eurostat, estadísticas de I+D",
+  "license": "CC BY 4.0",
+  "dataset": "rd_e_gerdfund",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/rd_e_gerdfund/default/table"
+ },
+ "notes": {
+  "es": [
+   "Reparto del gasto en I+D hecho en España según quién pone el dinero, lo ejecute quien lo ejecute. Extranjero incluye los programas de la Comisión Europea y las empresas y organismos de otros países.",
+   "Los fondos europeos que reparten las administraciones españolas, como los del Plan de Recuperación, cuentan como financiación de las administraciones. No incluye las deducciones fiscales por I+D, que reducen lo que pagan las empresas pero no se cuentan como financiación pública."
+  ],
+  "en": [
+   "Breakdown of R&D spending carried out in Spain by who provides the money, whoever carries it out. Abroad includes European Commission programmes and businesses and bodies in other countries.",
+   "EU funds distributed by Spanish government, such as those of the Recovery Plan, count as government funding. It does not include R&D tax credits, which reduce what businesses pay but are not counted as public funding."
+  ]
+ },
+ "retrieved": "2026-12-23",
+ "geos": {},
+ "dimensions": {
+  "series": {
+   "empresas": {
+    "es": "Empresas",
+    "en": "Businesses"
+   },
+   "administraciones": {
+    "es": "Administraciones públicas",
+    "en": "Government"
+   },
+   "extranjero": {
+    "es": "Extranjero",
+    "en": "Abroad"
+   },
+   "otros": {
+    "es": "Universidades y sin fines de lucro",
+    "en": "Universities and non-profits"
+   }
+  }
+ },
+ "short_labels": {
+  "empresas": {
+   "es": "Empresas",
+   "en": "Businesses"
+  },
+  "administraciones": {
+   "es": "Sector público",
+   "en": "Government"
+  },
+  "extranjero": {
+   "es": "Extranjero",
+   "en": "Abroad"
+  },
+  "otros": {
+   "es": "Otros",
+   "en": "Other"
+  }
+ },
+ "snapshot": {
+  "2000": {
+   "empresas": 49.7,
+   "administraciones": 38.6,
+   "extranjero": 4.9,
+   "otros": 6.8
+  },
+  "2008": {
+   "empresas": 45.0,
+   "administraciones": 45.6,
+   "extranjero": 5.7,
+   "otros": 3.8
+  },
+  "2009": {
+   "empresas": 43.4,
+   "administraciones": 47.1,
+   "extranjero": 5.5,
+   "otros": 4.1
+  },
+  "2010": {
+   "empresas": 43.0,
+   "administraciones": 46.6,
+   "extranjero": 5.7,
+   "otros": 4.6
+  },
+  "2024": {
+   "empresas": 47.7,
+   "administraciones": 38.6,
+   "extranjero": 8.8,
+   "otros": 4.9
+  }
+ },
+ "government_peak": 2009,
+ "business_low": 2010,
+ "eu": {
+  "year": 2023,
+  "BES": 56.7,
+  "GOV": 30.1,
+  "ROW": 10.9
+ },
+ "european_commission": {
+  "2008": 2.6,
+  "2024": 5.0
+ },
+ "rows": [
+  {
+   "time": "2000",
+   "series": "empresas",
+   "value": 49.7
+  },
+  {
+   "time": "2001",
+   "series": "empresas",
+   "value": 47.2
+  },
+  {
+   "time": "2002",
+   "series": "empresas",
+   "value": 48.9
+  },
+  {
+   "time": "2003",
+   "series": "empresas",
+   "value": 48.4
+  },
+  {
+   "time": "2004",
+   "series": "empresas",
+   "value": 48.0
+  },
+  {
+   "time": "2005",
+   "series": "empresas",
+   "value": 46.3
+  },
+  {
+   "time": "2006",
+   "series": "empresas",
+   "value": 47.1
+  },
+  {
+   "time": "2007",
+   "series": "empresas",
+   "value": 45.5
+  },
+  {
+   "time": "2008",
+   "series": "empresas",
+   "value": 45.0
+  },
+  {
+   "time": "2009",
+   "series": "empresas",
+   "value": 43.4
+  },
+  {
+   "time": "2010",
+   "series": "empresas",
+   "value": 43.0
+  },
+  {
+   "time": "2011",
+   "series": "empresas",
+   "value": 44.3
+  },
+  {
+   "time": "2012",
+   "series": "empresas",
+   "value": 45.6
+  },
+  {
+   "time": "2013",
+   "series": "empresas",
+   "value": 46.3
+  },
+  {
+   "time": "2014",
+   "series": "empresas",
+   "value": 46.4
+  },
+  {
+   "time": "2015",
+   "series": "empresas",
+   "value": 45.8
+  },
+  {
+   "time": "2016",
+   "series": "empresas",
+   "value": 46.7
+  },
+  {
+   "time": "2017",
+   "series": "empresas",
+   "value": 47.8
+  },
+  {
+   "time": "2018",
+   "series": "empresas",
+   "value": 49.5
+  },
+  {
+   "time": "2019",
+   "series": "empresas",
+   "value": 49.1
+  },
+  {
+   "time": "2020",
+   "series": "empresas",
+   "value": 49.2
+  },
+  {
+   "time": "2021",
+   "series": "empresas",
+   "value": 50.2
+  },
+  {
+   "time": "2022",
+   "series": "empresas",
+   "value": 49.3
+  },
+  {
+   "time": "2023",
+   "series": "empresas",
+   "value": 48.0
+  },
+  {
+   "time": "2024",
+   "series": "empresas",
+   "value": 47.7
+  },
+  {
+   "time": "2000",
+   "series": "administraciones",
+   "value": 38.6
+  },
+  {
+   "time": "2001",
+   "series": "administraciones",
+   "value": 39.9
+  },
+  {
+   "time": "2002",
+   "series": "administraciones",
+   "value": 39.1
+  },
+  {
+   "time": "2003",
+   "series": "administraciones",
+   "value": 40.1
+  },
+  {
+   "time": "2004",
+   "series": "administraciones",
+   "value": 41.0
+  },
+  {
+   "time": "2005",
+   "series": "administraciones",
+   "value": 43.0
+  },
+  {
+   "time": "2006",
+   "series": "administraciones",
+   "value": 42.5
+  },
+  {
+   "time": "2007",
+   "series": "administraciones",
+   "value": 43.7
+  },
+  {
+   "time": "2008",
+   "series": "administraciones",
+   "value": 45.6
+  },
+  {
+   "time": "2009",
+   "series": "administraciones",
+   "value": 47.1
+  },
+  {
+   "time": "2010",
+   "series": "administraciones",
+   "value": 46.6
+  },
+  {
+   "time": "2011",
+   "series": "administraciones",
+   "value": 44.5
+  },
+  {
+   "time": "2012",
+   "series": "administraciones",
+   "value": 43.1
+  },
+  {
+   "time": "2013",
+   "series": "administraciones",
+   "value": 41.6
+  },
+  {
+   "time": "2014",
+   "series": "administraciones",
+   "value": 41.4
+  },
+  {
+   "time": "2015",
+   "series": "administraciones",
+   "value": 40.9
+  },
+  {
+   "time": "2016",
+   "series": "administraciones",
+   "value": 40.0
+  },
+  {
+   "time": "2017",
+   "series": "administraciones",
+   "value": 38.9
+  },
+  {
+   "time": "2018",
+   "series": "administraciones",
+   "value": 37.6
+  },
+  {
+   "time": "2019",
+   "series": "administraciones",
+   "value": 37.9
+  },
+  {
+   "time": "2020",
+   "series": "administraciones",
+   "value": 38.5
+  },
+  {
+   "time": "2021",
+   "series": "administraciones",
+   "value": 37.5
+  },
+  {
+   "time": "2022",
+   "series": "administraciones",
+   "value": 37.7
+  },
+  {
+   "time": "2023",
+   "series": "administraciones",
+   "value": 38.3
+  },
+  {
+   "time": "2024",
+   "series": "administraciones",
+   "value": 38.6
+  },
+  {
+   "time": "2000",
+   "series": "extranjero",
+   "value": 4.9
+  },
+  {
+   "time": "2001",
+   "series": "extranjero",
+   "value": 7.7
+  },
+  {
+   "time": "2002",
+   "series": "extranjero",
+   "value": 6.8
+  },
+  {
+   "time": "2003",
+   "series": "extranjero",
+   "value": 5.7
+  },
+  {
+   "time": "2004",
+   "series": "extranjero",
+   "value": 6.2
+  },
+  {
+   "time": "2005",
+   "series": "extranjero",
+   "value": 5.7
+  },
+  {
+   "time": "2006",
+   "series": "extranjero",
+   "value": 5.9
+  },
+  {
+   "time": "2007",
+   "series": "extranjero",
+   "value": 7.0
+  },
+  {
+   "time": "2008",
+   "series": "extranjero",
+   "value": 5.7
+  },
+  {
+   "time": "2009",
+   "series": "extranjero",
+   "value": 5.5
+  },
+  {
+   "time": "2010",
+   "series": "extranjero",
+   "value": 5.7
+  },
+  {
+   "time": "2011",
+   "series": "extranjero",
+   "value": 6.7
+  },
+  {
+   "time": "2012",
+   "series": "extranjero",
+   "value": 6.6
+  },
+  {
+   "time": "2013",
+   "series": "extranjero",
+   "value": 7.4
+  },
+  {
+   "time": "2014",
+   "series": "extranjero",
+   "value": 7.4
+  },
+  {
+   "time": "2015",
+   "series": "extranjero",
+   "value": 8.0
+  },
+  {
+   "time": "2016",
+   "series": "extranjero",
+   "value": 8.1
+  },
+  {
+   "time": "2017",
+   "series": "extranjero",
+   "value": 8.2
+  },
+  {
+   "time": "2018",
+   "series": "extranjero",
+   "value": 7.9
+  },
+  {
+   "time": "2019",
+   "series": "extranjero",
+   "value": 8.2
+  },
+  {
+   "time": "2020",
+   "series": "extranjero",
+   "value": 7.7
+  },
+  {
+   "time": "2021",
+   "series": "extranjero",
+   "value": 7.5
+  },
+  {
+   "time": "2022",
+   "series": "extranjero",
+   "value": 8.5
+  },
+  {
+   "time": "2023",
+   "series": "extranjero",
+   "value": 9.0
+  },
+  {
+   "time": "2024",
+   "series": "extranjero",
+   "value": 8.8
+  },
+  {
+   "time": "2000",
+   "series": "otros",
+   "value": 6.8
+  },
+  {
+   "time": "2001",
+   "series": "otros",
+   "value": 5.3
+  },
+  {
+   "time": "2002",
+   "series": "otros",
+   "value": 5.2
+  },
+  {
+   "time": "2003",
+   "series": "otros",
+   "value": 5.8
+  },
+  {
+   "time": "2004",
+   "series": "otros",
+   "value": 4.8
+  },
+  {
+   "time": "2005",
+   "series": "otros",
+   "value": 5.0
+  },
+  {
+   "time": "2006",
+   "series": "otros",
+   "value": 4.5
+  },
+  {
+   "time": "2007",
+   "series": "otros",
+   "value": 3.9
+  },
+  {
+   "time": "2008",
+   "series": "otros",
+   "value": 3.8
+  },
+  {
+   "time": "2009",
+   "series": "otros",
+   "value": 4.1
+  },
+  {
+   "time": "2010",
+   "series": "otros",
+   "value": 4.6
+  },
+  {
+   "time": "2011",
+   "series": "otros",
+   "value": 4.5
+  },
+  {
+   "time": "2012",
+   "series": "otros",
+   "value": 4.6
+  },
+  {
+   "time": "2013",
+   "series": "otros",
+   "value": 4.7
+  },
+  {
+   "time": "2014",
+   "series": "otros",
+   "value": 4.8
+  },
+  {
+   "time": "2015",
+   "series": "otros",
+   "value": 5.2
+  },
+  {
+   "time": "2016",
+   "series": "otros",
+   "value": 5.2
+  },
+  {
+   "time": "2017",
+   "series": "otros",
+   "value": 5.1
+  },
+  {
+   "time": "2018",
+   "series": "otros",
+   "value": 5.0
+  },
+  {
+   "time": "2019",
+   "series": "otros",
+   "value": 4.8
+  },
+  {
+   "time": "2020",
+   "series": "otros",
+   "value": 4.6
+  },
+  {
+   "time": "2021",
+   "series": "otros",
+   "value": 4.8
+  },
+  {
+   "time": "2022",
+   "series": "otros",
+   "value": 4.5
+  },
+  {
+   "time": "2023",
+   "series": "otros",
+   "value": 4.7
+  },
+  {
+   "time": "2024",
+   "series": "otros",
+   "value": 4.9
+  }
+ ]
+}

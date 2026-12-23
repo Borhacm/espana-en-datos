@@ -1,0 +1,145 @@
+{
+ "id": "cie2-europa-sectores",
+ "lens": "europa",
+ "theme": "ciencia",
+ "title": {
+  "es": "El 40,9 % de los investigadores españoles trabaja en empresas; en la UE, el 57,0 %",
+  "en": "40.9% of Spanish researchers work in businesses; in the EU, 57.0%"
+ },
+ "subtitle": {
+  "es": "Investigadores por sector en el que trabajan, 2024, en % del total, en equivalencia a jornada completa. Punto hueco: media de la UE; punto lleno: España",
+  "en": "Researchers by the sector they work in, 2024, as % of the total, in full-time equivalents. Hollow dot: EU average; solid dot: Spain"
+ },
+ "unit": {
+  "es": "% de los investigadores",
+  "en": "% of researchers"
+ },
+ "source": {
+  "name": "Eurostat, estadísticas de I+D",
+  "license": "CC BY 4.0",
+  "dataset": "rd_p_persocc",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/rd_p_persocc/default/table"
+ },
+ "notes": {
+  "es": [
+   "Reparto de los investigadores, en jornadas completas, según el sector en el que hacen la investigación. Universidades incluye los hospitales universitarios; administraciones, los organismos públicos de investigación como el CSIC.",
+   "Los porcentajes están redondeados a un decimal. Datos de 2024, el último año con todos los sectores de la UE."
+  ],
+  "en": [
+   "Breakdown of researchers, in full-time equivalents, by the sector in which they carry out research. Universities include university hospitals; government includes public research bodies such as CSIC, Spain's national research council.",
+   "Percentages are rounded to one decimal place. Data for 2024, the latest year with all EU sectors."
+  ]
+ },
+ "retrieved": "2026-12-23",
+ "geos": {
+  "BES": {
+   "es": "Empresas",
+   "en": "Businesses",
+   "aggregate": true
+  },
+  "HES": {
+   "es": "Universidades",
+   "en": "Universities",
+   "aggregate": true
+  },
+  "GOV": {
+   "es": "Administraciones públicas",
+   "en": "Government",
+   "aggregate": true
+  },
+  "PNP": {
+   "es": "Instituciones sin fines de lucro",
+   "en": "Non-profit institutions",
+   "aggregate": true
+  }
+ },
+ "dimensions": {
+  "time": {
+   "0-ue": {
+    "es": "Media de la UE",
+    "en": "EU average"
+   },
+   "1-espana": {
+    "es": "España",
+    "en": "Spain"
+   }
+  }
+ },
+ "year": "2024",
+ "shares": {
+  "ESP": {
+   "BES": 40.9,
+   "HES": 44.2,
+   "GOV": 14.6,
+   "PNP": 0.3
+  },
+  "EU27": {
+   "BES": 57.0,
+   "HES": 31.5,
+   "GOV": 10.1,
+   "PNP": 1.3
+  }
+ },
+ "women_share_hc": {
+  "ESP": {
+   "year": "2024",
+   "value": 41.6
+  },
+  "EU27": {
+   "year": "2023",
+   "value": 34.3
+  }
+ },
+ "researchers_fte_es": {
+  "2015": 122437,
+  "2019": 143974,
+  "2024": 184428
+ },
+ "researchers_fte_es_business": {
+  "2015": 45151,
+  "2019": 54888,
+  "2024": 75375
+ },
+ "rows": [
+  {
+   "geo": "BES",
+   "time": "0-ue",
+   "value": 57.0
+  },
+  {
+   "geo": "BES",
+   "time": "1-espana",
+   "value": 40.9
+  },
+  {
+   "geo": "HES",
+   "time": "0-ue",
+   "value": 31.5
+  },
+  {
+   "geo": "HES",
+   "time": "1-espana",
+   "value": 44.2
+  },
+  {
+   "geo": "GOV",
+   "time": "0-ue",
+   "value": 10.1
+  },
+  {
+   "geo": "GOV",
+   "time": "1-espana",
+   "value": 14.6
+  },
+  {
+   "geo": "PNP",
+   "time": "0-ue",
+   "value": 1.3
+  },
+  {
+   "geo": "PNP",
+   "time": "1-espana",
+   "value": 0.3
+  }
+ ]
+}
