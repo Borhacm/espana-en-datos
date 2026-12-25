@@ -2,6 +2,7 @@
 // Portada: abre la última pieza publicada con su gráfico (o la fijada en PINNED, lib/home.ts); después, las cifras de
 // la comunidad del lector, los temas agrupados en filas y las elecciones del 29N.
 import Base from "../layouts/Base.astro";
+import Signup from "../components/Signup.astro";
 import SeatBar from "../components/SeatBar.astro";
 import { formatDate, paths, regionPath, themePath, ui, type Lang } from "../lib/i18n";
 import { GROUPS, cardData, cardsFor, latestPieces, leadPiece, shortTitle, sparkPaths } from "../lib/home";
@@ -228,6 +229,8 @@ const resOthers = res.parties.slice(4).reduce((s, p) => s + p.seats, 0);
     </ul>
     <a class="all" href={paths.elections[lang]}>{copy.resLink}</a>
   </section>
+
+  <Signup lang={lang} place="home" />
 
   <section class="wrap about" data-ev-section="about">
     <p>{copy.about} <a href={paths.method[lang]}>{copy.method}</a></p>

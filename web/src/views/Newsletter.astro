@@ -1,0 +1,34 @@
+---
+// Páginas a las que vuelve el lector tras suscribirse y tras confirmar (ver lib/newsletter.ts)
+import Base from "../layouts/Base.astro";
+import { paths, type Lang } from "../lib/i18n";
+import { STEPS, type Step } from "../lib/newsletter";
+
+interface Props { lang: Lang; step: Step }
+const { lang, step } = Astro.props;
+const copy = {
+  es: {
+    sent: ["Falta un paso: revisa tu correo", "Te hemos enviado un mensaje con un enlace para confirmar la suscripción. Si no lo ves en unos minutos, mira en la carpeta de correo no deseado."],
+    confirmed: ["Suscripción confirmada", "Recibirás un correo a la semana con lo que publiquemos. Puedes darte de baja desde cualquier envío."],
+    home: "Ir a la portada",
+  },
+  en: {
+    sent: ["One more step: check your email", "We have sent you a message with a link to confirm your subscription. If you don’t see it in a few minutes, look in your spam folder."],
+    confirmed: ["Subscription confirmed", "You will get one email a week with what we publish. You can unsubscribe from any issue."],
+    home: "Go to the home page",
+  },
+}[lang];
+const [title, text] = copy[step];
+---
+<Base lang={lang} path={STEPS[step]} title={title} description={text} noindex>
+  <section class="wrap prose step" data-newsletter-step={step}>
+    <h1>{title}</h1>
+    <p>{text}</p>
+    <p><a href={paths.home[lang]}>{copy.home}</a></p>
+  </section>
+</Base>
+
+<style>
+  .step { padding-block: 4rem 2rem; }
+  .step h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 1rem; }
+</style>

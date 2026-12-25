@@ -4,6 +4,7 @@ import PageHead from "../components/PageHead.astro";
 import SectionBar from "../components/SectionBar.astro";
 import LensSection from "../components/LensSection.astro";
 import LinkList from "../components/LinkList.astro";
+import Signup from "../components/Signup.astro";
 import { LENSES, figuresOf, lensById, localizeHref, notesOf, published, type Theme } from "../lib/themes";
 import { formatDate, lensPath, notePath, themePath, type Lang } from "../lib/i18n";
 import { sourceName } from "../lib/content-types";
@@ -54,6 +55,8 @@ const notes = notesOf(theme.id);
       <ul>{theme.sources.map((s) => <li><a href={localizeHref(s.url, lang)} rel="noopener">{sourceName(s, lang)}</a></li>)}</ul>
     </section>
   )}
+
+  <Signup lang={lang} place="theme" />
 
   {notes.length > 0 && (
     <section class="wrap others">

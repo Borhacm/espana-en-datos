@@ -1,0 +1,8 @@
+---
+import View from "../../views/Newsletter.astro";
+import { stepPaths } from "../../lib/newsletter";
+
+export const getStaticPaths = () => stepPaths("es");
+const { step } = Astro.props;
+---
+<View lang="es" step={step} />

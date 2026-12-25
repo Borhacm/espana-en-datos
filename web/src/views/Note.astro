@@ -4,6 +4,7 @@ import Base from "../layouts/Base.astro";
 import Blocks from "../components/Blocks.astro";
 import FocusSelect from "../components/FocusSelect.astro";
 import LinkList from "../components/LinkList.astro";
+import Signup from "../components/Signup.astro";
 import { NOTES, lensById, localizeHref, themeById, type Bi, type Note } from "../lib/themes";
 import { formatDate, lensPath, notePath, paths, themePath, type Lang } from "../lib/i18n";
 import { sourceName } from "../lib/content-types";
@@ -60,6 +61,8 @@ const toc = note.body.filter((b): b is { h: Bi; id: string } => "h" in b);
 
     {theme && <p class="cross"><a href={themePath(theme.slug)[lang]}>{copy.read}: {theme.title[lang]}</a></p>}
   </article>
+
+  <Signup lang={lang} place="note" />
 
   {others.length > 0 && (
     <section class="wrap others">

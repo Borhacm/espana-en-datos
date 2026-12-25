@@ -11,6 +11,8 @@
 //   home_click        clic en un enlace de la portada (location: bloque, link_path)
 //   search            búsqueda terminada (search_term, results_count); search_no_results si no hay nada
 //   search_click      abre un resultado (search_term, link_path, position)
+//   newsletter_submit  envía el alta en el correo semanal (location: home, theme o note). Nunca lleva la dirección
+//   newsletter_signup  suscripción confirmada desde el correo (página a la que devuelve Brevo)
 //   menu_open         abre el menú en pantallas estrechas
 //   simulator_preset  pulsa «Media de encuestas» o «Resultado de 2023» (preset)
 // Del DS, sin configurar nada: web_vital, js_error, outbound_click, page_not_found (página 404).
@@ -66,3 +68,10 @@ document.addEventListener("input", (e) => {
   simUsed = true;
   send("simulator_use", { action: "slider" });
 });
+
+// Correo semanal: el envío lleva fuera de la página; la confirmación llega desde el enlace del correo
+document.addEventListener("submit", (e) => {
+  const place = (e.target as HTMLElement).dataset.signup;
+  if (place) send("newsletter_submit", { location: place });
+});
+if (document.querySelector("[data-newsletter-step=confirmed]")) send("newsletter_signup");

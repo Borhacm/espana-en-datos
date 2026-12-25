@@ -1,0 +1,63 @@
+---
+// Alta en el aviso semanal. Es un POST normal al formulario de Brevo: funciona sin JavaScript y no carga nada de Brevo
+// en la página. No se dibuja si no está configurado (lib/newsletter.ts).
+import { paths, type Lang } from "../lib/i18n";
+import { formUrl } from "../lib/newsletter";
+
+interface Props { lang: Lang; /** Dónde está, para la analítica */ place: "home" | "theme" | "note" }
+const { lang, place } = Astro.props;
+const action = formUrl(lang);
+const copy = {
+  es: {
+    title: "Lo nuevo, una vez a la semana",
+    dek: "Un correo con las piezas publicadas esa semana. Si no hay ninguna, no llega.",
+    label: "Tu correo",
+    button: "Suscribirme",
+    note: "Usamos tu correo solo para este aviso. Puedes darte de baja desde cualquier envío.",
+    privacy: "Privacidad",
+  },
+  en: {
+    title: "What’s new, once a week",
+    dek: "One email with the pieces published that week. If there are none, nothing is sent.",
+    label: "Your email",
+    button: "Subscribe",
+    note: "We use your email only for this newsletter. You can unsubscribe from any issue.",
+    privacy: "Privacy",
+  },
+}[lang];
+---
+{action && (
+  <section class="wrap signup" aria-labelledby="signup-h">
+    <div class="box">
+      <div>
+        <h2 id="signup-h">{copy.title}</h2>
+        <p>{copy.dek}</p>
+      </div>
+      <form method="post" action={action} data-signup={place}>
+        <label for="signup-email">{copy.label}</label>
+        <div class="field">
+          <input id="signup-email" name="EMAIL" type="email" autocomplete="email" required maxlength="254" />
+          <button type="submit">{copy.button}</button>
+        </div>
+        <div class="trap" aria-hidden="true"><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" /></div>
+        <input type="hidden" name="locale" value={lang} />
+        <input type="hidden" name="html_type" value="simple" />
+        <p class="note">{copy.note} <a href={`${paths.method[lang]}#privacidad`}>{copy.privacy}</a></p>
+      </form>
+    </div>
+  </section>
+)}
+
+<style>
+  .signup { padding-top: clamp(3rem, 6vw, 4.5rem); }
+  .box { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem clamp(2rem, 5vw, 4rem); padding-block: clamp(1.5rem, 3vw, 2.25rem); border-block: 2px solid var(--ink); }
+  h2 { font-size: var(--ds-text-h2); }
+  p { margin: 0.4rem 0 0; line-height: 1.45; color: var(--ink-2); }
+  label { display: block; margin-bottom: 0.4rem; font-family: var(--font-semi); font-size: var(--ds-text-small); color: var(--ink-2); }
+  .field { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .field input { flex: 1 1 12rem; min-width: 0; min-height: 48px; padding: 0.5rem 0.9rem; font: 500 1.05rem var(--font-semi); color: var(--ink); background: var(--paper-raised); border: 1px solid var(--ink-3); border-radius: 4px; }
+  button { min-height: 48px; padding: 0.5rem 1.2rem; font: 600 1rem var(--font-semi); color: var(--paper); background: var(--ink); border: 0; border-radius: 4px; cursor: pointer; }
+  .trap { position: absolute; left: -9999px; }
+  .note { font-size: var(--ds-text-small); color: var(--ink-3); }
+  @media (max-width: 420px) { button { flex: 1 1 100%; } }
+</style>
