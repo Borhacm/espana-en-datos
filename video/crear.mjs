@@ -1,9 +1,9 @@
-// Vídeo vertical (1080 × 1350) de un gráfico de líneas, para LinkedIn. Uso y opciones en README.md.
+// Vídeo vertical (1080 × 1350) de un gráfico de líneas o de un ranking, para LinkedIn. Uso y opciones en README.md.
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { construir, graficosDeLineas } from "./construir.mjs";
+import { construir, graficos } from "./construir.mjs";
 
 const AQUI = import.meta.dirname;
 
@@ -20,16 +20,18 @@ try {
   const { values: o, positionals: [id] } = parseArgs({
     allowPositionals: true,
     options: {
-      destacar: { type: "string" }, marcar: { type: "string" }, titulo: { type: "string" }, nota: { type: "string" },
+      destacar: { type: "string" }, marcar: { type: "string" }, titulo: { type: "string" }, nota: { type: "string" }, filas: { type: "string" },
       en: { type: "boolean", default: false }, lista: { type: "boolean", default: false },
     },
   });
   if (o.lista || !id) {
-    console.log(Object.keys(await graficosDeLineas()).sort().join("\n"));
+    console.log(Object.keys(await graficos()).sort().join("\n"));
     if (!o.lista) throw new Error("\nFalta el identificador del gráfico: npm run crear -- <id>");
     process.exit(0);
   }
   const lista = (s) => (s ? s.split(",").map((v) => v.trim()) : []);
+  const filas = o.filas === undefined ? undefined : Number(o.filas);
+  if (filas !== undefined && !(Number.isInteger(filas) && filas >= 4)) throw new Error("--filas tiene que ser un número entero, 4 o más");
   const lang = o.en ? "en" : "es";
   const nombre = `${id}-${lang}`;
   const trabajo = join(AQUI, ".trabajo", nombre);
@@ -37,7 +39,7 @@ try {
   rmSync(trabajo, { recursive: true, force: true });
   mkdirSync(salida, { recursive: true });
   const { duracion } = await construir(id, trabajo, {
-    lang, destacar: lista(o.destacar), titulo: o.titulo, nota: o.nota,
+    lang, filas, destacar: lista(o.destacar), titulo: o.titulo, nota: o.nota,
     marcar: lista(o.marcar).map((m) => { const [serie, tiempo] = m.split(":"); return { serie, tiempo }; }),
   });
 

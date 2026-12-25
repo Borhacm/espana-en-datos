@@ -44,7 +44,7 @@ Desde `web/`: `npm run dev`, `npm run build`, `npm run check` (dibuja todos los 
 
 ## Vídeos para LinkedIn
 
-Desde `video/`: `npm run crear -- <id del gráfico>` convierte un gráfico de líneas en un vídeo vertical con su portada. Opciones en [video/README.md](video/README.md).
+Desde `video/`: `npm run crear -- <id del gráfico>` convierte un gráfico de líneas o un ranking en un vídeo vertical con su portada. Opciones en [video/README.md](video/README.md).
 
 ## Reglas editoriales
 

@@ -46,8 +46,6 @@ const NS = "http://www.w3.org/2000/svg";
 const cifra = new Intl.NumberFormat(D.lang, { minimumFractionDigits: D.digitos, maximumFractionDigits: D.digitos, useGrouping: "always" }).format;
 const fmt = (v) => cifra(v) + (D.porcentaje ? (D.lang === "es" ? "\u00a0%" : "%") : "");
 const fmtEje = new Intl.NumberFormat(D.lang, { maximumFractionDigits: 2, useGrouping: "always" }).format;
-const hayDestacadas = D.series.some((s) => s.destacada);
-
 function montar() {
   $(".tema").textContent = D.tema;
   $("h1").textContent = D.titulo;
@@ -60,7 +58,7 @@ function montar() {
     $("h1").style.fontSize = px + "px";
     if ($("h1").offsetHeight <= px * 1.06 * 3 + 4) break;
   }
-  if (D.eventos.length) {
+  if (D.eventos?.length) {
     $(".eventos").hidden = false;
     D.eventos.forEach((e, i) => {
       const li = document.createElement("li"), n = document.createElement("b");
@@ -85,6 +83,63 @@ function montar() {
     return w;
   };
 
+  const tl = gsap.timeline({ paused: true });
+  (D.barras ? ranking : lineas)(svg, el, mide, tl);
+  tl.to({}, { duration: 0.01 }, __DURACION__ - 0.02);
+  window.__timelines = window.__timelines || {};
+  window.__timelines.main = tl;
+}
+
+/** Barras horizontales, de la última posición a la primera */
+function ranking(svg, el, mide, tl) {
+  const W = 952, H = $("#hueco").clientHeight, n = D.barras.length;
+  svg.setAttribute("width", W);
+  svg.setAttribute("height", H);
+  const fila = Math.min(H / n, 84), grueso = Math.min(fila * 0.66, 46), tam = Math.max(18, Math.min(30, fila * 0.8));
+  const peso = (b) => (b.fuerte ? 600 : 400);
+  const filas = D.barras.filter((b) => !b.faltan);
+  // Columna de nombres: lo que pida el más largo, hasta el 42 %. Los que no caben van en dos líneas
+  const TOPE = W * 0.42;
+  const partir = (b) => {
+    if (mide(b.nombre, tam, peso(b)) <= TOPE) return [b.nombre];
+    const p = b.nombre.split(" ");
+    const cortes = p.slice(1).map((_, i) => [p.slice(0, i + 1).join(" "), p.slice(i + 1).join(" ")]);
+    const ancho = (c) => Math.max(...c.map((t) => mide(t, tam, peso(b))));
+    return cortes.sort((a, c) => ancho(a) - ancho(c))[0] ?? [b.nombre];
+  };
+  for (const b of filas) b.trozos = partir(b);
+  const L = Math.max(...filas.flatMap((b) => b.trozos.map((t) => mide(t, tam, peso(b))))) + 16;
+  const R = W - Math.max(...filas.map((b) => mide(fmt(b.v), tam, 600))) - 12;
+  const vs = filas.map((b) => b.v), min = Math.min(0, ...vs), max = Math.max(0, ...vs);
+  const x = (v) => L + ((R - L) * (v - min)) / (max - min);
+
+  let cuando = 0.8;
+  const paso = 6 / n, crecer = 0.55;
+  for (let i = n - 1; i >= 0; i--) {
+    const b = D.barras[i], cy = fila * (i + 0.5), base = cy + tam * 0.36;
+    if (b.faltan) {
+      const texto = D.lang === "es" ? `… ${b.faltan} más, en la web …` : `… ${b.faltan} more on the website …`;
+      const t = el("text", { x: x(0) + 10, y: base, "font-size": tam * 0.9, opacity: 0, fill: "var(--ink-3)" }, texto);
+      tl.to(t, { attr: { opacity: 1 }, duration: 0.2 }, cuando);
+      cuando += paso;
+      continue;
+    }
+    const estilo = { "font-size": tam, "font-weight": peso(b), opacity: 0, style: `fill:var(${b.fuerte ? "--ink" : "--ink-2"})` };
+    const nombres = b.trozos.map((t, j) => el("text", { ...estilo, x: L - 14, y: base + (j - (b.trozos.length - 1) / 2) * tam * 1.12, "text-anchor": "end" }, t));
+    const barra = el("rect", { x: x(0), y: cy - grueso / 2, width: 0, height: grueso, rx: 3, style: `fill:var(${b.color})` });
+    // La cifra aparece ya con su valor, al acabar de crecer la barra: nunca se ve un número que no sea el dato
+    const valor = el("text", { ...estilo, "font-weight": b.fuerte ? 600 : 400, x: Math.max(x(b.v), x(0)) + 10, y: base }, fmt(b.v));
+    tl.to(nombres, { attr: { opacity: 1 }, duration: 0.2 }, cuando);
+    tl.to(barra, { attr: { x: Math.min(x(0), x(b.v)), width: Math.abs(x(b.v) - x(0)) }, duration: crecer, ease: "power2.out" }, cuando);
+    tl.to(valor, { attr: { opacity: 1 }, duration: 0.2 }, cuando + crecer - 0.15);
+    cuando += paso + (b.fuerte ? 0.6 : 0);
+  }
+  el("line", { x1: x(0), x2: x(0), y1: 0, y2: fila * n, stroke: "var(--rule-strong)", "stroke-width": 2 });
+}
+
+/** Líneas que avanzan en el tiempo */
+function lineas(svg, el, mide, tl) {
+  const hayDestacadas = D.series.some((s) => s.destacada);
   // Estilo de cada serie. Con series destacadas, las demás pasan a gris
   const S = D.series.map((s) => {
     const fuerte = s.destacada || !hayDestacadas;
@@ -214,7 +269,6 @@ function montar() {
   let actual = D.t0;
   const cursor = { get t() { return actual; }, set t(v) { actual = v; dibujar(v); } };
   dibujar(D.t0);
-  const tl = gsap.timeline({ paused: true });
   const tramo = D.t1 - D.t0;
   let desde = D.t0, cuando = 1;
   for (const m of [...marcas, { t: D.t1, partes: [] }]) {
@@ -226,9 +280,6 @@ function montar() {
   }
   // Con el dibujo terminado, el año de fondo sobra: ya está en el eje
   tl.to(reloj, { attr: { opacity: 0 }, duration: 0.5 }, cuando + 0.4);
-  tl.to({}, { duration: 0.01 }, __DURACION__ - 0.02);
-  window.__timelines = window.__timelines || {};
-  window.__timelines.main = tl;
 }
 // Hay que medir textos: se monta cuando las fuentes están cargadas. HyperFrames espera a que exista la línea de tiempo
 Promise.all(["700 60px Titular", "400 27px Texto", "600 27px Texto"].map((f) => document.fonts.load(f))).then(montar);
