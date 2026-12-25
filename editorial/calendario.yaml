@@ -349,3 +349,113 @@ piezas:
     titulo: "Agricultura y alimentación: el campo en la economía española"
     idea: "España frente a Europa: producción y renta agraria (Eurostat aact_eaa01, comprobado el 7/12/2026 con datos hasta 2025) y peso de la agricultura en el valor añadido (nama_10_a10). Comunidades: valor añadido agrario por comunidad (INE Contabilidad Regional) y superficie de regadío (MAPA, Encuesta de Superficies y Rendimientos de Cultivos, ESYRCE, anual). En el tiempo: producción, precios percibidos y empleo agrario desde 2010. Enlazar Clima para la sequía, sin repetir sus gráficos. Descriptivo."
     estado: pendiente
+
+  # Añadidas el 25/12/2026 (fuentes comprobadas ese día, con su último periodo disponible).
+  - id: n13
+    tipo: nota
+    fecha: 2027-01-04
+    tema: demografia
+    mirada: dentro
+    titulo: "Dónde suben y dónde bajan los nacimientos en 2026, por comunidad"
+    idea: "variación interanual de los nacimientos acumulados de enero a octubre de 2026 por comunidad (INE, Estimación Mensual de Nacimientos, tabla 46683, y número de nacimientos en la 46682; mensual, comprobadas el 25/12/2026 con datos hasta octubre de 2026; el dato de noviembre sale el 20/1/2027). El tema Demografía usa la fecundidad anual: esta nota no repite sus titulares y lo enlaza. Descriptivo: son estimaciones provisionales y en las comunidades pequeñas y en Ceuta y Melilla pocos nacimientos mueven mucho el porcentaje."
+    estado: pendiente
+
+  - id: a27
+    tipo: articulo
+    fecha: 2027-01-06
+    tema: digital
+    titulo: "Vida digital: cómo usan internet los españoles y cuántas empresas usan IA"
+    idea: "España frente a Europa: competencias digitales básicas (Eurostat isoc_sk_dskl_i21, comprobado el 25/12/2026 con datos de 2026) y empresas de 10 o más empleados que usan inteligencia artificial (isoc_eb_ai, hasta 2025). Comunidades: usos de internet, por ejemplo la banca por internet (isoc_r_iuse_i, 2026, todas las comunidades y ciudades autónomas). En el tiempo: compras por internet (isoc_ec_ib20, hasta 2026) y uso diario. Explicativos: diferencias por edad y nivel de estudios. Ficha de política posible: el Plan Nacional de Competencias Digitales, con evaluaciones si las hay. No repetir la I+D de Ciencia: enlazarlo. Descriptivo."
+    estado: pendiente
+
+  - id: a28
+    tipo: articulo
+    fecha: 2027-01-08
+    tema: seguridad
+    titulo: "Seguridad: qué delitos se denuncian en España y dónde"
+    idea: "España frente a Europa: homicidios, robos con violencia, hurtos y estafas por 100.000 habitantes (Eurostat crim_off_cat, comprobado el 25/12/2026 con datos hasta 2024). Comunidades: los mismos delitos por comunidad y provincia (crim_gen_reg, hasta 2024). En el tiempo: evolución por tipo de delito y peso de la cibercriminalidad (Ministerio del Interior, Portal Estadístico de Criminalidad; comprobar en el guion el último año disponible). Ficha de política posible: la Ley Orgánica 10/2022, que cambió la tipificación de los delitos sexuales y afecta a la comparación en el tiempo. Son delitos registrados, no cometidos: la propensión a denunciar y las definiciones cambian entre países, salvo en el homicidio, que es el más comparable. No relacionar con el origen de la población sin datos que lo sostengan. No repetir la carga de los juzgados de Justicia: enlazarlo. Descriptivo."
+    estado: pendiente
+
+  - id: n14
+    tipo: nota
+    fecha: 2027-01-11
+    tema: inmigracion
+    mirada: tiempo
+    titulo: "Quién ha obtenido la nacionalidad española y por qué vía"
+    idea: "adquisiciones de nacionalidad española de residentes por año, modo de adquisición (residencia u otros) y nacionalidad previa (INE, tablas 70011 y 70012, anual, comprobadas el 25/12/2026 con datos hasta 2025). El tema Inmigración trata cuánta población ha nacido fuera, su empleo y su origen: esta nota no repite sus titulares y lo enlaza. Descriptivo: la estadística cuenta a residentes en España, no a quienes la obtienen desde el extranjero."
+    estado: pendiente
+
+  - id: a29
+    tipo: articulo
+    fecha: 2027-01-13
+    tema: dependencia
+    titulo: "Dependencia: cuántas personas reciben ayuda y cuánto esperan"
+    idea: "España frente a Europa: personas de 65 o más años con limitaciones graves (Eurostat hlth_silc_12, comprobado el 25/12/2026 con datos hasta 2025). Comunidades: personas con prestación, pendientes de resolución y tiempo medio de resolución (IMSERSO, estadística mensual del SAAD, archivo estsisaad en Excel, comprobado con datos a 30 de noviembre de 2026). En el tiempo: solicitudes, personas con derecho y personas atendidas (hojas EVO del mismo archivo). Explicativos: reparto entre servicios y prestaciones económicas, y grado de dependencia. Ficha de política posible: la Ley 39/2006 (BOE) con las evaluaciones de su financiación. No repetir el envejecimiento de Demografía ni los cuidados de Igualdad: enlazarlos. Descriptivo."
+    estado: pendiente
+
+  - id: a30
+    tipo: articulo
+    fecha: 2027-01-15
+    tema: precios
+    titulo: "Precios: qué se ha encarecido y cuánto desde 2019"
+    idea: "España frente a Europa: inflación armonizada (Eurostat prc_hicp_minr, comprobado el 25/12/2026 con datos hasta noviembre de 2026) y nivel de precios (prc_ppp_ind, hasta 2024). Comunidades: variación del IPC por comunidad (INE, tablas 76140 y 76136, mensual). En el tiempo: subida acumulada desde 2019 por grupos, sobre todo alimentos y energía (tabla 76135). El IPC de diciembre de 2026 sale el 14/1/2027: usarlo. Explicativos: qué grupos aportan más a la subida y peso de los alimentos en el gasto por nivel de renta. Ficha de política posible: la rebaja del IVA de los alimentos (Real Decreto-ley 20/2022, BOE) y sus evaluaciones. No repetir los salarios reales de la nota n02 ni el precio de la luz de Energía: enlazarlos. Descriptivo: que baje la inflación no significa que bajen los precios."
+    estado: pendiente
+
+  - id: n15
+    tipo: nota
+    fecha: 2027-01-18
+    tema: sanidad
+    mirada: europa
+    titulo: "Cuánta gente se queda sin ir al médico cuando lo necesita: España frente a Europa"
+    idea: "población de 16 o más años que no fue al médico cuando lo necesitaba por precio, distancia o lista de espera, y diferencia entre el quintil de renta más bajo y el más alto (Eurostat hlth_silc_08, anual, comprobado el 25/12/2026 con datos hasta 2025). El tema Sanidad trata listas de espera y gasto: esta nota no repite sus titulares y lo enlaza. Descriptivo: es una respuesta de encuesta, no un registro. Si cabe un segundo gráfico, el dentista (hlth_silc_09, también hasta 2025)."
+    estado: pendiente
+
+  - id: a31
+    tipo: articulo
+    fecha: 2027-01-20
+    tema: residuos
+    titulo: "Residuos: cuánta basura generamos y cuánta se recicla"
+    idea: "España frente a Europa: residuos municipales por habitante y parte reciclada (Eurostat env_wasmun, comprobado el 25/12/2026 con datos hasta 2024) y uso circular de materiales (cei_srm030, hasta 2025). Comunidades: residuos y recogida separada por comunidad (MITECO, Memoria anual de generación y gestión de residuos, edición de 2024, en PDF). En el tiempo: vertido, incineración y reciclaje desde 2000. Ficha de política posible: la Ley 7/2022 de residuos (BOE), con sus objetivos de reciclaje y el impuesto al vertido. No repetir las emisiones de Clima: enlazarlo. Descriptivo: las comunidades no miden todas igual y hay que decirlo."
+    estado: pendiente
+
+  - id: a32
+    tipo: articulo
+    fecha: 2027-01-22
+    tema: siniestralidad
+    titulo: "Accidentes de trabajo: cuántos hay, en qué sectores y dónde"
+    idea: "España frente a Europa: accidentes mortales (Eurostat hsw_n2_02, tasa RT_INC, comprobado el 25/12/2026 con datos hasta 2024) y accidentes con baja de 4 o más días (hsw_mi01, tasa estandarizada RT_SINC, hasta 2024). Comunidades: índice de incidencia por comunidad (Ministerio de Trabajo, Estadística de Accidentes de Trabajo, avance mensual ATR en Excel, comprobado con datos hasta octubre de 2026). En el tiempo: índice de incidencia desde 2008. Explicativos: sectores y tipo de accidente mortal. Ficha de política posible: la Ley 31/1995 de Prevención de Riesgos Laborales (BOE). Comparar siempre tasas, no totales, y avisar de que los accidentes leves se notifican de forma distinta en cada país. No repetir la temporalidad de Empleo: enlazarlo. Descriptivo."
+    estado: pendiente
+
+  - id: n16
+    tipo: nota
+    fecha: 2027-01-25
+    tema: vivienda
+    mirada: dentro
+    titulo: "Dónde se venden más viviendas en 2026 y dónde menos, por comunidad"
+    idea: "compraventas de vivienda de enero a noviembre de 2026 frente a los mismos meses de 2025, por comunidad, nueva y de segunda mano (INE, Estadística de Transmisiones de Derechos de la Propiedad, tabla 6150, mensual, comprobada el 25/12/2026 con datos hasta octubre de 2026; noviembre sale el 18/1/2027). El tema Vivienda y la nota n11 tratan precios: esta nota trata número de operaciones y los enlaza. Descriptivo: se cuentan cuando se inscriben en el Registro, no cuando se firman."
+    estado: pendiente
+
+  - id: a33
+    tipo: articulo
+    fecha: 2027-01-27
+    tema: empleo-publico
+    titulo: "Empleo público: cuántos trabajan para la Administración y en qué"
+    idea: "España frente a Europa: gasto en remuneración de empleados públicos sobre el PIB (Eurostat gov_10a_exp, partida D1, comprobado el 25/12/2026 con datos hasta 2024 para el conjunto de países). Comunidades: asalariados del sector público sobre el total (INE, EPA, tabla 65327) y temporalidad en el sector público (tabla 65330), trimestrales, hasta el tercer trimestre de 2026. En el tiempo: empleo público y privado desde 2008. Explicativos: reparto entre Administración central, comunidades y ayuntamientos (Boletín Estadístico del Personal al servicio de las Administraciones Públicas, última edición vista: enero de 2026) y edad de las plantillas. Ficha de política posible: la Ley 20/2021 de reducción de la temporalidad (BOE) y sus evaluaciones. No repetir la temporalidad por sectores de Empleo: enlazarlo. Descriptivo."
+    estado: pendiente
+
+  - id: a34
+    tipo: articulo
+    fecha: 2027-01-29
+    tema: mortalidad
+    titulo: "De qué se muere en España y cómo ha cambiado"
+    idea: "España frente a Europa: tasas de mortalidad estandarizadas por causa (Eurostat hlth_cd_asdr2, comprobado el 25/12/2026 con datos hasta 2023). Comunidades: las mismas tasas por comunidad (hlth_cd_asdr2, hasta 2023). En el tiempo: defunciones por causa (INE, tabla 73036, resultados definitivos de 2025 publicados el 21/12/2026). Explicativos: causas por edad y sexo. Ficha de política posible: la Ley 42/2010 del tabaco (BOE) y sus evaluaciones. Usar tasas estandarizadas por edad para comparar territorios. Si se trata el suicidio, seguir las recomendaciones de la OMS para medios: sin métodos ni detalles, y con el teléfono 024. No repetir la esperanza de vida de Demografía: enlazarlo. Descriptivo."
+    estado: pendiente
+
+  - id: n17
+    tipo: nota
+    fecha: 2027-02-01
+    tema: empleo
+    mirada: dentro
+    titulo: "El paro al cierre de 2026, comunidad a comunidad"
+    idea: "tasa de paro del cuarto trimestre de 2026 frente al mismo trimestre de 2025, por comunidad (INE, EPA, tabla 65334; el cuarto trimestre sale el 29/1/2027). La nota n09 usa el paro registrado del SEPE, que mide otra cosa: enlazarla y explicar la diferencia. Descriptivo: comparar siempre con el mismo trimestre del año anterior y avisar del error de muestreo en las comunidades pequeñas."
+    estado: pendiente
