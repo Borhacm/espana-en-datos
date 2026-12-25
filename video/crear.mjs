@@ -1,0 +1,53 @@
+// Vídeo vertical (1080 × 1350) de un gráfico de líneas, para LinkedIn. Uso y opciones en README.md.
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, rmSync } from "node:fs";
+import { join } from "node:path";
+import { parseArgs } from "node:util";
+import { construir, graficosDeLineas } from "./construir.mjs";
+
+const AQUI = import.meta.dirname;
+
+function ejecutar(cmd, args) {
+  const env = { ...process.env, HYPERFRAMES_NO_TELEMETRY: "1", DO_NOT_TRACK: "1" };
+  // Sesiones en la nube de Claude: el Chromium ya instalado (en otro equipo, HyperFrames busca o descarga el suyo)
+  if (!env.HYPERFRAMES_BROWSER_PATH && existsSync("/opt/pw-browsers/chromium")) env.HYPERFRAMES_BROWSER_PATH = "/opt/pw-browsers/chromium";
+  const r = spawnSync(cmd, args, { env, encoding: "utf8", maxBuffer: 1 << 28 });
+  if (r.error) throw new Error(`No se puede ejecutar ${cmd}: ${r.error.message}`);
+  if (r.status !== 0) throw new Error(`${cmd} ha fallado:\n${(r.stdout + r.stderr).slice(-3000)}`);
+}
+
+try {
+  const { values: o, positionals: [id] } = parseArgs({
+    allowPositionals: true,
+    options: {
+      destacar: { type: "string" }, marcar: { type: "string" }, titulo: { type: "string" }, nota: { type: "string" },
+      en: { type: "boolean", default: false }, lista: { type: "boolean", default: false },
+    },
+  });
+  if (o.lista || !id) {
+    console.log(Object.keys(await graficosDeLineas()).sort().join("\n"));
+    if (!o.lista) throw new Error("\nFalta el identificador del gráfico: npm run crear -- <id>");
+    process.exit(0);
+  }
+  const lista = (s) => (s ? s.split(",").map((v) => v.trim()) : []);
+  const lang = o.en ? "en" : "es";
+  const nombre = `${id}-${lang}`;
+  const trabajo = join(AQUI, ".trabajo", nombre);
+  const salida = join(AQUI, "salida");
+  rmSync(trabajo, { recursive: true, force: true });
+  mkdirSync(salida, { recursive: true });
+  const { duracion } = await construir(id, trabajo, {
+    lang, destacar: lista(o.destacar), titulo: o.titulo, nota: o.nota,
+    marcar: lista(o.marcar).map((m) => { const [serie, tiempo] = m.split(":"); return { serie, tiempo }; }),
+  });
+
+  const mp4 = join(salida, `${nombre}.mp4`), png = join(salida, `${nombre}.png`);
+  ejecutar(process.execPath, [join(AQUI, "node_modules/hyperframes/bin/hyperframes.mjs"), "render", trabajo, "-f", "30", "-q", "high", "-o", mp4]);
+  // Portada: el gráfico terminado (el primer fotograma está casi vacío)
+  ejecutar("ffmpeg", ["-v", "error", "-y", "-ss", String(duracion - 0.5), "-i", mp4, "-frames:v", "1", png]);
+  rmSync(trabajo, { recursive: true, force: true });
+  console.log(`${mp4}\n${png}`);
+} catch (e) {
+  console.error(e.message);
+  process.exit(1);
+}

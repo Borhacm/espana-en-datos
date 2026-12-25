@@ -42,6 +42,10 @@ uv run run.py --only charts.elecciones  solo el especial
 
 Desde `web/`: `npm run dev`, `npm run build`, `npm run check` (dibuja todos los gráficos sin interfaz con Playwright y comprueba que el simulador reproduce el resultado de 2023).
 
+## Vídeos para LinkedIn
+
+Desde `video/`: `npm run crear -- <id del gráfico>` convierte un gráfico de líneas en un vídeo vertical con su portada. Opciones en [video/README.md](video/README.md).
+
 ## Reglas editoriales
 
 - Describir, no atribuir: que una comunidad gobernada por un partido tenga un dato mejor o peor no prueba que sea por ese partido. Las fichas de política comparan con grupo de control y citan evaluaciones independientes.
