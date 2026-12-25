@@ -17,6 +17,7 @@ Salen en `video/salida/` (no se sube a git). Hace falta Node 22.19 o posterior y
 |---|---|
 | `--destacar solar,carbon` | Líneas: esas series en grande y en color; las demás, en gris. Rankings: esas filas en ocre, además de España y la UE; vale el nombre (`--destacar Andalucía`) |
 | `--filas 28` | Solo rankings: cuántas filas se ven |
+| `--sin-posicion` | Solo rankings: sin el número de posición |
 | `--marcar solar:2019` | Solo líneas: para un momento en ese dato y deja la cifra escrita. Admite varias, separadas por comas |
 | `--titulo "..."` | Otro titular. Comprueba sus cifras contra el JSON: el automático ya está verificado, este no |
 | `--nota "..."` | Frase añadida a la fuente, por ejemplo qué no se muestra |
@@ -30,7 +31,10 @@ npm run crear -- ent1-generacion --destacar solar,carbon --marcar solar:2019 --n
 
 ## Rankings
 
-Las barras salen de la última posición a la primera, con una pausa en las destacadas. Con más de 22 filas (países, provincias) se ven unas 16, para que se lean en un móvil: los dos extremos, España, la UE y los territorios que cita el titular. El vídeo dice cuántas faltan. Para verlas todas, `--filas` con el total.
+Duran 15 segundos. Salen primero las barras grises, después la UE y lo que se destaque, y España al final. El resultado se queda quieto el resto del tiempo.
+
+- **Filas:** con más de 22 (países, provincias) se ven unas 10, para que se lean en un móvil: los dos extremos, España, la UE y los territorios que cita el titular. El vídeo dice cuántas faltan. Para verlas todas, `--filas` con el total.
+- **Posición:** se cuenta sobre la lista completa y los empates la comparten. No llevan número la UE, la media de España ni, entre las comunidades, Ceuta y Melilla. Se quita con `--sin-posicion`.
 
 ## Al publicar
 

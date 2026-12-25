@@ -21,6 +21,7 @@ try {
     allowPositionals: true,
     options: {
       destacar: { type: "string" }, marcar: { type: "string" }, titulo: { type: "string" }, nota: { type: "string" }, filas: { type: "string" },
+      "sin-posicion": { type: "boolean", default: false },
       en: { type: "boolean", default: false }, lista: { type: "boolean", default: false },
     },
   });
@@ -39,7 +40,7 @@ try {
   rmSync(trabajo, { recursive: true, force: true });
   mkdirSync(salida, { recursive: true });
   const { duracion } = await construir(id, trabajo, {
-    lang, filas, destacar: lista(o.destacar), titulo: o.titulo, nota: o.nota,
+    lang, filas, sinPosicion: o["sin-posicion"], destacar: lista(o.destacar), titulo: o.titulo, nota: o.nota,
     marcar: lista(o.marcar).map((m) => { const [serie, tiempo] = m.split(":"); return { serie, tiempo }; }),
   });
 

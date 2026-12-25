@@ -37,7 +37,7 @@ function colorPartido(partido) {
 }
 
 /** Datos de un ranking: mismas filas, orden y colores que renderRank (web/src/scripts/charts/bars.ts) */
-function ranking(id, cfg, chart, { lang, destacar, marcar, filas: maximo, titulo }) {
+function ranking(id, cfg, chart, { lang, destacar, marcar, filas: maximo, titulo, sinPosicion }) {
   if (marcar.length) throw new Error("--marcar es solo para gráficos de líneas; en un ranking usa --destacar");
   if (chart.targets?.length || cfg.controls?.length || cfg.fixed) throw new Error(`${id} lleva objetivos o filtros, que el vídeo todavía no dibuja`);
   const extra = cfg.extraGeos ?? [];
@@ -54,8 +54,14 @@ function ranking(id, cfg, chart, { lang, destacar, marcar, filas: maximo, titulo
     if (!r) throw new Error(`«${d}» no está en ${id}. Filas: ${todas.map((q) => `${nombre(q)} (${q.geo})`).join(", ")}`);
     return r.geo;
   });
+  // Posición, contada como en los textos de la web: sin la UE, la media de España ni otras medias, y sin Ceuta y Melilla
+  // entre las comunidades (son 17). Los empates la comparten. Los tramos («2 o 3 escaños», «101 a 500») no llevan número
+  const esEspana = (r) => ["ES", "ESP"].includes(r.geo);
+  const cuenta = (r) => !(g(r).aggregate || ["ES", "EU27", ...extra].includes(r.geo) || (g(r).ccaa && ["18", "19"].includes(r.geo)));
+  const tramos = todas.some((r) => /^\d+ |\d{3}/.test(nombre(r)));
+  const posicion = (r) => (sinPosicion || tramos || !cuenta(r) ? null : 1 + todas.filter((q) => cuenta(q) && q.value > r.value).length);
   const barras = todas.map((r) => ({
-    nombre: nombre(r), v: r.value,
+    nombre: nombre(r), v: r.value, pos: posicion(r), espana: esEspana(r), elegida: elegidas.includes(r.geo),
     fuerte: elegidas.includes(r.geo) || ["ES", "ESP", "EU27", ...extra].includes(r.geo),
     color: g(r).party ? colorPartido(r.geo) : elegidas.includes(r.geo) ? "--focus" : ["ES", "ESP"].includes(r.geo) ? "--es" : r.geo === "EU27" ? "--eu" : "--context",
   }));
@@ -64,7 +70,7 @@ function ranking(id, cfg, chart, { lang, destacar, marcar, filas: maximo, titulo
 
   // Demasiadas filas para leerlas en un móvil: los dos extremos, las destacadas y las que cita el titular, y se dice
   // cuántas faltan. Las 17 comunidades con Ceuta, Melilla y España (20) caben enteras
-  const tope = maximo ?? (barras.length > 22 ? 16 : barras.length);
+  const tope = maximo ?? (barras.length > 22 ? 10 : barras.length);
   const fija = (b) => b.fuerte || titulo.includes(b.nombre);
   let visibles = barras;
   if (barras.length > tope) {
@@ -80,15 +86,15 @@ function ranking(id, cfg, chart, { lang, destacar, marcar, filas: maximo, titulo
   return { barras: visibles };
 }
 
-export async function construir(id, dir, { lang = "es", destacar = [], marcar = [], filas, titulo, nota } = {}) {
+export async function construir(id, dir, { lang = "es", destacar = [], marcar = [], filas, sinPosicion = false, titulo, nota } = {}) {
   const todos = await graficos();
   const cfg = todos[id];
   if (!cfg) throw new Error(`«${id}» no es un gráfico de líneas ni un ranking. Míralos con: npm run crear -- --lista`);
   const chart = JSON.parse(readFileSync(join(RAIZ, `data/charts/${id}.json`), "utf8"));
-  const propios = cfg.renderer === "rank" ? ranking(id, cfg, chart, { lang, destacar, marcar, filas, titulo: titulo ?? chart.title[lang] }) : lineas(id, cfg, chart, { lang, destacar, marcar, filas });
+  const propios = cfg.renderer === "rank" ? ranking(id, cfg, chart, { lang, destacar, marcar, filas, titulo: titulo ?? chart.title[lang], sinPosicion }) : lineas(id, cfg, chart, { lang, destacar, marcar, filas });
   const duracion = cfg.renderer === "rank"
-    // 0,8 s en blanco, 6 s de barras, 0,6 s de pausa en cada destacada y 4 s con el resultado
-    ? 10.8 + 0.6 * propios.barras.filter((b) => b.fuerte).length
+    // Las barras, después las destacadas una a una y, el resto del tiempo, el resultado quieto
+    ? 15
     // 1 s con el gráfico vacío, 7 s de dibujo, 1,2 s de pausa en cada marca y 3,5 s con el resultado
     : 11.5 + 1.2 * propios.marcas.length;
   const datos = {
