@@ -1,0 +1,290 @@
+{
+ "id": "trd1-comunidades-avion",
+ "lens": "dentro",
+ "theme": "transporte",
+ "title": {
+  "es": "Los aeropuertos de Baleares mueven 36,9 pasajeros por habitante; los de Madrid, 9,4",
+  "en": "Airports in the Balearic Islands handle 36.9 passengers per inhabitant; those in Madrid, 9.4"
+ },
+ "subtitle": {
+  "es": "Pasajeros de avión que llegan o salen de los aeropuertos de cada comunidad, por habitante, 2024. España: 5,3",
+  "en": "Air passengers arriving at or departing from each region's airports, per inhabitant, 2024. Spain: 5.3"
+ },
+ "unit": {
+  "es": "pasajeros por habitante",
+  "en": "passengers per inhabitant"
+ },
+ "source": {
+  "name": "Eurostat, estadísticas de transporte",
+  "license": "CC BY 4.0",
+  "dataset": "tran_r_avpa_nm y demo_r_d2jan",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/tran_r_avpa_nm/default/table"
+ },
+ "notes": {
+  "es": [
+   "Pasajeros que embarcan o desembarcan en los aeropuertos de cada comunidad en 2024, sean residentes o visitantes, divididos por su población a 1 de enero de 2024. Un viaje de ida y vuelta cuenta dos veces en cada aeropuerto.",
+   "Sin dato: Castilla-La Mancha, Extremadura, La Rioja, Ceuta, sin aeropuertos con tráfico suficiente para esta estadística o con su dato sin publicar. Los vuelos entre dos aeropuertos españoles cuentan en los dos."
+  ],
+  "en": [
+   "Passengers boarding or leaving aircraft at each region's airports in 2024, whether residents or visitors, divided by its population on 1 January 2024. A return trip counts twice at each airport.",
+   "No data: Castile-La Mancha, Extremadura, La Rioja, Ceuta, which have no airports with enough traffic for these statistics or whose figure is not published. Flights between two Spanish airports count at both."
+  ]
+ },
+ "retrieved": "2026-12-25",
+ "geos": {
+  "01": {
+   "es": "Andalucía",
+   "en": "Andalusia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "02": {
+   "es": "Aragón",
+   "en": "Aragon",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "03": {
+   "es": "Asturias",
+   "en": "Asturias",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "04": {
+   "es": "Baleares",
+   "en": "Balearic Islands",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "05": {
+   "es": "Canarias",
+   "en": "Canary Islands",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "06": {
+   "es": "Cantabria",
+   "en": "Cantabria",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "07": {
+   "es": "Castilla y León",
+   "en": "Castile and León",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "09": {
+   "es": "Cataluña",
+   "en": "Catalonia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "10": {
+   "es": "Comunidad Valenciana",
+   "en": "Valencian Community",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "12": {
+   "es": "Galicia",
+   "en": "Galicia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "13": {
+   "es": "Madrid",
+   "en": "Madrid",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "14": {
+   "es": "Murcia",
+   "en": "Murcia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "15": {
+   "es": "Navarra",
+   "en": "Navarre",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "16": {
+   "es": "País Vasco",
+   "en": "Basque Country",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "19": {
+   "es": "Melilla",
+   "en": "Melilla",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "ES": {
+   "es": "España",
+   "en": "Spain",
+   "ccaa": false,
+   "aggregate": true
+  }
+ },
+ "passengers_mio": {
+  "01": 36.9,
+  "02": 0.7,
+  "03": 2.0,
+  "04": 45.5,
+  "05": 47.5,
+  "06": 1.1,
+  "07": 0.2,
+  "09": 58.1,
+  "10": 29.2,
+  "12": 5.9,
+  "13": 66.1,
+  "14": 0.9,
+  "15": 0.2,
+  "16": 7.5,
+  "19": 0.5,
+  "ES": 259.7
+ },
+ "share_passengers": {
+  "01": 14.2,
+  "02": 0.3,
+  "03": 0.8,
+  "04": 17.5,
+  "05": 18.3,
+  "06": 0.4,
+  "07": 0.1,
+  "09": 22.4,
+  "10": 11.2,
+  "12": 2.3,
+  "13": 25.4,
+  "14": 0.3,
+  "15": 0.1,
+  "16": 2.9,
+  "19": 0.2
+ },
+ "share_population": {
+  "01": 17.8,
+  "02": 2.8,
+  "03": 2.1,
+  "04": 2.5,
+  "05": 4.6,
+  "06": 1.2,
+  "07": 4.9,
+  "09": 16.5,
+  "10": 10.9,
+  "12": 5.6,
+  "13": 14.4,
+  "14": 3.2,
+  "15": 1.4,
+  "16": 4.6,
+  "19": 0.2
+ },
+ "change_since_2019": {
+  "01": 21.2,
+  "02": 100.0,
+  "03": 41.1,
+  "04": 12.9,
+  "05": 18.6,
+  "06": -6.8,
+  "07": -20.8,
+  "09": 6.2,
+  "10": 24.6,
+  "12": 13.0,
+  "13": 10.6,
+  "14": -17.6,
+  "15": -8.6,
+  "16": 18.3,
+  "19": 17.9,
+  "ES": 13.8
+ },
+ "without_data": [
+  "08",
+  "11",
+  "17",
+  "18"
+ ],
+ "rows": [
+  {
+   "geo": "01",
+   "time": "2024",
+   "value": 4.3
+  },
+  {
+   "geo": "02",
+   "time": "2024",
+   "value": 0.5
+  },
+  {
+   "geo": "03",
+   "time": "2024",
+   "value": 2.0
+  },
+  {
+   "geo": "04",
+   "time": "2024",
+   "value": 36.9
+  },
+  {
+   "geo": "05",
+   "time": "2024",
+   "value": 21.2
+  },
+  {
+   "geo": "06",
+   "time": "2024",
+   "value": 1.8
+  },
+  {
+   "geo": "07",
+   "time": "2024",
+   "value": 0.1
+  },
+  {
+   "geo": "09",
+   "time": "2024",
+   "value": 7.3
+  },
+  {
+   "geo": "10",
+   "time": "2024",
+   "value": 5.5
+  },
+  {
+   "geo": "12",
+   "time": "2024",
+   "value": 2.2
+  },
+  {
+   "geo": "13",
+   "time": "2024",
+   "value": 9.4
+  },
+  {
+   "geo": "14",
+   "time": "2024",
+   "value": 0.6
+  },
+  {
+   "geo": "15",
+   "time": "2024",
+   "value": 0.3
+  },
+  {
+   "geo": "16",
+   "time": "2024",
+   "value": 3.4
+  },
+  {
+   "geo": "19",
+   "time": "2024",
+   "value": 5.9
+  },
+  {
+   "geo": "ES",
+   "time": "2024",
+   "value": 5.3
+  }
+ ]
+}

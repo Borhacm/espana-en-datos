@@ -1,0 +1,286 @@
+{
+ "id": "trt2-avion",
+ "lens": "tiempo",
+ "theme": "transporte",
+ "title": {
+  "es": "Los aeropuertos españoles movieron en 2025 un 19,2 % más de pasajeros que en 2019; los de la UE, un 5,7 %",
+  "en": "Spanish airports handled 19.2% more passengers in 2025 than in 2019; EU airports, 5.7%"
+ },
+ "subtitle": {
+  "es": "Pasajeros de avión, índice 2019 = 100, España y UE, 2008-2025",
+  "en": "Air passengers, index 2019 = 100, Spain and EU, 2008-2025"
+ },
+ "unit": {
+  "es": "Índice (2019 = 100)",
+  "en": "Index (2019 = 100)"
+ },
+ "source": {
+  "name": "Eurostat, estadísticas de transporte",
+  "license": "CC BY 4.0",
+  "dataset": "avia_paoc",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/avia_paoc/default/table"
+ },
+ "notes": {
+  "es": [
+   "Pasajeros que embarcan o desembarcan en los aeropuertos de cada país, en vuelos nacionales e internacionales. En la UE, un vuelo entre dos países miembros cuenta en los dos.",
+   "Incluye a los turistas extranjeros, que son la mayoría del tráfico internacional de España."
+  ],
+  "en": [
+   "Passengers boarding or leaving aircraft at each country's airports, on domestic and international flights. In the EU, a flight between two member states counts in both.",
+   "It includes foreign tourists, who make up most of Spain's international traffic."
+  ]
+ },
+ "retrieved": "2026-12-25",
+ "geos": {
+  "ESP": {
+   "es": "España",
+   "en": "Spain",
+   "eu": true,
+   "aggregate": false
+  },
+  "EU27": {
+   "es": "Unión Europea",
+   "en": "European Union",
+   "eu": true,
+   "aggregate": true
+  }
+ },
+ "ref_line": {
+  "value": 100,
+  "label": {
+   "es": "2019",
+   "en": "2019"
+  }
+ },
+ "short_labels": {
+  "ESP": {
+   "es": "España",
+   "en": "Spain"
+  },
+  "EU27": {
+   "es": "UE",
+   "en": "EU"
+  }
+ },
+ "change_since_base": {
+  "ESP": 19.2,
+  "EU27": 5.7
+ },
+ "spain_split_change": {
+  "NAT": 14.2,
+  "INTL": 20.4
+ },
+ "low": {
+  "year": 2020,
+  "index": 25.3
+ },
+ "back_to_base": {
+  "ESP": 2023,
+  "EU27": 2024
+ },
+ "spain_share_of_eu": {
+  "2008": 22.9,
+  "2019": 22.1,
+  "2025": 24.9
+ },
+ "passengers_mio": {
+  "ESP": {
+   "2008": 161.4,
+   "2019": 228.3,
+   "2020": 57.8,
+   "2025": 272.1
+  },
+  "EU27": {
+   "2008": 705.8,
+   "2019": 1035.1,
+   "2020": 276.7,
+   "2025": 1093.6
+  }
+ },
+ "spain_national_mio": {
+  "2019": 42.6,
+  "2025": 48.7
+ },
+ "rows": [
+  {
+   "geo": "ESP",
+   "time": "2008",
+   "value": 70.7
+  },
+  {
+   "geo": "ESP",
+   "time": "2009",
+   "value": 65.0
+  },
+  {
+   "geo": "ESP",
+   "time": "2010",
+   "value": 67.2
+  },
+  {
+   "geo": "ESP",
+   "time": "2011",
+   "value": 72.4
+  },
+  {
+   "geo": "ESP",
+   "time": "2012",
+   "value": 70.0
+  },
+  {
+   "geo": "ESP",
+   "time": "2013",
+   "value": 69.1
+  },
+  {
+   "geo": "ESP",
+   "time": "2014",
+   "value": 72.4
+  },
+  {
+   "geo": "ESP",
+   "time": "2015",
+   "value": 76.5
+  },
+  {
+   "geo": "ESP",
+   "time": "2016",
+   "value": 84.9
+  },
+  {
+   "geo": "ESP",
+   "time": "2017",
+   "value": 91.9
+  },
+  {
+   "geo": "ESP",
+   "time": "2018",
+   "value": 97.6
+  },
+  {
+   "geo": "ESP",
+   "time": "2019",
+   "value": 100.0
+  },
+  {
+   "geo": "ESP",
+   "time": "2020",
+   "value": 25.3
+  },
+  {
+   "geo": "ESP",
+   "time": "2021",
+   "value": 40.8
+  },
+  {
+   "geo": "ESP",
+   "time": "2022",
+   "value": 88.4
+  },
+  {
+   "geo": "ESP",
+   "time": "2023",
+   "value": 103.4
+  },
+  {
+   "geo": "ESP",
+   "time": "2024",
+   "value": 113.8
+  },
+  {
+   "geo": "ESP",
+   "time": "2025",
+   "value": 119.2
+  },
+  {
+   "geo": "EU27",
+   "time": "2008",
+   "value": 68.2
+  },
+  {
+   "geo": "EU27",
+   "time": "2009",
+   "value": 64.1
+  },
+  {
+   "geo": "EU27",
+   "time": "2010",
+   "value": 66.4
+  },
+  {
+   "geo": "EU27",
+   "time": "2011",
+   "value": 70.6
+  },
+  {
+   "geo": "EU27",
+   "time": "2012",
+   "value": 71.0
+  },
+  {
+   "geo": "EU27",
+   "time": "2013",
+   "value": 72.1
+  },
+  {
+   "geo": "EU27",
+   "time": "2014",
+   "value": 75.5
+  },
+  {
+   "geo": "EU27",
+   "time": "2015",
+   "value": 79.2
+  },
+  {
+   "geo": "EU27",
+   "time": "2016",
+   "value": 84.2
+  },
+  {
+   "geo": "EU27",
+   "time": "2017",
+   "value": 90.7
+  },
+  {
+   "geo": "EU27",
+   "time": "2018",
+   "value": 96.4
+  },
+  {
+   "geo": "EU27",
+   "time": "2019",
+   "value": 100.0
+  },
+  {
+   "geo": "EU27",
+   "time": "2020",
+   "value": 26.7
+  },
+  {
+   "geo": "EU27",
+   "time": "2021",
+   "value": 36.2
+  },
+  {
+   "geo": "EU27",
+   "time": "2022",
+   "value": 78.9
+  },
+  {
+   "geo": "EU27",
+   "time": "2023",
+   "value": 93.1
+  },
+  {
+   "geo": "EU27",
+   "time": "2024",
+   "value": 100.7
+  },
+  {
+   "geo": "EU27",
+   "time": "2025",
+   "value": 105.7
+  }
+ ]
+}

@@ -1,0 +1,340 @@
+{
+ "id": "tre1-europa-tren",
+ "lens": "europa",
+ "theme": "transporte",
+ "title": {
+  "es": "Cada habitante de España recorre 779 km al año en tren; en Francia, 1606",
+  "en": "Each person in Spain travels 779 km a year by train; in France, 1606"
+ },
+ "subtitle": {
+  "es": "Viajeros-kilómetro en tren por habitante, 2025. España es la 13.ª de 24",
+  "en": "Rail passenger-kilometres per inhabitant, 2025. Spain ranks 13th of 24"
+ },
+ "unit": {
+  "es": "km por habitante",
+  "en": "km per inhabitant"
+ },
+ "source": {
+  "name": "Eurostat, estadísticas de transporte",
+  "license": "CC BY 4.0",
+  "dataset": "rail_pa_total y demo_gind",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/rail_pa_total/default/table"
+ },
+ "notes": {
+  "es": [
+   "Kilómetros que recorren en tren todos los viajeros dentro de cada país en un año (viajeros-kilómetro), divididos por su población a 1 de enero. Incluye cercanías, media y larga distancia, pero no metro ni tranvía.",
+   "Cuenta los kilómetros recorridos en el país, sea cual sea la residencia del viajero. Chipre y Malta no tienen tren. Sin dato de 2025: Bélgica."
+  ],
+  "en": [
+   "Kilometres travelled by train by all passengers within each country in a year (passenger-kilometres), divided by its population on 1 January. It includes suburban, regional and long-distance services, but not metro or tram.",
+   "It counts kilometres travelled in the country, whatever the passenger's residence. Cyprus and Malta have no railways. No data for 2025: Belgium."
+  ]
+ },
+ "retrieved": "2026-12-25",
+ "geos": {
+  "AUT": {
+   "es": "Austria",
+   "en": "Austria",
+   "eu": true,
+   "aggregate": false
+  },
+  "BGR": {
+   "es": "Bulgaria",
+   "en": "Bulgaria",
+   "eu": true,
+   "aggregate": false
+  },
+  "CZE": {
+   "es": "Chequia",
+   "en": "Czechia",
+   "eu": true,
+   "aggregate": false
+  },
+  "DEU": {
+   "es": "Alemania",
+   "en": "Germany",
+   "eu": true,
+   "aggregate": false
+  },
+  "DNK": {
+   "es": "Dinamarca",
+   "en": "Denmark",
+   "eu": true,
+   "aggregate": false
+  },
+  "ESP": {
+   "es": "España",
+   "en": "Spain",
+   "eu": true,
+   "aggregate": false
+  },
+  "EST": {
+   "es": "Estonia",
+   "en": "Estonia",
+   "eu": true,
+   "aggregate": false
+  },
+  "FIN": {
+   "es": "Finlandia",
+   "en": "Finland",
+   "eu": true,
+   "aggregate": false
+  },
+  "FRA": {
+   "es": "Francia",
+   "en": "France",
+   "eu": true,
+   "aggregate": false
+  },
+  "GRC": {
+   "es": "Grecia",
+   "en": "Greece",
+   "eu": true,
+   "aggregate": false
+  },
+  "HRV": {
+   "es": "Croacia",
+   "en": "Croatia",
+   "eu": true,
+   "aggregate": false
+  },
+  "HUN": {
+   "es": "Hungría",
+   "en": "Hungary",
+   "eu": true,
+   "aggregate": false
+  },
+  "IRL": {
+   "es": "Irlanda",
+   "en": "Ireland",
+   "eu": true,
+   "aggregate": false
+  },
+  "ITA": {
+   "es": "Italia",
+   "en": "Italy",
+   "eu": true,
+   "aggregate": false
+  },
+  "LTU": {
+   "es": "Lituania",
+   "en": "Lithuania",
+   "eu": true,
+   "aggregate": false
+  },
+  "LUX": {
+   "es": "Luxemburgo",
+   "en": "Luxembourg",
+   "eu": true,
+   "aggregate": false
+  },
+  "LVA": {
+   "es": "Letonia",
+   "en": "Latvia",
+   "eu": true,
+   "aggregate": false
+  },
+  "NLD": {
+   "es": "Países Bajos",
+   "en": "Netherlands",
+   "eu": true,
+   "aggregate": false
+  },
+  "POL": {
+   "es": "Polonia",
+   "en": "Poland",
+   "eu": true,
+   "aggregate": false
+  },
+  "PRT": {
+   "es": "Portugal",
+   "en": "Portugal",
+   "eu": true,
+   "aggregate": false
+  },
+  "ROU": {
+   "es": "Rumanía",
+   "en": "Romania",
+   "eu": true,
+   "aggregate": false
+  },
+  "SVK": {
+   "es": "Eslovaquia",
+   "en": "Slovakia",
+   "eu": true,
+   "aggregate": false
+  },
+  "SVN": {
+   "es": "Eslovenia",
+   "en": "Slovenia",
+   "eu": true,
+   "aggregate": false
+  },
+  "SWE": {
+   "es": "Suecia",
+   "en": "Sweden",
+   "eu": true,
+   "aggregate": false
+  }
+ },
+ "rank": 13,
+ "growth_since_2019": {
+  "AUT": 13.0,
+  "BGR": -4.2,
+  "HRV": 69.8,
+  "CZE": -2.6,
+  "DNK": 9.4,
+  "EST": -12.5,
+  "FIN": 10.2,
+  "FRA": 18.3,
+  "DEU": 11.5,
+  "GRC": -42.7,
+  "IRL": 17.2,
+  "ITA": -1.8,
+  "LVA": 16.0,
+  "LTU": 32.3,
+  "LUX": 18.1,
+  "NLD": -8.4,
+  "PRT": 35.5,
+  "ROU": -9.8,
+  "SVK": -9.0,
+  "SVN": 60.5,
+  "ESP": 32.7,
+  "SWE": -4.9
+ },
+ "growth_rank": 4,
+ "growth_countries": 22,
+ "eu": {
+  "year": "2023",
+  "per_inhabitant": 958,
+  "spain_same_year": 720
+ },
+ "spain_2019_per_inhabitant": 615,
+ "pkm_mio": {
+  "2015": 26108,
+  "2019": 28847,
+  "2025": 38274
+ },
+ "rows": [
+  {
+   "geo": "AUT",
+   "time": "2025",
+   "value": 1629
+  },
+  {
+   "geo": "BGR",
+   "time": "2025",
+   "value": 226
+  },
+  {
+   "geo": "CZE",
+   "time": "2025",
+   "value": 969
+  },
+  {
+   "geo": "DEU",
+   "time": "2025",
+   "value": 1337
+  },
+  {
+   "geo": "DNK",
+   "time": "2025",
+   "value": 1127
+  },
+  {
+   "geo": "ESP",
+   "time": "2025",
+   "value": 779
+  },
+  {
+   "geo": "EST",
+   "time": "2025",
+   "value": 250
+  },
+  {
+   "geo": "FIN",
+   "time": "2025",
+   "value": 963
+  },
+  {
+   "geo": "FRA",
+   "time": "2025",
+   "value": 1606
+  },
+  {
+   "geo": "GRC",
+   "time": "2025",
+   "value": 69
+  },
+  {
+   "geo": "HRV",
+   "time": "2025",
+   "value": 317
+  },
+  {
+   "geo": "HUN",
+   "time": "2025",
+   "value": 1692
+  },
+  {
+   "geo": "IRL",
+   "time": "2025",
+   "value": 517
+  },
+  {
+   "geo": "ITA",
+   "time": "2025",
+   "value": 943
+  },
+  {
+   "geo": "LTU",
+   "time": "2025",
+   "value": 164
+  },
+  {
+   "geo": "LUX",
+   "time": "2025",
+   "value": 802
+  },
+  {
+   "geo": "LVA",
+   "time": "2025",
+   "value": 401
+  },
+  {
+   "geo": "NLD",
+   "time": "2025",
+   "value": 983
+  },
+  {
+   "geo": "POL",
+   "time": "2025",
+   "value": 840
+  },
+  {
+   "geo": "PRT",
+   "time": "2025",
+   "value": 601
+  },
+  {
+   "geo": "ROU",
+   "time": "2025",
+   "value": 280
+  },
+  {
+   "geo": "SVK",
+   "time": "2025",
+   "value": 664
+  },
+  {
+   "geo": "SVN",
+   "time": "2025",
+   "value": 431
+  },
+  {
+   "geo": "SWE",
+   "time": "2025",
+   "value": 1313
+  }
+ ]
+}

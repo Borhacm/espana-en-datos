@@ -1,0 +1,178 @@
+{
+ "id": "tre2-europa-reparto",
+ "lens": "europa",
+ "theme": "transporte",
+ "title": {
+  "es": "El tren ya suma el 8,8 % de los kilómetros que se recorren por tierra en España; en 2005, el 5,1 %",
+  "en": "Rail now accounts for 8.8% of kilometres travelled over land in Spain; in 2005, 5.1%"
+ },
+ "subtitle": {
+  "es": "Reparto de los viajeros-kilómetro por tierra entre coche, autobús y tren, 2024, en %. Punto hueco: media de la UE (8,9 % en tren); punto lleno: España",
+  "en": "Split of passenger-kilometres over land between car, bus and train, 2024, in %. Hollow dot: EU average (8.9% by train); solid dot: Spain"
+ },
+ "unit": {
+  "es": "% de los viajeros-km",
+  "en": "% of passenger-km"
+ },
+ "source": {
+  "name": "Eurostat, estadísticas de transporte",
+  "license": "CC BY 4.0",
+  "dataset": "tran_hv_psmod",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/tran_hv_psmod/default/table"
+ },
+ "notes": {
+  "es": [
+   "Parte de los kilómetros que recorren los viajeros por tierra dentro de cada país que se hacen en coche, en autobús y en tren. No incluye el avión, el barco, la bicicleta ni los desplazamientos a pie.",
+   "Los kilómetros en coche son estimaciones de cada país y no siempre se miden igual. La serie de la UE tiene saltos por cambios de método en algunos países: compárese mejor el último año."
+  ],
+  "en": [
+   "Share of the kilometres travelled by passengers over land within each country that are made by car, by bus and coach and by train. It excludes air, sea, cycling and walking.",
+   "Car kilometres are national estimates and are not always measured the same way. The EU series has breaks due to changes of method in some countries: the latest year is the best comparison."
+  ]
+ },
+ "retrieved": "2026-12-25",
+ "geos": {
+  "CAR": {
+   "es": "Coche",
+   "en": "Car",
+   "aggregate": true
+  },
+  "BUS_TOT": {
+   "es": "Autobús",
+   "en": "Bus and coach",
+   "aggregate": true
+  },
+  "TRN": {
+   "es": "Tren",
+   "en": "Train",
+   "aggregate": true
+  }
+ },
+ "dimensions": {
+  "time": {
+   "0-ue": {
+    "es": "Media de la UE",
+    "en": "EU average"
+   },
+   "1-espana": {
+    "es": "España",
+    "en": "Spain"
+   }
+  }
+ },
+ "year": "2024",
+ "shares": {
+  "ESP": {
+   "CAR": 80.8,
+   "BUS_TOT": 10.4,
+   "TRN": 8.8
+  },
+  "EU27": {
+   "CAR": 82.5,
+   "BUS_TOT": 8.6,
+   "TRN": 8.9
+  }
+ },
+ "train_series": {
+  "ESP": {
+   "2005": 5.1,
+   "2006": 5.2,
+   "2007": 5.0,
+   "2008": 5.5,
+   "2009": 5.4,
+   "2010": 5.4,
+   "2011": 5.6,
+   "2012": 5.6,
+   "2013": 6.1,
+   "2014": 6.7,
+   "2015": 6.7,
+   "2016": 6.6,
+   "2017": 7.0,
+   "2018": 7.1,
+   "2019": 7.1,
+   "2020": 4.1,
+   "2021": 4.6,
+   "2022": 6.7,
+   "2023": 8.2,
+   "2024": 8.8
+  },
+  "EU27": {
+   "2005": 7.1,
+   "2006": 7.3,
+   "2007": 7.3,
+   "2008": 7.3,
+   "2009": 7.1,
+   "2010": 8.7,
+   "2011": 9.0,
+   "2012": 9.2,
+   "2013": 7.6,
+   "2014": 7.6,
+   "2015": 7.6,
+   "2016": 7.6,
+   "2017": 7.6,
+   "2018": 7.7,
+   "2019": 7.9,
+   "2020": 5.5,
+   "2021": 5.7,
+   "2022": 8.0,
+   "2023": 8.5,
+   "2024": 8.9
+  }
+ },
+ "bus": {
+  "ESP": {
+   "2005": 12.9,
+   "2019": 8.2,
+   "2024": 10.4
+  },
+  "EU27": {
+   "2005": 10.5,
+   "2019": 9.4,
+   "2024": 8.6
+  }
+ },
+ "car": {
+  "ESP": {
+   "2005": 82.0,
+   "2019": 84.6,
+   "2024": 80.8
+  },
+  "EU27": {
+   "2005": 82.4,
+   "2019": 82.7,
+   "2024": 82.5
+  }
+ },
+ "rows": [
+  {
+   "geo": "CAR",
+   "time": "0-ue",
+   "value": 82.5
+  },
+  {
+   "geo": "CAR",
+   "time": "1-espana",
+   "value": 80.8
+  },
+  {
+   "geo": "BUS_TOT",
+   "time": "0-ue",
+   "value": 8.6
+  },
+  {
+   "geo": "BUS_TOT",
+   "time": "1-espana",
+   "value": 10.4
+  },
+  {
+   "geo": "TRN",
+   "time": "0-ue",
+   "value": 8.9
+  },
+  {
+   "geo": "TRN",
+   "time": "1-espana",
+   "value": 8.8
+  }
+ ]
+}

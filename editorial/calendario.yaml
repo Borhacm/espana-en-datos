@@ -323,7 +323,7 @@ piezas:
     tema: transporte
     titulo: "Transporte: tren, avión y carretera en un país grande"
     idea: "España frente a Europa: viajeros-kilómetro en tren (Eurostat rail_pa_total, comprobado el 7/12/2026 con datos hasta 2025) y pasajeros aéreos (avia_paoc, mensual hasta octubre de 2026). Comunidades: viajeros de transporte urbano e interurbano por comunidad (INE Estadística de Transporte de Viajeros, mensual). En el tiempo: alta velocidad, liberalización ferroviaria desde 2021 y recuperación de los aeropuertos desde 2019. Enlazar Clima y Energía para las emisiones, sin repetir sus gráficos. Descriptivo."
-    estado: pendiente
+    estado: hecha
 
   - id: n12
     tipo: nota

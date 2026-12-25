@@ -1,0 +1,294 @@
+{
+ "id": "trt1-tren-servicios",
+ "lens": "tiempo",
+ "theme": "transporte",
+ "title": {
+  "es": "Los viajeros de alta velocidad pasaron de 22,4 millones en 2019 a 43,8 en 2025",
+  "en": "High-speed rail passengers rose from 22.4 million in 2019 to 43.8 million in 2025"
+ },
+ "subtitle": {
+  "es": "Viajeros de tren por tipo de servicio, en millones al año, 2015-2025. Sin cercanías",
+  "en": "Rail passengers by type of service, in millions a year, 2015-2025. Excluding suburban rail"
+ },
+ "unit": {
+  "es": "millones de viajeros",
+  "en": "million passengers"
+ },
+ "source": {
+  "name": "INE, Estadística de Transporte de Personas",
+  "dataset": "Tabla 49359",
+  "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=49359",
+  "license": "Reutilización libre citando la fuente"
+ },
+ "notes": {
+  "es": [
+   "Viajeros que suben a un tren de cada tipo de servicio en España, de todas las empresas, sumados los doce meses del año. Media distancia incluye los trenes regionales y los de alta velocidad de media distancia (Avant).",
+   "Las cercanías se dejan fuera del gráfico porque mueven diez veces más viajeros y borrarían las demás líneas; el texto da sus cifras. El INE estima los datos de algunas empresas pequeñas."
+  ],
+  "en": [
+   "Passengers boarding a train of each type of service in Spain, from all operators, adding up the twelve months of the year. Regional includes regional trains and medium-distance high-speed services (Avant).",
+   "Suburban rail is left out of the chart because it carries ten times as many passengers and would flatten the other lines; the text gives its figures. INE estimates the data of some small operators."
+  ]
+ },
+ "retrieved": "2026-12-25",
+ "geos": {},
+ "dimensions": {
+  "series": {
+   "alta": {
+    "es": "Alta velocidad",
+    "en": "High-speed"
+   },
+   "larga": {
+    "es": "Resto de larga distancia",
+    "en": "Other long-distance"
+   },
+   "media": {
+    "es": "Media distancia",
+    "en": "Regional"
+   }
+  }
+ },
+ "short_labels": {
+  "alta": {
+   "es": "Alta velocidad",
+   "en": "High-speed"
+  },
+  "larga": {
+   "es": "Resto larga",
+   "en": "Other long"
+  },
+  "media": {
+   "es": "Media",
+   "en": "Regional"
+  }
+ },
+ "events": [
+  {
+   "time": "2020",
+   "label": {
+    "es": "Pandemia",
+    "en": "Pandemic"
+   }
+  },
+  {
+   "time": "2021",
+   "label": {
+    "es": "Llega la competencia",
+    "en": "Competition arrives"
+   }
+  }
+ ],
+ "high_speed_change_since_2019": 95.7,
+ "high_speed_share_long_distance": {
+  "2015": 63.1,
+  "2019": 64.8,
+  "2025": 83.5
+ },
+ "suburban": {
+  "2019": 568.6,
+  "2020": 307.1,
+  "2025": 595.2
+ },
+ "all_rail": {
+  "2019": 636.3,
+  "2025": 695.5
+ },
+ "regional": {
+  "2019": 33.2,
+  "2022": 33.8,
+  "2023": 50.4,
+  "2025": 47.8
+ },
+ "high_speed_ytd": {
+  "year": 2026,
+  "months": 10,
+  "change": -10.0
+ },
+ "public_transport_mio": {
+  "urban_bus": {
+   "2019": 1826.4,
+   "2025": 2140.5
+  },
+  "metro": {
+   "2019": 1275.6,
+   "2025": 1457.1
+  },
+  "intercity_bus": {
+   "2019": 729.4,
+   "2025": 931.3
+  }
+ },
+ "public_transport_change": {
+  "urban_bus": 17.2,
+  "metro": 14.2,
+  "intercity_bus": 27.7
+ },
+ "suburban_change": 4.7,
+ "rows": [
+  {
+   "time": "2015",
+   "series": "alta",
+   "value": 19.4
+  },
+  {
+   "time": "2016",
+   "series": "alta",
+   "value": 20.4
+  },
+  {
+   "time": "2017",
+   "series": "alta",
+   "value": 20.6
+  },
+  {
+   "time": "2018",
+   "series": "alta",
+   "value": 21.3
+  },
+  {
+   "time": "2019",
+   "series": "alta",
+   "value": 22.4
+  },
+  {
+   "time": "2020",
+   "series": "alta",
+   "value": 7.6
+  },
+  {
+   "time": "2021",
+   "series": "alta",
+   "value": 12.3
+  },
+  {
+   "time": "2022",
+   "series": "alta",
+   "value": 23.6
+  },
+  {
+   "time": "2023",
+   "series": "alta",
+   "value": 31.8
+  },
+  {
+   "time": "2024",
+   "series": "alta",
+   "value": 39.0
+  },
+  {
+   "time": "2025",
+   "series": "alta",
+   "value": 43.8
+  },
+  {
+   "time": "2015",
+   "series": "larga",
+   "value": 11.4
+  },
+  {
+   "time": "2016",
+   "series": "larga",
+   "value": 11.5
+  },
+  {
+   "time": "2017",
+   "series": "larga",
+   "value": 11.8
+  },
+  {
+   "time": "2018",
+   "series": "larga",
+   "value": 12.3
+  },
+  {
+   "time": "2019",
+   "series": "larga",
+   "value": 12.2
+  },
+  {
+   "time": "2020",
+   "series": "larga",
+   "value": 4.3
+  },
+  {
+   "time": "2021",
+   "series": "larga",
+   "value": 6.6
+  },
+  {
+   "time": "2022",
+   "series": "larga",
+   "value": 9.5
+  },
+  {
+   "time": "2023",
+   "series": "larga",
+   "value": 9.6
+  },
+  {
+   "time": "2024",
+   "series": "larga",
+   "value": 9.3
+  },
+  {
+   "time": "2025",
+   "series": "larga",
+   "value": 8.7
+  },
+  {
+   "time": "2015",
+   "series": "media",
+   "value": 30.6
+  },
+  {
+   "time": "2016",
+   "series": "media",
+   "value": 30.6
+  },
+  {
+   "time": "2017",
+   "series": "media",
+   "value": 31.9
+  },
+  {
+   "time": "2018",
+   "series": "media",
+   "value": 32.9
+  },
+  {
+   "time": "2019",
+   "series": "media",
+   "value": 33.2
+  },
+  {
+   "time": "2020",
+   "series": "media",
+   "value": 14.7
+  },
+  {
+   "time": "2021",
+   "series": "media",
+   "value": 19.9
+  },
+  {
+   "time": "2022",
+   "series": "media",
+   "value": 33.8
+  },
+  {
+   "time": "2023",
+   "series": "media",
+   "value": 50.4
+  },
+  {
+   "time": "2024",
+   "series": "media",
+   "value": 52.1
+  },
+  {
+   "time": "2025",
+   "series": "media",
+   "value": 47.8
+  }
+ ]
+}
