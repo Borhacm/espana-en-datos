@@ -17,6 +17,8 @@ export const ui = {
     navMethod: "Metodología",
     navLabel: "Principal",
     menu: "Menú",
+    search: "Buscar",
+    searchLabel: "Buscar en la web",
     sibling: "Proyecto hermano",
     siblingName: "Europa en datos",
     siblingUrl: "https://europa.bocal.online/es/",
@@ -61,6 +63,8 @@ export const ui = {
     navMethod: "Methodology",
     navLabel: "Main",
     menu: "Menu",
+    search: "Search",
+    searchLabel: "Search the site",
     sibling: "Sister project",
     siblingName: "Europe in data",
     siblingUrl: "https://europa.bocal.online/en/",
@@ -108,6 +112,7 @@ export const paths = {
 } as const;
 
 export const feedPath: Bi = { es: "/rss.xml", en: "/en/rss.xml" };
+export const searchPath: Bi = { es: "/buscar/", en: "/en/search/" };
 
 export type Section = "home" | "elections" | "congress" | "themes" | "notes" | "lenses" | "method" | "regions";
 

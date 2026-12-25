@@ -1,0 +1,88 @@
+---
+// Buscador: artículos, notas y gráficos. El índice se genera en el build y la búsqueda se hace en el navegador
+// (scripts/search.ts). Sin búsqueda, o sin JavaScript, la página lista los temas.
+import Base from "../layouts/Base.astro";
+import SearchForm from "../components/SearchForm.astro";
+import { EXAMPLES } from "../lib/search-index";
+import { published } from "../lib/themes";
+import { paths, searchPath, themePath, ui, type Lang } from "../lib/i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+
+const copy = {
+  es: {
+    dek: "En los artículos, las notas y todos los gráficos.",
+    try: "Por ejemplo:",
+    themes: "Todos los temas",
+    noscript: "El buscador necesita JavaScript. Puedes llegar a todo desde los temas y las notas.",
+    pieces: "Artículos y notas",
+    charts: "Gráficos",
+  },
+  en: {
+    dek: "Across articles, notes and every chart.",
+    try: "For example:",
+    themes: "All themes",
+    noscript: "Search needs JavaScript. You can reach everything from the themes and notes.",
+    pieces: "Articles and notes",
+    charts: "Charts",
+  },
+}[lang];
+
+const themes = published().map((th) => ({ href: themePath(th.slug)[lang], name: th.title[lang] })).sort((a, b) => a.name.localeCompare(b.name, lang));
+---
+<Base lang={lang} path={searchPath} title={t.search} description={copy.dek} noindex>
+  <div class="wrap search" data-search data-index={`/search/${lang}.json`}>
+    <h1>{t.search}</h1>
+    <p class="dek">{copy.dek}</p>
+    <SearchForm lang={lang} autofocus />
+    <noscript><p class="status">{copy.noscript} <a href={paths.notes[lang]}>{t.navNotes}</a></p></noscript>
+    <p class="status" role="status" data-status></p>
+
+    <div data-results hidden>
+      {([["pieces", copy.pieces], ["charts", copy.charts]] as const).map(([id, name]) => (
+        <section class="group" data-group={id} aria-labelledby={`s-${id}`} hidden>
+          <h2 id={`s-${id}`}>{name} <span class="count" data-count></span></h2>
+          <ol data-list></ol>
+          <button type="button" class="more" data-more hidden></button>
+        </section>
+      ))}
+    </div>
+
+    <div data-idle>
+      <p class="try">{copy.try} {EXAMPLES[lang].map((q, i) => <>{i > 0 && ", "}<a href={`?q=${encodeURIComponent(q)}`}>{q}</a></>)}</p>
+      <h2>{copy.themes}</h2>
+      <ul class="themes">{themes.map((x) => <li><a href={x.href}>{x.name}</a></li>)}</ul>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import "../scripts/search.ts";
+</script>
+
+<style>
+  .search { padding-top: clamp(2rem, 4vw, 3.25rem); }
+  h1 { font-size: var(--ds-text-h1); }
+  h2 { font-size: var(--ds-text-h3); }
+  .dek { margin: 0.5rem 0 1.5rem; color: var(--ink-2); }
+  .status { margin: 1rem 0 0; min-height: 1.5em; color: var(--ink-2); }
+  .try { margin: 0.5rem 0 2rem; line-height: 1.9; }
+  .themes { columns: 18rem; column-gap: 2.5rem; margin: 0.75rem 0 0; padding: 0; list-style: none; }
+  .themes a { display: block; padding-block: 0.5rem; break-inside: avoid; color: var(--ink); text-decoration: none; }
+  .themes a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+  .group { max-width: 46rem; margin-top: 2rem; }
+  .group h2 { padding-bottom: 0.5rem; border-bottom: 2px solid var(--ink); }
+  .count { font-family: var(--font-semi); font-weight: 400; font-size: var(--ds-text-small); letter-spacing: 0; color: var(--ink-2); }
+  .group ol { margin: 0; padding: 0; list-style: none; }
+  /* Los resultados los crea scripts/search.ts: no llevan el ámbito de Astro */
+  .group ol :global(li) { padding-block: 0.9rem; border-bottom: 1px solid var(--rule); }
+  .group ol :global(a) { display: block; font-family: var(--font-semi); font-weight: 700; font-size: 1.1rem; line-height: 1.3; color: var(--ink); text-decoration: none; }
+  .group ol :global(a:hover) { text-decoration: underline; text-underline-offset: 0.18em; }
+  .group ol :global(p) { margin: 0.25rem 0 0; font-size: var(--ds-text-small); line-height: 1.45; color: var(--ink-2); }
+  .group ol :global(.d) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .group ol :global(.m) { color: var(--ink-3); }
+  .group ol :global(mark) { padding: 0; color: inherit; background: none; text-decoration: underline; text-decoration-color: var(--ds-viz-primary); text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+  .more { min-height: 44px; margin-top: 0.75rem; padding: 0.5rem 1.1rem; font: 600 1rem var(--font-semi); color: var(--ink); background: none; border: 1px solid var(--ink-3); border-radius: 4px; cursor: pointer; }
+</style>
