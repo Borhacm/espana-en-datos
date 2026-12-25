@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="__LANG__" data-theme="espana-en-datos" data-mode="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1350" />
+<link rel="stylesheet" href="a/tokens.css" />
+<link rel="stylesheet" href="a/global.css" />
+<script src="a/gsap.min.js"></script>
+<style>
+@font-face { font-family: Titular; font-weight: 700; src: url(a/bricolage-grotesque-700.woff2); }
+@font-face { font-family: Texto; font-weight: 400; src: url(a/inter-400.woff2); }
+@font-face { font-family: Texto; font-weight: 600; src: url(a/inter-600.woff2); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--paper); }
+#root { position: relative; width: 1080px; height: 1350px; padding: 58px 64px 0; display: flex; flex-direction: column; background: var(--paper); color: var(--ink); font-family: Texto; border-top: 14px solid var(--brand); }
+.tema { font-size: 26px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--brand-ink); }
+h1 { margin-top: 12px; font: 700 60px/1.06 Titular; letter-spacing: -1.5px; text-wrap: balance; max-width: none; }
+.sub { margin-top: 18px; font-size: 27px; line-height: 1.32; color: var(--ink-2); max-width: none; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 18px; font-size: 25px; font-weight: 600; }
+.leyenda span::before { content: ""; display: inline-block; width: 26px; height: 8px; margin-right: 10px; vertical-align: middle; border-radius: 4px; background: var(--c); }
+.eventos { list-style: none; margin-top: 16px; font-size: 22px; line-height: 1.4; color: var(--ink-2); }
+.eventos b { color: var(--ink); }
+#hueco { flex: 1; min-height: 0; margin: 22px 0 6px; }
+svg { display: block; overflow: visible; }
+svg text { font-family: Texto; }
+.fuente { font-size: 21px; line-height: 1.35; color: var(--ink-3); padding-bottom: 18px; }
+.pie { height: 92px; flex: none; border-top: 2px solid var(--rule); display: flex; justify-content: space-between; align-items: center; font-size: 24px; color: var(--ink-3); }
+.pie b { font: 700 32px Titular; color: var(--ink); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURACION__" data-width="1080" data-height="1350">
+  <div class="tema"></div>
+  <h1></h1>
+  <div class="sub"></div>
+  <div class="leyenda" hidden></div>
+  <ol class="eventos" hidden></ol>
+  <div id="hueco"></div>
+  <div class="fuente"></div>
+  <div class="pie"><b></b><span></span></div>
+</div>
+<script>
+const D = __DATOS__;
+const $ = (s) => document.querySelector(s);
+const NS = "http://www.w3.org/2000/svg";
+const cifra = new Intl.NumberFormat(D.lang, { minimumFractionDigits: D.digitos, maximumFractionDigits: D.digitos, useGrouping: "always" }).format;
+const fmt = (v) => cifra(v) + (D.porcentaje ? (D.lang === "es" ? "\u00a0%" : "%") : "");
+const fmtEje = new Intl.NumberFormat(D.lang, { maximumFractionDigits: 2, useGrouping: "always" }).format;
+function montar() {
+  $(".tema").textContent = D.tema;
+  $("h1").textContent = D.titulo;
+  $(".sub").textContent = D.subtitulo;
+  $(".fuente").textContent = D.fuente;
+  $(".pie b").textContent = D.sitio;
+  $(".pie span").textContent = D.host;
+  // Titular: el mayor tamaño que quepa en tres líneas
+  for (let px = 60; px > 38; px -= 2) {
+    $("h1").style.fontSize = px + "px";
+    if ($("h1").offsetHeight <= px * 1.06 * 3 + 4) break;
+  }
+  if (D.eventos?.length) {
+    $(".eventos").hidden = false;
+    D.eventos.forEach((e, i) => {
+      const li = document.createElement("li"), n = document.createElement("b");
+      n.textContent = i + 1 + "  ";
+      li.append(n, e.etiqueta);
+      $(".eventos").append(li);
+    });
+  }
+
+  const svg = document.createElementNS(NS, "svg");
+  const el = (tipo, attrs, texto) => {
+    const e = document.createElementNS(NS, tipo);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (texto != null) e.textContent = texto;
+    svg.appendChild(e);
+    return e;
+  };
+  $("#hueco").appendChild(svg);
+  const mide = (texto, tam, peso) => {
+    const e = el("text", { "font-size": tam, "font-weight": peso }, texto), w = e.getComputedTextLength();
+    e.remove();
+    return w;
+  };
+
+  const tl = gsap.timeline({ paused: true });
+  (D.barras ? ranking : lineas)(svg, el, mide, tl);
+  tl.to({}, { duration: 0.01 }, __DURACION__ - 0.02);
+  window.__timelines = window.__timelines || {};
+  window.__timelines.main = tl;
+}
+
+/** Barras horizontales: primero todas las demás y al final las destacadas, con España la última */
+function ranking(svg, el, mide, tl) {
+  const W = 952, H = $("#hueco").clientHeight;
+  svg.setAttribute("width", W);
+  svg.setAttribute("height", H);
+  const filas = D.barras.filter((b) => !b.faltan);
+  // Alto de cada fila: más para España y lo elegido, menos para los huecos
+  const parte = (b) => (b.faltan ? 0.75 : b.espana || b.elegida ? 1.4 : 1);
+  const alto = Math.min(H / D.barras.reduce((s, b) => s + parte(b), 0), 120);
+  const grande = (b) => (b.espana || b.elegida ? 1.22 : 1);
+  const peso = (b) => (b.fuerte ? 600 : 400);
+
+  // Letra: la mayor que quepa en la fila y en la columna de nombres (hasta el 42 % del ancho). Un nombre largo va en dos
+  // líneas solo si la fila tiene alto para ellas
+  const TOPE = W * 0.42;
+  let tam = Math.min(38, alto * 0.82);
+  const partir = (b) => {
+    const t = tam * grande(b), cabe = (s) => mide(s, t, peso(b)) <= TOPE;
+    if (cabe(b.nombre)) return [b.nombre];
+    if (alto * parte(b) < t * 2.3) return null;
+    const p = b.nombre.split(" ");
+    return p.slice(1).map((_, i) => [p.slice(0, i + 1).join(" "), p.slice(i + 1).join(" ")]).find((c) => c.every(cabe)) ?? null;
+  };
+  while (tam > 18 && filas.some((b) => !partir(b))) tam -= 1;
+  for (const b of filas) b.trozos = partir(b) ?? [b.nombre];
+
+  const anchoPos = Math.max(0, ...filas.filter((b) => b.pos).map((b) => mide(String(b.pos), tam * grande(b), 600)));
+  const L = (anchoPos ? anchoPos + 18 : 0) + Math.max(...filas.flatMap((b) => b.trozos.map((t) => mide(t, tam * grande(b), peso(b))))) + 16;
+  const vs = filas.map((b) => b.v), min = Math.min(0, ...vs), max = Math.max(0, ...vs);
+  // El ancho lo limita la fila cuya barra y cifra lleguen más lejos
+  const R = Math.min(W, ...filas.map((b) => {
+    const cifra = mide(fmt(b.v), tam * grande(b), peso(b)) + 12, f = (Math.max(b.v, 0) - min) / (max - min);
+    return f > 0 ? L + (W - cifra - L) / f : W;
+  }));
+  const x = (v) => L + ((R - L) * (v - min)) / (max - min);
+
+  let arriba = 0;
+  for (const b of D.barras) {
+    const h = alto * parte(b), cy = arriba + h / 2, t = tam * grande(b), base = cy + t * 0.36;
+    arriba += h;
+    if (b.faltan) {
+      const texto = D.lang === "es" ? `… ${b.faltan} más, en la web …` : `… ${b.faltan} more on the website …`;
+      b.textos = [el("text", { x: x(0) + 10, y: cy + tam * 0.28, "font-size": Math.min(tam * 0.8, 26), opacity: 0, fill: "var(--ink-3)" }, texto)];
+      continue;
+    }
+    const estilo = { "font-size": t, "font-weight": peso(b), opacity: 0, style: `fill:var(${b.fuerte ? "--ink" : "--ink-2"})` };
+    b.textos = b.trozos.map((s, j) => el("text", { ...estilo, x: L - 14, y: base + (j - (b.trozos.length - 1) / 2) * t * 1.08, "text-anchor": "end" }, s));
+    if (b.pos) b.textos.push(el("text", { ...estilo, x: anchoPos, y: base, "text-anchor": "end", style: `fill:var(${b.fuerte ? "--ink" : "--ink-3"})` }, b.pos));
+    const grueso = Math.min(h * 0.72, 76);
+    // Gris suave en las que no se destacan: llevan su cifra al lado, no dependen del contraste de la barra
+    const color = b.color === "--context" && !b.fuerte ? "color-mix(in oklab, var(--context) 55%, var(--paper))" : `var(${b.color})`;
+    b.barra = el("rect", { x: x(0), y: cy - grueso / 2, width: 0, height: grueso, rx: 3, style: `fill:${color}` });
+    // La cifra aparece ya con su valor, al acabar de crecer la barra: nunca se ve un número que no sea el dato
+    b.cifra = el("text", { ...estilo, x: Math.max(x(b.v), x(0)) + 10, y: base }, fmt(b.v));
+  }
+  el("line", { x1: x(0), x2: x(0), y1: 0, y2: arriba, stroke: "var(--rule-strong)", "stroke-width": 2 });
+
+  const salir = (b, cuando, crecer) => {
+    tl.to(b.textos, { attr: { opacity: 1 }, duration: 0.3 }, cuando);
+    if (b.faltan) return;
+    tl.to(b.barra, { attr: { x: Math.min(x(0), x(b.v)), width: Math.abs(x(b.v) - x(0)) }, duration: crecer, ease: "power2.out" }, cuando);
+    tl.to(b.cifra, { attr: { opacity: 1 }, duration: 0.3 }, cuando + crecer - 0.2);
+  };
+  const orden = (b) => (b.espana ? 2 : b.elegida ? 1 : 0);
+  const finales = D.barras.filter((b) => b.fuerte).sort((a, b) => orden(a) - orden(b));
+  const resto = D.barras.filter((b) => !b.fuerte).reverse();
+  // Las demás, encadenadas en 3,5 s (5,5 si no hay destacadas); luego cada destacada con su tiempo
+  const tramo = finales.length ? 3.5 : 5.5;
+  resto.forEach((b, i) => salir(b, 0.8 + (tramo * i) / resto.length, 1));
+  finales.forEach((b, i) => salir(b, 0.8 + tramo + 1.2 + 1.5 * i, 1.1));
+}
+
+/** Líneas que avanzan en el tiempo */
+function lineas(svg, el, mide, tl) {
+  const hayDestacadas = D.series.some((s) => s.destacada);
+  // Estilo de cada serie. Con series destacadas, las demás pasan a gris
+  const S = D.series.map((s) => {
+    const fuerte = s.destacada || !hayDestacadas;
+    const gris = s.color.startsWith("--context");
+    const color = !fuerte ? "var(--context)" : s.destacada && gris ? "var(--ink-2)" : `var(${s.color})`;
+    return { ...s, fuerte, trazo: color, ancho: s.destacada ? 9 : fuerte ? 6 : 4, tam: s.destacada ? 31 : 27, peso: fuerte ? 600 : 400 };
+  });
+  const maxValor = (s) => s.puntos.reduce((m, p) => Math.max(m, mide(fmt(p[1]), s.tam, s.peso)), 0);
+  // Nombre junto a la línea si cabe; si no, leyenda arriba y solo la cifra. Con una sola serie basta la cifra
+  let nombres = D.series.length > 1;
+  const anchoCon = Math.max(...S.map((s) => mide(s.nombre + " ", s.tam, s.peso) + maxValor(s) + 8));
+  if (nombres && anchoCon > 270) {
+    nombres = false;
+    $(".leyenda").hidden = false;
+    for (const s of S) {
+      const sp = document.createElement("span");
+      sp.style.setProperty("--c", s.trazo);
+      sp.textContent = s.nombre;
+      $(".leyenda").append(sp);
+    }
+  }
+  const anchoEtiqueta = nombres ? anchoCon : Math.max(...S.map(maxValor));
+
+  const W = 952, H = $("#hueco").clientHeight;
+  svg.setAttribute("width", W);
+  svg.setAttribute("height", H);
+  const L = Math.max(...D.ejeY.map((v) => mide(fmtEje(v), 24, 400))) + 14;
+  const R = W - anchoEtiqueta - 26, T = 20, B = H - 48;
+  const x = (t) => L + ((R - L) * (t - D.t0)) / (D.t1 - D.t0);
+  const y = (v) => B - ((B - T) * (v - D.y0)) / (D.y1 - D.y0);
+
+  const reloj = el("text", { x: L + 18, y: T + 78, "font-size": 84, opacity: 1, style: "font-family:Titular;font-weight:700", fill: "var(--rule)" });
+  for (const v of D.ejeY) {
+    el("line", { x1: L, x2: R, y1: y(v), y2: y(v), stroke: v === 0 ? "var(--rule-strong)" : "var(--rule)", "stroke-width": 2 });
+    el("text", { x: L - 14, y: y(v) + 8, "text-anchor": "end", "font-size": 24, fill: "var(--ink-3)" }, fmtEje(v));
+  }
+  const a0 = Math.ceil(D.t0), a1 = Math.floor(D.t1), paso = [1, 2, 5, 10, 20, 25].find((p) => (a1 - a0) / p <= 6);
+  for (let a = a1; a >= a0; a -= paso) el("text", { x: x(a), y: B + 38, "text-anchor": "middle", "font-size": 24, fill: "var(--ink-3)" }, a);
+  if (D.ref) {
+    el("line", { x1: L, x2: R, y1: y(D.ref.v), y2: y(D.ref.v), stroke: "var(--ink-3)", "stroke-width": 2, "stroke-dasharray": "3 7" });
+    el("text", { x: R - 6, y: y(D.ref.v) + (B - y(D.ref.v) < 40 ? -12 : 28), "text-anchor": "end", "font-size": 22, fill: "var(--ink-3)" }, D.ref.etiqueta);
+  }
+  const eventos = D.eventos.map((e, i) => ({
+    t: e.t,
+    partes: [
+      el("line", { x1: x(e.t), x2: x(e.t), y1: T, y2: B, stroke: "var(--ink-3)", "stroke-width": 2, "stroke-dasharray": "8 6" }),
+      // Si el siguiente está pegado, el número va a la izquierda de su línea
+      el("text", { ...(D.eventos[i + 1] && x(D.eventos[i + 1].t) - x(e.t) < 28 ? { x: x(e.t) - 8, "text-anchor": "end" } : { x: x(e.t) + 8 }), y: B - 12, "font-size": 24, "font-weight": 600, fill: "var(--ink)" }, i + 1),
+      $(".eventos").children[i],
+    ],
+  }));
+
+  // Primero las grises, después las destacadas: quedan encima
+  const orden = [...S].sort((a, b) => a.ancho - b.ancho);
+  for (const s of orden) {
+    s.linea = el("path", { fill: "none", style: `stroke:${s.trazo}`, "stroke-width": s.ancho, "stroke-linejoin": "round", "stroke-linecap": "round" });
+    s.punto = el("circle", { r: s.ancho + 3, style: `fill:${s.trazo}` });
+  }
+  for (const s of orden) {
+    // Halo del color del fondo: la etiqueta se lee aunque una línea pase por debajo
+    s.texto = el("text", { "font-size": s.tam, "font-weight": s.peso, style: `fill:var(${s.fuerte ? "--ink" : "--ink-3"});stroke:var(--paper);stroke-width:6px;paint-order:stroke` });
+  }
+
+  // Valor en t: interpolado para la posición; la cifra escrita es siempre la del último dato real alcanzado
+  const en = (s, t) => {
+    const p = s.puntos;
+    if (t < p[0][0] - 1e-9) return null;
+    let i = p.length - 1;
+    while (p[i][0] > t + 1e-9) i--;
+    const a = p[i], b = p[i + 1];
+    return { i, v: b ? a[1] + ((b[1] - a[1]) * (t - a[0])) / (b[0] - a[0]) : a[1], t: b ? t : a[0] };
+  };
+
+  // Altura de las etiquetas, separadas: se resuelve en cada fecha y se interpola entre fechas
+  const SEP = 36;
+  const alturas = D.tiempos.map((t) => {
+    const o = S.map((s) => ({ s, p: en(s, t) })).map(({ s, p }) => ({ k: s.k, y: p ? y(p.v) : y(s.puntos[0][1]), hay: !!p }));
+    const vis = o.filter((q) => q.hay).sort((a, b) => a.y - b.y);
+    for (let n = 0; n < 100; n++) for (let j = 1; j < vis.length; j++) {
+      const falta = SEP - (vis[j].y - vis[j - 1].y);
+      if (falta > 0) { vis[j].y += falta / 2; vis[j - 1].y -= falta / 2; }
+    }
+    for (let j = vis.length - 1, tope = B - 16; j >= 0; j--) { vis[j].y = Math.min(vis[j].y, tope); tope = vis[j].y - SEP; }
+    return Object.fromEntries(o.map((q) => [q.k, q.y]));
+  });
+
+  function dibujar(t) {
+    let n = D.tiempos.length - 1;
+    while (n > 0 && D.tiempos[n] > t + 1e-9) n--;
+    const sig = Math.min(n + 1, D.tiempos.length - 1);
+    const f = sig === n ? 0 : (t - D.tiempos[n]) / (D.tiempos[sig] - D.tiempos[n]);
+    reloj.textContent = Math.floor(D.tiempos[n] + 1e-6);
+    const puestas = [];
+    for (const s of [...orden].reverse()) {
+      const p = en(s, t);
+      for (const e of [s.linea, s.punto, s.texto]) e.style.visibility = p ? "visible" : "hidden";
+      if (!p) continue;
+      const pts = s.puntos.slice(0, p.i + 1).map((q) => [x(q[0]), y(q[1])]);
+      pts.push([x(p.t), y(p.v)]);
+      s.linea.setAttribute("d", "M" + pts.map((q) => q.join(" ")).join("L"));
+      s.punto.setAttribute("cx", x(p.t));
+      s.punto.setAttribute("cy", y(p.v));
+      const yy = alturas[n][s.k] + (alturas[sig][s.k] - alturas[n][s.k]) * f;
+      s.texto.setAttribute("x", x(p.t) + 22);
+      s.texto.setAttribute("y", yy + 10);
+      s.texto.textContent = (nombres ? s.nombre + " " : "") + fmt(s.puntos[p.i][1]);
+      // Al cruzarse dos líneas sus etiquetas coinciden un instante: se atenúa la menos importante
+      const cerca = Math.min(Infinity, ...puestas.filter((q) => Math.abs(q.x - x(p.t)) < anchoEtiqueta).map((q) => Math.abs(q.y - yy)));
+      s.texto.style.opacity = Math.max(0, Math.min(1, (cerca - 24) / 10));
+      puestas.push({ x: x(p.t), y: yy });
+    }
+    for (const e of eventos) for (const q of e.partes) q.style.visibility = t >= e.t - 1e-9 ? "visible" : "hidden";
+  }
+
+  const marcas = D.marcas.map((m) => {
+    const s = S.find((q) => q.k === m.k), cx = x(m.t), cy = y(m.v), izq = cx - L > 200;
+    return {
+      t: m.t,
+      partes: [
+        el("circle", { cx, cy, r: 13, style: `fill:var(--paper);stroke:${s.trazo}`, "stroke-width": 6, opacity: 0 }),
+        el("text", { x: cx + (izq ? -20 : 20), y: cy - 22 < T + 20 ? cy + 44 : cy - 22, "text-anchor": izq ? "end" : "start", "font-size": 30, "font-weight": 600, opacity: 0, style: "fill:var(--ink);stroke:var(--paper);stroke-width:6px;paint-order:stroke" }, `${m.etiqueta}: ${fmt(m.v)}`),
+      ],
+    };
+  });
+
+  // El dibujo cuelga de un setter, así que cada fotograma sale igual al reproducir que al saltar a él
+  let actual = D.t0;
+  const cursor = { get t() { return actual; }, set t(v) { actual = v; dibujar(v); } };
+  dibujar(D.t0);
+  const tramo = D.t1 - D.t0;
+  let desde = D.t0, cuando = 1;
+  for (const m of [...marcas, { t: D.t1, partes: [] }]) {
+    const dur = (7 * (m.t - desde)) / tramo;
+    if (dur > 0) tl.to(cursor, { t: m.t, duration: dur, ease: "none" }, cuando);
+    cuando += dur;
+    if (m.partes.length) { tl.to(m.partes, { attr: { opacity: 1 }, duration: 0.35 }, cuando); cuando += 1.2; }
+    desde = m.t;
+  }
+  // Con el dibujo terminado, el año de fondo sobra: ya está en el eje
+  tl.to(reloj, { attr: { opacity: 0 }, duration: 0.5 }, cuando + 0.4);
+}
+// Hay que medir textos: se monta cuando las fuentes están cargadas. HyperFrames espera a que exista la línea de tiempo
+Promise.all(["700 60px Titular", "400 27px Texto", "600 27px Texto"].map((f) => document.fonts.load(f))).then(montar);
+</script>
+</body>
+</html>
