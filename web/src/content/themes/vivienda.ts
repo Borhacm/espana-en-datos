@@ -7,14 +7,14 @@ const theme: Theme = {
   id: "vivienda",
   code: "VI",
   slug: { es: "vivienda", en: "housing" },
-  title: { es: "Vivienda: por qué es el tema de estas elecciones", en: "Housing: why it is the issue of this election" },
+  title: { es: "Vivienda: los precios suben más que los salarios", en: "Housing: prices are rising faster than wages" },
   status: "published",
   published: "2026-10-06",
-  updated: "2026-12-04",
+  updated: "2026-12-25",
   order: 1,
   dek: {
-    es: "Las elecciones del 29N se convocaron después de que el Congreso rechazara dos decretos de alquiler. Los datos explican por qué la vivienda está en el centro: desde 2015 ha subido un 80 %, y los salarios, un 25 %.",
-    en: "The 29 November election was called after Congress rejected two rental decrees. The data explains why housing is at the centre: since 2015 house prices have risen 80%, and wages 25%.",
+    es: "Las elecciones del 29N se convocaron después de que el Congreso rechazara dos decretos de alquiler. Los datos explican por qué la vivienda estaba en el centro: desde 2015 ha subido un 80 %, y los salarios, un 25 %.",
+    en: "The 29 November election was called after Congress rejected two rental decrees. The data explains why housing was at the centre: since 2015 house prices have risen 80%, and wages 25%.",
   },
   lenses: {
     europa: {
@@ -109,8 +109,8 @@ const theme: Theme = {
           "What research says about the 2020 Catalan law, which worked in a similar way: two studies using deposit data agree that it lowered rents, by between 5% and 6%. They disagree on supply. Monràs and García-Montalvo (Universitat Pompeu Fabra) find fewer homes for rent and attribute half of the price fall to a change in the type of flat being rented. Jofre-Monseny, Martínez-Mazza and Segú (Universitat de Barcelona) find no fall in contracts. There are still few independent evaluations of the 2024 caps.",
         ),
         p(
-          "En resumen: los datos de estos dos años son coherentes con lo que encontraron los estudios de la ley de 2020. Los topes contienen las rentas de los nuevos contratos, y a la vez hay menos contratos nuevos. Por qué hay menos, y si compensa, es la pregunta que dividirá el debate de la campaña, y los datos públicos todavía no la responden del todo.",
-          "In short: the data for these two years is consistent with what the studies of the 2020 law found. The caps hold down rents on new leases, and at the same time there are fewer new leases. Why there are fewer, and whether it is worth it, is the question that will divide the campaign debate, and public data does not yet fully answer it.",
+          "En resumen: los datos de estos dos años son coherentes con lo que encontraron los estudios de la ley de 2020. Los topes contienen las rentas de los nuevos contratos, y a la vez hay menos contratos nuevos. Por qué hay menos, y si compensa, es la pregunta que divide el debate, y los datos públicos todavía no la responden del todo.",
+          "In short: the data for these two years is consistent with what the studies of the 2020 law found. The caps hold down rents on new leases, and at the same time there are fewer new leases. Why there are fewer, and whether it is worth it, is the question that divides the debate, and public data does not yet fully answer it.",
         ),
       ],
     },

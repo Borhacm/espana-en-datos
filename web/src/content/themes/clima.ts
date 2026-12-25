@@ -14,10 +14,11 @@ const theme: Theme = {
   },
   status: "published",
   published: "2026-11-27",
+  updated: "2026-12-25",
   order: 14,
   dek: {
-    es: "Por habitante, España emite menos que la media europea, pero ha recortado mucho menos desde 1990, porque el transporte, los edificios y el campo emiten hoy más que entonces. Para cumplir en 2030 el objetivo de la ley de cambio climático, una meta que tendrá que gestionar el Gobierno que salga del 29N, las emisiones tendrían que bajar más deprisa que en los últimos años. Mientras, el calor que hay que combatir en verano casi se ha duplicado desde los años ochenta, y los embalses, tras la sequía de 2022 y 2023, están más llenos que en la misma semana de cualquier año desde 2014.",
-    en: "Per inhabitant, Spain emits less than the European average, but it has cut far less since 1990, because transport, buildings and farming emit more today than they did then. To meet the climate change law's 2030 target, a goal that the government formed after 29 November will have to manage, emissions would have to fall faster than in recent years. Meanwhile, the heat that has to be countered in summer has almost doubled since the 1980s, and reservoirs, after the 2022-2023 drought, are fuller than in the same week of any year since 2014.",
+    es: "Por habitante, España emite menos que la media europea, pero ha recortado mucho menos desde 1990, porque el transporte, los edificios y el campo emiten hoy más que entonces. Para cumplir en 2030 el objetivo de la ley de cambio climático, una meta que tendrá que gestionar el Gobierno de la nueva legislatura, las emisiones tendrían que bajar más deprisa que en los últimos años. Mientras, el calor que hay que combatir en verano casi se ha duplicado desde los años ochenta, y los embalses, tras la sequía de 2022 y 2023, están más llenos que en la misma semana de cualquier año desde 2014.",
+    en: "Per inhabitant, Spain emits less than the European average, but it has cut far less since 1990, because transport, buildings and farming emit more today than they did then. To meet the climate change law's 2030 target, a goal that the government of the new parliament will have to manage, emissions would have to fall faster than in recent years. Meanwhile, the heat that has to be countered in summer has almost doubled since the 1980s, and reservoirs, after the 2022-2023 drought, are fuller than in the same week of any year since 2014.",
   },
   lenses: {
     europa: {
@@ -27,8 +28,8 @@ const theme: Theme = {
       },
       body: [
         p(
-          "El clima llega a estas elecciones por dos caminos: lo que España emite y lo que el calentamiento ya le hace. En emisiones por habitante, España está entre los países de la UE que menos emiten: con 5,5 toneladas de CO₂ equivalente en 2024, queda por debajo de Alemania (7,8) e Italia (6,2) y por encima de Francia (5,3) y Portugal (4,6). Solo Malta, Suecia, Portugal, Rumanía, Letonia y Francia emiten menos. Los que más, Luxemburgo (11,1), Irlanda (10,0) y Polonia (9,3).",
-          "Climate enters this election in two ways: what Spain emits and what warming is already doing to it. In emissions per inhabitant, Spain is among the EU countries that emit least: at 5.5 tonnes of CO₂ equivalent in 2024, it is below Germany (7.8) and Italy (6.2) and above France (5.3) and Portugal (4.6). Only Malta, Sweden, Portugal, Romania, Latvia and France emit less. Those that emit most are Luxembourg (11.1), Ireland (10.0) and Poland (9.3).",
+          "El clima llega a la nueva legislatura por dos caminos: lo que España emite y lo que el calentamiento ya le hace. En emisiones por habitante, España está entre los países de la UE que menos emiten: con 5,5 toneladas de CO₂ equivalente en 2024, queda por debajo de Alemania (7,8) e Italia (6,2) y por encima de Francia (5,3) y Portugal (4,6). Solo Malta, Suecia, Portugal, Rumanía, Letonia y Francia emiten menos. Los que más, Luxemburgo (11,1), Irlanda (10,0) y Polonia (9,3).",
+          "Climate reaches the new parliament in two ways: what Spain emits and what warming is already doing to it. In emissions per inhabitant, Spain is among the EU countries that emit least: at 5.5 tonnes of CO₂ equivalent in 2024, it is below Germany (7.8) and Italy (6.2) and above France (5.3) and Portugal (4.6). Only Malta, Sweden, Portugal, Romania, Latvia and France emit less. Those that emit most are Luxembourg (11.1), Ireland (10.0) and Poland (9.3).",
         ),
         { fig: "cle1-europa-habitante", code: "E1" },
         p(

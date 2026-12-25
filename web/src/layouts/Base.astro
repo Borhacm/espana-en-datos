@@ -4,7 +4,7 @@ import "@bocalma/ds/dataviz.css";
 import "../styles/global.css";
 import Mark from "../components/Mark.astro";
 import Consent from "../components/Consent.astro";
-import { ui, paths, LANGS, type Lang, type Bi, type Section } from "../lib/i18n";
+import { ui, paths, feedPath, LANGS, type Lang, type Bi, type Section } from "../lib/i18n";
 
 interface Props {
   lang: Lang;
@@ -15,9 +15,11 @@ interface Props {
   description?: string;
   /** Clave de la imagen para compartir (/og/<idioma>/<clave>.png, ver lib/og-specs.ts) */
   image?: string;
+  /** Datos estructurados de la página (schema.org, ver lib/seo.ts) */
+  jsonLd?: object;
 }
 
-const { lang, path, section, title, description, image = "default" } = Astro.props;
+const { lang, path, section, title, description, image = "default", jsonLd } = Astro.props;
 const t = ui[lang];
 const fullTitle = title ? `${title} | ${t.siteName}` : t.siteName;
 const desc = description ?? t.siteDescription;
@@ -25,17 +27,24 @@ const site = Astro.site ?? new URL("https://espanaendatos.bocal.online");
 const canonical = new URL(path[lang], site);
 const ogImage = new URL(`/og/${lang}/${image}.png`, site);
 const other: Lang = lang === "es" ? "en" : "es";
+const NAV = [
+  ["themes", t.navThemes], ["notes", t.navNotes], ["regions", t.navRegions], ["elections", t.navElections],
+  ["congress", t.navCongress], ["lenses", t.navLenses], ["method", t.navMethod],
+] as const;
 ---
 <!doctype html>
 <html lang={lang} data-theme="espana-en-datos" data-mode="system">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(path[l], site)} />)}
     <link rel="alternate" hreflang="x-default" href={new URL(path.es, site)} />
+    <link rel="alternate" type="application/rss+xml" title={t.siteName} href={feedPath[lang]} />
+    {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#151826" media="(prefers-color-scheme: light)" />
@@ -66,14 +75,9 @@ const other: Lang = lang === "es" ? "en" : "es";
           <Mark size={30} class="brand-mark" />
           <span>{t.siteName}</span>
         </a>
-        <nav aria-label={t.navLabel}>
-          <a href={paths.themes[lang]} aria-current={section === "themes" ? "page" : undefined}>{t.navThemes}</a>
-          <a class="tertiary" href={paths.notes[lang]} aria-current={section === "notes" ? "page" : undefined}>{t.navNotes}</a>
-          <a class="secondary" href={paths.regions[lang]} aria-current={section === "regions" ? "page" : undefined}>{t.navRegions}</a>
-          <a class="secondary" href={paths.elections[lang]} aria-current={section === "elections" ? "page" : undefined}>{t.navElections}</a>
-          <a class="secondary" href={paths.congress[lang]} aria-current={section === "congress" ? "page" : undefined}>{t.navCongress}</a>
-          <a class="secondary" href={paths.lenses[lang]} aria-current={section === "lenses" ? "page" : undefined}>{t.navLenses}</a>
-          <a class="secondary" href={paths.method[lang]} aria-current={section === "method" ? "page" : undefined}>{t.navMethod}</a>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav" data-menu>{t.menu}</button>
+        <nav id="site-nav" aria-label={t.navLabel}>
+          {NAV.map(([key, label]) => <a href={paths[key][lang]} aria-current={section === key ? "page" : undefined}>{label}</a>)}
           <a class="lang" href={path[other]} hreflang={other} lang={other} aria-label={`${other.toUpperCase()}: ${t.otherLangLabel}`}>{other.toUpperCase()}</a>
         </nav>
       </div>
@@ -91,6 +95,8 @@ const other: Lang = lang === "es" ? "en" : "es";
         </a>
         <p>{t.footerIndependent}</p>
         <p>{t.footerData} <a href={paths.method[lang]}>{t.navMethod}</a>.</p>
+        <p>{t.sibling}: <a href={t.siblingUrl}>{t.siblingName}</a></p>
+        <p><a href={feedPath[lang]}>{t.feed}</a></p>
         <p><a href="https://bocal.online">bocal.online</a></p>
         <p><a href={path[other]} hreflang={other} lang={other}>{t.otherLang}</a></p>
         <p><button type="button" class="linklike" data-open-consent>{t.cookies}</button></p>
@@ -99,6 +105,7 @@ const other: Lang = lang === "es" ? "en" : "es";
     <Consent lang={lang} />
     <script>
       import "../scripts/analytics.ts";
+      import "../scripts/menu.ts";
     </script>
   </body>
 </html>
@@ -169,14 +176,20 @@ const other: Lang = lang === "es" ? "en" : "es";
   nav .lang { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; border: 1px solid var(--ds-color-inverse-border); border-radius: 4px; padding: 0.2rem 0.45rem; }
   nav .lang:hover { border-color: var(--h-ink-2); }
 
-  @media (max-width: 560px) {
-    .brand span { font-size: 1.2rem; }
-    nav .secondary { display: none; }
+  /* Por debajo de 900 px no caben todas las secciones en una línea: van en un menú. Sin JavaScript se ven siempre. */
+  .menu-btn { display: none; }
+  @media (max-width: 900px) {
+    .bar { flex-wrap: wrap; }
+    .brand { min-height: 3.75rem; }
+    :global(.js) .menu-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.9rem; font: 600 1rem var(--font-semi); color: var(--h-ink); background: none; border: 1px solid var(--ds-color-inverse-border); border-radius: 4px; cursor: pointer; }
+    .menu-btn[aria-expanded="true"] { border-color: var(--h-ink); }
+    nav { flex-basis: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; padding-bottom: 1rem; }
+    nav a { display: flex; align-items: center; min-height: 44px; font-size: 1.05rem; }
+    nav .lang { justify-self: start; align-self: center; font-size: 0.9rem; padding: 0.2rem 0.9rem; }
+    :global(.js) nav:not([data-open]) { display: none; }
   }
-  /* Con el selector de idioma no caben cuatro enlaces en los móviles más estrechos: las notas se enlazan desde la portada */
-  @media (max-width: 420px) {
-    nav .tertiary { display: none; }
-  }
+  @media (max-width: 360px) { .bar { gap: 0.5rem; } .site-header .brand { font-size: 1.15rem; gap: 0.4rem; } }
+  .menu-btn:focus-visible, nav a:focus-visible { outline-color: var(--ds-color-inverse-focus); }
 
   .site-footer {
     margin-top: 6rem;

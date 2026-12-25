@@ -13,6 +13,7 @@ const theme: Theme = {
   },
   status: "published",
   published: "2026-10-24",
+  updated: "2026-12-25",
   order: 7,
   dek: {
     es: "Más de 850.000 personas esperan una operación en la sanidad pública, y cuánto esperan depende mucho de dónde vivan. España gasta en sanidad pública menos que la media de la UE y los hogares pagan de su bolsillo una parte mayor. Gastar más por habitante tampoco garantiza esperar menos: entre comunidades, las dos cosas apenas se relacionan.",
@@ -26,8 +27,8 @@ const theme: Theme = {
       },
       body: [
         p(
-          "La sanidad es una competencia de las comunidades, pero el Estado fija las reglas comunes: qué servicios cubre el sistema público, los tiempos máximos de espera garantizados y el sistema de financiación de las comunidades. Las tres dependen de leyes y decretos estatales que el Gobierno y las Cortes que salgan del 29N podrán cambiar. En 2024, el gasto público en sanidad equivalió al 6,5 % del PIB, por debajo de la media de la UE y en mitad de la tabla: Austria, Chequia, Croacia o Francia dedican entre el 8,9 % y el 9,5 %. La diferencia también se ve por habitante y sumando lo público y lo privado: medido en estándares de poder adquisitivo (una unidad que corrige las diferencias de precios entre países), España gastó 3.319 por persona, un 19 % menos que la media de la UE (4.075).",
-          "Health care is run by the regions, but central government sets the common rules: which services the public system covers, the guaranteed maximum waiting times and the funding system for the regions. All three depend on national laws and decrees that the Government and parliament that emerge from the 29 November election will be able to change. In 2024, public spending on health was equivalent to 6.5% of GDP, below the EU average and in the middle of the table: Austria, Czechia, Croatia or France devote between 8.9% and 9.5%. The gap also shows per inhabitant, adding public and private spending: measured in purchasing power standards (a unit that corrects for price differences between countries), Spain spent 3,319 per person, 19% less than the EU average (4,075).",
+          "La sanidad es una competencia de las comunidades, pero el Estado fija las reglas comunes: qué servicios cubre el sistema público, los tiempos máximos de espera garantizados y el sistema de financiación de las comunidades. Las tres dependen de leyes y decretos estatales que el Gobierno y las Cortes de la nueva legislatura pueden cambiar. En 2024, el gasto público en sanidad equivalió al 6,5 % del PIB, por debajo de la media de la UE y en mitad de la tabla: Austria, Chequia, Croacia o Francia dedican entre el 8,9 % y el 9,5 %. La diferencia también se ve por habitante y sumando lo público y lo privado: medido en estándares de poder adquisitivo (una unidad que corrige las diferencias de precios entre países), España gastó 3.319 por persona, un 19 % menos que la media de la UE (4.075).",
+          "Health care is run by the regions, but central government sets the common rules: which services the public system covers, the guaranteed maximum waiting times and the funding system for the regions. All three depend on national laws and decrees that the government and the new parliament can change. In 2024, public spending on health was equivalent to 6.5% of GDP, below the EU average and in the middle of the table: Austria, Czechia, Croatia or France devote between 8.9% and 9.5%. The gap also shows per inhabitant, adding public and private spending: measured in purchasing power standards (a unit that corrects for price differences between countries), Spain spent 3,319 per person, 19% less than the EU average (4,075).",
         ),
         { fig: "sae1-europa-gasto", code: "E1" },
         p(

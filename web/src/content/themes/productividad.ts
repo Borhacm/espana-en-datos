@@ -12,6 +12,7 @@ const theme: Theme = {
   },
   status: "published",
   published: "2026-11-09",
+  updated: "2026-12-25",
   order: 11,
   dek: {
     es: "España produce por habitante un 8,6 % menos que la media de la UE, y la distancia no se ha reducido desde 2011. La mitad se explica porque trabaja menos gente y la otra mitad porque cada hora de trabajo produce menos: desde 2000, la productividad por hora ha crecido un 18,7 % en España y un 27,7 % en la UE. El tamaño de las empresas explica poco de esa diferencia; el gasto en I+D de las empresas, poco más de la mitad del europeo, es una de las piezas que faltan.",
@@ -25,8 +26,8 @@ const theme: Theme = {
       },
       body: [
         p(
-          "La productividad, lo que se produce por cada hora de trabajo, es a largo plazo lo que permite subir los salarios sin perder empleo y pagar más gasto público sin subir impuestos: por eso pesa en casi todo lo que se discute ante el 29N, de las pensiones a la vivienda. En 2025, el PIB por habitante de España, una vez descontado que los precios son distintos en cada país, era el 91,4 % de la media de la UE. Francia (97,5), Italia (95,9) y Chequia (92,3) están algo por encima; Eslovenia (91,1), justo por debajo, y Portugal (81,4) y Polonia (81,1), más lejos. Irlanda y Luxemburgo encabezan la lista por razones que poco tienen que ver con el nivel de vida de sus habitantes: los beneficios de las multinacionales y los trabajadores que viven en otros países.",
-          "Productivity, what is produced per hour of work, is in the long run what allows wages to rise without losing jobs and more public spending to be paid for without raising taxes: that is why it bears on almost everything being debated ahead of the 29 November election, from pensions to housing. In 2025, Spain's GDP per person, once differences in price levels between countries are taken into account, was 91.4% of the EU average. France (97.5), Italy (95.9) and Czechia (92.3) are slightly above; Slovenia (91.1) is just below, and Portugal (81.4) and Poland (81.1) further behind. Ireland and Luxembourg top the list for reasons that have little to do with their residents' living standards: multinational profits and workers who live in other countries.",
+          "La productividad, lo que se produce por cada hora de trabajo, es a largo plazo lo que permite subir los salarios sin perder empleo y pagar más gasto público sin subir impuestos: por eso pesa en casi todo lo que se discute en política, de las pensiones a la vivienda. En 2025, el PIB por habitante de España, una vez descontado que los precios son distintos en cada país, era el 91,4 % de la media de la UE. Francia (97,5), Italia (95,9) y Chequia (92,3) están algo por encima; Eslovenia (91,1), justo por debajo, y Portugal (81,4) y Polonia (81,1), más lejos. Irlanda y Luxemburgo encabezan la lista por razones que poco tienen que ver con el nivel de vida de sus habitantes: los beneficios de las multinacionales y los trabajadores que viven en otros países.",
+          "Productivity, what is produced per hour of work, is in the long run what allows wages to rise without losing jobs and more public spending to be paid for without raising taxes: that is why it bears on almost everything debated in politics, from pensions to housing. In 2025, Spain's GDP per person, once differences in price levels between countries are taken into account, was 91.4% of the EU average. France (97.5), Italy (95.9) and Czechia (92.3) are slightly above; Slovenia (91.1) is just below, and Portugal (81.4) and Poland (81.1) further behind. Ireland and Luxembourg top the list for reasons that have little to do with their residents' living standards: multinational profits and workers who live in other countries.",
         ),
         { fig: "pre1-europa-pib", code: "E1" },
         p(
@@ -88,8 +89,8 @@ const theme: Theme = {
           {
             title: { es: "Quién y cuándo.", en: "Who and when." },
             text: {
-              es: "La aprobaron las Cortes en septiembre de 2022, siguiendo una recomendación del Consejo de la UE de 2021 sobre un pacto europeo de investigación e innovación. El objetivo se cumple o no con los presupuestos de cada año, que dependen del Gobierno y de las Cortes que salgan del 29N, y también de las comunidades autónomas.",
-              en: "Parliament passed it in September 2022, following a 2021 recommendation by the Council of the EU on a pact for research and innovation in Europe. Whether the target is met depends on each year's budgets, which depend on the government and parliament that emerge from the 29 November election, and also on the regions.",
+              es: "La aprobaron las Cortes en septiembre de 2022, siguiendo una recomendación del Consejo de la UE de 2021 sobre un pacto europeo de investigación e innovación. El objetivo se cumple o no con los presupuestos de cada año, que dependen del Gobierno y de las Cortes de la nueva legislatura, y también de las comunidades autónomas.",
+              en: "Parliament passed it in September 2022, following a 2021 recommendation by the Council of the EU on a pact for research and innovation in Europe. Whether the target is met depends on each year's budgets, which depend on the government and the new parliament, and also on the regions.",
             },
           },
           {

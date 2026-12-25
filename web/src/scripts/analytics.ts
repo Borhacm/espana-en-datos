@@ -8,6 +8,8 @@
 //   source_click      sigue el enlace a una fuente (chart_id, link_domain)
 //   focus_region      elige una comunidad para destacar (region)
 //   simulator_use     primera interacción con el simulador en la página (action)
+//   home_click        clic en un enlace de la portada (location: bloque, link_path)
+//   menu_open         abre el menú en pantallas estrechas
 //   simulator_preset  pulsa «Media de encuestas» o «Resultado de 2023» (preset)
 // Del DS, sin configurar nada: web_vital, js_error, outbound_click, page_not_found (página 404).
 import {
@@ -26,6 +28,9 @@ const chartOf = (el: Element) => el.closest<HTMLElement>("figure[id]")?.id;
 
 document.addEventListener("click", (e) => {
   const t = e.target as Element;
+  const homeLink = t.closest<HTMLAnchorElement>("main [data-ev-section] a[href]");
+  if (homeLink) send("home_click", { location: homeLink.closest<HTMLElement>("[data-ev-section]")!.dataset.evSection!, link_path: homeLink.pathname + homeLink.hash });
+
   const control = t.closest<HTMLButtonElement>("figure .controls [role=radio]");
   if (control) send("chart_control", { chart_id: chartOf(control), control_value: control.textContent ?? "" });
 

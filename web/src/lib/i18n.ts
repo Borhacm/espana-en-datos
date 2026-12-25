@@ -16,6 +16,11 @@ export const ui = {
     navLenses: "Miradas",
     navMethod: "Metodología",
     navLabel: "Principal",
+    menu: "Menú",
+    sibling: "Proyecto hermano",
+    siblingName: "Europa en datos",
+    siblingUrl: "https://europa.bocal.online/es/",
+    feed: "Novedades por RSS",
     otherLang: "English",
     otherLangLabel: "Read this page in English",
     skip: "Saltar al contenido",
@@ -55,6 +60,11 @@ export const ui = {
     navLenses: "Lenses",
     navMethod: "Methodology",
     navLabel: "Main",
+    menu: "Menu",
+    sibling: "Sister project",
+    siblingName: "Europe in data",
+    siblingUrl: "https://europa.bocal.online/en/",
+    feed: "Updates by RSS",
     otherLang: "Español",
     otherLangLabel: "Leer esta página en español",
     skip: "Skip to content",
@@ -96,6 +106,8 @@ export const paths = {
   method: { es: "/metodologia/", en: "/en/methodology/" },
   regions: { es: "/comunidades/", en: "/en/regions/" },
 } as const;
+
+export const feedPath: Bi = { es: "/rss.xml", en: "/en/rss.xml" };
 
 export type Section = "home" | "elections" | "congress" | "themes" | "notes" | "lenses" | "method" | "regions";
 

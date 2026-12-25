@@ -13,10 +13,11 @@ const theme: Theme = {
   },
   status: "published",
   published: "2026-10-21",
+  updated: "2026-12-25",
   order: 6,
   dek: {
-    es: "Las comunidades gestionan la sanidad y la educación, y con los ayuntamientos gastan la mitad del dinero público. Se financian con un sistema de 2009 que reparte de forma desigual y deben al Estado más de la mitad de su deuda. Las dos cuestiones llegan abiertas al 29N: la ley para condonar parte de esa deuda caducó al disolverse las Cortes.",
-    en: "The regions run health and education, and together with municipalities they spend half of all public money. They are funded by a 2009 system that shares money out unevenly, and they owe more than half of their debt to central government. Both questions are open on 29 November: the bill to write off part of that debt lapsed when parliament was dissolved.",
+    es: "Las comunidades gestionan la sanidad y la educación, y con los ayuntamientos gastan la mitad del dinero público. Se financian con un sistema de 2009 que reparte de forma desigual y deben al Estado más de la mitad de su deuda. Las dos cuestiones llegaron abiertas al 29N: la ley para condonar parte de esa deuda caducó al disolverse las Cortes.",
+    en: "The regions run health and education, and together with municipalities they spend half of all public money. They are funded by a 2009 system that shares money out unevenly, and they owe more than half of their debt to central government. Both questions were still open on 29 November: the bill to write off part of that debt lapsed when parliament was dissolved.",
   },
   lenses: {
     europa: {

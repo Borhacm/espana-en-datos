@@ -9,11 +9,11 @@ const theme: Theme = {
   title: { es: "La legislatura en datos: cómo ha cambiado España desde julio de 2023", en: "The parliament in data: how Spain has changed since July 2023" },
   status: "published",
   published: "2026-10-07",
-  updated: "2026-10-19",
+  updated: "2026-12-25",
   order: 2,
   dek: {
-    es: "Las elecciones del 29N cierran la legislatura que empezó con las generales de julio de 2023. Desde entonces el paro ha bajado del 12,2 % al 10,5 %, aunque sigue siendo el más alto de la UE; el PIB ha crecido un 6,4 %, un tercio por el aumento de la población, y el déficit ha caído al 2,4 % del PIB, sobre todo en 2025 por el menor coste de las medidas de la crisis energética y la DANA, según la AIReF.",
-    en: "The 29 November election closes the parliament that began with the July 2023 general election. Since then unemployment has fallen from 12.2% to 10.5%, although it is still the highest in the EU; GDP has grown 6.4%, a third of it from population growth; and the deficit has fallen to 2.4% of GDP, mostly in 2025 thanks to the lower cost of the measures for the energy crisis and the DANA floods, according to AIReF.",
+    es: "Las elecciones del 29N cerraron la legislatura que empezó con las generales de julio de 2023. Desde entonces el paro ha bajado del 12,2 % al 10,5 %, aunque sigue siendo el más alto de la UE; el PIB ha crecido un 6,4 %, un tercio por el aumento de la población, y el déficit ha caído al 2,4 % del PIB, sobre todo en 2025 por el menor coste de las medidas de la crisis energética y la DANA, según la AIReF.",
+    en: "The 29 November election closed the parliament that began with the July 2023 general election. Since then unemployment has fallen from 12.2% to 10.5%, although it is still the highest in the EU; GDP has grown 6.4%, a third of it from population growth; and the deficit has fallen to 2.4% of GDP, mostly in 2025 thanks to the lower cost of the measures for the energy crisis and the DANA floods, according to AIReF.",
   },
   lenses: {
     europa: {

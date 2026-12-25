@@ -21,6 +21,14 @@ export interface HomeCard {
 }
 
 export const HOME_CARDS: HomeCard[] = [
+  { theme: "transporte", fig: "trt1-tren-servicios", main: "alta", stat: "last", digits: 1,
+    label: { es: "millones de viajeros de alta velocidad en {year}; {first} en {firstYear}", en: "million high-speed rail passengers in {year}; {first} in {firstYear}" } },
+  { theme: "ciencia", fig: "cit1-gasto-real", main: "ESP", ref: "EU27", stat: "change", base: 2008, digits: 1,
+    label: { es: "ha crecido el gasto en I+D desde 2008, sin inflación; el de la UE, {refChange}", en: "rise in R&D spending since 2008, net of inflation; the EU's, {refChange}" } },
+  { theme: "industria", fig: "idt1-composicion", main: "maq", stat: "last", digits: 1, pct: true,
+    label: { es: "de lo que exporta España es maquinaria y vehículos; {first} en {firstYear}", en: "of Spain's exports are machinery and vehicles; {first} in {firstYear}" } },
+  { theme: "justicia", fig: "jut2-pendientes", main: "civil", stat: "last", digits: 1,
+    label: { es: "millones de asuntos civiles pendientes en {year}; {first} en {firstYear}", en: "million civil cases pending in {year}; {first} in {firstYear}" } },
   { theme: "vivienda", fig: "vit1-precios-salarios", main: "vivienda", ref: "salarios", stat: "change", base: 2015, digits: 0,
     label: { es: "ha subido la vivienda desde 2015; los salarios, {refChange}", en: "rise in house prices since 2015; wages, {refChange}" } },
   { theme: "jovenes", fig: "jot1-con-padres", main: "espana", ref: "ue", stat: "last", digits: 1, pct: true,
@@ -54,6 +62,13 @@ export const HOME_CARDS: HomeCard[] = [
   { theme: "autonomias", fig: "aut1-deuda", main: "deuda", stat: "last", digits: 1, pct: true,
     label: { es: "del PIB es la deuda de las comunidades autónomas", en: "of GDP is the debt of the regional governments" } },
 ];
+
+/** Tarjetas de los temas publicados. Si a uno le falta la suya, el build falla: antes se quedaba fuera de la portada sin avisar. */
+export function cardsFor(themeIds: string[]): HomeCard[] {
+  const missing = themeIds.filter((id) => !HOME_CARDS.some((c) => c.theme === id));
+  if (missing.length) throw new Error(`Portada: falta la tarjeta de ${missing.join(", ")}. Añádela a HOME_CARDS en web/src/lib/home.ts`);
+  return themeIds.map((id) => HOME_CARDS.find((c) => c.theme === id)!);
+}
 
 export type Point = [number, number];
 export interface CardData { value: string; label: string; main: Point[]; ref?: Point[] }

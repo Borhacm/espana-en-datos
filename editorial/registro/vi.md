@@ -58,3 +58,8 @@ Versión inglesa revisada: mismas cifras, sin texto en español, enlaces a `/en/
 | Veredicto: dato de la comunidad elegida y de España | se lee de las filas de VI-D1 (España 79,9) | VI-D1 |
 
 Versión inglesa revisada: mismas cifras, sin texto en español.
+
+## Cambios del 25 de diciembre de 2026 (textos previos al 29N)
+
+- Se actualizan las frases que hablaban de las elecciones en futuro, en los dos idiomas. Cifras, gráficos y fuentes, sin cambios. Se mantienen `slug` y `published`; `updated` pasa a 2026-12-25.
+- El título pasa de «por qué es el tema de estas elecciones» a «los precios suben más que los salarios» (80 % frente a 25 % desde 2015, VI-T1), también en las piezas que lo enlazan.

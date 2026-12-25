@@ -7,6 +7,7 @@ import LinkList from "../components/LinkList.astro";
 import { LENSES, figuresOf, lensById, localizeHref, notesOf, published, type Theme } from "../lib/themes";
 import { formatDate, lensPath, notePath, themePath, type Lang } from "../lib/i18n";
 import { sourceName } from "../lib/content-types";
+import { articleLd } from "../lib/seo";
 import "../styles/charts.css";
 
 interface Props { lang: Lang; theme: Theme }
@@ -21,7 +22,8 @@ const nFigs = figuresOf(theme).length;
 const others = published().filter((t) => t.id !== theme.id);
 const notes = notesOf(theme.id);
 ---
-<Base lang={lang} path={themePath(theme.slug)} section="themes" title={theme.title[lang]} description={theme.dek?.[lang]} image={`theme-${theme.id}`}>
+<Base lang={lang} path={themePath(theme.slug)} section="themes" title={theme.title[lang]} description={theme.dek?.[lang]} image={`theme-${theme.id}`}
+  jsonLd={articleLd(lang, { path: themePath(theme.slug), title: theme.title[lang], description: theme.dek?.[lang], image: `theme-${theme.id}`, published: theme.published!, updated: theme.updated })}>
   <PageHead
     title={theme.title[lang]}
     dek={theme.dek?.[lang]}

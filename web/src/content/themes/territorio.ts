@@ -13,10 +13,11 @@ const theme: Theme = {
   },
   status: "published",
   published: "2026-11-25",
+  updated: "2026-12-25",
   order: 13,
   dek: {
-    es: "España ha ganado un 19,5 % de habitantes desde 2001, pero seis de cada diez municipios y 14 provincias del interior y del noroeste tienen hoy menos población. No crecen las grandes ciudades, sino los municipios medianos de su alrededor y de la costa. En el campo mueren casi tres personas por cada una que nace, y es la llegada de población la que ha frenado la pérdida en los últimos años. Las 14 provincias que han perdido habitantes eligen el 29N 54 de los 350 diputados.",
-    en: "Spain has gained 19.5% more inhabitants since 2001, yet six in ten municipalities and 14 provinces in the interior and the north-west have fewer people today. It is not the big cities that are growing, but the medium-sized towns around them and on the coast. In the countryside almost three people die for every one born, and it is the arrival of newcomers that has slowed the loss in recent years. The 14 provinces that have lost inhabitants elect 54 of the 350 deputies on 29 November.",
+    es: "España ha ganado un 19,5 % de habitantes desde 2001, pero seis de cada diez municipios y 14 provincias del interior y del noroeste tienen hoy menos población. No crecen las grandes ciudades, sino los municipios medianos de su alrededor y de la costa. En el campo mueren casi tres personas por cada una que nace, y es la llegada de población la que ha frenado la pérdida en los últimos años. Las 14 provincias que han perdido habitantes eligieron el 29N 54 de los 350 diputados.",
+    en: "Spain has gained 19.5% more inhabitants since 2001, yet six in ten municipalities and 14 provinces in the interior and the north-west have fewer people today. It is not the big cities that are growing, but the medium-sized towns around them and on the coast. In the countryside almost three people die for every one born, and it is the arrival of newcomers that has slowed the loss in recent years. The 14 provinces that have lost inhabitants elected 54 of the 350 deputies on 29 November.",
   },
   lenses: {
     europa: {
@@ -26,8 +27,8 @@ const theme: Theme = {
       },
       body: [
         p(
-          "Dónde vive la gente importa el 29N: los escaños se reparten por provincias, y eso hace que el voto del interior pese más que su población. Con 97,2 habitantes por km² en 2024, España está algo por debajo de la media de la UE (109,7), pero su población está muy concentrada. Solo 16 regiones de la UE de nivel provincial bajan de 12,5 habitantes por km², el umbral con el que las normas europeas de ayudas regionales definen una zona escasamente poblada. Diez están en Suecia y Finlandia. De las otras seis, tres son provincias españolas: Soria (8,8), Teruel (9,2) y Cuenca (11,7). Les siguen Huesca (14,8) y Zamora (15,9).",
-          "Where people live matters on 29 November: seats are allocated by province, which means that a vote in the interior weighs more than its population. With 97.2 inhabitants per km² in 2024, Spain is somewhat below the EU average (109.7), but its population is highly concentrated. Only 16 EU regions at provincial level fall below 12.5 inhabitants per km², the threshold that EU regional aid rules use to define a sparsely populated area. Ten are in Sweden and Finland. Of the other six, three are Spanish provinces: Soria (8.8), Teruel (9.2) and Cuenca (11.7). Huesca (14.8) and Zamora (15.9) come next.",
+          "Dónde vive la gente importa en unas elecciones: los escaños se reparten por provincias, y eso hace que el voto del interior pese más que su población. Con 97,2 habitantes por km² en 2024, España está algo por debajo de la media de la UE (109,7), pero su población está muy concentrada. Solo 16 regiones de la UE de nivel provincial bajan de 12,5 habitantes por km², el umbral con el que las normas europeas de ayudas regionales definen una zona escasamente poblada. Diez están en Suecia y Finlandia. De las otras seis, tres son provincias españolas: Soria (8,8), Teruel (9,2) y Cuenca (11,7). Les siguen Huesca (14,8) y Zamora (15,9).",
+          "Where people live matters in an election: seats are allocated by province, which means that a vote in the interior weighs more than its population. With 97.2 inhabitants per km² in 2024, Spain is somewhat below the EU average (109.7), but its population is highly concentrated. Only 16 EU regions at provincial level fall below 12.5 inhabitants per km², the threshold that EU regional aid rules use to define a sparsely populated area. Ten are in Sweden and Finland. Of the other six, three are Spanish provinces: Soria (8.8), Teruel (9.2) and Cuenca (11.7). Huesca (14.8) and Zamora (15.9) come next.",
         ),
         { fig: "tee1-europa-densidad", code: "E1" },
         p(
@@ -54,8 +55,8 @@ const theme: Theme = {
         ),
         { fig: "ted1-provincias", code: "D1" },
         p(
-          "Esas 14 provincias suman 5,0 millones de habitantes y, según el reparto por población de 2025, eligen 54 de los 350 diputados el 29N. Como cada provincia tiene al menos dos escaños, el voto de las menos pobladas pesa más, algo que explicamos en las notas sobre el coste de un escaño y sobre cómo se convierten los votos en escaños.",
-          "Those 14 provinces have 5.0 million inhabitants between them and, under the allocation based on 2025 population, elect 54 of the 350 deputies on 29 November. Because every province has at least two seats, votes in the least populated provinces carry more weight, as we explain in the notes on the cost of a seat and on how votes become seats.",
+          "Esas 14 provincias suman 5,0 millones de habitantes y, según el reparto por población de 2025, eligieron 54 de los 350 diputados el 29N. Como cada provincia tiene al menos dos escaños, el voto de las menos pobladas pesa más, algo que explicamos en las notas sobre el coste de un escaño y sobre cómo se convierten los votos en escaños.",
+          "Those 14 provinces have 5.0 million inhabitants between them and, under the allocation based on 2025 population, elected 54 of the 350 deputies on 29 November. Because every province has at least two seats, votes in the least populated provinces carry more weight, as we explain in the notes on the cost of a seat and on how votes become seats.",
         ),
         { see: { es: "Nota: cómo se convierten los votos en escaños", en: "Note: how votes become seats" }, href: "/notas/como-se-convierten-votos-en-escanos/" },
         p(
@@ -100,7 +101,7 @@ const theme: Theme = {
           "Lo que no dicen estos datos. El padrón cuenta a los empadronados, no a quien vive en un pueblo parte del año ni a quien está empadronado en él sin vivir allí, así que puede sobrestimar o subestimar la población real de los municipios pequeños. Las comparaciones europeas usan regiones de tamaños muy distintos: las provincias españolas son grandes y esconden comarcas casi vacías, y por eso solo el 2,6 % de los españoles vive en provincias que Eurostat clasifica como rurales, frente al 19,2 % en la UE. Los gráficos por tamaño de municipio no distinguen si los que crecen lo hacen por nacimientos, por llegadas desde otras partes de España o desde el extranjero. Y nada de esto permite atribuir la pérdida o la ganancia de población de una provincia a un gobierno: el éxodo rural empezó a mediados del siglo pasado y ha seguido con gobiernos de distinto color en Madrid y en las comunidades.",
           "What this data does not say. The municipal register counts registered residents, not people who live in a village for part of the year or those registered there without living there, so it can overstate or understate the real population of small municipalities. European comparisons use regions of very different sizes: Spanish provinces are large and hide almost empty districts, which is why only 2.6% of Spaniards live in provinces that Eurostat classifies as rural, against 19.2% in the EU. The charts by size of municipality do not show whether those that grow do so through births, arrivals from elsewhere in Spain or arrivals from abroad. And none of this allows a province's loss or gain of population to be attributed to a government: the rural exodus began in the middle of the last century and has continued under governments of different parties in Madrid and in the regions.",
         ),
-        { see: { es: "Vivienda: por qué es el tema de estas elecciones", en: "Housing: why it is the issue of this election" }, href: "/vivienda/" },
+        { see: { es: "Vivienda: los precios suben más que los salarios", en: "Housing: prices are rising faster than wages" }, href: "/vivienda/" },
       ],
     },
   },

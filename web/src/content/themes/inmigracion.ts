@@ -12,11 +12,11 @@ const theme: Theme = {
   title: { es: "Inmigración en datos", en: "Immigration in data" },
   status: "published",
   published: "2026-10-16",
-  updated: "2026-10-19",
+  updated: "2026-12-25",
   order: 5,
   dek: {
-    es: "Uno de cada cinco residentes en España nació en otro país, y uno de cada cuatro entre quienes tienen edad de trabajar. Son más jóvenes que la población nacida aquí, trabajan casi en la misma proporción y con más frecuencia por debajo de su formación. Antes del 29N repasamos de dónde vienen, dónde viven, cómo les va en el trabajo, qué dice la evidencia sobre su efecto en la economía y en qué consiste la regularización extraordinaria de 2026.",
-    en: "One in five residents of Spain was born in another country, and one in four among those of working age. They are younger than the population born here, work in almost the same proportion and more often below their qualifications. Ahead of the 29 November election we look at where they come from, where they live, how they fare at work, what the evidence says about their effect on the economy and what the 2026 extraordinary regularisation involves.",
+    es: "Uno de cada cinco residentes en España nació en otro país, y uno de cada cuatro entre quienes tienen edad de trabajar. Son más jóvenes que la población nacida aquí, trabajan casi en la misma proporción y con más frecuencia por debajo de su formación. Aquí repasamos de dónde vienen, dónde viven, cómo les va en el trabajo, qué dice la evidencia sobre su efecto en la economía y en qué consiste la regularización extraordinaria de 2026.",
+    en: "One in five residents of Spain was born in another country, and one in four among those of working age. They are younger than the population born here, work in almost the same proportion and more often below their qualifications. Here we look at where they come from, where they live, how they fare at work, what the evidence says about their effect on the economy and what the 2026 extraordinary regularisation involves.",
   },
   lenses: {
     europa: {
