@@ -1,0 +1,25 @@
+---
+// Pestañas de la sección Congreso: la legislatura y las elecciones, que no tienen entrada propia en el menú.
+import { paths, type Lang } from "../lib/i18n";
+interface Props { lang: Lang; current: "congress" | "elections" }
+const { lang, current } = Astro.props;
+const items = [
+  ["congress", { es: "Legislatura 2023-2026", en: "2023-2026 parliament" }],
+  ["elections", { es: "Elecciones del 29N", en: "29 November election" }],
+] as const;
+---
+<nav class="sub" aria-label={lang === "es" ? "Congreso" : "Congress"}>
+  <ul class="wrap">
+    {items.map(([k, label]) => <li><a href={paths[k][lang]} aria-current={k === current ? "page" : undefined}>{label[lang]}</a></li>)}
+  </ul>
+</nav>
+
+<style>
+  .sub { background: var(--paper-raised); border-bottom: 1px solid var(--rule); }
+  ul { list-style: none; margin-block: 0; padding-block: 0; display: flex; gap: 1.75rem; }
+  a { display: flex; align-items: center; min-height: 48px; border-bottom: 3px solid transparent; font-family: var(--font-semi); font-weight: 600; line-height: 1.2; color: var(--ink-2); text-decoration: none; }
+  a:hover { color: var(--ink); border-color: var(--rule-strong); }
+  a[aria-current] { color: var(--ink); border-color: var(--brand); }
+  @media (max-width: 480px) { ul { gap: 1.25rem; } a { font-size: 0.95rem; white-space: nowrap; } }
+  @media (max-width: 340px) { a { font-size: 0.85rem; } }
+</style>

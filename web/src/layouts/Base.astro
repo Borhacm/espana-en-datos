@@ -30,7 +30,7 @@ const canonical = new URL(path[lang], site);
 const ogImage = new URL(`/og/${lang}/${image}.png`, site);
 const other: Lang = lang === "es" ? "en" : "es";
 const NAV = [
-  ["themes", t.navThemes], ["notes", t.navNotes], ["regions", t.navRegions], ["elections", t.navElections],
+  ["themes", t.navThemes], ["notes", t.navNotes], ["regions", t.navRegions],
   ["congress", t.navCongress], ["lenses", t.navLenses], ["method", t.navMethod],
 ] as const;
 ---

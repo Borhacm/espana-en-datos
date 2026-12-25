@@ -8,7 +8,6 @@ export const ui = {
     siteName: "España en datos",
     siteDescription:
       "España contada con datos abiertos: economía, vivienda, empleo, política y territorio, comparados con Europa y entre comunidades.",
-    navElections: "Elecciones",
     navCongress: "Congreso",
     navRegions: "Comunidades",
     navThemes: "Temas",
@@ -54,7 +53,6 @@ export const ui = {
     siteName: "Spain in data",
     siteDescription:
       "Spain told with open data: the economy, housing, jobs, politics and the regions, compared with Europe and across regions.",
-    navElections: "Election",
     navCongress: "Congress",
     navRegions: "Regions",
     navThemes: "Themes",
@@ -114,7 +112,7 @@ export const paths = {
 export const feedPath: Bi = { es: "/rss.xml", en: "/en/rss.xml" };
 export const searchPath: Bi = { es: "/buscar/", en: "/en/search/" };
 
-export type Section = "home" | "elections" | "congress" | "themes" | "notes" | "lenses" | "method" | "regions";
+export type Section = "home" | "congress" | "themes" | "notes" | "lenses" | "method" | "regions";
 
 /** Rutas de un tema, una mirada o una nota en los dos idiomas, a partir de su slug. */
 export const themePath = (slug: Bi): Bi => ({ es: `/${slug.es}/`, en: `/en/${slug.en}/` });

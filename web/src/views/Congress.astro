@@ -9,6 +9,7 @@ import LinkList from "../components/LinkList.astro";
 import { loadBase } from "../lib/data";
 import { formatDate, formatNumber, notePath, paths, type Lang } from "../lib/i18n";
 import { sourceName } from "../lib/content-types";
+import CongressNav from "../components/CongressNav.astro";
 import SeatBar from "../components/SeatBar.astro";
 import { results } from "../lib/results";
 import "../styles/charts.css";
@@ -67,6 +68,7 @@ const STATS = [
 ];
 ---
 <Base lang={lang} path={paths.congress} section="congress" title={theme.title[lang]} description={theme.dek![lang]} image="congress">
+  <CongressNav lang={lang} current="congress" />
   <header class="hero">
     <div class="wrap">
       <p class="kicker">{copy.kicker}</p>
@@ -79,6 +81,16 @@ const STATS = [
     </div>
   </header>
 
+  <section class="wrap part next" aria-labelledby="next-h">
+    <h2 id="next-h">{copy.nextH}</h2>
+    <p class="next-dek">{copy.next(res.provisional)}</p>
+    <SeatBar parties={res.parties} lang={lang} />
+    <ul class="res-key">
+      {res.parties.map((p) => <li><span class="dot" style={`background:${p.color}`}></span>{p.name} <strong>{p.seats}</strong></li>)}
+    </ul>
+    <p><a class="more" href={paths.elections[lang]}>{copy.nextLink}</a></p>
+  </section>
+
   {analyses.length > 0 && (
     <section class="wrap part">
       <LinkList items={analyses.map((n) => ({ href: notePath(n.slug)[lang], title: n.title[lang], dek: n.dek[lang], meta: `${copy.analysis}. ${formatDate(n.published, lang)}.` }))} />
@@ -89,16 +101,6 @@ const STATS = [
     <p class="lede">{body.lede[lang]}</p>
     <Blocks lang={lang} blocks={body.body} codePrefix={theme.code} />
     <CongressExplorer lang={lang} />
-  </section>
-
-  <section class="wrap part next" aria-labelledby="next-h">
-    <h2 id="next-h">{copy.nextH}</h2>
-    <p class="next-dek">{copy.next(res.provisional)}</p>
-    <SeatBar parties={res.parties} lang={lang} />
-    <ul class="res-key">
-      {res.parties.map((p) => <li><span class="dot" style={`background:${p.color}`}></span>{p.name} <strong>{p.seats}</strong></li>)}
-    </ul>
-    <p><a class="more" href={paths.elections[lang]}>{copy.nextLink}</a></p>
   </section>
 
   <section class="wrap part principles">

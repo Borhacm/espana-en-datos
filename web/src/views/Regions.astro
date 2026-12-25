@@ -1,26 +1,35 @@
 ---
-// Índice de «Tu comunidad»: las 19 comunidades y ciudades autónomas. Si el lector ya eligió una para destacar en los
-// gráficos (preferencia guardada en este navegador), se le propone la suya primero.
+// Índice de comunidades: todas ordenadas por el indicador que elija el lector, con España en su sitio. El HTML lleva el
+// paro; scripts/regions.ts pone los demás.
 import Base from "../layouts/Base.astro";
-import RegionList from "../components/RegionList.astro";
-import { REGION_FIGS } from "../lib/region";
-import { paths, type Lang } from "../lib/i18n";
+import { GROUPS } from "../lib/home";
+import { REGION_FIGS, ranking, regions } from "../lib/region";
+import { paths, regionPath, themePath, type Lang } from "../lib/i18n";
+import { themeById } from "../lib/themes";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const themes = new Set(REGION_FIGS.map((f) => f.theme)).size;
+const FIRST = "led1-paro-comunidades";
+const href = Object.fromEntries(regions().map((r) => [r.code, regionPath(r.slug)[lang]]));
+const data = Object.fromEntries(REGION_FIGS.map((f) => {
+  const { rows, period } = ranking(f, lang);
+  return [f.fig, { name: f.short[lang], period: period.replace(/^./, (l) => l.toUpperCase()), href: `${themePath(themeById(f.theme)!.slug)[lang]}#${f.fig}`, rows }];
+}));
+const first = data[FIRST];
 const copy = {
   es: {
-    h1: "Tu comunidad",
-    dek: `${REGION_FIGS.length} cifras de ${themes} temas para cada comunidad y ciudad autónoma: vivienda, empleo, educación, sanidad, impuestos y más, frente a España y con su posición entre las demás.`,
-    choose: "Elige una comunidad",
-    yours: "La que destacas en los gráficos:",
+    h1: "Comunidades",
+    dek: `Elige qué comparar entre ${REGION_FIGS.length} indicadores y entra en una comunidad para ver todas sus cifras.`,
+    yours: "Tu comunidad:",
+    pick: "Indicador",
+    chart: "Ver el gráfico y su fuente",
   },
   en: {
-    h1: "Your region",
-    dek: `${REGION_FIGS.length} figures from ${themes} themes for each of Spain's regions and autonomous cities: housing, jobs, education, health, taxes and more, compared with Spain and ranked among the others.`,
-    choose: "Choose a region",
-    yours: "The one you highlight in the charts:",
+    h1: "Regions",
+    dek: `Choose what to compare from ${REGION_FIGS.length} indicators, or open a region to see all its figures.`,
+    yours: "Your region:",
+    pick: "Indicator",
+    chart: "See the chart and its source",
   },
 }[lang];
 ---
@@ -30,31 +39,58 @@ const copy = {
     <p class="dek">{copy.dek}</p>
     <p class="yours" data-yours hidden>{copy.yours} <a href="#"></a></p>
   </header>
-  <section class="wrap" aria-labelledby="choose-h">
-    <h2 id="choose-h">{copy.choose}</h2>
-    <RegionList lang={lang} />
+  <section class="wrap" aria-labelledby="rank-h">
+    <label class="pick">
+      <span>{copy.pick}</span>
+      <select data-indicator>
+        {GROUPS.map((g) => (
+          <optgroup label={g.name[lang]}>
+            {REGION_FIGS.filter((f) => f.group === g.id).map((f) => <option value={f.fig} selected={f.fig === FIRST}>{f.short[lang]}</option>)}
+          </optgroup>
+        ))}
+      </select>
+    </label>
+    <div aria-live="polite">
+      <h2 id="rank-h" data-title>{first.name}</h2>
+      <p class="period" data-period>{first.period}</p>
+    </div>
+    <ol data-ranking>
+      {first.rows.map((r) => (
+        <li class:list={{ es: r.code === "ES" }}>
+          {r.code === "ES" ? <span class="name">{r.name}</span> : <a class="name" href={href[r.code]} data-region={r.code}>{r.name}</a>}
+          <span class="track" aria-hidden="true"><span class="bar" style={`left:${r.from}%;width:${r.width}%`}></span></span>
+          <span class="val">{r.text}</span>
+        </li>
+      ))}
+    </ol>
+    <a class="more" data-chart href={first.href}>{copy.chart}</a>
+    <script type="application/json" id="ranking-data" is:inline set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />
   </section>
   <script>
-    // Misma clave que el selector «Destacar» de los gráficos (scripts/main.ts)
-    const el = document.querySelector<HTMLElement>("[data-yours]");
-    try {
-      const code = localStorage.getItem("ead-focus");
-      const link = code ? document.querySelector<HTMLAnchorElement>(`a[data-region="${CSS.escape(code)}"]`) : null;
-      if (el && link) {
-        const a = el.querySelector("a")!;
-        a.href = link.href;
-        a.textContent = link.textContent;
-        el.hidden = false;
-      }
-    } catch { /* sin almacenamiento */ }
+    import "../scripts/regions.ts";
   </script>
 </Base>
 
 <style>
-  .hero { padding-block: clamp(2.5rem, 5vw, 4rem) 1.5rem; }
-  h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1; }
-  .dek { margin-top: 1.1rem; max-width: 42rem; font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.45; color: var(--ink-2); }
-  .yours { margin-top: 1rem; font-family: var(--font-semi); font-size: 1.05rem; }
+  .hero { padding-block: clamp(2rem, 4vw, 3.25rem) 1.5rem; }
+  h1 { font-size: var(--ds-text-h1); line-height: 1; }
+  .dek { margin: 0.9rem 0 0; max-width: 40rem; font-size: var(--ds-text-lead); line-height: 1.4; color: var(--ink-2); }
+  .yours { margin: 0.9rem 0 0; font-family: var(--font-semi); }
   .yours a { font-weight: 700; }
-  h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1rem; }
+  .pick { display: grid; gap: 0.25rem; width: min(100%, 30rem); font-family: var(--font-semi); font-size: var(--ds-text-small); color: var(--ink-2); }
+  .pick select { width: 100%; min-height: 44px; padding: 0.4rem 0.7rem; font: 600 1rem var(--font-semi); color: var(--ink); background: var(--paper-raised); border: 1px solid var(--ink-3); border-radius: 4px; }
+  h2 { margin-top: 1.75rem; font-size: var(--ds-text-h3); }
+  .period { margin: 0.25rem 0 0; font-size: var(--ds-text-small); color: var(--ink-3); }
+  ol { list-style: none; margin: 1rem 0 0; padding: 0; max-width: 56rem; border-top: 2px solid var(--ink); }
+  li { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr) 6rem; align-items: center; column-gap: 1rem; min-height: 44px; border-bottom: 1px solid var(--rule); }
+  .name { display: flex; align-items: center; min-height: 44px; font-family: var(--font-semi); font-weight: 600; line-height: 1.2; color: var(--ink); }
+  a.name { text-decoration-color: var(--rule-strong); text-underline-offset: 0.2em; }
+  a.name:hover { text-decoration-color: currentColor; }
+  .track { position: relative; height: 0.9rem; }
+  .bar { position: absolute; inset-block: 0; min-width: 2px; background: var(--brand); border-radius: 0 2px 2px 0; }
+  .es .bar { background: var(--ink); }
+  .es .name, .es .val { font-weight: 700; }
+  .val { text-align: right; white-space: nowrap; font-family: var(--font-semi); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.5rem; font-family: var(--font-semi); font-weight: 600; }
+  @media (max-width: 600px) { li { grid-template-columns: 8.5rem minmax(0, 1fr) 4.75rem; column-gap: 0.6rem; } }
 </style>

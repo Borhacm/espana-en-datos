@@ -5,6 +5,7 @@ import Base from "../layouts/Base.astro";
 import Blocks from "../components/Blocks.astro";
 import LinkList from "../components/LinkList.astro";
 import SeatSimulator from "../components/SeatSimulator.astro";
+import CongressNav from "../components/CongressNav.astro";
 import SeatBar from "../components/SeatBar.astro";
 import { MAJORITY, pct, results, signed } from "../lib/results";
 import { localizeHref, notesOf, published, themeById } from "../lib/themes";
@@ -93,7 +94,8 @@ const copy = {
   },
 }[lang];
 ---
-<Base lang={lang} path={paths.elections} section="elections" title={theme.title[lang]} description={theme.dek![lang]} image="elections">
+<Base lang={lang} path={paths.elections} section="congress" title={theme.title[lang]} description={theme.dek![lang]} image="elections">
+  <CongressNav lang={lang} current="elections" />
   <header class="wrap hero">
     <p class="kicker">{copy.kicker(res.provisional)}</p>
     <h1>{copy.h1}</h1>
