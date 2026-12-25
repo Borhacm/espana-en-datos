@@ -9,7 +9,7 @@ const { parties, lang, size = "l" } = Astro.props;
 const label = lang === "es" ? `Mayoría: ${MAJORITY}` : `Majority: ${MAJORITY}`;
 ---
 <div class:list={["seatbar", size]} aria-hidden="true">
-  <div class="bar">
+  <div class="bar" data-reveal>
     {parties.map((p) => <span style={`flex-grow:${p.seats};background:${p.color}`} title={`${p.name}: ${p.seats}`}></span>)}
   </div>
   <span class="maj" style={`left:${(MAJORITY / TOTAL_SEATS) * 100}%`}><span>{label}</span></span>

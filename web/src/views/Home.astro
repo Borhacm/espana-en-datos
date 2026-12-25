@@ -3,6 +3,7 @@
 // la comunidad del lector, los temas agrupados en filas y las elecciones del 29N.
 import Base from "../layouts/Base.astro";
 import SeatBar from "../components/SeatBar.astro";
+import PlayButton from "../components/PlayButton.astro";
 import { formatDate, paths, regionPath, themePath, ui, type Lang } from "../lib/i18n";
 import { GROUPS, cardData, cardsFor, latestPieces, leadPiece, shortTitle, sparkPaths } from "../lib/home";
 import { CHARTS } from "../lib/charts-config";
@@ -126,7 +127,9 @@ const resOthers = res.parties.slice(4).reduce((s, p) => s + p.seats, 0);
             </label>
           )}
           <div class="controls" data-controls></div>
-          <div class:list={["legend", { hold: cfg.renderer === "line" }]} data-legend></div>
+          {cfg.renderer === "line" ? (
+            <div class="legend-row hold"><div class="legend" data-legend></div><PlayButton lang={lang} /></div>
+          ) : <div class="legend" data-legend></div>}
           <div class="plot" data-plot role="group" aria-label={`${chart.title[lang]}. ${chart.subtitle[lang]}`} style={`min-height:${plotMin}`}>
             <p class="plot-status" data-status>{t.loading}</p>
           </div>
@@ -202,7 +205,7 @@ const resOthers = res.parties.slice(4).reduce((s, p) => s + p.seats, 0);
                   <span class="t-name">{r.name}</span>
                   <span class="t-value">{r.value}</span>
                   <span class="t-label">{r.label}</span>
-                  <svg class="t-spark" viewBox="0 0 120 40" aria-hidden="true" preserveAspectRatio="none">
+                  <svg class="t-spark" data-reveal viewBox="0 0 120 40" aria-hidden="true" preserveAspectRatio="none">
                     {r.ref && <path d={r.ref} class="ln-ref" vector-effect="non-scaling-stroke" />}
                     <path d={r.main} class="ln-main" vector-effect="non-scaling-stroke" />
                   </svg>
@@ -253,11 +256,12 @@ const resOthers = res.parties.slice(4).reduce((s, p) => s + p.seats, 0);
   .lead-fig { container-type: inline-size; margin: 1.5rem 0 0; }
   .fig-head h3 { font-family: var(--font-semi); font-size: var(--ds-text-body); line-height: 1.35; letter-spacing: 0; }
   .fig-head p { margin: 0.15rem 0 0; font-size: var(--ds-text-small); line-height: 1.4; color: var(--ink-2); }
-  .controls, .legend { margin-top: 0.9rem; }
+  .controls, .legend, .legend-row { margin-top: 0.9rem; }
+  .legend-row .legend { margin-top: 0; }
   .controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
-  .controls:empty, .legend:empty:not(.hold) { display: none; }
+  .controls:empty, .legend:empty { display: none; }
   /* Hueco de la leyenda antes de dibujar: dos líneas (series y fechas clave) */
-  .legend.hold { min-height: 3.5rem; align-content: start; }
+  .legend-row.hold { min-height: 3.5rem; align-content: start; }
   .plot { position: relative; margin-top: 0.9rem; }
   .plot-status { padding-top: 5rem; text-align: center; font-size: var(--ds-text-small); color: var(--ink-3); }
   .source { margin-top: 0.5rem; }
@@ -323,7 +327,7 @@ const resOthers = res.parties.slice(4).reduce((s, p) => s + p.seats, 0);
   }
   @media (max-width: 480px) {
     .row { grid-template-columns: 5rem minmax(0, 1fr) 3.5rem; column-gap: 0.75rem; }
-    .legend.hold { min-height: 5.25rem; }
+    .legend-row.hold { min-height: 5.25rem; }
     .t-value { font-size: var(--ds-text-lead); }
     .t-spark { height: 1.75rem; }
   }

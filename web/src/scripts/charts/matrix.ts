@@ -3,6 +3,7 @@
 //  - "votes": voto de cada partido (si / no / abst) en cada fila (decretos derogados).
 import { interpolateLab } from "d3-interpolate";
 import { svg, cssVar, nf, tooltip, tipRow, legend, type RenderContext, type Row, LOCALE, type Lang } from "./core";
+import { clamp01 } from "./motion";
 
 const VOTE_LABEL: Record<Lang, Record<string, string>> = {
   es: { si: "A favor", no: "En contra", abst: "Abstención" },
@@ -63,6 +64,7 @@ export function renderMatrix(ctx: RenderContext) {
 
   const lo = cssVar("--seq-0"), hi = cssVar("--seq-1");
   const tip = tooltip(plot);
+  const cells: { g: SVGElement; order: number }[] = [];
   rowKeys.forEach((rk, i) => {
     const y = top + i * (rowH + 2);
     const label = mode === "heat" ? rk : `RDL ${rk}`;
@@ -81,6 +83,7 @@ export function renderMatrix(ctx: RenderContext) {
       const t = mode === "heat" ? Math.max(0, Math.min(1, r.value / 100)) : 0;
       const fill = mode === "heat" ? interpolateLab(lo, hi)(t) : cssVar(VOTE_VAR[r.vote]);
       const g = svg("g", { tabindex: 0, class: "matrix-cell" }, root);
+      cells.push({ g, order: (i + j) / (rowKeys.length + cols.length - 2) });
       svg("rect", { x: x + 1, y, width: size - 2, height: rowH, rx: 2, fill }, g);
       if (mode === "heat" && showText) {
         // Texto claro sobre las celdas oscuras de la rampa
@@ -111,4 +114,13 @@ export function renderMatrix(ctx: RenderContext) {
       { color: hi, label: T.always, kind: "swatch" as const },
     ]);
   }
+
+  // Entrada: las celdas aparecen en diagonal, desde la esquina superior izquierda
+  ctx.scene = {
+    seconds: 1.1,
+    at: (t) => cells.forEach(({ g, order }) => {
+      if (t === 1) g.removeAttribute("opacity");
+      else g.setAttribute("opacity", String(clamp01((t - order * 0.7) / 0.3)));
+    }),
+  };
 }

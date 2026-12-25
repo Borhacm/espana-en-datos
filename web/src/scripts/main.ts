@@ -12,6 +12,7 @@ import { snapshot, morph, rovingFocus, focusFromUrl, focusSlug, chartStateFromUr
 import type { StoryView } from "../lib/content-types";
 import { renderChoropleth } from "./charts/choropleth";
 import { mapKind, loadMapGeo } from "./charts/mapgeo";
+import { drop, enter, finish, markPlayed, reducedMotion, replay, setupReveals, type Scene } from "./charts/motion";
 
 const RENDERERS = {
   line: renderLine,
@@ -167,6 +168,22 @@ async function mount(fig: HTMLElement) {
   delete fromLink.view;
   Object.assign(state, fromLink);
 
+  // «Reproducir» (series temporales): vuelve a dibujar las líneas año a año; durante la reproducción, la para
+  const playBtn = fig.querySelector<HTMLButtonElement>("[data-play]");
+  const playLabel = playBtn?.querySelector<HTMLElement>("[data-play-label]");
+  let scene: Scene | undefined;
+  const setPlaying = (on: boolean) => {
+    if (!playBtn || !playLabel) return;
+    playBtn.classList.toggle("on", on);
+    playLabel.textContent = on ? playBtn.dataset.stop! : playBtn.dataset.start!;
+  };
+  playBtn?.addEventListener("click", () => {
+    if (playBtn.classList.contains("on")) { finish(plot); return; }
+    if (!scene) return;
+    replay(plot, scene, () => setPlaying(false));
+    setPlaying(true);
+  });
+
   let lastWidth = 0;
   const draw = async (animate = false) => {
     const width = Math.floor(plot.clientWidth);
@@ -180,6 +197,7 @@ async function mount(fig: HTMLElement) {
     const box = plot.getBoundingClientRect();
     const visible = animate && box.bottom > 0 && box.top < innerHeight;
     const prev = visible ? snapshot(plot.querySelector("svg.chart-svg")) : null;
+    drop(plot);
     plot.querySelectorAll("svg.chart-svg").forEach((n) => n.remove());
     plot.querySelector(".tip")?.remove();
     status?.remove();
@@ -188,8 +206,13 @@ async function mount(fig: HTMLElement) {
     const root = plot.querySelector<SVGSVGElement>("svg.chart-svg");
     if (root) {
       rovingFocus(root);
-      if (prev) morph(root, prev);
+      // Si el lector ha tocado un control, las marcas van de un estado al otro; si no, el gráfico hace su entrada.
+      // Después de rovingFocus, que toma los nombres accesibles de las cifras finales.
+      if (prev?.size) { markPlayed(plot); morph(root, prev); }
+      else if (ctx.scene) enter(plot, ctx.scene);
     }
+    scene = ctx.scene;
+    playBtn?.classList.toggle("ready", !!scene?.replay && !reducedMotion());
     plot.dataset.ready = "true";
   };
 
@@ -416,6 +439,7 @@ const io = new IntersectionObserver((entries) => {
   }
 }, { rootMargin: "400px 0px" });
 figures.forEach((f) => io.observe(f));
+setupReveals();
 
 // Barra de secciones: pestaña activa al hacer scroll y desplazamiento lateral cuando no caben
 const sectionNav = document.querySelector<HTMLElement>(".sectionbar nav");

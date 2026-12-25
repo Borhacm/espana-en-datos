@@ -12,6 +12,11 @@
 .result-mark { stroke: var(--paper); stroke-width: 1.5; }
 .chart-svg .line, .chart-svg .hover { pointer-events: none; }
 
+/* Leyenda y «Reproducir» en la misma fila; las fechas clave, debajo */
+.legend-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.5rem 1.5rem; }
+.legend-row > .legend { flex: 1 1 0; min-width: min(14rem, 60%); }
+.legend-row > .event-list { order: 2; flex: 1 0 100%; margin-top: 0; }
+
 /* Gobiernos */
 .gov-bar { stroke: var(--paper); stroke-width: 1; }
 .gov-label { font-size: 11.5px; font-weight: 600; pointer-events: none; }

@@ -1,0 +1,29 @@
+---
+// «Reproducir» en las series temporales. Aparece cuando main.ts ha dibujado el gráfico; no sale sin JavaScript ni si
+// el lector pide menos movimiento. Se coloca junto a la leyenda, dentro de .legend-row.
+import type { Lang } from "../lib/i18n";
+interface Props { lang: Lang; code?: string }
+const { lang, code } = Astro.props;
+const [start, stop] = lang === "es" ? ["Reproducir", "Parar"] : ["Play", "Stop"];
+---
+<button type="button" class="play" data-play data-start={start} data-stop={stop}>
+  <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path class="i-play" d="M2.5 1.2v9.6L11 6z" /><path class="i-stop" d="M2 2h8v8H2z" /></svg>
+  <span data-play-label>{start}</span>{code && <span class="visually-hidden">{` ${code}`}</span>}
+</button>
+
+<style>
+  .play {
+    order: 1; flex: none; margin-left: auto; visibility: hidden;
+    display: inline-flex; align-items: center; gap: 0.45rem; min-height: 36px; padding: 0.3rem 0.8rem;
+    font: 600 0.9rem var(--font-semi); color: var(--ink); background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 999px; cursor: pointer;
+  }
+  .play:global(.ready) { visibility: visible; }
+  .play:hover { background: var(--paper-raised); border-color: var(--ink-3); }
+  .play:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .play svg { fill: var(--brand-ink); }
+  .i-stop, .play:global(.on) .i-play { display: none; }
+  .play:global(.on) .i-stop { display: block; }
+  @media (pointer: coarse) { .play { min-height: 44px; } }
+  @media (prefers-reduced-motion: reduce) { .play { display: none; } }
+  @media print { .play { display: none; } }
+</style>

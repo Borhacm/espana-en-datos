@@ -3,6 +3,7 @@ import {
   svg, colorFor, partyColor, cssVar, nf, geoName, dimLabel, slice, tooltip, tipRow, legend, niceTicks,
   type RenderContext, type Row, pctSign,
 } from "./core";
+import { rowProgress } from "./motion";
 
 const BAR = 14;       // grosor de barra (<= 24px)
 const ROW = 24;       // alto de fila
@@ -93,6 +94,7 @@ export function renderRank(ctx: RenderContext) {
   }
 
   const tip = tooltip(plot);
+  const marks: { v: number; y: number; bar: SVGElement; val: SVGElement }[] = [];
   rows.forEach((r, i) => {
     const y = m.top + i * ROW;
     // Las filas `rank` (provincias, partidos) no usan el territorio destacado: sus códigos no son de comunidad
@@ -105,9 +107,10 @@ export function renderRank(ctx: RenderContext) {
     fitName(name as SVGTextElement, left - 14);
     // Filas de partidos: con su color (el color sigue a la entidad)
     const fill = ctx.chart.geos[r.geo]?.party ? partyColor(r.geo) : colorFor(r.geo, own ? null : focus);
-    svg("path", { d: barPath(x(0), x(r.value), y + (ROW - BAR) / 2, BAR), fill, "data-k": `bar:${r.geo}` }, g);
+    const bar = svg("path", { d: barPath(x(0), x(r.value), y + (ROW - BAR) / 2, BAR), fill, "data-k": `bar:${r.geo}` }, g);
     const val = svg("text", { x: Math.max(x(r.value), x(0)) + 6, y: y + ROW / 2 + 5, class: `row-value${hl ? " strong" : ""}`, "data-k": `val:${r.geo}` }, g);
     val.textContent = fmt(r.value);
+    marks.push({ v: r.value, y: y + (ROW - BAR) / 2, bar, val });
     const show = () => tip.show(x(r.value), y, tipRow(fill, geoName(chart, r.geo, lang), `${fmt(r.value)}${pct}`, true), { row: [y, y + ROW], minLeft: left });
     g.addEventListener("pointerenter", show);
     g.addEventListener("focus", show);
@@ -136,6 +139,18 @@ export function renderRank(ctx: RenderContext) {
     txt.textContent = `${t.label[lang]}: ${fmt(t.value)}${pct}`;
   }
   ctx.legend.replaceChildren();
+
+  // Entrada: las barras crecen desde el cero, de arriba abajo, y cada cifra cuenta con la suya
+  const seconds = 0.8 + Math.min(marks.length * 0.025, 0.7);
+  ctx.scene = {
+    seconds,
+    at: (t) => marks.forEach((k, i) => {
+      const v = t === 1 ? k.v : k.v * rowProgress(t, i, marks.length, seconds);
+      k.bar.setAttribute("d", barPath(x(0), x(v), k.y, BAR));
+      k.val.setAttribute("x", String(Math.max(x(v), x(0)) + 6));
+      k.val.textContent = fmt(v);
+    }),
+  };
 }
 
 /** UE frente al país destacado, por categoría (e1). */
@@ -220,6 +235,7 @@ export function renderDumbbell(ctx: RenderContext) {
   }
   const tip = tooltip(plot);
   const paper = cssVar("--paper");
+  const marks: { a: number; b: number; span: SVGElement; dot: SVGElement; val: SVGElement }[] = [];
   data.forEach((d, i) => {
     const cy = m.top + i * ROW + ROW / 2;
     // Filas de partidos: con su color. `party` es true (la clave es el partido) o el nombre del partido
@@ -232,12 +248,13 @@ export function renderDumbbell(ctx: RenderContext) {
     const name = svg("text", { x: left - 10, y: cy + 5, class: `row-name${hl ? " strong" : ""}`, "text-anchor": "end", "data-k": `name:${d.g}` }, g);
     name.textContent = geoName(chart, d.g, lang);
     fitName(name as SVGTextElement, left - 14);
-    svg("line", { x1: x(d.a), x2: x(d.b), y1: cy, y2: cy, stroke: hl ? color : cssVar("--context"), "stroke-width": 2, "data-k": `span:${d.g}` }, g);
+    const span = svg("line", { x1: x(d.a), x2: x(d.b), y1: cy, y2: cy, stroke: hl ? color : cssVar("--context"), "stroke-width": 2, "data-k": `span:${d.g}` }, g);
     svg("circle", { cx: x(d.a), cy, r: 4, fill: paper, stroke: hl ? color : cssVar("--context-strong"), "stroke-width": 2, "data-k": `a:${d.g}` }, g);
-    svg("circle", { cx: x(d.b), cy, r: 5, fill: hl ? color : cssVar("--context-strong"), stroke: paper, "stroke-width": 2, "data-k": `b:${d.g}` }, g);
+    const dot = svg("circle", { cx: x(d.b), cy, r: 5, fill: hl ? color : cssVar("--context-strong"), stroke: paper, "stroke-width": 2, "data-k": `b:${d.g}` }, g);
     // La etiqueta va tras el punto más a la derecha, para no pisar el de 2004 si el país ha bajado
     const val = svg("text", { x: Math.max(x(d.a), x(d.b)) + 10, y: cy + 5, class: `row-value${hl ? " strong" : ""}`, "data-k": `val:${d.g}` }, g);
     val.textContent = fmt(d.b);
+    marks.push({ a: d.a, b: d.b, span, dot, val });
     const show = () => tip.show(x(d.b), cy - 12,
       `<div class="tip-title">${geoName(chart, d.g, lang)}</div>${tipRow(cssVar("--context"), dimLabel(chart, "time", first, lang), `${fmt(d.a)}${pct}`)}${tipRow(color, dimLabel(chart, "time", last, lang), `${fmt(d.b)}${pct}`, true)}`, { row: [cy - ROW / 2, cy + ROW / 2], minLeft: left });
     g.addEventListener("pointerenter", show);
@@ -247,4 +264,17 @@ export function renderDumbbell(ctx: RenderContext) {
   });
   // Los extremos pueden ser años o etapas con etiqueta propia en dimensions.time (p. ej. antes y después de un reparto)
   ctx.legend.innerHTML = `<span class="lg lg-hollow"><span class="key"></span>${dimLabel(chart, "time", first, lang)}</span><span class="lg lg-dot"><span class="key"></span>${dimLabel(chart, "time", last, lang)}</span>`;
+
+  // Entrada: cada punto sale del dato inicial y llega al final, para que se vea hacia dónde se ha movido
+  const seconds = 1 + Math.min(marks.length * 0.025, 0.7);
+  ctx.scene = {
+    seconds,
+    at: (t) => marks.forEach((k, i) => {
+      const v = t === 1 ? k.b : k.a + (k.b - k.a) * rowProgress(t, i, marks.length, seconds, 0.9);
+      k.span.setAttribute("x2", String(x(v)));
+      k.dot.setAttribute("cx", String(x(v)));
+      k.val.setAttribute("x", String(Math.max(x(k.a), x(v)) + 10));
+      k.val.textContent = fmt(v);
+    }),
+  };
 }
