@@ -1,4 +1,4 @@
-# Vídeos para LinkedIn
+# Vídeos para LinkedIn, Shorts y Reels
 
 Convierte cualquier gráfico de líneas o ranking de la web en un vídeo vertical (MP4, 1080 × 1350, 30 fps, sin sonido, de entre 11 y 15 segundos) con su portada en PNG.
 
@@ -21,6 +21,7 @@ Salen en `video/salida/` (no se sube a git). Hace falta Node 22.19 o posterior y
 | `--marcar solar:2019` | Solo líneas: para un momento en ese dato y deja la cifra escrita. Admite varias, separadas por comas |
 | `--titulo "..."` | Otro titular. Comprueba sus cifras contra el JSON: el automático ya está verificado, este no |
 | `--nota "..."` | Frase añadida a la fuente, por ejemplo qué no se muestra |
+| `--vertical` | 1080 × 1920 para YouTube Shorts e Instagram Reels. Sale con `-vertical` en el nombre |
 | `--en` | Versión en inglés |
 
 Ejemplo completo:
@@ -28,6 +29,10 @@ Ejemplo completo:
 ```
 npm run crear -- ent1-generacion --destacar solar,carbon --marcar solar:2019 --nota "La hidráulica y otras fuentes no se muestran."
 ```
+
+## Shorts y Reels
+
+`--vertical` deja sin contenido lo que tapa la aplicación (240 px arriba, 400 abajo y 150 a la derecha del gráfico) y empieza a dibujar medio segundo antes. Lo demás es igual que en LinkedIn.
 
 ## Rankings
 

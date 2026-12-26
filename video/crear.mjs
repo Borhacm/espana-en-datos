@@ -1,4 +1,4 @@
-// Vídeo vertical (1080 × 1350) de un gráfico de líneas o de un ranking, para LinkedIn. Uso y opciones en README.md.
+// Vídeo de un gráfico de líneas o de un ranking: 1080 × 1350 para LinkedIn o, con --vertical, 1080 × 1920 para Shorts y Reels. Uso y opciones en README.md.
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -22,7 +22,7 @@ try {
     options: {
       destacar: { type: "string" }, marcar: { type: "string" }, titulo: { type: "string" }, nota: { type: "string" }, filas: { type: "string" },
       "sin-posicion": { type: "boolean", default: false },
-      en: { type: "boolean", default: false }, lista: { type: "boolean", default: false },
+      vertical: { type: "boolean", default: false }, en: { type: "boolean", default: false }, lista: { type: "boolean", default: false },
     },
   });
   if (o.lista || !id) {
@@ -34,13 +34,13 @@ try {
   const filas = o.filas === undefined ? undefined : Number(o.filas);
   if (filas !== undefined && !(Number.isInteger(filas) && filas >= 4)) throw new Error("--filas tiene que ser un número entero, 4 o más");
   const lang = o.en ? "en" : "es";
-  const nombre = `${id}-${lang}`;
+  const nombre = `${id}-${lang}${o.vertical ? "-vertical" : ""}`;
   const trabajo = join(AQUI, ".trabajo", nombre);
   const salida = join(AQUI, "salida");
   rmSync(trabajo, { recursive: true, force: true });
   mkdirSync(salida, { recursive: true });
   const { duracion } = await construir(id, trabajo, {
-    lang, filas, sinPosicion: o["sin-posicion"], destacar: lista(o.destacar), titulo: o.titulo, nota: o.nota,
+    lang, filas, vertical: o.vertical, sinPosicion: o["sin-posicion"], destacar: lista(o.destacar), titulo: o.titulo, nota: o.nota,
     marcar: lista(o.marcar).map((m) => { const [serie, tiempo] = m.split(":"); return { serie, tiempo }; }),
   });
 

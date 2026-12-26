@@ -86,7 +86,7 @@ function ranking(id, cfg, chart, { lang, destacar, marcar, filas: maximo, titulo
   return { barras: visibles };
 }
 
-export async function construir(id, dir, { lang = "es", destacar = [], marcar = [], filas, sinPosicion = false, titulo, nota } = {}) {
+export async function construir(id, dir, { lang = "es", destacar = [], marcar = [], filas, sinPosicion = false, vertical = false, titulo, nota } = {}) {
   const todos = await graficos();
   const cfg = todos[id];
   if (!cfg) throw new Error(`«${id}» no es un gráfico de líneas ni un ranking. Míralos con: npm run crear -- --lista`);
@@ -121,7 +121,8 @@ export async function construir(id, dir, { lang = "es", destacar = [], marcar = 
   // «<» escapado: ningún texto de los datos puede cerrar la etiqueta <script>
   const json = JSON.stringify(datos).replaceAll("<", "\\u003c");
   const html = readFileSync(join(AQUI, "plantilla.html"), "utf8")
-    .replaceAll("__LANG__", lang).replaceAll("__DURACION__", String(duracion)).replace("__DATOS__", () => json);
+    .replaceAll("__LANG__", lang).replaceAll("__DURACION__", String(duracion))
+    .replaceAll("__ALTO__", vertical ? "1920" : "1350").replaceAll("__FORMATO__", vertical ? "vertical" : "linkedin").replace("__DATOS__", () => json);
   writeFileSync(join(dir, "index.html"), html);
   return { duracion };
 }

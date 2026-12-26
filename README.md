@@ -48,9 +48,9 @@ Desde `web/`: `npm run dev`, `npm run build`, `npm run check` (dibuja todos los 
 - Las series de ocho fechas o más llevan «Reproducir», salvo en las historias guiadas. En las líneas, las etiquetas solo enseñan datos publicados, nunca cifras interpoladas.
 - Un gráfico nuevo con estos renderizadores no necesita configurar nada. Con «menos movimiento» activado en el sistema no hay animación, y al imprimir todo sale en su estado final.
 
-## Vídeos para LinkedIn
+## Vídeos para LinkedIn, Shorts y Reels
 
-Desde `video/`: `npm run crear -- <id del gráfico>` convierte un gráfico de líneas o un ranking en un vídeo vertical con su portada. Opciones en [video/README.md](video/README.md).
+Desde `video/`: `npm run crear -- <id del gráfico>` convierte un gráfico de líneas o un ranking en un vídeo vertical con su portada; con `--vertical`, en 9:16. Opciones en [video/README.md](video/README.md).
 
 ## Reglas editoriales
 

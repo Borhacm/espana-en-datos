@@ -2,7 +2,7 @@
 <html lang="__LANG__" data-theme="espana-en-datos" data-mode="light">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=1080, height=1350" />
+<meta name="viewport" content="width=1080, height=__ALTO__" />
 <link rel="stylesheet" href="a/tokens.css" />
 <link rel="stylesheet" href="a/global.css" />
 <script src="a/gsap.min.js"></script>
@@ -11,8 +11,8 @@
 @font-face { font-family: Texto; font-weight: 400; src: url(a/inter-400.woff2); }
 @font-face { font-family: Texto; font-weight: 600; src: url(a/inter-600.woff2); }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--paper); }
-#root { position: relative; width: 1080px; height: 1350px; padding: 58px 64px 0; display: flex; flex-direction: column; background: var(--paper); color: var(--ink); font-family: Texto; border-top: 14px solid var(--brand); }
+html, body { width: 1080px; height: __ALTO__px; overflow: hidden; background: var(--paper); }
+#root { position: relative; width: 1080px; height: __ALTO__px; padding: 58px 64px 0; display: flex; flex-direction: column; background: var(--paper); color: var(--ink); font-family: Texto; border-top: 14px solid var(--brand); }
 .tema { font-size: 26px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--brand-ink); }
 h1 { margin-top: 12px; font: 700 60px/1.06 Titular; letter-spacing: -1.5px; text-wrap: balance; max-width: none; }
 .sub { margin-top: 18px; font-size: 27px; line-height: 1.32; color: var(--ink-2); max-width: none; }
@@ -26,10 +26,13 @@ svg text { font-family: Texto; }
 .fuente { font-size: 21px; line-height: 1.35; color: var(--ink-3); padding-bottom: 18px; }
 .pie { height: 92px; flex: none; border-top: 2px solid var(--rule); display: flex; justify-content: space-between; align-items: center; font-size: 24px; color: var(--ink-3); }
 .pie b { font: 700 32px Titular; color: var(--ink); }
+/* 9:16 (Shorts, Reels): libre lo que tapan la barra de arriba, el texto de abajo y la columna de botones de la derecha */
+#root[data-formato="vertical"] { padding: 226px 64px 400px; }
+#root[data-formato="vertical"] > :is(#hueco, .fuente, .pie) { margin-right: 86px; }
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="__DURACION__" data-width="1080" data-height="1350">
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURACION__" data-width="1080" data-height="__ALTO__" data-formato="__FORMATO__">
   <div class="tema"></div>
   <h1></h1>
   <div class="sub"></div>
@@ -41,6 +44,8 @@ svg text { font-family: Texto; }
 </div>
 <script>
 const D = __DATOS__;
+// En Shorts y Reels se decide en el primer segundo si seguir mirando: el dibujo empieza antes
+const INICIO = "__FORMATO__" === "vertical" ? 0.3 : 0.8;
 const $ = (s) => document.querySelector(s);
 const NS = "http://www.w3.org/2000/svg";
 const cifra = new Intl.NumberFormat(D.lang, { minimumFractionDigits: D.digitos, maximumFractionDigits: D.digitos, useGrouping: "always" }).format;
@@ -92,7 +97,7 @@ function montar() {
 
 /** Barras horizontales: primero todas las demás y al final las destacadas, con España la última */
 function ranking(svg, el, mide, tl) {
-  const W = 952, H = $("#hueco").clientHeight;
+  const W = $("#hueco").clientWidth, H = $("#hueco").clientHeight;
   svg.setAttribute("width", W);
   svg.setAttribute("height", H);
   const filas = D.barras.filter((b) => !b.faltan);
@@ -158,8 +163,8 @@ function ranking(svg, el, mide, tl) {
   const resto = D.barras.filter((b) => !b.fuerte).reverse();
   // Las demás, encadenadas en 3,5 s (5,5 si no hay destacadas); luego cada destacada con su tiempo
   const tramo = finales.length ? 3.5 : 5.5;
-  resto.forEach((b, i) => salir(b, 0.8 + (tramo * i) / resto.length, 1));
-  finales.forEach((b, i) => salir(b, 0.8 + tramo + 1.2 + 1.5 * i, 1.1));
+  resto.forEach((b, i) => salir(b, INICIO + (tramo * i) / resto.length, 1));
+  finales.forEach((b, i) => salir(b, INICIO + tramo + 1.2 + 1.5 * i, 1.1));
 }
 
 /** Líneas que avanzan en el tiempo */
@@ -188,7 +193,7 @@ function lineas(svg, el, mide, tl) {
   }
   const anchoEtiqueta = nombres ? anchoCon : Math.max(...S.map(maxValor));
 
-  const W = 952, H = $("#hueco").clientHeight;
+  const W = $("#hueco").clientWidth, H = $("#hueco").clientHeight;
   svg.setAttribute("width", W);
   svg.setAttribute("height", H);
   const L = Math.max(...D.ejeY.map((v) => mide(fmtEje(v), 24, 400))) + 14;
@@ -295,7 +300,7 @@ function lineas(svg, el, mide, tl) {
   const cursor = { get t() { return actual; }, set t(v) { actual = v; dibujar(v); } };
   dibujar(D.t0);
   const tramo = D.t1 - D.t0;
-  let desde = D.t0, cuando = 1;
+  let desde = D.t0, cuando = INICIO + 0.2;
   for (const m of [...marcas, { t: D.t1, partes: [] }]) {
     const dur = (7 * (m.t - desde)) / tramo;
     if (dur > 0) tl.to(cursor, { t: m.t, duration: dur, ease: "none" }, cuando);
