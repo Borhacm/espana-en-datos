@@ -30,7 +30,7 @@ Mira en `editorial/calendario.yaml` y en `web/src/content/` qué piezas se han p
 ## 4. Publicar el que toca
 
 1. `npm run cola -- siguiente`. Si sale `[]`, no hay nada que publicar.
-2. La dirección `video` tiene que dar 200: `curl -sIL -o /dev/null -w "%{http_code}" <video>`. Si acabas de subir el commit, espera hasta 15 minutos a que termine `videos.yml`. Si no llega a dar 200, no publiques.
+2. La dirección `video` tiene que dar 206: `curl -sL -r 0-99 -o /dev/null -w "%{http_code}" <video>` (con `-I` GitHub responde 401 aunque el vídeo esté). Si acabas de subir el commit, espera hasta 15 minutos a que termine `videos.yml`. Si no llega a dar 206, no publiques.
 3. Mira en Metricool que no haya ya una publicación con ese título.
 4. Prográmalo en Metricool (`createScheduledPost`, marca 7149935, solo YouTube) para hoy a las 18:00 de Madrid o, si ya ha pasado, para dentro de 10 minutos. `titulo`, `texto`, `etiquetas` y `privacidad` van tal cual; tipo `short`, categoría `EDUCATION`, `madeForKids: false`, `autoPublish: true`.
 5. Solo si lo acepta: `npm run cola -- publicado <gráfico> youtube <plannerUrl>`, commit y push a `main`. Si el push falla, repítelo: sin esa anotación, el vídeo saldría dos veces.
