@@ -51,6 +51,30 @@ npm run crear -- ent1-generacion --destacar solar,carbon --marcar solar:2019 --n
 - **Voz:** se genera en local con [Piper](https://github.com/OHF-Voice/piper1-gpl); la primera vez descarga 80 MB en `.voz/`. Solo español.
 - **Al publicar hay que citarla:** «Voz sintética a partir del Sharvard Corpus (Aubanel, García Lecumberri y Cooke), CC BY 3.0».
 
+## Cola de publicación
+
+`cola.yaml` dice qué vídeos salen, cuándo y con qué título y texto. De momento, solo en YouTube.
+
+| Orden | Qué hace |
+|---|---|
+| `npm run cola` | Revisa la cola y la enseña |
+| `npm run cola -- crear` | Genera los vídeos pendientes en `salida/cola/` |
+| `npm run cola -- siguiente` | Da en JSON lo que toca publicar hoy: como mucho, un vídeo por red |
+| `npm run cola -- publicado <gráfico> <red> <enlace>` | Anota que ha salido, para no repetirlo |
+
+**Añadir un vídeo:** su guion en `guiones/<id>.txt` y su entrada en `cola.yaml`. La cola no admite cifras que no estén en los datos del gráfico (tampoco en el título y el texto), gráficos sin página publicada ni repetidos. El enlace, la fuente y la cita de la voz se añaden solos a la descripción.
+
+**Al llegar a `main`,** el workflow `videos.yml` genera los pendientes y los sube a la release «videos». El nombre lleva una huella de los datos, el guion y la plantilla: si algo de eso cambia, se genera otro archivo.
+
+**Publicar** (lo hace Claude con el conector de Metricool):
+
+1. `npm run cola -- siguiente`. Si sale `[]`, no hay nada que publicar.
+2. Comprobar que `video` responde: `curl -sIL -o /dev/null -w "%{http_code}" <video>` tiene que dar 200. Si no, el workflow no ha terminado o ha fallado: no se publica.
+3. Programarlo en Metricool con `titulo`, `texto`, `etiquetas` y `privacidad` tal cual, tipo `short`, categoría `EDUCATION` y no dirigido a niños.
+4. Solo si Metricool lo acepta: `npm run cola -- publicado <gráfico> youtube <enlace>`, con el enlace que devuelve, y commit de `cola.yaml`.
+
+El plan gratis de Metricool admite 20 publicaciones al mes, contando cada red. La cola se para al llegar, pero solo cuenta las suyas.
+
 ## Rankings
 
 Duran 15 segundos. Salen primero las barras grises, después la UE y lo que se destaque, y España al final. El resultado se queda quieto el resto del tiempo.

@@ -1,0 +1,17 @@
+# Cola de vídeos. Uso en README.md, «Cola de publicación».
+# Un vídeo sale el primer día de publicación en que su fecha es hoy o anterior y su red no está en «publicado».
+# fecha: no antes de ese día · privacidad: publico (por defecto) u oculto
+- grafico: trt1-tren-servicios
+  fecha: 2026-12-28
+  redes: [youtube]
+  privacidad: oculto # Primera prueba: comprobar en el móvil que entra como Short y que nada queda tapado
+  titulo: "La alta velocidad casi dobla sus viajeros desde 2019"
+  texto: "Los trenes de alta velocidad pasaron de 22,4 millones de viajeros en 2019 a 43,8 en 2025. En medio, la pandemia y la entrada de la competencia."
+  etiquetas: [España, trenes, alta velocidad, transporte, datos]
+
+- grafico: led1-paro-comunidades
+  fecha: 2026-12-30
+  redes: [youtube]
+  titulo: "¿Dónde hay más paro en España?"
+  texto: "Andalucía es la comunidad con más paro, un 14,8 %, y Cantabria la que menos, un 7,3 %. Media de cuatro trimestres, hasta el segundo de 2026, sin contar Ceuta y Melilla."
+  etiquetas: [España, paro, empleo, comunidades autónomas, datos]

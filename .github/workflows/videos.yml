@@ -1,0 +1,70 @@
+name: Vídeos de la cola
+
+# Genera los vídeos pendientes de video/cola.yaml y los sube a la release «videos», de donde los toma Metricool.
+# En las ramas solo comprueba que se generan: no sube nada.
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths: ["video/**", "data/charts/**", ".github/workflows/videos.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: videos-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  crear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      nuevos: ${{ steps.crear.outputs.nuevos }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: video/package-lock.json
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pipx install uv
+      - uses: actions/cache@v4
+        with:
+          path: video/.voz
+          key: voz-${{ hashFiles('video/voz.mjs') }}
+      - run: npm ci
+        working-directory: video
+      - id: crear
+        working-directory: video
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HYPERFRAMES_BROWSER_PATH: /usr/bin/google-chrome
+        run: |
+          subidos=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/videos" --jq '[.assets[].name] | join(",")' 2>/dev/null) || subidos=ninguno
+          npm run cola -- crear --subidos "$subidos"
+          if ls salida/cola/*.mp4 >/dev/null 2>&1; then echo "nuevos=si" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.crear.outputs.nuevos == 'si'
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos
+          path: video/salida/cola/*.mp4
+          retention-days: 7
+
+  subir:
+    if: github.ref == 'refs/heads/main' && needs.crear.outputs.nuevos == 'si'
+    needs: crear
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: videos
+          path: videos
+      - run: |
+          gh release view videos >/dev/null 2>&1 || gh release create videos --latest=false --title "Vídeos" --notes "Vídeos de la cola de publicación (video/cola.yaml). Se generan solos."
+          gh release upload videos videos/*.mp4 --clobber
