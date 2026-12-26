@@ -9,7 +9,9 @@ const AQUI = import.meta.dirname;
 const PAQUETE = "vits-piper-es_ES-sharvard-medium";
 const HUELLA = "b30a7a83df0518f0ee1c7039506648cade99f1f9b498fc49ed2ced2e2536bb5a";
 const HABLANTE = 1;
-const ENTRADA = 0.3, PAUSA = 0.3;
+const ENTRADA = 0.3, PAUSA = 0.4;
+// Quita graves de fondo, da algo de cuerpo, suaviza las eses e iguala el volumen al de las redes
+const SONIDO = "highpass=f=70,equalizer=f=200:t=q:w=1:g=2,equalizer=f=6500:t=q:w=1.5:g=-2,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120,loudnorm=I=-14:TP=-1.5";
 
 function ejecutar(cmd, args, opciones = {}) {
   const r = spawnSync(cmd, args, { encoding: "utf8", maxBuffer: 1 << 28, ...opciones });
@@ -54,9 +56,9 @@ function modelo() {
   return onnx;
 }
 
-/** Parte una frase en rótulos de dos líneas, mejor tras una coma o dos puntos, con duración proporcional a su longitud */
+/** Parte una frase en rótulos de dos líneas, mejor tras una coma o dos puntos, con duración proporcional a lo que se tarda en decirlos */
 function rotulos({ texto, desde, hasta }) {
-  const palabras = texto.replace(/(\d) %/g, "$1\u00a0%").split(" "), n = Math.ceil(texto.length / 76), trozos = [];
+  const palabras = texto.replace(/(\d) %/g, "$1\u00a0%").split(" "), n = Math.ceil(texto.length / 50), trozos = [];
   for (let resto = palabras, quedan = n; quedan; quedan--) {
     const ideal = resto.join(" ").length / quedan;
     const coste = (k) => Math.abs(resto.slice(0, k).join(" ").length - ideal) - (/[,:;.?]$/.test(resto[k - 1]) ? 14 : 0);
@@ -64,9 +66,11 @@ function rotulos({ texto, desde, hasta }) {
     trozos.push(resto.slice(0, corte).join(" "));
     resto = resto.slice(corte);
   }
-  const total = trozos.join("").length;
+  // Una cifra se escribe corta y se dice larga: cada dígito cuenta como cinco letras
+  const dicho = (s) => s.length + 4 * (s.match(/\d/g)?.length ?? 0) + 8 * (s.match(/%/g)?.length ?? 0);
+  const total = trozos.reduce((n, s) => n + dicho(s), 0);
   let t = desde;
-  return trozos.map((s) => ({ texto: s, desde: t, hasta: (t += ((hasta - desde) * s.length) / total) }));
+  return trozos.map((s) => ({ texto: s, desde: t, hasta: (t += ((hasta - desde) * dicho(s)) / total) }));
 }
 
 /** Locuta el guion. Devuelve el WAV, los tiempos de cada frase y los subtítulos */
@@ -82,7 +86,7 @@ export function locutar(frases, dir) {
   });
   const wav = join(dir, "voz.wav");
   const filtro = tiempos.map((q, i) => `[${i}]adelay=${Math.round(q.desde * 1000)}:all=1[a${i}]`).join(";")
-    + `;${tiempos.map((_, i) => `[a${i}]`).join("")}amix=inputs=${tiempos.length}:normalize=0,loudnorm=I=-14:TP=-1.5,aresample=48000`;
+    + `;${tiempos.map((_, i) => `[a${i}]`).join("")}amix=inputs=${tiempos.length}:normalize=0,${SONIDO},aresample=48000`;
   ejecutar("ffmpeg", ["-v", "error", "-y", ...tiempos.flatMap((_, i) => ["-i", join(dir, `${i}.wav`)]), "-filter_complex", filtro, wav]);
   return { wav, fin: tiempos.at(-1).hasta, frases: tiempos.map(({ marca, desde, hasta }) => ({ marca, desde, hasta })), rotulos: tiempos.flatMap(rotulos) };
 }

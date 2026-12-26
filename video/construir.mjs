@@ -130,7 +130,7 @@ export async function construir(id, dir, { lang = "es", destacar = [], marcar = 
   const json = JSON.stringify(datos).replaceAll("<", "\\u003c");
   const html = readFileSync(join(AQUI, "plantilla.html"), "utf8")
     .replaceAll("__LANG__", lang).replaceAll("__DURACION__", String(duracion))
-    .replaceAll("__ALTO__", vertical ? "1920" : "1350").replaceAll("__FORMATO__", vertical ? "vertical" : "linkedin").replace("__DATOS__", () => json);
+    .replaceAll("__VOZ__", voz ? "si" : "no").replaceAll("__ALTO__", vertical ? "1920" : "1350").replaceAll("__FORMATO__", vertical ? "vertical" : "linkedin").replace("__DATOS__", () => json);
   writeFileSync(join(dir, "index.html"), html);
   return { duracion };
 }

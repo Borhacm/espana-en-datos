@@ -29,6 +29,14 @@ svg text { font-family: Texto; }
 .rotulo { flex: none; height: 104px; margin-bottom: 14px; display: flex; align-items: center; font-size: 38px; font-weight: 600; line-height: 1.25; color: var(--ink); text-wrap: balance; }
 /* 9:16 (Shorts, Reels): libre lo que tapan la barra de arriba, el texto de abajo y la columna de botones de la derecha */
 #root[data-formato="vertical"] { padding: 206px 64px 370px; }
+/* Con voz, en 9:16: el gráfico acaba antes, la marca sube a la línea del tema y los subtítulos van en su propia franja, debajo de todo */
+#root[data-formato="vertical"][data-voz="si"] { padding-bottom: 490px; }
+[data-voz="si"][data-formato="vertical"] .pie { position: absolute; top: 203px; right: 64px; height: 44px; margin: 0 !important; border: 0; }
+[data-voz="si"][data-formato="vertical"] .pie span { display: none; }
+[data-voz="si"][data-formato="vertical"] .fuente { padding-bottom: 0; }
+[data-voz="si"][data-formato="vertical"] .rotulo { position: absolute; left: 64px; right: 150px; top: 1456px; height: 200px; margin: 0 !important; justify-content: center; text-align: center; font-size: 54px; line-height: 1.42; }
+[data-voz="si"][data-formato="vertical"] .rotulo span { padding: 6px 20px 8px; border-radius: 12px; background: var(--ink); color: var(--paper); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+[data-voz="si"][data-formato="vertical"] .rotulo b { font-weight: 600; color: color-mix(in oklab, var(--focus) 55%, white); }
 /* Y letra mayor: se ve en un móvil, no en el ordenador. La del gráfico, con E */
 [data-formato="vertical"] .tema { font-size: 32px; }
 [data-formato="vertical"] .sub { font-size: 34px; }
@@ -41,7 +49,7 @@ svg text { font-family: Texto; }
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="__DURACION__" data-width="1080" data-height="__ALTO__" data-formato="__FORMATO__">
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURACION__" data-width="1080" data-height="__ALTO__" data-formato="__FORMATO__" data-voz="__VOZ__">
   <div class="tema"></div>
   <h1></h1>
   <div class="sub"></div>
@@ -108,8 +116,22 @@ function montar() {
   (D.barras ? ranking : lineas)(svg, el, mide, tl);
   // Subtítulos de la voz: como el dibujo, cuelgan de un setter para que salgan igual al saltar a cualquier fotograma
   if (D.voz) {
-    let ahora = 0;
-    const reloj = { get t() { return ahora; }, set t(v) { ahora = v; $(".rotulo").textContent = (D.voz.rotulos.findLast((r) => r.desde <= v + 1e-6) ?? D.voz.rotulos[0]).texto; } };
+    let ahora = 0, puesto;
+    const poner = (r) => {
+      if (r === puesto) return;
+      puesto = r;
+      const s = document.createElement("span");
+      // Las cifras, en otro color
+      for (const p of r.texto.split(/(\d[\d.,]*\d(?:\u00a0%)?|\d(?:\u00a0%)?)/)) {
+        if (/^\d/.test(p)) s.append(Object.assign(document.createElement("b"), { textContent: p }));
+        else s.append(p);
+      }
+      // En un bloque, para que el fondo siga a cada línea
+      const bloque = document.createElement("div");
+      bloque.append(s);
+      $(".rotulo").replaceChildren(bloque);
+    };
+    const reloj = { get t() { return ahora; }, set t(v) { ahora = v; poner(D.voz.rotulos.findLast((r) => r.desde <= v + 1e-6) ?? D.voz.rotulos[0]); } };
     reloj.t = 0;
     tl.to(reloj, { t: __DURACION__ - 0.02, duration: __DURACION__ - 0.02, ease: "none" }, 0);
   }
