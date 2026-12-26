@@ -8,6 +8,8 @@
   titulo: "La alta velocidad casi dobla sus viajeros desde 2019"
   texto: "Los trenes de alta velocidad pasaron de 22,4 millones de viajeros en 2019 a 43,8 en 2025. En medio, la pandemia y la entrada de la competencia."
   etiquetas: [España, trenes, alta velocidad, transporte, datos]
+  publicado:
+    youtube: {fecha: 2026-12-27, enlace: https://www.youtube.com/shorts/bV7-1SfgdbI}
 
 - grafico: led1-paro-comunidades
   fecha: 2026-12-30
