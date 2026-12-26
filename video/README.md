@@ -32,7 +32,7 @@ npm run crear -- ent1-generacion --destacar solar,carbon --marcar solar:2019 --n
 
 ## Shorts y Reels
 
-`--vertical` deja sin contenido lo que tapa la aplicación (240 px arriba, 400 abajo y 150 a la derecha del gráfico) y empieza a dibujar medio segundo antes. Lo demás es igual que en LinkedIn.
+`--vertical` deja sin contenido lo que tapa la aplicación (220 px arriba, 370 abajo y 150 a la derecha del gráfico) y empieza a dibujar medio segundo antes. La letra es mayor y los rankings de más de 14 filas se resumen a unas 10 (con `--filas 20` salen todas las comunidades).
 
 ## Rankings
 

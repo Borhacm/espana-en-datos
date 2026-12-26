@@ -37,7 +37,7 @@ function colorPartido(partido) {
 }
 
 /** Datos de un ranking: mismas filas, orden y colores que renderRank (web/src/scripts/charts/bars.ts) */
-function ranking(id, cfg, chart, { lang, destacar, marcar, filas: maximo, titulo, sinPosicion }) {
+function ranking(id, cfg, chart, { lang, destacar, marcar, filas: maximo, titulo, sinPosicion, vertical }) {
   if (marcar.length) throw new Error("--marcar es solo para gráficos de líneas; en un ranking usa --destacar");
   if (chart.targets?.length || cfg.controls?.length || cfg.fixed) throw new Error(`${id} lleva objetivos o filtros, que el vídeo todavía no dibuja`);
   const extra = cfg.extraGeos ?? [];
@@ -69,8 +69,8 @@ function ranking(id, cfg, chart, { lang, destacar, marcar, filas: maximo, titulo
   if (!barras.some((b) => b.fuerte || b.color !== "--context")) for (const b of barras) b.color = "--es";
 
   // Demasiadas filas para leerlas en un móvil: los dos extremos, las destacadas y las que cita el titular, y se dice
-  // cuántas faltan. Las 17 comunidades con Ceuta, Melilla y España (20) caben enteras
-  const tope = maximo ?? (barras.length > 22 ? 10 : barras.length);
+  // cuántas faltan. Las 17 comunidades con Ceuta, Melilla y España (20) caben enteras en el formato de LinkedIn, pero no en 9:16, donde la letra es mayor
+  const tope = maximo ?? (barras.length > (vertical ? 14 : 22) ? 10 : barras.length);
   const fija = (b) => b.fuerte || titulo.includes(b.nombre);
   let visibles = barras;
   if (barras.length > tope) {
@@ -91,7 +91,7 @@ export async function construir(id, dir, { lang = "es", destacar = [], marcar = 
   const cfg = todos[id];
   if (!cfg) throw new Error(`«${id}» no es un gráfico de líneas ni un ranking. Míralos con: npm run crear -- --lista`);
   const chart = JSON.parse(readFileSync(join(RAIZ, `data/charts/${id}.json`), "utf8"));
-  const propios = cfg.renderer === "rank" ? ranking(id, cfg, chart, { lang, destacar, marcar, filas, titulo: titulo ?? chart.title[lang], sinPosicion }) : lineas(id, cfg, chart, { lang, destacar, marcar, filas });
+  const propios = cfg.renderer === "rank" ? ranking(id, cfg, chart, { lang, destacar, marcar, filas, titulo: titulo ?? chart.title[lang], sinPosicion, vertical }) : lineas(id, cfg, chart, { lang, destacar, marcar, filas });
   const duracion = cfg.renderer === "rank"
     // Las barras, después las destacadas una a una y, el resto del tiempo, el resultado quieto
     ? 15
