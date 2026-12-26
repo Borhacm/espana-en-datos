@@ -47,7 +47,7 @@ npm run crear -- ent1-generacion --destacar solar,carbon --marcar solar:2019 --n
 - **Marcas:** `[2019]` hace que las líneas lleguen a ese año con esa frase; en un ranking, `[España]` saca esa fila con la suya. Son opcionales.
 - **Cifras:** se escriben con números. Si una no está en los datos del gráfico ni en sus textos, no se crea el vídeo. Lo dicho con palabras («casi el doble», «no ha parado de crecer») y a qué se refiere cada cifra hay que comprobarlo a mano.
 - **Subtítulos:** en 9:16 van en una franja propia, debajo del gráfico y de la fuente; en LinkedIn, sobre la fuente. Más abajo no, porque ahí Shorts y Reels ponen el nombre del canal y el título.
-- **Duración:** la de la locución. Con unas 40 palabras, 20 segundos.
+- **Duración:** la de la locución. Con unas 45 palabras, unos 20 segundos.
 - **Voz:** se genera en local con [Piper](https://github.com/OHF-Voice/piper1-gpl); la primera vez descarga 80 MB en `.voz/`. Solo español.
 - **Al publicar hay que citarla:** «Voz sintética a partir del Sharvard Corpus (Aubanel, García Lecumberri y Cooke), CC BY 3.0».
 

@@ -9,7 +9,7 @@ const AQUI = import.meta.dirname;
 const PAQUETE = "vits-piper-es_ES-sharvard-medium";
 const HUELLA = "b30a7a83df0518f0ee1c7039506648cade99f1f9b498fc49ed2ced2e2536bb5a";
 const HABLANTE = 1;
-const ENTRADA = 0.3, PAUSA = 0.4;
+const ENTRADA = 0.3, PAUSA = 0.3;
 // Quita graves de fondo, da algo de cuerpo, suaviza las eses e iguala el volumen al de las redes
 const SONIDO = "highpass=f=70,equalizer=f=200:t=q:w=1:g=2,equalizer=f=6500:t=q:w=1.5:g=-2,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120,loudnorm=I=-14:TP=-1.5";
 
