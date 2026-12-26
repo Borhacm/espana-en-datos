@@ -86,19 +86,27 @@ function ranking(id, cfg, chart, { lang, destacar, marcar, filas: maximo, titulo
   return { barras: visibles };
 }
 
-export async function construir(id, dir, { lang = "es", destacar = [], marcar = [], filas, sinPosicion = false, vertical = false, titulo, nota } = {}) {
+export async function construir(id, dir, { lang = "es", destacar = [], marcar = [], filas, sinPosicion = false, vertical = false, voz, titulo, nota } = {}) {
   const todos = await graficos();
   const cfg = todos[id];
   if (!cfg) throw new Error(`«${id}» no es un gráfico de líneas ni un ranking. Míralos con: npm run crear -- --lista`);
   const chart = JSON.parse(readFileSync(join(RAIZ, `data/charts/${id}.json`), "utf8"));
   const propios = cfg.renderer === "rank" ? ranking(id, cfg, chart, { lang, destacar, marcar, filas, titulo: titulo ?? chart.title[lang], sinPosicion, vertical }) : lineas(id, cfg, chart, { lang, destacar, marcar, filas });
-  const duracion = cfg.renderer === "rank"
+  if (voz) {
+    for (const { marca } of voz.frases) {
+      if (marca && !(propios.barras ? propios.barras.some((b) => b.nombre === marca) : propios.tiempos.includes(+marca))) throw new Error(`La marca [${marca}] del guion no está en el vídeo de ${id}`);
+    }
+    const fechas = propios.barras ? [] : voz.frases.filter((f) => f.marca).map((f) => +f.marca);
+    if (fechas.some((t, i) => i && t <= fechas[i - 1])) throw new Error("Las fechas marcadas en el guion tienen que ir en orden");
+  }
+  const duracion = voz ? Math.ceil((voz.fin + 1.5) * 30) / 30 : cfg.renderer === "rank"
     // Las barras, después las destacadas una a una y, el resto del tiempo, el resultado quieto
     ? 15
     // 1 s con el gráfico vacío, 7 s de dibujo, 1,2 s de pausa en cada marca y 3,5 s con el resultado
     : 11.5 + 1.2 * propios.marcas.length;
   const datos = {
     lang, ...propios,
+    voz: voz ? { frases: voz.frases, rotulos: voz.rotulos, fin: voz.fin } : null,
     digitos: cfg.digits ?? 1,
     porcentaje: chart.unit[lang].startsWith("%"),
     tema: tema(chart.theme, lang),

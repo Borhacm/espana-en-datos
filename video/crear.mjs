@@ -1,9 +1,10 @@
 // Vídeo de un gráfico de líneas o de un ranking: 1080 × 1350 para LinkedIn o, con --vertical, 1080 × 1920 para Shorts y Reels. Uso y opciones en README.md.
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { construir, graficos } from "./construir.mjs";
+import { comprobarCifras, leerGuion, locutar } from "./voz.mjs";
 
 const AQUI = import.meta.dirname;
 
@@ -22,7 +23,7 @@ try {
     options: {
       destacar: { type: "string" }, marcar: { type: "string" }, titulo: { type: "string" }, nota: { type: "string" }, filas: { type: "string" },
       "sin-posicion": { type: "boolean", default: false },
-      vertical: { type: "boolean", default: false }, en: { type: "boolean", default: false }, lista: { type: "boolean", default: false },
+      vertical: { type: "boolean", default: false }, voz: { type: "boolean", default: false }, en: { type: "boolean", default: false }, lista: { type: "boolean", default: false },
     },
   });
   if (o.lista || !id) {
@@ -34,18 +35,30 @@ try {
   const filas = o.filas === undefined ? undefined : Number(o.filas);
   if (filas !== undefined && !(Number.isInteger(filas) && filas >= 4)) throw new Error("--filas tiene que ser un número entero, 4 o más");
   const lang = o.en ? "en" : "es";
-  const nombre = `${id}-${lang}${o.vertical ? "-vertical" : ""}`;
+  const nombre = `${id}-${lang}${o.vertical ? "-vertical" : ""}${o.voz ? "-voz" : ""}`;
   const trabajo = join(AQUI, ".trabajo", nombre);
   const salida = join(AQUI, "salida");
   rmSync(trabajo, { recursive: true, force: true });
   mkdirSync(salida, { recursive: true });
+  let voz;
+  if (o.voz) {
+    if (o.en) throw new Error("--voz solo está en español por ahora");
+    const guion = leerGuion(id);
+    comprobarCifras(guion, JSON.parse(readFileSync(join(AQUI, `../data/charts/${id}.json`), "utf8")));
+    voz = locutar(guion, join(trabajo, "voz"));
+  }
   const { duracion } = await construir(id, trabajo, {
-    lang, filas, vertical: o.vertical, sinPosicion: o["sin-posicion"], destacar: lista(o.destacar), titulo: o.titulo, nota: o.nota,
+    lang, filas, vertical: o.vertical, voz, sinPosicion: o["sin-posicion"], destacar: lista(o.destacar), titulo: o.titulo, nota: o.nota,
     marcar: lista(o.marcar).map((m) => { const [serie, tiempo] = m.split(":"); return { serie, tiempo }; }),
   });
 
   const mp4 = join(salida, `${nombre}.mp4`), png = join(salida, `${nombre}.png`);
   ejecutar(process.execPath, [join(AQUI, "node_modules/hyperframes/bin/hyperframes.mjs"), "render", trabajo, "-f", "30", "-q", "high", "-o", mp4]);
+  if (voz) {
+    const mudo = join(trabajo, "mudo.mp4");
+    renameSync(mp4, mudo);
+    ejecutar("ffmpeg", ["-v", "error", "-y", "-i", mudo, "-i", voz.wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "apad", "-t", String(duracion), "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", mp4]);
+  }
   // Portada: el gráfico terminado (el primer fotograma está casi vacío)
   ejecutar("ffmpeg", ["-v", "error", "-y", "-ss", String(duracion - 0.5), "-i", mp4, "-frames:v", "1", png]);
   rmSync(trabajo, { recursive: true, force: true });

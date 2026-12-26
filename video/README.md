@@ -1,6 +1,6 @@
 # Vídeos para LinkedIn, Shorts y Reels
 
-Convierte cualquier gráfico de líneas o ranking de la web en un vídeo vertical (MP4, 1080 × 1350, 30 fps, sin sonido, de entre 11 y 15 segundos) con su portada en PNG.
+Convierte cualquier gráfico de líneas o ranking de la web en un vídeo vertical (MP4, 1080 × 1350, 30 fps, sin sonido salvo con `--voz`, de entre 11 y 15 segundos) con su portada en PNG.
 
 ```
 cd video
@@ -22,6 +22,7 @@ Salen en `video/salida/` (no se sube a git). Hace falta Node 22.19 o posterior y
 | `--titulo "..."` | Otro titular. Comprueba sus cifras contra el JSON: el automático ya está verificado, este no |
 | `--nota "..."` | Frase añadida a la fuente, por ejemplo qué no se muestra |
 | `--vertical` | 1080 × 1920 para YouTube Shorts e Instagram Reels. Sale con `-vertical` en el nombre |
+| `--voz` | Con locución y subtítulos, a partir de `guiones/<id>.txt`. Sale con `-voz` en el nombre |
 | `--en` | Versión en inglés |
 
 Ejemplo completo:
@@ -33,6 +34,21 @@ npm run crear -- ent1-generacion --destacar solar,carbon --marcar solar:2019 --n
 ## Shorts y Reels
 
 `--vertical` deja sin contenido lo que tapa la aplicación (220 px arriba, 370 abajo y 150 a la derecha del gráfico) y empieza a dibujar medio segundo antes. La letra es mayor y los rankings de más de 14 filas se resumen a unas 10 (con `--filas 20` salen todas las comunidades).
+
+## Voz
+
+`--voz` necesita [uv](https://docs.astral.sh/uv/) y un guion en `guiones/<id>.txt`, con una frase por línea:
+
+```
+[2019] En 2019, la alta velocidad movía a 22,4 millones de viajeros.
+[2020] Llegó la pandemia y se desplomó.
+```
+
+- **Marcas:** `[2019]` hace que las líneas lleguen a ese año con esa frase; en un ranking, `[España]` saca esa fila con la suya. Son opcionales.
+- **Cifras:** se escriben con números. Si una no está en los datos del gráfico ni en sus textos, no se crea el vídeo. Lo dicho con palabras («casi el doble», «no ha parado de crecer») y a qué se refiere cada cifra hay que comprobarlo a mano.
+- **Duración:** la de la locución. Con unas 40 palabras, 20 segundos.
+- **Voz:** se genera en local con [Piper](https://github.com/OHF-Voice/piper1-gpl); la primera vez descarga 80 MB en `.voz/`. Solo español.
+- **Al publicar hay que citarla:** «Voz sintética a partir del Sharvard Corpus (Aubanel, García Lecumberri y Cooke), CC BY 3.0».
 
 ## Rankings
 
