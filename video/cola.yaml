@@ -2,7 +2,7 @@
 # Un vídeo sale el primer día de publicación en que su fecha es hoy o anterior y su red no está en «publicado».
 # fecha: no antes de ese día · privacidad: publico (por defecto) u oculto
 - grafico: trt1-tren-servicios
-  fecha: 2026-12-28
+  fecha: 2026-12-27
   redes: [youtube]
   privacidad: oculto # Primera prueba: comprobar en el móvil que entra como Short y que nada queda tapado
   titulo: "La alta velocidad casi dobla sus viajeros desde 2019"
