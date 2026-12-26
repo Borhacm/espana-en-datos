@@ -113,10 +113,12 @@ async function main([orden = "ver", ...args]) {
     const [grafico, red, enlace] = args;
     const i = cola.findIndex((e) => e.grafico === grafico);
     if (i < 0 || !cola[i].redes.includes(red)) throw new Error(`${grafico} no está en la cola para ${red}`);
-    if (cola[i].publicado?.[red]) throw new Error(`${grafico} ya consta como publicado en ${red}`);
+    // Al programar se anota el enlace de Metricool; cuando sale, se cambia por el de la red sin tocar la fecha
+    const previo = cola[i].publicado?.[red];
+    if (previo && !(previo.enlace.startsWith("https://app.metricool.com/") && !enlace?.startsWith("https://app.metricool.com/"))) throw new Error(`${grafico} ya consta como publicado en ${red}`);
     if (!/^https:\/\//.test(enlace ?? "")) throw new Error("Uso: npm run cola -- publicado <gráfico> <red> <enlace>");
     if (!isMap(doc.getIn([i, "publicado"]))) doc.setIn([i, "publicado"], doc.createNode({}));
-    doc.setIn([i, "publicado", red], doc.createNode({ fecha: hoy(), enlace }, { flow: true }));
+    doc.setIn([i, "publicado", red], doc.createNode({ fecha: previo?.fecha ?? hoy(), enlace }, { flow: true }));
     writeFileSync(COLA, doc.toString({ lineWidth: 0, flowCollectionPadding: false }));
     console.log(`Anotado: ${grafico} en ${red}`);
   } else throw new Error(`Orden desconocida: ${orden}. Hay: ver, crear, siguiente, publicado`);

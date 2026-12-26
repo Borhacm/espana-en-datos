@@ -11,9 +11,9 @@
   publicado:
     youtube: {fecha: 2026-12-27, enlace: https://www.youtube.com/shorts/bV7-1SfgdbI}
 
-- grafico: led1-paro-comunidades
-  fecha: 2026-12-30
+- grafico: n11-ipv-ccaa
+  fecha: 2026-12-28
   redes: [youtube]
-  titulo: "¿Dónde hay más paro en España?"
-  texto: "Andalucía es la comunidad con más paro, un 14,8 %, y Cantabria la que menos, un 7,3 %. Media de cuatro trimestres, hasta el segundo de 2026, sin contar Ceuta y Melilla."
-  etiquetas: [España, paro, empleo, comunidades autónomas, datos]
+  titulo: "¿Dónde sube más la vivienda en España?"
+  texto: "La vivienda es un 11,9 % más cara que hace un año. Entre las comunidades, la mayor subida es la de Asturias, un 15,8 %, y la menor, la del País Vasco, un 9,2 %. Datos del tercer trimestre de 2026."
+  etiquetas: [España, vivienda, precio de la vivienda, comunidades autónomas, datos]

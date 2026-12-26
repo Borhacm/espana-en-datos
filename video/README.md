@@ -66,12 +66,7 @@ npm run crear -- ent1-generacion --destacar solar,carbon --marcar solar:2019 --n
 
 **Al llegar a `main`,** el workflow `videos.yml` genera los pendientes y los sube a la release «videos». El nombre lleva una huella de los datos, el guion y la plantilla: si algo de eso cambia, se genera otro archivo.
 
-**Publicar** (lo hace Claude con el conector de Metricool):
-
-1. `npm run cola -- siguiente`. Si sale `[]`, no hay nada que publicar.
-2. Comprobar que `video` responde: `curl -sIL -o /dev/null -w "%{http_code}" <video>` tiene que dar 200. Si no, el workflow no ha terminado o ha fallado: no se publica.
-3. Programarlo en Metricool con `titulo`, `texto`, `etiquetas` y `privacidad` tal cual, tipo `short`, categoría `EDUCATION` y no dirigido a niños.
-4. Solo si Metricool lo acepta: `npm run cola -- publicado <gráfico> youtube <enlace>`, y commit de `cola.yaml` en `main`. Se anota al programar, con el `plannerUrl` que devuelve, para que no se repita. El enlace de YouTube (`publicUrl`) aparece unos minutos después de la hora, en la lista de programados: si el estado es `PUBLISHED`, se puede cambiar por ese; si hay error, se borra la anotación y se avisa.
+**Publicar** lo hace una rutina de Claude con el conector de Metricool, siguiendo [editorial/VIDEOS.md](../editorial/VIDEOS.md).
 
 El plan gratis de Metricool admite 20 publicaciones al mes, contando cada red. La cola se para al llegar, pero solo cuenta las suyas.
 
