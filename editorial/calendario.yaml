@@ -332,7 +332,7 @@ piezas:
     mirada: dentro
     titulo: "Dónde ha crecido la población en 2026, provincia a provincia"
     idea: "población residente por provincia según la Estadística Continua de Población (INE, tabla 56934, trimestral, comprobada el 7/12/2026 con datos de 2026), último dato frente al mismo trimestre de 2025, separando el saldo natural del migratorio si la fuente lo da. El tema Territorio usa el padrón municipal: esta nota no repite sus titulares y lo enlaza. Descriptivo."
-    estado: pendiente
+    estado: hecha
 
   - id: a25
     tipo: articulo
