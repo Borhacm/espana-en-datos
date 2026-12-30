@@ -1,0 +1,339 @@
+{
+ "id": "igd1-comunidades-brecha",
+ "lens": "dentro",
+ "theme": "igualdad",
+ "title": {
+  "es": "La brecha salarial anual va del 20,6 % de Cantabria al 6,3 % de Canarias",
+  "en": "The annual pay gap ranges from 20.6% in Cantabria to 6.3% in the Canary Islands"
+ },
+ "subtitle": {
+  "es": "Diferencia entre la ganancia media anual de hombres y mujeres asalariados, en % de la de los hombres, 2024. España: 16,1 %",
+  "en": "Difference between male and female employees' average annual earnings, as % of men's, 2024. Spain: 16.1%"
+ },
+ "unit": {
+  "es": "% de la ganancia anual de los hombres",
+  "en": "% of men's annual earnings"
+ },
+ "source": {
+  "name": "INE, Encuesta Anual de Estructura Salarial",
+  "dataset": "Tablas 28191 y 28203",
+  "license": "Reutilización libre citando la fuente",
+  "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=28191"
+ },
+ "notes": {
+  "es": [
+   "Diferencia entre lo que ganan al año, en bruto, los hombres y las mujeres asalariados de cada comunidad, en % de lo que ganan los hombres. Incluye a quienes trabajan a jornada parcial o solo parte del año.",
+   "Se asigna a la comunidad donde está el centro de trabajo. El INE no publica Ceuta y Melilla por separado."
+  ],
+  "en": [
+   "Difference between what male and female employees in each region earn a year, gross, as % of what men earn. It includes those who work part-time or only part of the year.",
+   "It is assigned to the region where the workplace is. INE does not publish Ceuta and Melilla separately."
+  ]
+ },
+ "retrieved": "2026-12-30",
+ "geos": {
+  "01": {
+   "es": "Andalucía",
+   "en": "Andalusia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "02": {
+   "es": "Aragón",
+   "en": "Aragon",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "03": {
+   "es": "Asturias",
+   "en": "Asturias",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "04": {
+   "es": "Baleares",
+   "en": "Balearic Islands",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "05": {
+   "es": "Canarias",
+   "en": "Canary Islands",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "06": {
+   "es": "Cantabria",
+   "en": "Cantabria",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "07": {
+   "es": "Castilla y León",
+   "en": "Castile and León",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "08": {
+   "es": "Castilla-La Mancha",
+   "en": "Castile-La Mancha",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "09": {
+   "es": "Cataluña",
+   "en": "Catalonia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "10": {
+   "es": "Comunidad Valenciana",
+   "en": "Valencian Community",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "11": {
+   "es": "Extremadura",
+   "en": "Extremadura",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "12": {
+   "es": "Galicia",
+   "en": "Galicia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "13": {
+   "es": "Madrid",
+   "en": "Madrid",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "14": {
+   "es": "Murcia",
+   "en": "Murcia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "15": {
+   "es": "Navarra",
+   "en": "Navarre",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "16": {
+   "es": "País Vasco",
+   "en": "Basque Country",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "17": {
+   "es": "La Rioja",
+   "en": "La Rioja",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "ES": {
+   "es": "España",
+   "en": "Spain",
+   "ccaa": false,
+   "aggregate": true
+  }
+ },
+ "hourly_gap": {
+  "01": 6.4,
+  "02": 11.2,
+  "03": 10.7,
+  "04": 2.5,
+  "05": -1.1,
+  "06": 11.3,
+  "07": 8.1,
+  "08": 6.1,
+  "09": 8.2,
+  "10": 8.1,
+  "11": 0.7,
+  "12": 6.5,
+  "13": 11.5,
+  "14": 8.6,
+  "15": 10.9,
+  "16": 4.8,
+  "17": 6.3,
+  "ES": 8.0
+ },
+ "annual_pay": {
+  "01": {
+   "mujeres": 23679,
+   "hombres": 28296
+  },
+  "02": {
+   "mujeres": 24797,
+   "hombres": 31123
+  },
+  "03": {
+   "mujeres": 25414,
+   "hombres": 31852
+  },
+  "04": {
+   "mujeres": 27886,
+   "hombres": 30173
+  },
+  "05": {
+   "mujeres": 24299,
+   "hombres": 25924
+  },
+  "06": {
+   "mujeres": 23863,
+   "hombres": 30053
+  },
+  "07": {
+   "mujeres": 23647,
+   "hombres": 28610
+  },
+  "08": {
+   "mujeres": 23767,
+   "hombres": 28023
+  },
+  "09": {
+   "mujeres": 29030,
+   "hombres": 34438
+  },
+  "10": {
+   "mujeres": 24208,
+   "hombres": 29357
+  },
+  "11": {
+   "mujeres": 23297,
+   "hombres": 26661
+  },
+  "12": {
+   "mujeres": 24551,
+   "hombres": 28638
+  },
+  "13": {
+   "mujeres": 31048,
+   "hombres": 37634
+  },
+  "14": {
+   "mujeres": 23395,
+   "hombres": 29007
+  },
+  "15": {
+   "mujeres": 28777,
+   "hombres": 36143
+  },
+  "16": {
+   "mujeres": 32300,
+   "hombres": 37550
+  },
+  "17": {
+   "mujeres": 25840,
+   "hombres": 30028
+  },
+  "ES": {
+   "mujeres": 26905,
+   "hombres": 32058
+  }
+ },
+ "at_least_20": [
+  "06",
+  "15",
+  "02",
+  "03"
+ ],
+ "women_more_per_hour": [
+  "05"
+ ],
+ "rows": [
+  {
+   "geo": "01",
+   "time": "2024",
+   "value": 16.3
+  },
+  {
+   "geo": "02",
+   "time": "2024",
+   "value": 20.3
+  },
+  {
+   "geo": "03",
+   "time": "2024",
+   "value": 20.2
+  },
+  {
+   "geo": "04",
+   "time": "2024",
+   "value": 7.6
+  },
+  {
+   "geo": "05",
+   "time": "2024",
+   "value": 6.3
+  },
+  {
+   "geo": "06",
+   "time": "2024",
+   "value": 20.6
+  },
+  {
+   "geo": "07",
+   "time": "2024",
+   "value": 17.3
+  },
+  {
+   "geo": "08",
+   "time": "2024",
+   "value": 15.2
+  },
+  {
+   "geo": "09",
+   "time": "2024",
+   "value": 15.7
+  },
+  {
+   "geo": "10",
+   "time": "2024",
+   "value": 17.5
+  },
+  {
+   "geo": "11",
+   "time": "2024",
+   "value": 12.6
+  },
+  {
+   "geo": "12",
+   "time": "2024",
+   "value": 14.3
+  },
+  {
+   "geo": "13",
+   "time": "2024",
+   "value": 17.5
+  },
+  {
+   "geo": "14",
+   "time": "2024",
+   "value": 19.3
+  },
+  {
+   "geo": "15",
+   "time": "2024",
+   "value": 20.4
+  },
+  {
+   "geo": "16",
+   "time": "2024",
+   "value": 14.0
+  },
+  {
+   "geo": "17",
+   "time": "2024",
+   "value": 13.9
+  },
+  {
+   "geo": "ES",
+   "time": "2024",
+   "value": 16.1
+  }
+ ]
+}

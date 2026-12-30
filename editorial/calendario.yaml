@@ -340,7 +340,7 @@ piezas:
     tema: igualdad
     titulo: "Igualdad entre mujeres y hombres: salarios, empleo y cuidados"
     idea: "España frente a Europa: brecha salarial de género sin ajustar (Eurostat earn_gr_gpgr2 y sdg_05_20, comprobado el 7/12/2026 con datos hasta 2024) y brecha de empleo (lfsi_emp_a). Comunidades: ganancia media anual por sexo y comunidad (INE Encuesta de Estructura Salarial, anual) y tasa de empleo por sexo (EPA). En el tiempo: evolución desde 2010 y parcialidad por sexo. Explicativos: cuánto de la brecha se explica por jornada y sector. No repetir los salarios de la nota n02: enlazarla. Descriptivo, sin atribuir cambios a ningún gobierno."
-    estado: pendiente
+    estado: hecha
 
   - id: a26
     tipo: articulo

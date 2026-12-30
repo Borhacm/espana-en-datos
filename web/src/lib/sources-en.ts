@@ -27,6 +27,8 @@ const EXACT: Record<string, string> = {
   "MITECO, Boletín Hidrológico: histórico de embalses": "MITECO (Ministry for the Ecological Transition), Hydrological Bulletin: reservoir history",
   "Eurostat, estadísticas estructurales de empresas": "Eurostat, structural business statistics",
   "Eurostat, estadísticas de I+D": "Eurostat, R&D statistics",
+  "Eurostat, brecha salarial de género": "Eurostat, gender pay gap",
+  "INE, Encuesta Anual de Estructura Salarial": "INE, Annual Wage Structure Survey",
   "Eurostat, estadísticas de transporte": "Eurostat, transport statistics",
   "INE, Estadística de Transporte de Personas": "INE, Passenger Transport Statistics",
   "INE, Contabilidad Regional de España": "INE, Spanish Regional Accounts",

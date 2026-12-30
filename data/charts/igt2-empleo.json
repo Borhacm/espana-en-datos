@@ -1,0 +1,300 @@
+{
+ "id": "igt2-empleo",
+ "lens": "tiempo",
+ "theme": "igualdad",
+ "title": {
+  "es": "Desde 2009, la diferencia de empleo entre sexos ha bajado de 14,2 a 9,5 puntos, la menor de la serie",
+  "en": "Since 2009, the employment gap between the sexes has fallen from 14.2 to 9.5 points, the lowest on record"
+ },
+ "subtitle": {
+  "es": "Tasa de empleo de los hombres menos la de las mujeres, de 20 a 64 años, en puntos, España y UE, 2009-2025",
+  "en": "Men's employment rate minus women's, aged 20 to 64, in points, Spain and EU, 2009-2025"
+ },
+ "unit": {
+  "es": "puntos de diferencia",
+  "en": "percentage points"
+ },
+ "source": {
+  "name": "Eurostat, Encuesta de Población Activa de la UE",
+  "dataset": "lfsi_emp_a",
+  "license": "CC BY 4.0",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_emp_a/default/table"
+ },
+ "notes": {
+  "es": [
+   "Diferencia, en puntos, entre el porcentaje de hombres y el de mujeres de 20 a 64 años con empleo. Es el indicador que usa la UE para sus objetivos de empleo.",
+   "La diferencia puede bajar porque sube el empleo de las mujeres o porque baja el de los hombres. Series anuales de la Encuesta de Población Activa armonizada; desde 2021, con el nuevo reglamento europeo de la encuesta, Eurostat marca los datos de España como de definición distinta."
+  ],
+  "en": [
+   "Difference, in points, between the percentage of men and of women aged 20 to 64 in work. It is the indicator the EU uses for its employment targets.",
+   "The gap can narrow because women's employment rises or because men's falls. Annual series of the harmonised Labour Force Survey; since 2021, under the new EU regulation for the survey, Eurostat flags Spain's data as having a different definition."
+  ]
+ },
+ "retrieved": "2026-12-30",
+ "geos": {
+  "ESP": {
+   "es": "España",
+   "en": "Spain",
+   "eu": true,
+   "aggregate": false
+  },
+  "EU27": {
+   "es": "Unión Europea",
+   "en": "European Union",
+   "eu": true,
+   "aggregate": true
+  }
+ },
+ "short_labels": {
+  "ESP": {
+   "es": "España",
+   "en": "Spain"
+  },
+  "EU27": {
+   "es": "UE",
+   "en": "EU"
+  }
+ },
+ "gap": {
+  "ESP": {
+   "2009": 14.2,
+   "2010": 12.9,
+   "2011": 11.6,
+   "2012": 10.0,
+   "2013": 9.6,
+   "2014": 10.2,
+   "2015": 11.2,
+   "2016": 11.5,
+   "2017": 11.9,
+   "2018": 12.1,
+   "2019": 11.9,
+   "2020": 11.4,
+   "2021": 10.8,
+   "2022": 11.2,
+   "2023": 10.3,
+   "2024": 9.8,
+   "2025": 9.5
+  },
+  "EU27": {
+   "2009": 13.4,
+   "2010": 12.7,
+   "2011": 12.5,
+   "2012": 11.8,
+   "2013": 11.3,
+   "2014": 11.1,
+   "2015": 11.1,
+   "2016": 11.1,
+   "2017": 11.3,
+   "2018": 11.3,
+   "2019": 11.2,
+   "2020": 11.0,
+   "2021": 10.9,
+   "2022": 10.6,
+   "2023": 10.2,
+   "2024": 9.9,
+   "2025": 9.6
+  }
+ },
+ "women_rate": {
+  "ESP": {
+   "2009": 56.8,
+   "2013": 53.8,
+   "2019": 62.1,
+   "2025": 67.6
+  },
+  "EU27": {
+   "2009": 60.6,
+   "2013": 61.1,
+   "2019": 67.1,
+   "2025": 71.3
+  }
+ },
+ "men_rate": {
+  "ESP": {
+   "2009": 71.0,
+   "2013": 63.4,
+   "2019": 74.0,
+   "2025": 77.1
+  },
+  "EU27": {
+   "2009": 74.0,
+   "2013": 72.4,
+   "2019": 78.3,
+   "2025": 80.9
+  }
+ },
+ "lowest_year": 2025,
+ "highest_year": 2009,
+ "rows": [
+  {
+   "geo": "ESP",
+   "time": "2009",
+   "value": 14.2
+  },
+  {
+   "geo": "ESP",
+   "time": "2010",
+   "value": 12.9
+  },
+  {
+   "geo": "ESP",
+   "time": "2011",
+   "value": 11.6
+  },
+  {
+   "geo": "ESP",
+   "time": "2012",
+   "value": 10.0
+  },
+  {
+   "geo": "ESP",
+   "time": "2013",
+   "value": 9.6
+  },
+  {
+   "geo": "ESP",
+   "time": "2014",
+   "value": 10.2
+  },
+  {
+   "geo": "ESP",
+   "time": "2015",
+   "value": 11.2
+  },
+  {
+   "geo": "ESP",
+   "time": "2016",
+   "value": 11.5
+  },
+  {
+   "geo": "ESP",
+   "time": "2017",
+   "value": 11.9
+  },
+  {
+   "geo": "ESP",
+   "time": "2018",
+   "value": 12.1
+  },
+  {
+   "geo": "ESP",
+   "time": "2019",
+   "value": 11.9
+  },
+  {
+   "geo": "ESP",
+   "time": "2020",
+   "value": 11.4
+  },
+  {
+   "geo": "ESP",
+   "time": "2021",
+   "value": 10.8
+  },
+  {
+   "geo": "ESP",
+   "time": "2022",
+   "value": 11.2
+  },
+  {
+   "geo": "ESP",
+   "time": "2023",
+   "value": 10.3
+  },
+  {
+   "geo": "ESP",
+   "time": "2024",
+   "value": 9.8
+  },
+  {
+   "geo": "ESP",
+   "time": "2025",
+   "value": 9.5
+  },
+  {
+   "geo": "EU27",
+   "time": "2009",
+   "value": 13.4
+  },
+  {
+   "geo": "EU27",
+   "time": "2010",
+   "value": 12.7
+  },
+  {
+   "geo": "EU27",
+   "time": "2011",
+   "value": 12.5
+  },
+  {
+   "geo": "EU27",
+   "time": "2012",
+   "value": 11.8
+  },
+  {
+   "geo": "EU27",
+   "time": "2013",
+   "value": 11.3
+  },
+  {
+   "geo": "EU27",
+   "time": "2014",
+   "value": 11.1
+  },
+  {
+   "geo": "EU27",
+   "time": "2015",
+   "value": 11.1
+  },
+  {
+   "geo": "EU27",
+   "time": "2016",
+   "value": 11.1
+  },
+  {
+   "geo": "EU27",
+   "time": "2017",
+   "value": 11.3
+  },
+  {
+   "geo": "EU27",
+   "time": "2018",
+   "value": 11.3
+  },
+  {
+   "geo": "EU27",
+   "time": "2019",
+   "value": 11.2
+  },
+  {
+   "geo": "EU27",
+   "time": "2020",
+   "value": 11.0
+  },
+  {
+   "geo": "EU27",
+   "time": "2021",
+   "value": 10.9
+  },
+  {
+   "geo": "EU27",
+   "time": "2022",
+   "value": 10.6
+  },
+  {
+   "geo": "EU27",
+   "time": "2023",
+   "value": 10.2
+  },
+  {
+   "geo": "EU27",
+   "time": "2024",
+   "value": 9.9
+  },
+  {
+   "geo": "EU27",
+   "time": "2025",
+   "value": 9.6
+  }
+ ]
+}
