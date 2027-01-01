@@ -8,6 +8,8 @@ const { lang } = Astro.props;
 const UPDATED = "2027-01-01";
 
 const a = (href: string, text: string) => `<a href="${href}">${text}</a>`;
+const MAIL = "bcalvo.dce@gmail.com";
+const mail = a(`mailto:${MAIL}`, MAIL);
 const google = `https://policies.google.com/privacy?hl=${lang}`;
 
 const copy = {
@@ -17,7 +19,8 @@ const copy = {
     updated: "Última actualización",
     sections: [
       ["Quién es responsable", [
-        `España en datos es un proyecto de ${a("https://bocal.online", "Bocal")}. La web no tiene registro ni formularios de contacto, no muestra publicidad y no vende datos.`,
+        `El responsable es Borja Calvo, titular del proyecto ${a("https://bocal.online", "Bocal")}, del que forma parte España en datos. Para cualquier duda sobre tus datos, escribe a ${mail}.`,
+        `La web no tiene registro ni formularios de contacto, no muestra publicidad y no vende datos.`,
       ]],
       ["Medición de uso", [
         "Usamos Google Analytics para saber qué se lee y qué funciona. Registra las páginas vistas, las búsquedas, los gráficos, tablas y descargas que se usan, la comunidad que eliges, las predicciones que envías, los enlaces que sigues, los errores y la velocidad de la web.",
@@ -37,7 +40,7 @@ const copy = {
       ]],
       ["Qué puedes decidir", [
         "Puedes cambiar tu elección sobre las cookies cuando quieras, en «Preferencias de cookies», al pie de cada página.",
-        `También tienes derecho a acceder a tus datos, corregirlos, borrarlos, oponerte a su uso, limitarlo y llevártelos. Si crees que no se respetan, puedes reclamar ante la ${a("https://www.aepd.es", "Agencia Española de Protección de Datos")}.`,
+        `También tienes derecho a acceder a tus datos, corregirlos, borrarlos, oponerte a su uso, limitarlo y llevártelos: escribe a ${mail}. Si crees que no se respetan, puedes reclamar ante la ${a("https://www.aepd.es", "Agencia Española de Protección de Datos")}.`,
       ]],
     ],
   },
@@ -47,7 +50,8 @@ const copy = {
     updated: "Last updated",
     sections: [
       ["Who is responsible", [
-        `Spain in data is a project by ${a("https://bocal.online", "Bocal")}. The site has no accounts or contact forms, shows no advertising and does not sell data.`,
+        `The person responsible is Borja Calvo, owner of the ${a("https://bocal.online", "Bocal")} project, which Spain in data is part of. For any question about your data, write to ${mail}.`,
+        `The site has no accounts or contact forms, shows no advertising and does not sell data.`,
       ]],
       ["Measuring use", [
         "We use Google Analytics to find out what is read and what works. It records the pages viewed, searches, the charts, tables and downloads used, the region you choose, the predictions you submit, the links you follow, errors and the speed of the site.",
@@ -67,7 +71,7 @@ const copy = {
       ]],
       ["What you can decide", [
         "You can change your cookie choice at any time under «Cookie preferences», at the foot of every page.",
-        `You also have the right to access, correct, delete, object to, restrict and take away your data. If you believe these rights are not respected, you can complain to the ${a("https://www.aepd.es", "Spanish Data Protection Agency")}.`,
+        `You also have the right to access, correct, delete, object to, restrict and take away your data: write to ${mail}. If you believe these rights are not respected, you can complain to the ${a("https://www.aepd.es", "Spanish Data Protection Agency")}.`,
       ]],
     ],
   },
