@@ -8,6 +8,7 @@ const EXACT: Record<string, string> = {
   "Banco de España, Boletín Estadístico": "Bank of Spain, Statistical Bulletin",
   "CIS, barómetros mensuales": "CIS (Spain's public polling institute), monthly barometers",
   "Congreso de los Diputados, datos abiertos de votaciones": "Congress of Deputies, open data on votes",
+  "FMI, Perspectivas de la economía mundial (WEO)": "IMF, World Economic Outlook (WEO)",
   "Eurostat, Encuesta de Población Activa de la UE": "Eurostat, EU Labour Force Survey",
   "Eurostat, cuentas nacionales": "Eurostat, national accounts",
   "Eurostat, cuentas de las administraciones públicas": "Eurostat, government finance statistics",
