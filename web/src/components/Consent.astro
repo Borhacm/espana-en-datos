@@ -5,7 +5,7 @@
  * en .bocal.online (misma lógica que Bocalma-V0/lib/cookie-consent.ts). Con el consentimiento
  * denegado, GA solo recibe mediciones sin cookies (Consent Mode v2).
  */
-import type { Lang } from "../lib/i18n";
+import { paths, type Lang } from "../lib/i18n";
 
 interface Props {
   lang: Lang;
@@ -29,7 +29,6 @@ const copy = {
     accept: "Accept all",
   },
 }[lang];
-const privacyHref = lang === "es" ? "https://www.bocal.online/es/privacy" : "https://www.bocal.online/en/privacy";
 ---
 
 <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
@@ -61,7 +60,7 @@ const privacyHref = lang === "es" ? "https://www.bocal.online/es/privacy" : "htt
 
 <div class="consent" role="region" aria-label="Cookies" hidden data-consent-banner>
   <p>
-    {copy.message} <a href={privacyHref}>{copy.more}</a>
+    {copy.message} <a href={paths.privacy[lang]}>{copy.more}</a>
   </p>
   <div class="actions">
     <button type="button" data-consent="denied">{copy.reject}</button>
