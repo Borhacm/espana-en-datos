@@ -114,7 +114,7 @@ export async function construir(id, dir, { lang = "es", destacar = [], marcar = 
     subtitulo: unir(chart.subtitle[lang]),
     // Las mismas fuentes que la web (Figure.astro), incluidas las secundarias
     fuente: `${lang === "es" ? "Fuente" : "Source"}: ${[chart.source, ...(chart.source.also ?? [])].map((f) => srcText(f.name, lang)).join("; ")}.${nota ? ` ${nota}` : ""}`,
-    sitio: lang === "es" ? "España en datos" : "Spain in data",
+    sitio: lang !== "es" ? "Spain in data" : vertical ? "En datos" : "España en datos", // en vertical, el nombre del canal de YouTube
     host: `espanaendatos.bocal.online${lang === "es" ? "" : "/en"}`,
   };
 
