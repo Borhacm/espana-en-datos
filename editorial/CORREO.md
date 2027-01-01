@@ -7,7 +7,7 @@ Brevo guarda la lista, pide la confirmación y manda cada semana lo nuevo del RS
 
 Hecho: dominio, remitente (`no-responder@bocal.online`, sin respuestas), listas, formularios y sus direcciones en la web.
 Las campañas RSS están guardadas sin activar y en envío manual: cada semana Brevo deja un borrador y se envía a mano.
-Falta probar el alta completa en los dos idiomas y, después, activar las campañas.
+El alta completa está probada con un correo real en los dos idiomas. Falta activar las campañas.
 
 El texto legal está en `web/src/views/Privacy.astro`.
 
