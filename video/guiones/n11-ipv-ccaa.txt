@@ -1,5 +1,14 @@
-¿Dónde sube más la vivienda?
-[Asturias] Entre las comunidades, en Asturias: un 15,8 % en un año.
-[País Vasco] Donde menos, en el País Vasco, con un 9,2 %.
-[España] En el conjunto de España, la subida es del 11,9 %.
-Hace un año era del 12,8 %: los precios siguen subiendo, pero algo más despacio.
+gancho: Donde más sube la vivienda no es Madrid
+titular: Cuánto ha subido la vivienda en un año
+unidad: Tercer trimestre de 2026 frente al de 2025
+destacar: Madrid
+ocultar: Ceuta, Melilla
+cierre: La vivienda no baja en ninguna comunidad
+pregunta: ¿Cuánto ha subido en la tuya?
+---
+La vivienda sube en toda España. Pero donde más sube no es Madrid.
+[España] De media, comprar casa cuesta un 11,9 % más que hace un año.
+[Madrid] Madrid se queda ahí, en un 11,7 %.
+[Asturias] La comunidad donde más sube es Asturias: un 15,8 %.
+[País Vasco] Y donde menos, el País Vasco, con un 9,2 %.
+Ni siquiera ahí ha bajado. ¿Cuánto ha subido en tu comunidad?

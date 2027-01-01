@@ -1,0 +1,13 @@
+# Fuentes candidatas
+
+Fuentes propuestas que aún no usa ningún gráfico. Sirven para el inventario del paso 3b del [manual](MANUAL.md). Estar aquí no las da por buenas: antes de usarlas hay que abrir el original, comprobar que tiene datos de España y revisar su licencia.
+
+Procedencia de esta tanda: [carrusel de Instagram](https://www.instagram.com/p/DhAb6k9mm4Q/), leído el 26/12/2026. El carrusel es solo la pista, nunca la fuente.
+
+| Fuente | Qué aporta | Uso en el proyecto | Licencia | Estado |
+|---|---|---|---|---|
+| [FMI, Perspectivas de la economía mundial (WEO)](https://data.imf.org/en/datasets/IMF.RES:WEO) | Crecimiento, paro, inflación, deuda y otras series por país, de 1980 a 2031 | Gráficos: España frente a Europa, sobre todo para previsiones. Lector `weo()` en `pipeline/lib/sources.py`. Los años con `projection: True` van siempre separados de los observados. Para el dato observado, mejor INE o Eurostat | © FMI. Según sus condiciones, los datos se pueden reutilizar citando la fuente y el uso comercial requiere permiso. Falta leer el [texto original](https://www.imf.org/en/About/copyright-and-terms): rechaza el acceso automático | Datos comprobados el 1/1/2027: edición del 13/10/2026, España y los 27 de la UE, último año observado en España, 2025 |
+| [Stanford HAI, AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report) | Inversión, investigación, contratos públicos y opinión sobre la IA. España sale en varios gráficos, por ejemplo 187 contratos públicos relacionados con la IA entre 2013 y 2024 (figura 8.5.9) | Contexto citado en `a27` (Vida digital). Para empresas que usan IA, primero Eurostat `isoc_eb_ai`. Recopila datos de otros: hay que buscar y citar la fuente de cada figura | CC BY-ND 4.0: se cita, no se adaptan sus gráficos | PDF abierto el 1/1/2027 |
+| [Foro Económico Mundial, Future of Jobs Report 2027](https://www.weforum.org/publications/the-future-of-jobs-report-2027/) | Empleos y competencias que las empresas esperan ganar o perder | Contexto en empleo y formación. Es una encuesta a empresas sobre lo que esperan, no una medición del empleo | Sin comprobar | Sin abrir: la web rechaza el acceso automático (1/1/2027). No se cita hasta leer el original |
+| [Crunchbase, datos de financiación](https://news.crunchbase.com/) | Inversión en empresas emergentes por sector | Solo contexto citado | Sus condiciones restringen ceder los datos a terceros: incompatible con las descargas de la web | No apta para gráficos. Condiciones vistas solo en un buscador |
+| [Y Combinator, Requests for Startups](https://www.ycombinator.com/rfs) | Lista de ideas que la aceleradora querría financiar | Ninguno: es opinión de un inversor, sin datos | No aplica | Descartada |

@@ -1,3 +1,10 @@
+gancho: ¿Dónde hay más paro en España?
+titular: Tasa de paro por comunidad
+unidad: En % de la población activa
+ocultar: Ceuta, Melilla
+cierre: La distancia entre comunidades se acorta
+pregunta: ¿Cómo está en la tuya?
+---
 ¿Dónde hay más paro en España?
 [Andalucía] Entre las comunidades, en Andalucía, con un 14,8 %.
 [Cantabria] En el otro extremo está Cantabria, con un 7,3 %.
