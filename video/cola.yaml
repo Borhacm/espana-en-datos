@@ -17,3 +17,24 @@
   titulo: "¿Dónde sube más la vivienda en España?"
   texto: "La vivienda es un 11,9 % más cara que hace un año. Entre las comunidades, la mayor subida es la de Asturias, un 15,8 %, y la menor, la del País Vasco, un 9,2 %. Datos del tercer trimestre de 2026."
   etiquetas: [España, vivienda, precio de la vivienda, comunidades autónomas, datos]
+
+- grafico: n12-poblacion-provincias
+  fecha: 2027-01-01
+  redes: [youtube]
+  titulo: "¿En qué provincias crece más la población?"
+  texto: "La población crece en 49 de las 52 provincias en un año. Entre las provincias, las que más crecen son Castellón, un 2,2 %, y Alicante, un 2,0 %. En el conjunto de España sube un 0,8 %. Datos provisionales del 1 de octubre de 2026, frente a la misma fecha de 2025."
+  etiquetas: [España, población, provincias, demografía, datos]
+
+- grafico: igt1-anual-hora
+  fecha: 2027-01-01
+  redes: [youtube]
+  titulo: "Brecha salarial: al año es el doble que por hora"
+  texto: "En 2024, las mujeres asalariadas ganaron al año un 16,1 % menos que los hombres. Por hora, la diferencia es del 8,0 %. La distancia entre las dos cifras viene sobre todo de trabajar menos horas pagadas al año, pero también de complementos y pagas que no se reparten igual."
+  etiquetas: [España, brecha salarial, salarios, igualdad, datos]
+
+- grafico: agt1-valor-precio-volumen
+  fecha: 2027-01-01
+  redes: [youtube]
+  titulo: "¿Por qué vale más lo que produce el campo?"
+  texto: "La producción agraria de España vale en 2025 un 77,7 % más que en 2010, y los precios han subido más que el volumen. Son los precios que reciben las explotaciones, no los de la tienda, y sin descontar la inflación."
+  etiquetas: [España, agricultura, campo, precios, datos]
