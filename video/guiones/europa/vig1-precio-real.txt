@@ -1,0 +1,15 @@
+gancho: ¿Dónde es más barata la vivienda que en 2010?
+titular: Precio de la vivienda sin la inflación
+unidad: Índice: 2010 es igual a 100
+nombre EA: Zona euro
+nombre USA: EE. UU.
+nombre CHN: China
+cierre: De las tres, solo ha bajado en China
+pregunta: ¿Lo habías acertado?
+---
+En una de estas tres economías, la vivienda es más barata que en 2010. ¿Cuál dirías que es?
+[2013] En la zona del euro, quitando la inflación, primero bajó.
+[2021] Después remontó con fuerza, hasta 2021.
+[2025] En 2025 cuesta un 11 % más que en 2010. En Estados Unidos, un 58,5 % más.
+¿Y en China? Un 10,5 % menos.
+De las tres, es la única donde ha bajado. ¿Lo habías acertado?

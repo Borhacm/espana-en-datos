@@ -4,16 +4,45 @@
 - grafico: trt1-tren-servicios
   fecha: 2026-12-27
   redes: [youtube]
-  privacidad: oculto # Primera prueba: comprobar en el móvil que entra como Short y que nada queda tapado
   titulo: "La alta velocidad casi dobla sus viajeros desde 2019"
   texto: "Los trenes de alta velocidad pasaron de 22,4 millones de viajeros en 2019 a 43,8 en 2025. En medio, la pandemia y la entrada de la competencia."
   etiquetas: [España, trenes, alta velocidad, transporte, datos]
   publicado:
-    youtube: {fecha: 2026-12-27, enlace: https://www.youtube.com/shorts/bV7-1SfgdbI}
+    youtube: {fecha: 2027-01-01, enlace: https://www.youtube.com/shorts/dXumWP4X1hY}
 
-- grafico: led1-paro-comunidades
-  fecha: 2026-12-30
+- grafico: n11-ipv-ccaa
+  fecha: 2026-12-28
   redes: [youtube]
-  titulo: "¿Dónde hay más paro en España?"
-  texto: "Andalucía es la comunidad con más paro, un 14,8 %, y Cantabria la que menos, un 7,3 %. Media de cuatro trimestres, hasta el segundo de 2026, sin contar Ceuta y Melilla."
-  etiquetas: [España, paro, empleo, comunidades autónomas, datos]
+  titulo: "¿Dónde sube más la vivienda en España?"
+  texto: "La vivienda es un 11,9 % más cara que hace un año. Entre las comunidades, la mayor subida es la de Asturias, un 15,8 %, y la menor, la del País Vasco, un 9,2 %. Datos del tercer trimestre de 2026."
+  etiquetas: [España, vivienda, precio de la vivienda, comunidades autónomas, datos]
+  publicado:
+    youtube: {fecha: 2027-01-01, enlace: https://www.youtube.com/shorts/v2oDod_buA4}
+
+- grafico: n12-poblacion-provincias
+  fecha: 2027-01-01
+  redes: [youtube]
+  titulo: "La provincia que más crece no es Madrid"
+  texto: "Madrid gana más habitantes que ninguna otra provincia, pero en proporción crecen más Castellón, un 2,2 %, y Alicante, un 2,0 %. La población sube en 49 de las 52 provincias. Datos provisionales del 1 de octubre de 2026, frente a la misma fecha de 2025."
+  etiquetas: [España, población, provincias, demografía, datos]
+
+- grafico: europa/vig1-precio-real
+  fecha: 2027-01-02
+  redes: [youtube]
+  titulo: "¿Dónde es más barata la vivienda que en 2010?"
+  texto: "Descontada la inflación, la vivienda cuesta en 2025 un 11 % más que en 2010 en la zona del euro y un 58,5 % más en Estados Unidos. En China cuesta un 10,5 % menos. Cada índice lo elabora una fuente distinta: sirven para comparar la evolución, no el nivel de precios."
+  etiquetas: [Europa, vivienda, precio de la vivienda, Estados Unidos, China, datos]
+
+- grafico: igt1-anual-hora
+  fecha: 2027-01-01
+  redes: [youtube]
+  titulo: "La brecha salarial tiene dos cifras"
+  texto: "En 2024, las mujeres asalariadas ganaron al año un 16,1 % menos que los hombres. Por hora, la diferencia es del 8,0 %. La distancia entre las dos cifras viene sobre todo de trabajar menos horas pagadas al año, pero también de complementos y pagas que no se reparten igual."
+  etiquetas: [España, brecha salarial, salarios, igualdad, datos]
+
+- grafico: agt1-valor-precio-volumen
+  fecha: 2027-01-01
+  redes: [youtube]
+  titulo: "El campo vale más: ¿produce más o vende más caro?"
+  texto: "La producción agraria de España vale en 2025 un 77,7 % más que en 2010, y los precios han subido más que el volumen. Son los precios que reciben las explotaciones, no los de la tienda, y sin descontar la inflación."
+  etiquetas: [España, agricultura, campo, precios, datos]

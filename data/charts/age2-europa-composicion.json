@@ -1,0 +1,295 @@
+{
+ "id": "age2-europa-composicion",
+ "lens": "europa",
+ "theme": "agricultura",
+ "title": {
+  "es": "Fruta y hortalizas son el 32,5 % de lo que produce el campo español; en la UE, el 22,0 %",
+  "en": "Fruit and vegetables make up 32.5% of Spanish farm output; in the EU, 22.0%"
+ },
+ "subtitle": {
+  "es": "Producción de la rama agraria por producto, 2025, en % del valor total a precios básicos. Punto hueco: media de la UE; punto lleno: España",
+  "en": "Output of the agricultural industry by product, 2025, as % of total value at basic prices. Hollow dot: EU average; solid dot: Spain"
+ },
+ "unit": {
+  "es": "% de la producción agraria",
+  "en": "% of agricultural output"
+ },
+ "source": {
+  "name": "Eurostat, cuentas económicas de la agricultura",
+  "dataset": "aact_eaa01",
+  "license": "CC BY 4.0",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/aact_eaa01/default/table"
+ },
+ "notes": {
+  "es": [
+   "Reparto del valor de lo que producen las explotaciones agrarias de cada territorio, a precios básicos (lo que cobran más las subvenciones ligadas al producto). Los grupos suman 100.",
+   "«Fruta y hortalizas» del título suma los dos primeros grupos; incluye plantas, flores y patatas, pero no la uva ni la aceituna. La aceituna y el aceite van juntos porque unas explotaciones venden la aceituna a la almazara y otras producen el aceite. No incluye la pesca ni la silvicultura."
+  ],
+  "en": [
+   "Breakdown of the value of what farms in each area produce, at basic prices (what they are paid plus product-linked subsidies). The groups add up to 100.",
+   "\"Fruit and vegetables\" in the title adds the first two groups; it includes plants, flowers and potatoes, but not grapes or olives. Olives and olive oil go together because some farms sell their olives to the mill and others produce the oil. Fishing and forestry are not included."
+  ]
+ },
+ "retrieved": "2027-01-01",
+ "geos": {
+  "hortalizas": {
+   "es": "Hortalizas, patatas, plantas y flores",
+   "en": "Vegetables, potatoes, plants and flowers",
+   "aggregate": true
+  },
+  "fruta": {
+   "es": "Fruta (sin uva ni aceituna)",
+   "en": "Fruit (excluding grapes and olives)",
+   "aggregate": true
+  },
+  "olivar": {
+   "es": "Aceituna y aceite de oliva",
+   "en": "Olives and olive oil",
+   "aggregate": true
+  },
+  "vid": {
+   "es": "Uva y vino",
+   "en": "Grapes and wine",
+   "aggregate": true
+  },
+  "cereales": {
+   "es": "Cereales",
+   "en": "Cereals",
+   "aggregate": true
+  },
+  "otros_cultivos": {
+   "es": "Otros cultivos (industriales y forrajes)",
+   "en": "Other crops (industrial and fodder)",
+   "aggregate": true
+  },
+  "porcino": {
+   "es": "Porcino",
+   "en": "Pigs",
+   "aggregate": true
+  },
+  "bovino": {
+   "es": "Vacuno",
+   "en": "Cattle",
+   "aggregate": true
+  },
+  "aves": {
+   "es": "Aves y huevos",
+   "en": "Poultry and eggs",
+   "aggregate": true
+  },
+  "leche": {
+   "es": "Leche",
+   "en": "Milk",
+   "aggregate": true
+  },
+  "otros_ganado": {
+   "es": "Ovino, caprino y otros animales",
+   "en": "Sheep, goats and other animals",
+   "aggregate": true
+  },
+  "servicios": {
+   "es": "Servicios y actividades secundarias",
+   "en": "Services and secondary activities",
+   "aggregate": true
+  }
+ },
+ "dimensions": {
+  "time": {
+   "0-ue": {
+    "es": "Media de la UE",
+    "en": "EU average"
+   },
+   "1-espana": {
+    "es": "España",
+    "en": "Spain"
+   }
+  }
+ },
+ "year": "2025",
+ "shares": {
+  "ESP_2010": {
+   "hortalizas": 21.4,
+   "fruta": 13.0,
+   "olivar": 7.1,
+   "vid": 3.9,
+   "cereales": 9.1,
+   "otros_cultivos": 7.5,
+   "porcino": 12.2,
+   "bovino": 5.8,
+   "aves": 7.1,
+   "leche": 5.9,
+   "otros_ganado": 3.2,
+   "servicios": 3.8
+  },
+  "ESP_2025": {
+   "hortalizas": 19.4,
+   "fruta": 13.1,
+   "olivar": 8.5,
+   "vid": 3.3,
+   "cereales": 7.3,
+   "otros_cultivos": 4.8,
+   "porcino": 15.9,
+   "bovino": 7.1,
+   "aves": 8.8,
+   "leche": 6.8,
+   "otros_ganado": 2.3,
+   "servicios": 2.8
+  },
+  "EU27_2010": {
+   "hortalizas": 16.8,
+   "fruta": 5.3,
+   "olivar": 1.6,
+   "vid": 5.6,
+   "cereales": 11.8,
+   "otros_cultivos": 12.9,
+   "porcino": 9.0,
+   "bovino": 7.3,
+   "aves": 6.7,
+   "leche": 12.6,
+   "otros_ganado": 2.6,
+   "servicios": 7.8
+  },
+  "EU27_2025": {
+   "hortalizas": 15.7,
+   "fruta": 6.3,
+   "olivar": 2.1,
+   "vid": 5.0,
+   "cereales": 9.6,
+   "otros_cultivos": 10.1,
+   "porcino": 7.9,
+   "bovino": 8.4,
+   "aves": 8.9,
+   "leche": 15.4,
+   "otros_ganado": 2.1,
+   "servicios": 8.5
+  }
+ },
+ "fruit_veg": {
+  "ESP": 32.5,
+  "EU27": 22.0
+ },
+ "biggest_group": "hortalizas",
+ "total_bn_eur": 71.8,
+ "rows": [
+  {
+   "geo": "hortalizas",
+   "time": "0-ue",
+   "value": 15.7
+  },
+  {
+   "geo": "hortalizas",
+   "time": "1-espana",
+   "value": 19.4
+  },
+  {
+   "geo": "fruta",
+   "time": "0-ue",
+   "value": 6.3
+  },
+  {
+   "geo": "fruta",
+   "time": "1-espana",
+   "value": 13.1
+  },
+  {
+   "geo": "olivar",
+   "time": "0-ue",
+   "value": 2.1
+  },
+  {
+   "geo": "olivar",
+   "time": "1-espana",
+   "value": 8.5
+  },
+  {
+   "geo": "vid",
+   "time": "0-ue",
+   "value": 5.0
+  },
+  {
+   "geo": "vid",
+   "time": "1-espana",
+   "value": 3.3
+  },
+  {
+   "geo": "cereales",
+   "time": "0-ue",
+   "value": 9.6
+  },
+  {
+   "geo": "cereales",
+   "time": "1-espana",
+   "value": 7.3
+  },
+  {
+   "geo": "otros_cultivos",
+   "time": "0-ue",
+   "value": 10.1
+  },
+  {
+   "geo": "otros_cultivos",
+   "time": "1-espana",
+   "value": 4.8
+  },
+  {
+   "geo": "porcino",
+   "time": "0-ue",
+   "value": 7.9
+  },
+  {
+   "geo": "porcino",
+   "time": "1-espana",
+   "value": 15.9
+  },
+  {
+   "geo": "bovino",
+   "time": "0-ue",
+   "value": 8.4
+  },
+  {
+   "geo": "bovino",
+   "time": "1-espana",
+   "value": 7.1
+  },
+  {
+   "geo": "aves",
+   "time": "0-ue",
+   "value": 8.9
+  },
+  {
+   "geo": "aves",
+   "time": "1-espana",
+   "value": 8.8
+  },
+  {
+   "geo": "leche",
+   "time": "0-ue",
+   "value": 15.4
+  },
+  {
+   "geo": "leche",
+   "time": "1-espana",
+   "value": 6.8
+  },
+  {
+   "geo": "otros_ganado",
+   "time": "0-ue",
+   "value": 2.1
+  },
+  {
+   "geo": "otros_ganado",
+   "time": "1-espana",
+   "value": 2.3
+  },
+  {
+   "geo": "servicios",
+   "time": "0-ue",
+   "value": 8.5
+  },
+  {
+   "geo": "servicios",
+   "time": "1-espana",
+   "value": 2.8
+  }
+ ]
+}

@@ -1,0 +1,394 @@
+{
+ "id": "igt1-anual-hora",
+ "lens": "tiempo",
+ "theme": "igualdad",
+ "title": {
+  "es": "Al año, las mujeres ganan un 16,1 % menos que los hombres; por hora, la diferencia es la mitad",
+  "en": "Over a year, women earn 16.1% less than men; per hour, the gap is half that"
+ },
+ "subtitle": {
+  "es": "Brecha salarial entre hombres y mujeres asalariados, en % del salario de los hombres, 2008-2024: ganancia anual, ganancia anual con jornada completa y salario por hora",
+  "en": "Pay gap between male and female employees, as % of men's pay, 2008-2024: annual earnings, annual earnings in full-time jobs and hourly pay"
+ },
+ "unit": {
+  "es": "% del salario de los hombres",
+  "en": "% of men's pay"
+ },
+ "source": {
+  "name": "INE, Encuesta Anual de Estructura Salarial",
+  "dataset": "Tablas 28191, 28203 y 28187",
+  "license": "Reutilización libre citando la fuente",
+  "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=28191"
+ },
+ "notes": {
+  "es": [
+   "Tres maneras de medir la misma brecha con la Encuesta Anual de Estructura Salarial, para todos los asalariados: lo que se gana al año, lo que ganan al año quienes trabajan a jornada completa y el salario por hora.",
+   "La diferencia entre la brecha anual y la de por hora viene sobre todo de trabajar menos horas pagadas al año (jornada parcial, contratos de parte del año), pero también de complementos y pagas que no se reparten igual. El salario por hora de esta encuesta no coincide con el de Eurostat (gráfico E1), que deja fuera a las empresas pequeñas y a la administración pública."
+  ],
+  "en": [
+   "Three ways of measuring the same gap with the Annual Wage Structure Survey, for all employees: what is earned in a year, what full-time workers earn in a year and hourly pay.",
+   "The difference between the annual gap and the hourly gap comes mainly from working fewer paid hours a year (part-time work, contracts for part of the year), but also from bonuses and payments that are not shared equally. This survey's hourly pay does not match Eurostat's (chart E1), which leaves out small firms and public administration."
+  ]
+ },
+ "retrieved": "2026-12-30",
+ "geos": {},
+ "dimensions": {
+  "series": {
+   "anual": {
+    "es": "Ganancia anual",
+    "en": "Annual earnings"
+   },
+   "completa": {
+    "es": "Anual, jornada completa",
+    "en": "Annual, full-time"
+   },
+   "hora": {
+    "es": "Por hora",
+    "en": "Per hour"
+   }
+  }
+ },
+ "short_labels": {
+  "anual": {
+   "es": "Anual",
+   "en": "Annual"
+  },
+  "completa": {
+   "es": "Jornada completa",
+   "en": "Full-time"
+  },
+  "hora": {
+   "es": "Por hora",
+   "en": "Per hour"
+  }
+ },
+ "series_values": {
+  "anual": {
+   "2008": 21.9,
+   "2009": 22.0,
+   "2010": 22.5,
+   "2011": 23.0,
+   "2012": 23.9,
+   "2013": 24.0,
+   "2014": 23.3,
+   "2015": 22.9,
+   "2016": 22.3,
+   "2017": 21.9,
+   "2018": 21.4,
+   "2019": 19.5,
+   "2020": 18.7,
+   "2021": 18.4,
+   "2022": 17.1,
+   "2023": 15.7,
+   "2024": 16.1
+  },
+  "hora": {
+   "2008": 15.7,
+   "2009": 15.9,
+   "2010": 14.9,
+   "2011": 16.3,
+   "2012": 17.2,
+   "2013": 16.8,
+   "2014": 14.4,
+   "2015": 14.0,
+   "2016": 14.7,
+   "2017": 13.5,
+   "2018": 13.1,
+   "2019": 10.3,
+   "2020": 10.0,
+   "2021": 9.8,
+   "2022": 9.2,
+   "2023": 7.5,
+   "2024": 8.0
+  },
+  "completa": {
+   "2008": 13.7,
+   "2009": 13.7,
+   "2010": 12.4,
+   "2011": 14.1,
+   "2012": 15.1,
+   "2013": 14.6,
+   "2014": 11.6,
+   "2015": 12.1,
+   "2016": 12.5,
+   "2017": 11.5,
+   "2018": 10.5,
+   "2019": 8.7,
+   "2020": 8.2,
+   "2021": 8.3,
+   "2022": 5.8,
+   "2023": 4.9,
+   "2024": 5.6
+  }
+ },
+ "ratio_annual_hourly": 2.01,
+ "annual_peak": {
+  "year": 2013,
+  "value": 24.0
+ },
+ "pay": {
+  "mujeres": 26905,
+  "hombres": 32058,
+  "mujeres_hora": 17.94,
+  "hombres_hora": 19.49,
+  "mujeres_completa": 32737,
+  "hombres_completa": 34667
+ },
+ "rows": [
+  {
+   "time": "2008",
+   "series": "anual",
+   "value": 21.9
+  },
+  {
+   "time": "2009",
+   "series": "anual",
+   "value": 22.0
+  },
+  {
+   "time": "2010",
+   "series": "anual",
+   "value": 22.5
+  },
+  {
+   "time": "2011",
+   "series": "anual",
+   "value": 23.0
+  },
+  {
+   "time": "2012",
+   "series": "anual",
+   "value": 23.9
+  },
+  {
+   "time": "2013",
+   "series": "anual",
+   "value": 24.0
+  },
+  {
+   "time": "2014",
+   "series": "anual",
+   "value": 23.3
+  },
+  {
+   "time": "2015",
+   "series": "anual",
+   "value": 22.9
+  },
+  {
+   "time": "2016",
+   "series": "anual",
+   "value": 22.3
+  },
+  {
+   "time": "2017",
+   "series": "anual",
+   "value": 21.9
+  },
+  {
+   "time": "2018",
+   "series": "anual",
+   "value": 21.4
+  },
+  {
+   "time": "2019",
+   "series": "anual",
+   "value": 19.5
+  },
+  {
+   "time": "2020",
+   "series": "anual",
+   "value": 18.7
+  },
+  {
+   "time": "2021",
+   "series": "anual",
+   "value": 18.4
+  },
+  {
+   "time": "2022",
+   "series": "anual",
+   "value": 17.1
+  },
+  {
+   "time": "2023",
+   "series": "anual",
+   "value": 15.7
+  },
+  {
+   "time": "2024",
+   "series": "anual",
+   "value": 16.1
+  },
+  {
+   "time": "2008",
+   "series": "hora",
+   "value": 15.7
+  },
+  {
+   "time": "2009",
+   "series": "hora",
+   "value": 15.9
+  },
+  {
+   "time": "2010",
+   "series": "hora",
+   "value": 14.9
+  },
+  {
+   "time": "2011",
+   "series": "hora",
+   "value": 16.3
+  },
+  {
+   "time": "2012",
+   "series": "hora",
+   "value": 17.2
+  },
+  {
+   "time": "2013",
+   "series": "hora",
+   "value": 16.8
+  },
+  {
+   "time": "2014",
+   "series": "hora",
+   "value": 14.4
+  },
+  {
+   "time": "2015",
+   "series": "hora",
+   "value": 14.0
+  },
+  {
+   "time": "2016",
+   "series": "hora",
+   "value": 14.7
+  },
+  {
+   "time": "2017",
+   "series": "hora",
+   "value": 13.5
+  },
+  {
+   "time": "2018",
+   "series": "hora",
+   "value": 13.1
+  },
+  {
+   "time": "2019",
+   "series": "hora",
+   "value": 10.3
+  },
+  {
+   "time": "2020",
+   "series": "hora",
+   "value": 10.0
+  },
+  {
+   "time": "2021",
+   "series": "hora",
+   "value": 9.8
+  },
+  {
+   "time": "2022",
+   "series": "hora",
+   "value": 9.2
+  },
+  {
+   "time": "2023",
+   "series": "hora",
+   "value": 7.5
+  },
+  {
+   "time": "2024",
+   "series": "hora",
+   "value": 8.0
+  },
+  {
+   "time": "2008",
+   "series": "completa",
+   "value": 13.7
+  },
+  {
+   "time": "2009",
+   "series": "completa",
+   "value": 13.7
+  },
+  {
+   "time": "2010",
+   "series": "completa",
+   "value": 12.4
+  },
+  {
+   "time": "2011",
+   "series": "completa",
+   "value": 14.1
+  },
+  {
+   "time": "2012",
+   "series": "completa",
+   "value": 15.1
+  },
+  {
+   "time": "2013",
+   "series": "completa",
+   "value": 14.6
+  },
+  {
+   "time": "2014",
+   "series": "completa",
+   "value": 11.6
+  },
+  {
+   "time": "2015",
+   "series": "completa",
+   "value": 12.1
+  },
+  {
+   "time": "2016",
+   "series": "completa",
+   "value": 12.5
+  },
+  {
+   "time": "2017",
+   "series": "completa",
+   "value": 11.5
+  },
+  {
+   "time": "2018",
+   "series": "completa",
+   "value": 10.5
+  },
+  {
+   "time": "2019",
+   "series": "completa",
+   "value": 8.7
+  },
+  {
+   "time": "2020",
+   "series": "completa",
+   "value": 8.2
+  },
+  {
+   "time": "2021",
+   "series": "completa",
+   "value": 8.3
+  },
+  {
+   "time": "2022",
+   "series": "completa",
+   "value": 5.8
+  },
+  {
+   "time": "2023",
+   "series": "completa",
+   "value": 4.9
+  },
+  {
+   "time": "2024",
+   "series": "completa",
+   "value": 5.6
+  }
+ ]
+}

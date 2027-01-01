@@ -1,0 +1,266 @@
+{
+ "id": "agt2-trabajo",
+ "lens": "tiempo",
+ "theme": "agricultura",
+ "title": {
+  "es": "El trabajo asalariado es ya el 52,9 % del trabajo en el campo; en 2010, el 41,6 %",
+  "en": "Paid employees now do 52.9% of farm work; in 2010, 41.6%"
+ },
+ "subtitle": {
+  "es": "Trabajo agrario en España en miles de unidades de trabajo anual (UTA), asalariado y no asalariado (titulares de la explotación y sus familiares), 2010-2025",
+  "en": "Farm labour in Spain in thousand annual work units (AWU), paid and unpaid (holders and their family members), 2010-2025"
+ },
+ "unit": {
+  "es": "miles de UTA",
+  "en": "thousand AWU"
+ },
+ "source": {
+  "name": "Eurostat, cuentas económicas de la agricultura",
+  "dataset": "aact_ali01",
+  "license": "CC BY 4.0",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/aact_ali01/default/table"
+ },
+ "notes": {
+  "es": [
+   "Trabajo en la agricultura y la ganadería medido en unidades de trabajo anual: una UTA es el trabajo de una persona a jornada completa durante un año. Dos personas a media jornada son una UTA.",
+   "No cuenta personas, sino trabajo: el empleo temporal de las campañas de recogida entra por las horas trabajadas. No incluye la silvicultura ni la pesca."
+  ],
+  "en": [
+   "Work in agriculture and livestock measured in annual work units: one AWU is the work of one person full-time for a year. Two people working half-time are one AWU.",
+   "It counts work, not people: seasonal harvest jobs are included through the hours worked. Forestry and fishing are excluded."
+  ]
+ },
+ "retrieved": "2027-01-01",
+ "geos": {},
+ "dimensions": {
+  "series": {
+   "asalariado": {
+    "es": "Asalariado",
+    "en": "Paid employees"
+   },
+   "no_asalariado": {
+    "es": "No asalariado (titulares y familiares)",
+    "en": "Unpaid (holders and family)"
+   }
+  }
+ },
+ "short_labels": {
+  "asalariado": {
+   "es": "Asalariado",
+   "en": "Paid"
+  },
+  "no_asalariado": {
+   "es": "No asalariado",
+   "en": "Unpaid"
+  }
+ },
+ "total": {
+  "2010": 963.77,
+  "2011": 903.31,
+  "2012": 889.65,
+  "2013": 841.68,
+  "2014": 810.01,
+  "2015": 800.53,
+  "2016": 829.51,
+  "2017": 890.17,
+  "2018": 902.43,
+  "2019": 910.09,
+  "2020": 851.38,
+  "2021": 908.02,
+  "2022": 855.28,
+  "2023": 817.23,
+  "2024": 824.43,
+  "2025": 841.04
+ },
+ "salaried_share": {
+  "2010": 41.6,
+  "2011": 43.4,
+  "2012": 41.5,
+  "2013": 44.1,
+  "2014": 46.1,
+  "2015": 47.2,
+  "2016": 45.8,
+  "2017": 48.7,
+  "2018": 50.3,
+  "2019": 50.3,
+  "2020": 52.1,
+  "2021": 52.6,
+  "2022": 52.7,
+  "2023": 51.5,
+  "2024": 51.7,
+  "2025": 52.9
+ },
+ "crossover_year": "2018",
+ "eu_salaried_share": {
+  "2010": 22.0,
+  "2025": 32.3
+ },
+ "change_pct": {
+  "asalariado": 10.8,
+  "no_asalariado": -29.6,
+  "total": -12.7
+ },
+ "eu_total_change_pct": -27.8,
+ "rows": [
+  {
+   "time": "2010",
+   "series": "asalariado",
+   "value": 401.2
+  },
+  {
+   "time": "2011",
+   "series": "asalariado",
+   "value": 392.4
+  },
+  {
+   "time": "2012",
+   "series": "asalariado",
+   "value": 369.5
+  },
+  {
+   "time": "2013",
+   "series": "asalariado",
+   "value": 371.6
+  },
+  {
+   "time": "2014",
+   "series": "asalariado",
+   "value": 373.6
+  },
+  {
+   "time": "2015",
+   "series": "asalariado",
+   "value": 377.8
+  },
+  {
+   "time": "2016",
+   "series": "asalariado",
+   "value": 380.3
+  },
+  {
+   "time": "2017",
+   "series": "asalariado",
+   "value": 433.5
+  },
+  {
+   "time": "2018",
+   "series": "asalariado",
+   "value": 453.6
+  },
+  {
+   "time": "2019",
+   "series": "asalariado",
+   "value": 458.2
+  },
+  {
+   "time": "2020",
+   "series": "asalariado",
+   "value": 443.7
+  },
+  {
+   "time": "2021",
+   "series": "asalariado",
+   "value": 477.2
+  },
+  {
+   "time": "2022",
+   "series": "asalariado",
+   "value": 450.9
+  },
+  {
+   "time": "2023",
+   "series": "asalariado",
+   "value": 420.5
+  },
+  {
+   "time": "2024",
+   "series": "asalariado",
+   "value": 426.6
+  },
+  {
+   "time": "2025",
+   "series": "asalariado",
+   "value": 444.8
+  },
+  {
+   "time": "2010",
+   "series": "no_asalariado",
+   "value": 562.5
+  },
+  {
+   "time": "2011",
+   "series": "no_asalariado",
+   "value": 510.9
+  },
+  {
+   "time": "2012",
+   "series": "no_asalariado",
+   "value": 520.2
+  },
+  {
+   "time": "2013",
+   "series": "no_asalariado",
+   "value": 470.1
+  },
+  {
+   "time": "2014",
+   "series": "no_asalariado",
+   "value": 436.4
+  },
+  {
+   "time": "2015",
+   "series": "no_asalariado",
+   "value": 422.7
+  },
+  {
+   "time": "2016",
+   "series": "no_asalariado",
+   "value": 449.2
+  },
+  {
+   "time": "2017",
+   "series": "no_asalariado",
+   "value": 456.7
+  },
+  {
+   "time": "2018",
+   "series": "no_asalariado",
+   "value": 448.8
+  },
+  {
+   "time": "2019",
+   "series": "no_asalariado",
+   "value": 451.9
+  },
+  {
+   "time": "2020",
+   "series": "no_asalariado",
+   "value": 407.7
+  },
+  {
+   "time": "2021",
+   "series": "no_asalariado",
+   "value": 430.8
+  },
+  {
+   "time": "2022",
+   "series": "no_asalariado",
+   "value": 404.4
+  },
+  {
+   "time": "2023",
+   "series": "no_asalariado",
+   "value": 396.7
+  },
+  {
+   "time": "2024",
+   "series": "no_asalariado",
+   "value": 397.8
+  },
+  {
+   "time": "2025",
+   "series": "no_asalariado",
+   "value": 396.3
+  }
+ ]
+}

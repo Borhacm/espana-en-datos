@@ -1,0 +1,190 @@
+{
+ "id": "ige2-europa-parcial",
+ "lens": "europa",
+ "theme": "igualdad",
+ "title": {
+  "es": "El 45,1 % de las españolas con jornada parcial no encuentra una completa; en la UE, el 16,5 %",
+  "en": "45.1% of Spanish women working part-time cannot find a full-time job; in the EU, 16.5%"
+ },
+ "subtitle": {
+  "es": "Mujeres de 15 a 64 años con jornada parcial según el motivo principal, 2025, en %. Punto hueco: media de la UE; punto lleno: España",
+  "en": "Women aged 15 to 64 working part-time by main reason, 2025, in %. Hollow dot: EU average; solid dot: Spain"
+ },
+ "unit": {
+  "es": "% de las mujeres con jornada parcial",
+  "en": "% of women working part-time"
+ },
+ "source": {
+  "name": "Eurostat, Encuesta de Población Activa de la UE",
+  "dataset": "lfsa_epgar",
+  "license": "CC BY 4.0",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsa_epgar/default/table"
+ },
+ "notes": {
+  "es": [
+   "Reparto de las mujeres ocupadas a jornada parcial según el motivo principal que dan en la Encuesta de Población Activa. Los motivos suman 100.",
+   "«Otros motivos familiares o personales» reúne dos categorías de Eurostat. Es lo que responde cada persona: quien cuida a sus hijos y además no encuentra jornada completa elige un solo motivo."
+  ],
+  "en": [
+   "Breakdown of women in part-time employment by the main reason they give in the Labour Force Survey. The reasons add up to 100.",
+   "\"Other family or personal reasons\" combines two Eurostat categories. It is each person's own answer: someone who looks after their children and also cannot find a full-time job chooses only one reason."
+  ]
+ },
+ "retrieved": "2026-12-30",
+ "geos": {
+  "paro": {
+   "es": "No encuentra jornada completa",
+   "en": "Could not find a full-time job",
+   "aggregate": true
+  },
+  "cuidados": {
+   "es": "Cuida de hijos o de adultos dependientes",
+   "en": "Looks after children or dependent adults",
+   "aggregate": true
+  },
+  "familia": {
+   "es": "Otros motivos familiares o personales",
+   "en": "Other family or personal reasons",
+   "aggregate": true
+  },
+  "estudios": {
+   "es": "Estudios o formación",
+   "en": "Education or training",
+   "aggregate": true
+  },
+  "salud": {
+   "es": "Enfermedad o discapacidad",
+   "en": "Own illness or disability",
+   "aggregate": true
+  },
+  "otros": {
+   "es": "Otros motivos",
+   "en": "Other reasons",
+   "aggregate": true
+  }
+ },
+ "dimensions": {
+  "time": {
+   "0-ue": {
+    "es": "Media de la UE",
+    "en": "EU average"
+   },
+   "1-espana": {
+    "es": "España",
+    "en": "Spain"
+   }
+  }
+ },
+ "year": "2025",
+ "shares": {
+  "ESP_F": {
+   "paro": 45.1,
+   "cuidados": 17.7,
+   "familia": 7.4,
+   "estudios": 10.1,
+   "salud": 1.7,
+   "otros": 18.0
+  },
+  "ESP_M": {
+   "paro": 47.6,
+   "cuidados": 3.8,
+   "familia": 5.3,
+   "estudios": 21.5,
+   "salud": 2.9,
+   "otros": 18.9
+  },
+  "EU27_F": {
+   "paro": 16.5,
+   "cuidados": 26.5,
+   "familia": 17.8,
+   "estudios": 10.8,
+   "salud": 5.6,
+   "otros": 22.8
+  },
+  "EU27_M": {
+   "paro": 21.6,
+   "cuidados": 6.6,
+   "familia": 14.7,
+   "estudios": 24.6,
+   "salud": 8.9,
+   "otros": 23.6
+  }
+ },
+ "part_time_rate": {
+  "ESP_F": 21.3,
+  "EU27_F": 28.2,
+  "ESP_M": 6.7,
+  "EU27_M": 8.6
+ },
+ "women_share_of_part_time": {
+  "ESP": 73.5,
+  "EU27": 74.3
+ },
+ "involuntary_first": {
+  "year": "2015",
+  "ESP": 60.1,
+  "EU27": 28.4
+ },
+ "rows": [
+  {
+   "geo": "paro",
+   "time": "0-ue",
+   "value": 16.5
+  },
+  {
+   "geo": "paro",
+   "time": "1-espana",
+   "value": 45.1
+  },
+  {
+   "geo": "cuidados",
+   "time": "0-ue",
+   "value": 26.5
+  },
+  {
+   "geo": "cuidados",
+   "time": "1-espana",
+   "value": 17.7
+  },
+  {
+   "geo": "familia",
+   "time": "0-ue",
+   "value": 17.8
+  },
+  {
+   "geo": "familia",
+   "time": "1-espana",
+   "value": 7.4
+  },
+  {
+   "geo": "estudios",
+   "time": "0-ue",
+   "value": 10.8
+  },
+  {
+   "geo": "estudios",
+   "time": "1-espana",
+   "value": 10.1
+  },
+  {
+   "geo": "salud",
+   "time": "0-ue",
+   "value": 5.6
+  },
+  {
+   "geo": "salud",
+   "time": "1-espana",
+   "value": 1.7
+  },
+  {
+   "geo": "otros",
+   "time": "0-ue",
+   "value": 22.8
+  },
+  {
+   "geo": "otros",
+   "time": "1-espana",
+   "value": 18.0
+  }
+ ]
+}

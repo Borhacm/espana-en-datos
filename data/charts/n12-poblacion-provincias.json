@@ -1,0 +1,750 @@
+{
+ "id": "n12-poblacion-provincias",
+ "lens": "dentro",
+ "theme": "territorio",
+ "title": {
+  "es": "La población crece en 49 de las 52 provincias en un año; donde más, en Castellón (2,2 %) y Alicante (2,0 %)",
+  "en": "Population grows in 49 of the 52 provinces in a year; most of all in Castellón (2.2%) and Alicante (2.0%)"
+ },
+ "subtitle": {
+  "es": "Variación de la población residente entre el 1 de octubre de 2025 y el 1 de octubre de 2026, en %. En España, 0,8 %",
+  "en": "Change in resident population between 1 October 2025 and 1 October 2026, in %. In Spain, 0.8%"
+ },
+ "unit": {
+  "es": "% de variación",
+  "en": "% change"
+ },
+ "source": {
+  "name": "INE, Estadística Continua de Población",
+  "dataset": "Tabla 59591: población residente por provincia, sexo, grupo de edad y nacionalidad (española/extranjera)",
+  "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59591",
+  "license": "Reutilización libre citando la fuente"
+ },
+ "notes": {
+  "es": [
+   "Población residente según la Estadística Continua de Población del INE, que la estima cada trimestre a partir del padrón y de otros registros. El dato de 2026 es provisional.",
+   "No es el padrón municipal que usa el tema Territorio: las cifras de las dos estadísticas no coinciden del todo.",
+   "Ceuta y Melilla tienen poca población y su variación cambia mucho de un año a otro: no se usan en el titular."
+  ],
+  "en": [
+   "Resident population according to INE's Continuous Population Statistics, which estimates it every quarter from the municipal register and other records. The 2026 figure is provisional.",
+   "It is not the municipal register used in the Territory topic: the figures from the two statistics do not fully match.",
+   "Ceuta and Melilla have small populations and their change varies a lot from one year to the next: they are not used in the headline."
+  ]
+ },
+ "retrieved": "2026-12-28",
+ "geos": {
+  "02": {
+   "es": "Albacete",
+   "en": "Albacete",
+   "rank": true
+  },
+  "03": {
+   "es": "Alicante",
+   "en": "Alicante",
+   "rank": true
+  },
+  "04": {
+   "es": "Almería",
+   "en": "Almería",
+   "rank": true
+  },
+  "01": {
+   "es": "Álava",
+   "en": "Álava",
+   "rank": true
+  },
+  "33": {
+   "es": "Asturias",
+   "en": "Asturias",
+   "rank": true
+  },
+  "05": {
+   "es": "Ávila",
+   "en": "Ávila",
+   "rank": true
+  },
+  "06": {
+   "es": "Badajoz",
+   "en": "Badajoz",
+   "rank": true
+  },
+  "07": {
+   "es": "Baleares",
+   "en": "Baleares",
+   "rank": true
+  },
+  "08": {
+   "es": "Barcelona",
+   "en": "Barcelona",
+   "rank": true
+  },
+  "48": {
+   "es": "Bizkaia",
+   "en": "Bizkaia",
+   "rank": true
+  },
+  "09": {
+   "es": "Burgos",
+   "en": "Burgos",
+   "rank": true
+  },
+  "10": {
+   "es": "Cáceres",
+   "en": "Cáceres",
+   "rank": true
+  },
+  "11": {
+   "es": "Cádiz",
+   "en": "Cádiz",
+   "rank": true
+  },
+  "39": {
+   "es": "Cantabria",
+   "en": "Cantabria",
+   "rank": true
+  },
+  "12": {
+   "es": "Castellón",
+   "en": "Castellón",
+   "rank": true
+  },
+  "13": {
+   "es": "Ciudad Real",
+   "en": "Ciudad Real",
+   "rank": true
+  },
+  "14": {
+   "es": "Córdoba",
+   "en": "Córdoba",
+   "rank": true
+  },
+  "15": {
+   "es": "A Coruña",
+   "en": "A Coruña",
+   "rank": true
+  },
+  "16": {
+   "es": "Cuenca",
+   "en": "Cuenca",
+   "rank": true
+  },
+  "20": {
+   "es": "Gipuzkoa",
+   "en": "Gipuzkoa",
+   "rank": true
+  },
+  "17": {
+   "es": "Girona",
+   "en": "Girona",
+   "rank": true
+  },
+  "18": {
+   "es": "Granada",
+   "en": "Granada",
+   "rank": true
+  },
+  "19": {
+   "es": "Guadalajara",
+   "en": "Guadalajara",
+   "rank": true
+  },
+  "21": {
+   "es": "Huelva",
+   "en": "Huelva",
+   "rank": true
+  },
+  "22": {
+   "es": "Huesca",
+   "en": "Huesca",
+   "rank": true
+  },
+  "23": {
+   "es": "Jaén",
+   "en": "Jaén",
+   "rank": true
+  },
+  "24": {
+   "es": "León",
+   "en": "León",
+   "rank": true
+  },
+  "25": {
+   "es": "Lleida",
+   "en": "Lleida",
+   "rank": true
+  },
+  "27": {
+   "es": "Lugo",
+   "en": "Lugo",
+   "rank": true
+  },
+  "28": {
+   "es": "Madrid",
+   "en": "Madrid",
+   "rank": true
+  },
+  "29": {
+   "es": "Málaga",
+   "en": "Málaga",
+   "rank": true
+  },
+  "30": {
+   "es": "Murcia",
+   "en": "Murcia",
+   "rank": true
+  },
+  "31": {
+   "es": "Navarra",
+   "en": "Navarra",
+   "rank": true
+  },
+  "32": {
+   "es": "Ourense",
+   "en": "Ourense",
+   "rank": true
+  },
+  "34": {
+   "es": "Palencia",
+   "en": "Palencia",
+   "rank": true
+  },
+  "35": {
+   "es": "Las Palmas",
+   "en": "Las Palmas",
+   "rank": true
+  },
+  "36": {
+   "es": "Pontevedra",
+   "en": "Pontevedra",
+   "rank": true
+  },
+  "26": {
+   "es": "La Rioja",
+   "en": "La Rioja",
+   "rank": true
+  },
+  "37": {
+   "es": "Salamanca",
+   "en": "Salamanca",
+   "rank": true
+  },
+  "38": {
+   "es": "Santa Cruz de Tenerife",
+   "en": "Santa Cruz de Tenerife",
+   "rank": true
+  },
+  "40": {
+   "es": "Segovia",
+   "en": "Segovia",
+   "rank": true
+  },
+  "41": {
+   "es": "Sevilla",
+   "en": "Sevilla",
+   "rank": true
+  },
+  "42": {
+   "es": "Soria",
+   "en": "Soria",
+   "rank": true
+  },
+  "43": {
+   "es": "Tarragona",
+   "en": "Tarragona",
+   "rank": true
+  },
+  "44": {
+   "es": "Teruel",
+   "en": "Teruel",
+   "rank": true
+  },
+  "45": {
+   "es": "Toledo",
+   "en": "Toledo",
+   "rank": true
+  },
+  "46": {
+   "es": "Valencia",
+   "en": "Valencia",
+   "rank": true
+  },
+  "47": {
+   "es": "Valladolid",
+   "en": "Valladolid",
+   "rank": true
+  },
+  "49": {
+   "es": "Zamora",
+   "en": "Zamora",
+   "rank": true
+  },
+  "50": {
+   "es": "Zaragoza",
+   "en": "Zaragoza",
+   "rank": true
+  },
+  "51": {
+   "es": "Ceuta",
+   "en": "Ceuta",
+   "rank": true
+  },
+  "52": {
+   "es": "Melilla",
+   "en": "Melilla",
+   "rank": true
+  },
+  "ES": {
+   "es": "España",
+   "en": "Spain",
+   "aggregate": true
+  }
+ },
+ "spain": 0.84,
+ "grow": 49,
+ "fall": [
+  "10",
+  "52",
+  "14"
+ ],
+ "top": [
+  [
+   "12",
+   2.16
+  ],
+  [
+   "03",
+   2.02
+  ],
+  [
+   "45",
+   1.92
+  ]
+ ],
+ "rows": [
+  {
+   "geo": "01",
+   "time": "2025-2026",
+   "value": 0.92,
+   "pop": 347035,
+   "pop_prev": 343869,
+   "change": 3166
+  },
+  {
+   "geo": "02",
+   "time": "2025-2026",
+   "value": 0.44,
+   "pop": 394744,
+   "pop_prev": 393010,
+   "change": 1734
+  },
+  {
+   "geo": "03",
+   "time": "2025-2026",
+   "value": 2.02,
+   "pop": 2110866,
+   "pop_prev": 2069102,
+   "change": 41764
+  },
+  {
+   "geo": "04",
+   "time": "2025-2026",
+   "value": 1.15,
+   "pop": 790190,
+   "pop_prev": 781235,
+   "change": 8955
+  },
+  {
+   "geo": "05",
+   "time": "2025-2026",
+   "value": 0.72,
+   "pop": 163152,
+   "pop_prev": 161991,
+   "change": 1161
+  },
+  {
+   "geo": "06",
+   "time": "2025-2026",
+   "value": 0.37,
+   "pop": 668395,
+   "pop_prev": 665908,
+   "change": 2487
+  },
+  {
+   "geo": "07",
+   "time": "2025-2026",
+   "value": 0.41,
+   "pop": 1268917,
+   "pop_prev": 1263737,
+   "change": 5180
+  },
+  {
+   "geo": "08",
+   "time": "2025-2026",
+   "value": 0.56,
+   "pop": 6042786,
+   "pop_prev": 6009328,
+   "change": 33458
+  },
+  {
+   "geo": "09",
+   "time": "2025-2026",
+   "value": 1.17,
+   "pop": 368916,
+   "pop_prev": 364665,
+   "change": 4251
+  },
+  {
+   "geo": "10",
+   "time": "2025-2026",
+   "value": -0.17,
+   "pop": 388365,
+   "pop_prev": 389024,
+   "change": -659
+  },
+  {
+   "geo": "11",
+   "time": "2025-2026",
+   "value": 0.19,
+   "pop": 1268659,
+   "pop_prev": 1266290,
+   "change": 2369
+  },
+  {
+   "geo": "12",
+   "time": "2025-2026",
+   "value": 2.16,
+   "pop": 651032,
+   "pop_prev": 637282,
+   "change": 13750
+  },
+  {
+   "geo": "13",
+   "time": "2025-2026",
+   "value": 0.88,
+   "pop": 502056,
+   "pop_prev": 497666,
+   "change": 4390
+  },
+  {
+   "geo": "14",
+   "time": "2025-2026",
+   "value": -0.1,
+   "pop": 774026,
+   "pop_prev": 774794,
+   "change": -768
+  },
+  {
+   "geo": "15",
+   "time": "2025-2026",
+   "value": 0.63,
+   "pop": 1149157,
+   "pop_prev": 1141959,
+   "change": 7198
+  },
+  {
+   "geo": "16",
+   "time": "2025-2026",
+   "value": 0.43,
+   "pop": 201899,
+   "pop_prev": 201034,
+   "change": 865
+  },
+  {
+   "geo": "17",
+   "time": "2025-2026",
+   "value": 0.43,
+   "pop": 842166,
+   "pop_prev": 838582,
+   "change": 3584
+  },
+  {
+   "geo": "18",
+   "time": "2025-2026",
+   "value": 0.89,
+   "pop": 961881,
+   "pop_prev": 953409,
+   "change": 8472
+  },
+  {
+   "geo": "19",
+   "time": "2025-2026",
+   "value": 1.54,
+   "pop": 294890,
+   "pop_prev": 290427,
+   "change": 4463
+  },
+  {
+   "geo": "20",
+   "time": "2025-2026",
+   "value": 0.33,
+   "pop": 737554,
+   "pop_prev": 735158,
+   "change": 2396
+  },
+  {
+   "geo": "21",
+   "time": "2025-2026",
+   "value": 0.44,
+   "pop": 545010,
+   "pop_prev": 542605,
+   "change": 2405
+  },
+  {
+   "geo": "22",
+   "time": "2025-2026",
+   "value": 1.11,
+   "pop": 235019,
+   "pop_prev": 232439,
+   "change": 2580
+  },
+  {
+   "geo": "23",
+   "time": "2025-2026",
+   "value": 0.38,
+   "pop": 621044,
+   "pop_prev": 618668,
+   "change": 2376
+  },
+  {
+   "geo": "24",
+   "time": "2025-2026",
+   "value": 0.5,
+   "pop": 451799,
+   "pop_prev": 449530,
+   "change": 2269
+  },
+  {
+   "geo": "25",
+   "time": "2025-2026",
+   "value": 1.05,
+   "pop": 469284,
+   "pop_prev": 464421,
+   "change": 4863
+  },
+  {
+   "geo": "26",
+   "time": "2025-2026",
+   "value": 0.66,
+   "pop": 331894,
+   "pop_prev": 329722,
+   "change": 2172
+  },
+  {
+   "geo": "27",
+   "time": "2025-2026",
+   "value": 0.47,
+   "pop": 329125,
+   "pop_prev": 327587,
+   "change": 1538
+  },
+  {
+   "geo": "28",
+   "time": "2025-2026",
+   "value": 1.17,
+   "pop": 7230432,
+   "pop_prev": 7146873,
+   "change": 83559
+  },
+  {
+   "geo": "29",
+   "time": "2025-2026",
+   "value": 0.71,
+   "pop": 1822763,
+   "pop_prev": 1809875,
+   "change": 12888
+  },
+  {
+   "geo": "30",
+   "time": "2025-2026",
+   "value": 1.06,
+   "pop": 1619944,
+   "pop_prev": 1602956,
+   "change": 16988
+  },
+  {
+   "geo": "31",
+   "time": "2025-2026",
+   "value": 0.74,
+   "pop": 693687,
+   "pop_prev": 688623,
+   "change": 5064
+  },
+  {
+   "geo": "32",
+   "time": "2025-2026",
+   "value": 0.5,
+   "pop": 307962,
+   "pop_prev": 306429,
+   "change": 1533
+  },
+  {
+   "geo": "33",
+   "time": "2025-2026",
+   "value": 0.81,
+   "pop": 1029426,
+   "pop_prev": 1021194,
+   "change": 8232
+  },
+  {
+   "geo": "34",
+   "time": "2025-2026",
+   "value": 0.75,
+   "pop": 161109,
+   "pop_prev": 159915,
+   "change": 1194
+  },
+  {
+   "geo": "35",
+   "time": "2025-2026",
+   "value": 0.16,
+   "pop": 1182135,
+   "pop_prev": 1180224,
+   "change": 1911
+  },
+  {
+   "geo": "36",
+   "time": "2025-2026",
+   "value": 0.3,
+   "pop": 953107,
+   "pop_prev": 950264,
+   "change": 2843
+  },
+  {
+   "geo": "37",
+   "time": "2025-2026",
+   "value": 0.57,
+   "pop": 331514,
+   "pop_prev": 329627,
+   "change": 1887
+  },
+  {
+   "geo": "38",
+   "time": "2025-2026",
+   "value": 0.26,
+   "pop": 1097719,
+   "pop_prev": 1094857,
+   "change": 2862
+  },
+  {
+   "geo": "39",
+   "time": "2025-2026",
+   "value": 0.68,
+   "pop": 600599,
+   "pop_prev": 596549,
+   "change": 4050
+  },
+  {
+   "geo": "40",
+   "time": "2025-2026",
+   "value": 1.34,
+   "pop": 161791,
+   "pop_prev": 159649,
+   "change": 2142
+  },
+  {
+   "geo": "41",
+   "time": "2025-2026",
+   "value": 0.77,
+   "pop": 2008011,
+   "pop_prev": 1992729,
+   "change": 15282
+  },
+  {
+   "geo": "42",
+   "time": "2025-2026",
+   "value": 0.15,
+   "pop": 90981,
+   "pop_prev": 90841,
+   "change": 140
+  },
+  {
+   "geo": "43",
+   "time": "2025-2026",
+   "value": 1.31,
+   "pop": 899716,
+   "pop_prev": 888113,
+   "change": 11603
+  },
+  {
+   "geo": "44",
+   "time": "2025-2026",
+   "value": 0.47,
+   "pop": 137723,
+   "pop_prev": 137076,
+   "change": 647
+  },
+  {
+   "geo": "45",
+   "time": "2025-2026",
+   "value": 1.92,
+   "pop": 783620,
+   "pop_prev": 768890,
+   "change": 14730
+  },
+  {
+   "geo": "46",
+   "time": "2025-2026",
+   "value": 1.41,
+   "pop": 2840303,
+   "pop_prev": 2800939,
+   "change": 39364
+  },
+  {
+   "geo": "47",
+   "time": "2025-2026",
+   "value": 0.95,
+   "pop": 538619,
+   "pop_prev": 533526,
+   "change": 5093
+  },
+  {
+   "geo": "48",
+   "time": "2025-2026",
+   "value": 0.37,
+   "pop": 1176724,
+   "pop_prev": 1172393,
+   "change": 4331
+  },
+  {
+   "geo": "49",
+   "time": "2025-2026",
+   "value": 0.04,
+   "pop": 165760,
+   "pop_prev": 165700,
+   "change": 60
+  },
+  {
+   "geo": "50",
+   "time": "2025-2026",
+   "value": 1.11,
+   "pop": 1020744,
+   "pop_prev": 1009569,
+   "change": 11175
+  },
+  {
+   "geo": "51",
+   "time": "2025-2026",
+   "value": 0.64,
+   "pop": 84496,
+   "pop_prev": 83956,
+   "change": 540
+  },
+  {
+   "geo": "52",
+   "time": "2025-2026",
+   "value": -0.14,
+   "pop": 86896,
+   "pop_prev": 87015,
+   "change": -119
+  },
+  {
+   "geo": "ES",
+   "time": "2025-2026",
+   "value": 0.84,
+   "pop": 49935642,
+   "pop_prev": 49521224,
+   "change": 414418
+  }
+ ]
+}

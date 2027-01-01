@@ -1,0 +1,15 @@
+gancho: La producción del campo vale un 77,7 % más. ¿Por qué?
+titular: Lo que produce el campo español
+unidad: Índice: 2010 es igual a 100
+destacar: precio, volumen
+nombre valor: Valor total
+nombre precio: Precio
+nombre volumen: Cantidad
+cierre: Produce más y vende más caro
+pregunta: ¿Lo notas al hacer la compra?
+---
+Lo que produce el campo vale un 77,7 % más que en 2010. ¿Produce más, o vende más caro?
+[2020] En 2020 la respuesta era clara: producía más, casi a los mismos precios.
+[2023] En 2023 se dio la vuelta: los precios se dispararon y la producción cayó.
+[2025] En 2025 han subido las dos cosas, pero un poco más los precios.
+Y ojo: es lo que cobra el agricultor, no lo que pagas tú. ¿Lo notas al hacer la compra?

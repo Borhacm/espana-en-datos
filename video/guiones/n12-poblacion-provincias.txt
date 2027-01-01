@@ -1,0 +1,13 @@
+gancho: La provincia que más crece no es Madrid
+titular: Cuánto ha crecido la población en un año
+unidad: De octubre de 2025 a octubre de 2026
+destacar: Madrid
+cierre: La población crece en 49 de las 52 provincias
+pregunta: ¿Se nota en la tuya?
+---
+Madrid es la provincia que más habitantes gana. Pero no es la que más crece.
+[Madrid] En un año, su población ha subido un 1,2 %.
+[Castellón] La de Castellón, casi el doble: un 2,2 %.
+[Alicante] Alicante va justo detrás, con un 2,0 %.
+[Cáceres] En la otra punta, Cáceres pierde un 0,2 %.
+Y eso es una rareza: la población crece en 49 de las 52 provincias. ¿Se nota en la tuya?

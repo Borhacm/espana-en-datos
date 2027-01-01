@@ -163,4 +163,6 @@ Si alguna casilla queda sin marcar y no se puede resolver en esta ejecución, **
 
 ## 11. Terminar
 
+Los vídeos no son cosa de esta rutina: los hace otra, más tarde, siguiendo [VIDEOS.md](VIDEOS.md).
+
 Resumen breve en español: qué has publicado, el enlace y cualquier límite o duda que Borja deba conocer. Si no has publicado, di por qué y en qué paso te detuviste.
