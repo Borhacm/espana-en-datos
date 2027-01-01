@@ -85,13 +85,24 @@ La alta velocidad perdió a dos de cada tres viajeros en un solo año. Mira lo q
 
 **Al llegar a `main`,** el workflow `videos.yml` genera los pendientes y los sube a la release «videos». El nombre lleva una huella de los datos, el guion y la plantilla: si algo de eso cambia, se genera otro archivo.
 
-**Publicar** lo hace una rutina de Claude con el conector de Metricool, siguiendo [editorial/VIDEOS.md](../editorial/VIDEOS.md).
+**Publicar** lo hace el mismo workflow, cuando se lo pide una rutina de Claude que sigue [editorial/VIDEOS.md](../editorial/VIDEOS.md).
 
-El plan gratis de Metricool admite 20 publicaciones al mes, contando cada red. La cola se para al llegar, pero solo cuenta las suyas.
+## Subida a YouTube
 
-## Prueba de subida directa a YouTube
+`youtube.mjs` sube el vídeo que toca con la API de YouTube, sin intermediarios ni tope mensual propio. Se lanza desde Actions, «Vídeos de la cola», «Run workflow», o con `gh api -X POST repos/Borhacm/espana-en-datos/actions/workflows/videos.yml/dispatches -f ref=main -f 'inputs[youtube]=publicar'`.
 
-Sirve para saber si YouTube deja publicar desde un proyecto propio, sin Metricool. `youtube.mjs` sube un vídeo **oculto** y vigila unos minutos si sigue así o YouTube lo pasa a privado. No toca la cola.
+| Opción | Qué hace |
+|---|---|
+| `publicar` | Programa el vídeo para las 18:00 de Madrid, o para dentro de 15 minutos si ya es tarde, y anota el enlace en `cola.yaml`. Solo desde `main` |
+| `ensayo` | Las mismas comprobaciones, sin subir ni anotar nada |
+| `comprobar` | Mira que el permiso sea del canal «en datos» |
+| `prueba` | Sube un vídeo **oculto** y vigila si YouTube lo pasa a privado. Se borra a mano en YouTube Studio |
+
+**Antes de subir** comprueba que el vídeo anterior salió en público y que no hay ya uno con el mismo título en el canal. Si lo hay, solo lo anota: por eso, si algo falla a medias, basta con repetir.
+
+**Al programar,** el vídeo queda privado en YouTube hasta su hora. Es lo normal.
+
+**Si dice `invalid_grant`,** el permiso ha caducado: repite los pasos 4 a 7 y cambia `YOUTUBE_REFRESH_TOKEN`.
 
 **Preparación, una sola vez:**
 
@@ -103,7 +114,7 @@ Sirve para saber si YouTube deja publicar desde un proyecto propio, sin Metricoo
 6. Pulsa «Exchange authorization code for tokens» y copia el «Refresh token».
 7. En GitHub, en [los secretos de Actions](https://github.com/Borhacm/espana-en-datos/settings/secrets/actions), guarda `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET` y `YOUTUBE_REFRESH_TOKEN`.
 
-**Prueba:** en Actions, «Vídeos de la cola», «Run workflow», con esta rama. Primero `comprobar`, que solo mira que el permiso sea del canal correcto; después, `prueba`. El resultado sale al final del registro: `FUNCIONA`, `BLOQUEADO` o `SIN RESULTADO`. El vídeo de prueba se borra a mano en YouTube Studio.
+Para comprobarlo, lanza `comprobar` y después `prueba`: el resultado sale al final del registro, `FUNCIONA`, `BLOQUEADO` o `SIN RESULTADO`.
 
 ## Rankings
 
