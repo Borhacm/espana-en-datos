@@ -85,9 +85,36 @@ La alta velocidad perdió a dos de cada tres viajeros en un solo año. Mira lo q
 
 **Al llegar a `main`,** el workflow `videos.yml` genera los pendientes y los sube a la release «videos». El nombre lleva una huella de los datos, el guion y la plantilla: si algo de eso cambia, se genera otro archivo.
 
-**Publicar** lo hace una rutina de Claude con el conector de Metricool, siguiendo [editorial/VIDEOS.md](../editorial/VIDEOS.md).
+**Publicar** lo hace el mismo workflow, cuando se lo pide una rutina de Claude que sigue [editorial/VIDEOS.md](../editorial/VIDEOS.md).
 
-El plan gratis de Metricool admite 20 publicaciones al mes, contando cada red. La cola se para al llegar, pero solo cuenta las suyas.
+## Subida a YouTube
+
+`youtube.mjs` sube el vídeo que toca con la API de YouTube, sin intermediarios ni tope mensual propio. Se lanza desde Actions, «Vídeos de la cola», «Run workflow», o con `gh api -X POST repos/Borhacm/espana-en-datos/actions/workflows/videos.yml/dispatches -f ref=main -f 'inputs[youtube]=publicar'`.
+
+| Opción | Qué hace |
+|---|---|
+| `publicar` | Programa el vídeo para las 18:00 de Madrid, o para dentro de 15 minutos si ya es tarde, y anota el enlace en `cola.yaml`. Solo desde `main` |
+| `ensayo` | Las mismas comprobaciones, sin subir ni anotar nada |
+| `comprobar` | Mira que el permiso sea del canal «en datos» |
+| `prueba` | Sube un vídeo **oculto** y vigila si YouTube lo pasa a privado. Se borra a mano en YouTube Studio |
+
+**Antes de subir** comprueba que el vídeo anterior salió en público y que no hay ya uno con el mismo título en el canal. Si lo hay, solo lo anota: por eso, si algo falla a medias, basta con repetir.
+
+**Al programar,** el vídeo queda privado en YouTube hasta su hora. Es lo normal.
+
+**Si dice `invalid_grant`,** el permiso ha caducado: repite los pasos 4 a 7 y cambia `YOUTUBE_REFRESH_TOKEN`.
+
+**Preparación, una sola vez:**
+
+1. En [Google Cloud](https://console.cloud.google.com/projectcreate), con la cuenta de Google que gestiona el canal, crea un proyecto y activa [YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com).
+2. En [Google Auth Platform](https://console.cloud.google.com/auth/overview), configura la aplicación con público «Personal». No se puede cambiar después. Si no aparece, o no deja autorizar el canal, usa un proyecto «Externo» y pásalo a «En producción»: en «Prueba», el permiso caduca a los 7 días.
+3. En «Clientes», crea uno de tipo «Aplicación web» con esta dirección de redirección: `https://developers.google.com/oauthplayground`.
+4. En [OAuth Playground](https://developers.google.com/oauthplayground/), abre la rueda dentada, marca «Use your own OAuth credentials» y pon el ID y el secreto del cliente. Sin esto, el permiso se anula a las 24 horas.
+5. En el paso 1 de esa página, escribe estos dos permisos, separados por un espacio, autoriza y elige el canal «en datos»: `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly`
+6. Pulsa «Exchange authorization code for tokens» y copia el «Refresh token».
+7. En GitHub, en [los secretos de Actions](https://github.com/Borhacm/espana-en-datos/settings/secrets/actions), guarda `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET` y `YOUTUBE_REFRESH_TOKEN`.
+
+Para comprobarlo, lanza `comprobar` y después `prueba`: el resultado sale al final del registro, `FUNCIONA`, `BLOQUEADO` o `SIN RESULTADO`.
 
 ## Rankings
 

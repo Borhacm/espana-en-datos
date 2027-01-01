@@ -10,7 +10,7 @@ Procedimiento de la rutina «En datos: vídeos a YouTube» (**uno al día**). Pu
 
 ## 2. Revisar lo anterior
 
-Busca en `cola.yaml` los publicados cuyo enlace sea de `app.metricool.com` y míralos en Metricool (`getScheduledPosts`):
+Los vídeos se suben a YouTube desde GitHub, y antes de subir uno se comprueba solo que el anterior salió en público. Aquí solo hay que cerrar los que se programaron con el método antiguo: si en `cola.yaml` queda algún enlace de `app.metricool.com`, míralo en Metricool (`getScheduledPosts`):
 
 - **`PUBLISHED`:** `npm run cola -- publicado <gráfico> youtube <publicUrl>` cambia el enlace por el de YouTube.
 - **Error:** borra su bloque `publicado` para que vuelva a la cola, dilo en el resumen y no publiques nada más hoy.
@@ -58,12 +58,12 @@ Si cambias una frase del guion, su grabación deja de valer y hay que repetirla:
 
 1. `npm run cola -- siguiente`. Ya alterna las dos webs y solo da vídeos con voz grabada: publica lo que diga. Si sale `[]`, no hay nada que publicar.
 2. La dirección `video` tiene que dar 206: `curl -sL -r 0-99 -o /dev/null -w "%{http_code}" <video>` (con `-I` GitHub responde 401 aunque el vídeo esté). Si acabas de subir el commit, espera hasta 40 minutos a que termine `videos.yml`. Si no llega a dar 206, no publiques.
-3. Mira en Metricool que no haya ya una publicación con ese título.
-4. Prográmalo en Metricool (`createScheduledPost`, marca 7149935, solo YouTube) para hoy a las 18:00 de Madrid o, si ya ha pasado, para dentro de 10 minutos. `titulo`, `texto`, `etiquetas` y `privacidad` van tal cual; tipo `short`, categoría `EDUCATION`, `madeForKids: false`, `autoPublish: true`.
-5. Solo si lo acepta: `npm run cola -- publicado <gráfico> youtube <plannerUrl>`, commit y push a `main`. Si el push falla, repítelo: sin esa anotación, el vídeo saldría dos veces.
+3. Lánzalo: `gh api -X POST repos/Borhacm/espana-en-datos/actions/workflows/videos.yml/dispatches -f ref=main -f 'inputs[youtube]=publicar'`. Lo programa para las 18:00 de Madrid, o para dentro de 15 minutos si ya es tarde, y anota el enlace en `cola.yaml` con su propio commit en `main`.
+4. Espera a que termine (unos minutos) y lee el registro del trabajo `youtube`. Ha ido bien si acaba en verde y el vídeo consta como publicado en `cola.yaml` después de un `git pull`. En YouTube estará privado hasta su hora.
+5. Si falla, el registro dice por qué. Repítelo **una vez**: si el vídeo llegó a subirse, lo reconoce por el título y solo lo anota. Si vuelve a fallar, déjalo y explícalo en el resumen. `invalid_grant` significa que el permiso ha caducado y Borja tiene que renovarlo.
 
-Como mucho, un vídeo al día. No edites ni borres nada que ya esté en Metricool o en YouTube.
+Como mucho, un vídeo al día. **No lo publiques por Metricool** aunque falle la subida: saldría dos veces. No edites ni borres nada que ya esté en YouTube.
 
 ## 5. Terminar
 
-Resumen breve en español: qué vídeo sale y a qué hora, qué se ha añadido a la cola, cuántas publicaciones van este mes de las 20, cuántos créditos de vidIQ quedan y cualquier problema. Con uno al día, el plan gratis de Metricool se acaba hacia el día 20: avisa a partir de la publicación 15.
+Resumen breve en español: qué vídeo sale y a qué hora, qué se ha añadido a la cola, cuántos créditos de vidIQ quedan y cualquier problema.

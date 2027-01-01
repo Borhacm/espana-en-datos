@@ -12,7 +12,6 @@ const AQUI = import.meta.dirname, COLA = join(AQUI, "cola.yaml"), SALIDA = join(
 const DESCARGAS = "https://github.com/Borhacm/espana-en-datos/releases/download/videos";
 const MAX_LOTE = 1000; // Letras por encargo de voz: hasta ahí, vidIQ cobra lo mismo
 const REDES = ["youtube"];
-const TOPE_MES = 20; // Metricool gratis, contando cada red
 const CAMPOS = ["grafico", "fecha", "redes", "privacidad", "titulo", "texto", "etiquetas", "publicado"];
 
 const hoy = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
@@ -98,7 +97,7 @@ async function main([orden = "ver", ...args]) {
 
   if (orden === "ver") {
     for (const e of cola) for (const r of e.redes) console.log(`${e.fecha}  ${r}  ${e.publicado?.[r] ? `publicado ${e.publicado[r].fecha}` : grabacion(e.grafico) ? "listo" : "sin voz"}  ${e.grafico}  ${e.titulo}`);
-    console.log(`\nEste mes: ${mes} de ${TOPE_MES} publicaciones`);
+    console.log(`\nEste mes: ${mes} publicaciones`);
   } else if (orden === "crear") {
     // Genera los pendientes que no estén ya en salida/ ni en la lista de archivos ya subidos (--subidos a.mp4,b.mp4)
     const subidos = new Set((args[args.indexOf("--subidos") + 1] ?? "").split(","));
@@ -113,21 +112,20 @@ async function main([orden = "ver", ...args]) {
       console.log(`creado: ${nombre}`);
     }
   } else if (orden === "siguiente") {
-    // Uno por red y día: el más antiguo que ya toca, de la web que no salió la última vez si hay alguno. Vacío si no hay nada o se ha llegado al tope del mes
+    // Uno por red y día: el más antiguo que ya toca, de la web que no salió la última vez si hay alguno. Vacío si no hay nada
     const hechosHoy = new Set(cola.flatMap((e) => Object.entries(e.publicado ?? {}).filter(([, p]) => p.fecha === hoy()).map(([r]) => r)));
     const listos = cola.filter((e) => e.fecha <= hoy() && grabacion(e.grafico)).sort((a, b) => a.fecha.localeCompare(b.fecha));
     const salen = REDES.filter((r) => !hechosHoy.has(r)).map((r) => {
       const ultimo = cola.filter((e) => e.publicado?.[r]).sort((a, b) => b.publicado[r].fecha.localeCompare(a.publicado[r].fecha))[0];
       const quedan = listos.filter((e) => falta(e).includes(r));
       return [quedan.find((e) => ultimo && webDe(e) !== webDe(ultimo)) ?? quedan[0], r];
-    }).filter(([e]) => e).slice(0, Math.max(0, TOPE_MES - mes));
-    if (mes >= TOPE_MES) console.error(`Tope del mes alcanzado: ${mes} de ${TOPE_MES}`);
+    }).filter(([e]) => e);
     console.log(JSON.stringify(salen.map(([e, r]) => ficha(e, r)), null, 2));
   } else if (orden === "publicado") {
     const [grafico, red, enlace] = args;
     const i = cola.findIndex((e) => e.grafico === grafico);
     if (i < 0 || !cola[i].redes.includes(red)) throw new Error(`${grafico} no está en la cola para ${red}`);
-    // Al programar se anota el enlace de Metricool; cuando sale, se cambia por el de la red sin tocar la fecha
+    // Los que se programaron en Metricool llevan su enlace hasta que salen: se cambia por el de la red sin tocar la fecha
     const previo = cola[i].publicado?.[red];
     if (previo && !(previo.enlace.startsWith("https://app.metricool.com/") && !enlace?.startsWith("https://app.metricool.com/"))) throw new Error(`${grafico} ya consta como publicado en ${red}`);
     if (!/^https:\/\//.test(enlace ?? "")) throw new Error("Uso: npm run cola -- publicado <gráfico> <red> <enlace>");
