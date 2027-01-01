@@ -11,6 +11,16 @@ npm run crear -- ent1-generacion        vídeo en español
 
 Salen en `video/salida/` (no se sube a git). Hace falta Node 22.19 o posterior y `ffmpeg`.
 
+## Las dos webs
+
+Sirve para España en datos y para [Europa en datos](https://github.com/Borhacm/europa-en-datos), que tienen la misma estructura. Los gráficos de Europa llevan `europa/` delante, también en la cola y en los guiones:
+
+```
+npm run crear -- europa/vig1-precio-real --vertical
+```
+
+Sus datos se descargan solos en `.europa/` (no se sube a git), en la versión que dice `europa.ref`. `npm run cola -- actualizar-europa` la pone al día: si cambian los datos de un vídeo pendiente, se genera otra vez. El código está en `origen.mjs`. Los gráficos con objetivos o filtros todavía no se dibujan.
+
 ## Opciones
 
 | Opción | Qué hace |
@@ -59,8 +69,9 @@ npm run crear -- ent1-generacion --destacar solar,carbon --marcar solar:2019 --n
 |---|---|
 | `npm run cola` | Revisa la cola y la enseña |
 | `npm run cola -- crear` | Genera los vídeos pendientes en `salida/cola/` |
-| `npm run cola -- siguiente` | Da en JSON lo que toca publicar hoy: como mucho, un vídeo por red |
+| `npm run cola -- siguiente` | Da en JSON lo que toca publicar hoy: como mucho, un vídeo por red, de la web que no salió la última vez si hay alguno |
 | `npm run cola -- publicado <gráfico> <red> <enlace>` | Anota que ha salido, para no repetirlo |
+| `npm run cola -- actualizar-europa` | Pasa a la última versión de Europa en datos |
 
 **Añadir un vídeo:** su guion en `guiones/<id>.txt` y su entrada en `cola.yaml`. La cola no admite cifras que no estén en los datos del gráfico (tampoco en el título y el texto), gráficos sin página publicada ni repetidos. El enlace, la fuente y la cita de la voz se añaden solos a la descripción.
 

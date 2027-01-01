@@ -5,10 +5,10 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFile
 import { join } from "node:path";
 import { isMap, parseDocument } from "yaml";
 import { graficos } from "./construir.mjs";
+import { actualizarEuropa, leerGrafico, origen } from "./origen.mjs";
 import { comprobarCifras, leerGuion } from "./voz.mjs";
 
-const AQUI = import.meta.dirname, RAIZ = join(AQUI, ".."), COLA = join(AQUI, "cola.yaml"), SALIDA = join(AQUI, "salida");
-const WEB = "https://espanaendatos.bocal.online";
+const AQUI = import.meta.dirname, COLA = join(AQUI, "cola.yaml"), SALIDA = join(AQUI, "salida");
 const DESCARGAS = "https://github.com/Borhacm/espana-en-datos/releases/download/videos";
 const CITA_VOZ = "Voz sintética a partir del Sharvard Corpus (Aubanel, García Lecumberri y Cooke), CC BY 3.0.";
 const REDES = ["youtube"];
@@ -16,16 +16,20 @@ const TOPE_MES = 20; // Metricool gratis, contando cada red
 const CAMPOS = ["grafico", "fecha", "redes", "privacidad", "titulo", "texto", "etiquetas", "publicado"];
 
 const hoy = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
-const leer = (ruta) => readFileSync(join(RAIZ, ruta), "utf8");
+const leer = (ruta) => readFileSync(ruta, "utf8");
+const webDe = (e) => (e.grafico.startsWith("europa/") ? "europa" : "espana");
+
+const falta = (e) => (Array.isArray(e.redes) ? e.redes : []).filter((r) => !e.publicado?.[r]);
 
 /** Página publicada donde sale el gráfico */
 function pagina(id) {
+  const { raiz, host, ruta, clave } = origen(id), contenido = join(raiz, "web/src/content");
   for (const [dir, base] of [["themes", ""], ["notes", "notas/"]]) {
-    for (const f of readdirSync(join(RAIZ, "web/src/content", dir))) {
-      const src = leer(`web/src/content/${dir}/${f}`);
-      if (!src.includes(`"${id}"`) || src.includes('status: "upcoming"')) continue;
+    for (const f of readdirSync(join(contenido, dir))) {
+      const src = leer(join(contenido, dir, f));
+      if (!src.includes(`"${clave}"`) || src.includes('status: "upcoming"')) continue;
       const slug = src.match(/\n  slug: \{ es: "([^"]+)"/)?.[1];
-      if (slug) return `${WEB}/${base}${slug}/`;
+      if (slug) return `https://${host}${ruta.es}/${base}${slug}/`;
     }
   }
   throw new Error("el gráfico no está en ninguna página publicada");
@@ -34,8 +38,9 @@ function pagina(id) {
 /** Nombre del archivo, con una huella de todo lo que cambia el vídeo: si se corrige el dato o el guion, es otro archivo */
 function archivo(id) {
   const h = createHash("sha256");
-  for (const f of [`data/charts/${id}.json`, `video/guiones/${id}.txt`, ...["plantilla.html", "construir.mjs", "crear.mjs", "voz.mjs", "voz.py"].map((f) => `video/${f}`)]) h.update(leer(f));
-  return `${id}-es-${h.digest("hex").slice(0, 8)}.mp4`;
+  const { raiz, clave } = origen(id);
+  for (const f of [join(raiz, `data/charts/${clave}.json`), ...[`guiones/${id}.txt`, "plantilla.html", "construir.mjs", "crear.mjs", "voz.mjs", "voz.py"].map((f) => join(AQUI, f))]) h.update(leer(f));
+  return `${id.replace("/", "-")}-es-${h.digest("hex").slice(0, 8)}.mp4`;
 }
 
 function validar(e, charts) {
@@ -48,14 +53,14 @@ function validar(e, charts) {
   if (!e.titulo || e.titulo.length > 100 || /[<>]/.test(e.titulo)) throw new Error("el título es obligatorio, de 100 caracteres como mucho y sin < ni >");
   if (!e.texto || /[<>]/.test(e.texto)) throw new Error("falta el texto, o lleva < o >");
   if (`${e.titulo}${e.texto}`.includes("—")) throw new Error("sin rayas (—), como en la web");
-  const chart = JSON.parse(leer(`data/charts/${e.grafico}.json`));
+  const chart = leerGrafico(e.grafico);
   comprobarCifras([...leerGuion(e.grafico), { texto: e.titulo }, { texto: e.texto }], chart);
   pagina(e.grafico);
 }
 
 /** Todo lo que hace falta para publicar una entrada en una red */
 function ficha(e, red) {
-  const chart = JSON.parse(leer(`data/charts/${e.grafico}.json`));
+  const chart = leerGrafico(e.grafico);
   const fuentes = [chart.source, ...(chart.source.also ?? [])].map((f) => f.name).join("; ");
   return {
     grafico: e.grafico, red, titulo: e.titulo,
@@ -72,10 +77,10 @@ function leerCola() {
 }
 
 async function main([orden = "ver", ...args]) {
+  if (orden === "actualizar-europa") return console.log(`Europa en datos, en la versión ${actualizarEuropa()}`);
   const { doc, cola } = leerCola();
-  const charts = await graficos(), errores = [];
+  const charts = { ...(await graficos()), ...(cola.some((e) => webDe(e) === "europa" && falta(e).length) ? await graficos("europa") : {}) }, errores = [];
   const vistos = new Set();
-  const falta = (e) => (Array.isArray(e.redes) ? e.redes : []).filter((r) => !e.publicado?.[r]);
   for (const e of cola) {
     try {
       if (vistos.has(e.grafico)) throw new Error("está dos veces en la cola");
@@ -99,14 +104,18 @@ async function main([orden = "ver", ...args]) {
       const r = spawnSync(process.execPath, [join(AQUI, "crear.mjs"), e.grafico, "--vertical", "--voz"], { stdio: ["ignore", "ignore", "inherit"] });
       if (r.status !== 0) throw new Error(`No se ha podido crear el vídeo de ${e.grafico}`);
       mkdirSync(join(SALIDA, "cola"), { recursive: true });
-      renameSync(join(SALIDA, `${e.grafico}-es-vertical-voz.mp4`), join(SALIDA, "cola", nombre));
+      renameSync(join(SALIDA, `${e.grafico.replace("/", "-")}-es-vertical-voz.mp4`), join(SALIDA, "cola", nombre));
       console.log(`creado: ${nombre}`);
     }
   } else if (orden === "siguiente") {
-    // Uno por red y día: el más antiguo que ya toca. Vacío si no hay nada o se ha llegado al tope del mes
+    // Uno por red y día: el más antiguo que ya toca, de la web que no salió la última vez si hay alguno. Vacío si no hay nada o se ha llegado al tope del mes
     const hechosHoy = new Set(cola.flatMap((e) => Object.entries(e.publicado ?? {}).filter(([, p]) => p.fecha === hoy()).map(([r]) => r)));
     const listos = cola.filter((e) => e.fecha <= hoy()).sort((a, b) => a.fecha.localeCompare(b.fecha));
-    const salen = REDES.filter((r) => !hechosHoy.has(r)).map((r) => [listos.find((e) => falta(e).includes(r)), r]).filter(([e]) => e).slice(0, Math.max(0, TOPE_MES - mes));
+    const salen = REDES.filter((r) => !hechosHoy.has(r)).map((r) => {
+      const ultimo = cola.filter((e) => e.publicado?.[r]).sort((a, b) => b.publicado[r].fecha.localeCompare(a.publicado[r].fecha))[0];
+      const quedan = listos.filter((e) => falta(e).includes(r));
+      return [quedan.find((e) => ultimo && webDe(e) !== webDe(ultimo)) ?? quedan[0], r];
+    }).filter(([e]) => e).slice(0, Math.max(0, TOPE_MES - mes));
     if (mes >= TOPE_MES) console.error(`Tope del mes alcanzado: ${mes} de ${TOPE_MES}`);
     console.log(JSON.stringify(salen.map(([e, r]) => ficha(e, r)), null, 2));
   } else if (orden === "publicado") {
@@ -121,7 +130,7 @@ async function main([orden = "ver", ...args]) {
     doc.setIn([i, "publicado", red], doc.createNode({ fecha: previo?.fecha ?? hoy(), enlace }, { flow: true }));
     writeFileSync(COLA, doc.toString({ lineWidth: 0, flowCollectionPadding: false }));
     console.log(`Anotado: ${grafico} en ${red}`);
-  } else throw new Error(`Orden desconocida: ${orden}. Hay: ver, crear, siguiente, publicado`);
+  } else throw new Error(`Orden desconocida: ${orden}. Hay: ver, crear, siguiente, publicado, actualizar-europa`);
 }
 
 main(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exit(1); });

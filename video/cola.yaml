@@ -8,7 +8,7 @@
   texto: "Los trenes de alta velocidad pasaron de 22,4 millones de viajeros en 2019 a 43,8 en 2025. En medio, la pandemia y la entrada de la competencia."
   etiquetas: [España, trenes, alta velocidad, transporte, datos]
   publicado:
-    youtube: {fecha: 2027-01-01, enlace: https://app.metricool.com/planner/calendar?blogId=7149935&openWithPostUuid=2725332107589210029}
+    youtube: {fecha: 2027-01-01, enlace: https://www.youtube.com/shorts/dXumWP4X1hY}
 
 - grafico: n11-ipv-ccaa
   fecha: 2026-12-28
@@ -39,3 +39,10 @@
   titulo: "¿Por qué vale más lo que produce el campo?"
   texto: "La producción agraria de España vale en 2025 un 77,7 % más que en 2010, y los precios han subido más que el volumen. Son los precios que reciben las explotaciones, no los de la tienda, y sin descontar la inflación."
   etiquetas: [España, agricultura, campo, precios, datos]
+
+- grafico: europa/vig1-precio-real
+  fecha: 2027-01-06
+  redes: [youtube]
+  titulo: "¿Dónde se ha encarecido más la vivienda: Europa, EE. UU. o China?"
+  texto: "Descontada la inflación, la vivienda cuesta en 2025 un 11 % más que en 2010 en la zona del euro y un 58,5 % más en Estados Unidos. En China cuesta un 10,5 % menos. Cada índice lo elabora una fuente distinta: sirven para comparar la evolución, no el nivel de precios."
+  etiquetas: [Europa, vivienda, precio de la vivienda, Estados Unidos, China, datos]

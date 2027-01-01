@@ -1,9 +1,10 @@
 // Vídeo de un gráfico de líneas o de un ranking: 1080 × 1350 para LinkedIn o, con --vertical, 1080 × 1920 para Shorts y Reels. Uso y opciones en README.md.
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, renameSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { construir, graficos } from "./construir.mjs";
+import { leerGrafico } from "./origen.mjs";
 import { comprobarCifras, leerGuion, locutar } from "./voz.mjs";
 
 const AQUI = import.meta.dirname;
@@ -27,7 +28,7 @@ try {
     },
   });
   if (o.lista || !id) {
-    console.log(Object.keys(await graficos()).sort().join("\n"));
+    console.log([...Object.keys(await graficos()), ...Object.keys(await graficos("europa"))].sort().join("\n"));
     if (!o.lista) throw new Error("\nFalta el identificador del gráfico: npm run crear -- <id>");
     process.exit(0);
   }
@@ -35,7 +36,7 @@ try {
   const filas = o.filas === undefined ? undefined : Number(o.filas);
   if (filas !== undefined && !(Number.isInteger(filas) && filas >= 4)) throw new Error("--filas tiene que ser un número entero, 4 o más");
   const lang = o.en ? "en" : "es";
-  const nombre = `${id}-${lang}${o.vertical ? "-vertical" : ""}${o.voz ? "-voz" : ""}`;
+  const nombre = `${id.replace("/", "-")}-${lang}${o.vertical ? "-vertical" : ""}${o.voz ? "-voz" : ""}`;
   const trabajo = join(AQUI, ".trabajo", nombre);
   const salida = join(AQUI, "salida");
   rmSync(trabajo, { recursive: true, force: true });
@@ -44,7 +45,7 @@ try {
   if (o.voz) {
     if (o.en) throw new Error("--voz solo está en español por ahora");
     const guion = leerGuion(id);
-    comprobarCifras(guion, JSON.parse(readFileSync(join(AQUI, `../data/charts/${id}.json`), "utf8")));
+    comprobarCifras(guion, leerGrafico(id));
     voz = locutar(guion, join(trabajo, "voz"));
   }
   const { duracion } = await construir(id, trabajo, {

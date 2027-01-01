@@ -1,28 +1,29 @@
 // Prepara la página animada de un gráfico de líneas o de un ranking: lee su JSON (data/charts) y su configuración (web/src/content/charts)
 // y escribe un proyecto de HyperFrames en `dir`. Todo lo que se ve sale de esos dos sitios, salvo --titulo y --nota.
-import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { appendFileSync, copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { nice, ticks } from "d3-array";
 import { srcText } from "../web/src/lib/sources-en.ts";
+import { leerGrafico, origen, WEBS } from "./origen.mjs";
 
 const AQUI = import.meta.dirname;
-const RAIZ = join(AQUI, "..");
 const MODULOS = join(AQUI, "node_modules");
 
-/** Configuración de los gráficos de la web que se pueden animar: líneas y rankings */
-export async function graficos() {
-  const dir = join(RAIZ, "web/src/content/charts");
+/** Configuración de los gráficos de una web que se pueden animar: líneas y rankings. Los de Europa, con «europa/» delante */
+export async function graficos(web = "espana") {
+  const { raiz, prefijo } = origen(WEBS[web].prefijo);
+  const dir = join(raiz, "web/src/content/charts");
   const mods = await Promise.all(readdirSync(dir).filter((f) => f.endsWith(".ts")).map((f) => import(join(dir, f))));
   const todos = Object.assign({}, ...mods.map((m) => m.default));
-  return Object.fromEntries(Object.entries(todos).filter(([, c]) => ["line", "rank"].includes(c.renderer)));
+  return Object.fromEntries(Object.entries(todos).filter(([, c]) => ["line", "rank"].includes(c.renderer)).map(([k, c]) => [prefijo + k, c]));
 }
 
 /** Espacio de no separación entre la cifra y su «%»: no se parten al cambiar de línea */
 const unir = (s) => s.replace(/(\d) %/g, "$1\u00a0%");
 
 /** Nombre corto del tema: el título de su página hasta los dos puntos */
-function tema(id, lang) {
-  const src = readFileSync(join(RAIZ, `web/src/content/themes/${id}.ts`), "utf8");
+function tema(id, lang, raiz) {
+  const src = readFileSync(join(raiz, `web/src/content/themes/${id}.ts`), "utf8");
   const titulo = src.match(/\n  title: \{([\s\S]*?)\}/)?.[1].match(new RegExp(`\\b${lang}: "([^"]+)"`))?.[1];
   if (!titulo) throw new Error(`No encuentro el título del tema «${id}»`);
   return titulo.split(":")[0];
@@ -30,7 +31,7 @@ function tema(id, lang) {
 
 /** Color de un partido, de la tabla de la web (PARTY_VAR en scripts/charts/core.ts); sin color propio, el de «Otros» */
 function colorPartido(partido) {
-  const tabla = readFileSync(join(RAIZ, "web/src/scripts/charts/core.ts"), "utf8").match(/PARTY_VAR[^{]*\{([\s\S]*?)\n\};/)?.[1];
+  const tabla = readFileSync(join(WEBS.espana.raiz, "web/src/scripts/charts/core.ts"), "utf8").match(/PARTY_VAR[^{]*\{([\s\S]*?)\n\};/)?.[1];
   if (!tabla) throw new Error("No encuentro los colores de los partidos en core.ts");
   const colores = Object.fromEntries([...tabla.matchAll(/"?([\wÀ-ÿ ]+?)"?: "(--p-[\w-]+)"/g)].map((m) => [m[1].trim(), m[2]]));
   return colores[partido] ?? "--p-other";
@@ -87,11 +88,11 @@ function ranking(id, cfg, chart, { lang, destacar, marcar, filas: maximo, titulo
 }
 
 export async function construir(id, dir, { lang = "es", destacar = [], marcar = [], filas, sinPosicion = false, vertical = false, voz, titulo, nota } = {}) {
-  const todos = await graficos();
-  const cfg = todos[id];
+  const { web, raiz, host, ruta, sitio, colores } = origen(id);
+  const cfg = (await graficos(web))[id];
   if (!cfg) throw new Error(`«${id}» no es un gráfico de líneas ni un ranking. Míralos con: npm run crear -- --lista`);
-  const chart = JSON.parse(readFileSync(join(RAIZ, `data/charts/${id}.json`), "utf8"));
-  const propios = cfg.renderer === "rank" ? ranking(id, cfg, chart, { lang, destacar, marcar, filas, titulo: titulo ?? chart.title[lang], sinPosicion, vertical }) : lineas(id, cfg, chart, { lang, destacar, marcar, filas });
+  const chart = leerGrafico(id);
+  const propios = cfg.renderer === "rank" ? ranking(id, cfg, chart, { lang, destacar, marcar, filas, titulo: titulo ?? chart.title[lang], sinPosicion, vertical }) : lineas(id, cfg, chart, { lang, destacar, marcar, filas, colores });
   if (voz) {
     for (const { marca } of voz.frases) {
       if (marca && !(propios.barras ? propios.barras.some((b) => b.nombre === marca) : propios.tiempos.includes(+marca))) throw new Error(`La marca [${marca}] del guion no está en el vídeo de ${id}`);
@@ -109,20 +110,22 @@ export async function construir(id, dir, { lang = "es", destacar = [], marcar = 
     voz: voz ? { frases: voz.frases, rotulos: voz.rotulos, fin: voz.fin } : null,
     digitos: cfg.digits ?? 1,
     porcentaje: chart.unit[lang].startsWith("%"),
-    tema: tema(chart.theme, lang),
+    tema: tema(chart.theme, lang, raiz),
     titulo: unir(titulo ?? chart.title[lang]),
     subtitulo: unir(chart.subtitle[lang]),
     // Las mismas fuentes que la web (Figure.astro), incluidas las secundarias
     fuente: `${lang === "es" ? "Fuente" : "Source"}: ${[chart.source, ...(chart.source.also ?? [])].map((f) => srcText(f.name, lang)).join("; ")}.${nota ? ` ${nota}` : ""}`,
-    sitio: lang !== "es" ? "Spain in data" : vertical ? "En datos" : "España en datos", // en vertical, el nombre del canal de YouTube
-    host: `espanaendatos.bocal.online${lang === "es" ? "" : "/en"}`,
+    sitio: vertical && lang === "es" ? "En datos" : sitio[lang], // en vertical, el nombre del canal de YouTube
+    host: host + (lang === "es" ? "" : ruta.en),
   };
 
   mkdirSync(join(dir, "a"), { recursive: true });
   const copia = (desde, hasta) => copyFileSync(desde, join(dir, "a", hasta));
   copia(join(MODULOS, "gsap/dist/gsap.min.js"), "gsap.min.js");
   copia(join(MODULOS, "@bocalma/ds/dist/tokens.css"), "tokens.css");
-  copia(join(RAIZ, "web/src/styles/global.css"), "global.css");
+  copia(join(raiz, "web/src/styles/global.css"), "global.css");
+  // La web de Europa no tiene el color de España, que aquí destaca las filas y las líneas sin color propio
+  if (web === "europa") appendFileSync(join(dir, "a/global.css"), "\n:root { --es: var(--focus); }\n");
   for (const [pkg, peso] of [["bricolage-grotesque", 700], ["inter", 400], ["inter", 600]]) {
     copia(join(MODULOS, `@fontsource/${pkg}/files/${pkg}-latin-${peso}-normal.woff2`), `${pkg}-${peso}.woff2`);
   }
@@ -136,8 +139,9 @@ export async function construir(id, dir, { lang = "es", destacar = [], marcar = 
 }
 
 /** Datos de un gráfico de líneas */
-function lineas(id, cfg, chart, { lang, destacar, marcar, filas: maximo }) {
+function lineas(id, cfg, chart, { lang, destacar, marcar, filas: maximo, colores }) {
   if (maximo) throw new Error("--filas es solo para rankings");
+  if (!cfg.series) throw new Error(`${id} no dice qué series dibujar`);
   const clave = (r) => r.series ?? r.geo;
   // Igual que en la web: el año en curso, incompleto, no se dibuja
   const filas = chart.rows.filter((r) => r.value != null && r.time !== String(chart.partial_year ?? ""));
@@ -148,7 +152,7 @@ function lineas(id, cfg, chart, { lang, destacar, marcar, filas: maximo }) {
     return {
       k, puntos,
       nombre: texto(chart.short_labels?.[k]) ?? texto(chart.dimensions?.series?.[k]) ?? texto(chart.geos?.[k]) ?? k,
-      color: cfg.seriesColors?.[k] ?? "--es",
+      color: cfg.seriesColors?.[k] ?? colores?.[k] ?? "--es",
       destacada: destacar.includes(k),
     };
   });
