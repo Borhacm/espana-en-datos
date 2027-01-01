@@ -112,7 +112,31 @@ async function run(url, steps) {
   await context.close();
 }
 
-await Promise.all(Object.entries(PAGES).map(([url, steps]) => run(url, steps)));
+// La página vista se repite una sola vez, y solo cuando se acepta por primera vez (Consent.astro)
+async function consent(name, cookie, clicks, expected) {
+  const context = await browser.newContext();
+  context.setDefaultTimeout(8000);
+  if (cookie) await context.addCookies([{ name: "bocalma_consent", value: cookie, url: base }]);
+  await context.route((u) => u.origin !== base, (r) => r.abort());
+  const page = await context.newPage();
+  await page.goto(`${base}/sanidad/`);
+  for (const value of clicks) {
+    await page.evaluate(() => { document.querySelector("[data-consent-banner]").hidden = false; });
+    await page.click(`[data-consent=${value}]`);
+  }
+  const sent = await page.evaluate(() => window.dataLayer.filter((a) => a[0] === "event" && a[1] === "page_view").length);
+  if (sent !== expected) bad++;
+  lines.push(`${sent === expected ? "ok   " : "FALLO"} cookies: ${name}${sent === expected ? "" : ` (${sent} páginas vistas repetidas, tocaban ${expected})`}`);
+  await context.close();
+}
+
+await Promise.all([
+  ...Object.entries(PAGES).map(([url, steps]) => run(url, steps)),
+  consent("aceptar por primera vez", null, ["granted", "granted"], 1),
+  consent("rechazar y luego aceptar", null, ["denied", "granted"], 1),
+  consent("rechazar", null, ["denied"], 0),
+  consent("volver a aceptar", "granted", ["granted"], 0),
+]);
 await browser.close();
 server.close();
 console.log(lines.sort().join("\n"));

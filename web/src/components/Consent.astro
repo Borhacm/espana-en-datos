@@ -73,16 +73,23 @@ const privacyHref = lang === "es" ? "https://www.bocal.online/es/privacy" : "htt
   (function () {
     var banner = document.querySelector("[data-consent-banner]");
     if (!banner) return;
+    var resent = false;
     var decided = /(?:^|; )bocalma_consent=(granted|denied)/.test(document.cookie);
     if (!decided) banner.hidden = false;
     banner.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-consent]");
       if (!btn) return;
       var value = btn.getAttribute("data-consent");
+      var before = /(?:^|; )bocalma_consent=granted/.test(document.cookie);
       var domain = /(^|\.)bocal\.online$/.test(location.hostname) ? "; domain=.bocal.online" : "";
       document.cookie =
         "bocalma_consent=" + value + "; path=/; max-age=" + 60 * 60 * 24 * 180 + "; SameSite=Lax; Secure" + domain;
       window.gtag && window.gtag("consent", "update", { analytics_storage: value });
+      // La página vista salió sin consentimiento y GA4 no la enseña: se repite una vez al aceptar
+      if (value === "granted" && !before && !resent) {
+        resent = true;
+        window.gtag && window.gtag("event", "page_view");
+      }
       banner.hidden = true;
     });
     document.addEventListener("click", function (e) {
