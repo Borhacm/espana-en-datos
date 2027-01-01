@@ -1,0 +1,26 @@
+---
+/*
+ * Carga el contador sin cookies. Sin parámetros ni almohadilla en la dirección (ahí va lo que se busca),
+ * solo en el dominio publicado y nunca en navegadores marcados como tráfico interno (?internal=on).
+ * Los eventos los envía umamiAdapter (scripts/umami.ts).
+ */
+import { UMAMI_DOMAIN, UMAMI_ID, UMAMI_SRC } from "../lib/umami";
+---
+
+{UMAMI_ID && (
+  <script is:inline define:vars={{ UMAMI_ID, UMAMI_SRC, UMAMI_DOMAIN }}>
+    (function () {
+      // Consent.astro, que va antes, ya ha leído ?internal=on|off
+      try { if (window.localStorage.getItem("bocalma_internal_traffic") === "1") return; } catch (e) {}
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = UMAMI_SRC;
+      s.dataset.websiteId = UMAMI_ID;
+      s.dataset.domains = UMAMI_DOMAIN;
+      s.dataset.excludeSearch = "true";
+      s.dataset.excludeHash = "true";
+      s.onload = function () { window.dispatchEvent(new Event("umami:ready")); };
+      document.head.appendChild(s);
+    })();
+  </script>
+)}

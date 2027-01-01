@@ -130,7 +130,37 @@ async function consent(name, cookie, clicks, expected) {
   await context.close();
 }
 
+// Contador sin cookies. Solo si la compilación lleva identificador (PUBLIC_UMAMI_ID=prueba npm run build).
+// El script de Umami se sustituye por uno que apunta lo que recibe, y tarda, para probar la cola.
+async function umami(name, { cookie, internal = false }) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  context.setDefaultTimeout(8000);
+  await context.addCookies([{ name: "bocalma_consent", value: cookie, url: base }]);
+  await context.route((u) => u.origin !== base, async (r) => {
+    if (!r.request().url().includes("umami")) return r.abort();
+    await new Promise((d) => setTimeout(d, 1500));
+    return r.fulfill({ contentType: "text/javascript", body: "window.umamiGot=[];window.umamiData={...document.querySelector('script[data-website-id]').dataset};window.umami={track:(e,d)=>umamiGot.push([e,d])}" });
+  });
+  const page = await context.newPage();
+  await page.goto(`${base}/buscar/${internal ? "?internal=on" : ""}`);
+  const early = page.locator("header a.lang").first();
+  await early.evaluate((a) => { a.addEventListener("click", (e) => e.preventDefault()); a.click(); });
+  await page.waitForTimeout(2200);
+  await page.fill("[data-search] input[name=q]", "paro");
+  await page.waitForTimeout(2000);
+  const { got, data } = await page.evaluate(() => ({ got: window.umamiGot, data: window.umamiData }));
+  const names = got?.map(([e]) => e) ?? [];
+  const ok = internal ? !got
+    : names.includes("language_switch") && names.includes("search") && !names.includes("web_vital")
+      && !JSON.stringify(got).includes("paro") && data.excludeSearch === "true" && !!data.domains;
+  if (!ok) bad++;
+  lines.push(`${ok ? "ok   " : "FALLO"} umami: ${name}${ok ? "" : `: ${JSON.stringify({ got, data })}`}`);
+  await context.close();
+}
+const withUmami = readFileSync(join(DIST, "index.html"), "utf8").includes("umami");
+
 await Promise.all([
+  ...(withUmami ? [umami("cuenta a quien rechaza las cookies", { cookie: "denied" }), umami("no cuenta el tráfico interno", { cookie: "granted", internal: true })] : []),
   ...Object.entries(PAGES).map(([url, steps]) => run(url, steps)),
   consent("aceptar por primera vez", null, ["granted", "granted"], 1),
   consent("rechazar y luego aceptar", null, ["denied", "granted"], 1),

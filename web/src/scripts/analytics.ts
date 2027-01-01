@@ -22,13 +22,16 @@
 //   simulator_preset  pulsa «Media de encuestas» o «Resultado de 2023» (preset)
 //   language_switch   cambia de idioma (language)
 //   consent_choice    responde al aviso de cookies (choice)
+// Los mismos eventos van al contador sin cookies, menos los técnicos y lo que escribe el lector (umami.ts).
 // Del DS, sin configurar nada: web_vital, js_error, outbound_click, page_not_found (página 404).
 import {
   configureAnalytics, ga4Adapter, track, installDelegatedTracking, installErrorTracking, reportWebVitals,
   type EventParams,
 } from "@bocalma/ds/analytics/core";
+import { UMAMI_ID } from "../lib/umami";
+import { umamiAdapter } from "./umami";
 
-configureAnalytics({ brand: "espana-en-datos", adapters: [ga4Adapter()] });
+configureAnalytics({ brand: "espana-en-datos", adapters: UMAMI_ID ? [ga4Adapter(), umamiAdapter()] : [ga4Adapter()] });
 installDelegatedTracking();
 installErrorTracking();
 reportWebVitals();

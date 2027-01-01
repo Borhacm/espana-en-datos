@@ -4,6 +4,7 @@ import "@bocalma/ds/dataviz.css";
 import "../styles/global.css";
 import Mark from "../components/Mark.astro";
 import Consent from "../components/Consent.astro";
+import Umami from "../components/Umami.astro";
 import { ui, paths, feedPath, searchPath, LANGS, type Lang, type Bi, type Section } from "../lib/i18n";
 
 interface Props {
@@ -110,6 +111,7 @@ const NAV = [
       </div>
     </footer>
     <Consent lang={lang} />
+    <Umami />
     <script>
       import "../scripts/analytics.ts";
       import "../scripts/menu.ts";
