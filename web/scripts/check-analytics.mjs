@@ -130,7 +130,7 @@ async function consent(name, cookie, clicks, expected) {
   await context.close();
 }
 
-// Contador sin cookies. Solo si la compilación lleva identificador (PUBLIC_UMAMI_ID=prueba npm run build).
+// Contador sin cookies. Se salta si el identificador de lib/umami.ts está vacío.
 // El script de Umami se sustituye por uno que apunta lo que recibe, y tarda, para probar la cola.
 async function umami(name, { cookie, internal = false }) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
