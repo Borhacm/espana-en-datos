@@ -70,6 +70,22 @@ npm run crear -- ent1-generacion --destacar solar,carbon --marcar solar:2019 --n
 
 El plan gratis de Metricool admite 20 publicaciones al mes, contando cada red. La cola se para al llegar, pero solo cuenta las suyas.
 
+## Prueba de subida directa a YouTube
+
+Sirve para saber si YouTube deja publicar desde un proyecto propio, sin Metricool. `youtube.mjs` sube un vídeo **oculto** y vigila unos minutos si sigue así o YouTube lo pasa a privado. No toca la cola.
+
+**Preparación, una sola vez:**
+
+1. En [Google Cloud](https://console.cloud.google.com/projectcreate), con la cuenta de Google que gestiona el canal, crea un proyecto y activa [YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com).
+2. En [Google Auth Platform](https://console.cloud.google.com/auth/overview), configura la aplicación con público «Personal». No se puede cambiar después. Si no aparece, o no deja autorizar el canal, usa un proyecto «Externo» y pásalo a «En producción»: en «Prueba», el permiso caduca a los 7 días.
+3. En «Clientes», crea uno de tipo «Aplicación web» con esta dirección de redirección: `https://developers.google.com/oauthplayground`.
+4. En [OAuth Playground](https://developers.google.com/oauthplayground/), abre la rueda dentada, marca «Use your own OAuth credentials» y pon el ID y el secreto del cliente. Sin esto, el permiso se anula a las 24 horas.
+5. En el paso 1 de esa página, escribe estos dos permisos, separados por un espacio, autoriza y elige el canal «en datos»: `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly`
+6. Pulsa «Exchange authorization code for tokens» y copia el «Refresh token».
+7. En GitHub, en [los secretos de Actions](https://github.com/Borhacm/espana-en-datos/settings/secrets/actions), guarda `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET` y `YOUTUBE_REFRESH_TOKEN`.
+
+**Prueba:** en Actions, «Vídeos de la cola», «Run workflow», con esta rama. Primero `comprobar`, que solo mira que el permiso sea del canal correcto; después, `prueba`. El resultado sale al final del registro: `FUNCIONA`, `BLOQUEADO` o `SIN RESULTADO`. El vídeo de prueba se borra a mano en YouTube Studio.
+
 ## Rankings
 
 Duran 15 segundos. Salen primero las barras grises, después la UE y lo que se destaque, y España al final. El resultado se queda quieto el resto del tiempo.

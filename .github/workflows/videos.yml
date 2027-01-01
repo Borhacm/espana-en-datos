@@ -7,6 +7,12 @@ on:
     branches: [main, "claude/**"]
     paths: ["video/**", "data/charts/**", ".github/workflows/videos.yml"]
   workflow_dispatch:
+    inputs:
+      youtube:
+        description: "Prueba de YouTube: comprobar no sube nada; prueba sube un vídeo oculto"
+        type: choice
+        options: ["no", comprobar, prueba]
+        default: "no"
 
 permissions:
   contents: read
@@ -17,6 +23,7 @@ concurrency:
 
 jobs:
   crear:
+    if: (inputs.youtube || 'no') == 'no'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     outputs:
@@ -68,3 +75,25 @@ jobs:
       - run: |
           gh release view videos >/dev/null 2>&1 || gh release create videos --latest=false --title "Vídeos" --notes "Vídeos de la cola de publicación (video/cola.yaml). Se generan solos."
           gh release upload videos videos/*.mp4 --clobber
+
+  # Prueba de subida directa, sin Metricool. Solo a mano: ver video/README.md
+  youtube:
+    if: inputs.youtube == 'comprobar' || inputs.youtube == 'prueba'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Un vídeo que ya es público en el canal: la prueba no adelanta nada
+      - if: inputs.youtube == 'prueba'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download videos --repo "$GITHUB_REPOSITORY" --pattern "n11-ipv-ccaa-es-35556094.mp4" --output prueba.mp4
+      - env:
+          ORDEN: ${{ inputs.youtube }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: node video/youtube.mjs "$ORDEN" prueba.mp4
