@@ -18,6 +18,9 @@ export async function graficos(web = "espana") {
   return Object.fromEntries(Object.entries(todos).filter(([, c]) => ["line", "rank"].includes(c.renderer)).map(([k, c]) => [prefijo + k, c]));
 }
 
+/** Nombres que la web abrevia para sus tablas */
+const ENTEROS = { "C. Valenciana": "Comunidad Valenciana", "C. y León": "Castilla y León", "C.-La Mancha": "Castilla-La Mancha", "S.C. Tenerife": "Santa Cruz de Tenerife", "R. Unido": "Reino Unido", "Otras manuf.": "Otras manufacturas", "Ciclo comb.": "Ciclo combinado", "Fijos disc.": "Fijos discontinuos" };
+
 /** Espacio de no separación entre la cifra y su «%»: no se parten al cambiar de línea */
 const unir = (s) => s.replace(/(\d) %/g, "$1\u00a0%");
 
@@ -38,7 +41,7 @@ function colorPartido(partido) {
 }
 
 /** Datos de un ranking: mismas filas, orden y colores que renderRank (web/src/scripts/charts/bars.ts) */
-function ranking(id, cfg, chart, { lang, destacar, marcar, filas: maximo, titulo, sinPosicion, vertical }) {
+function ranking(id, cfg, chart, { lang, destacar, marcar, filas: maximo, titulo, sinPosicion, vertical, ocultar = [], dichas = [] }) {
   if (marcar.length) throw new Error("--marcar es solo para gráficos de líneas; en un ranking usa --destacar");
   if (chart.targets?.length || cfg.controls?.length || cfg.fixed) throw new Error(`${id} lleva objetivos o filtros, que el vídeo todavía no dibuja`);
   const extra = cfg.extraGeos ?? [];
@@ -49,6 +52,11 @@ function ranking(id, cfg, chart, { lang, destacar, marcar, filas: maximo, titulo
   if (new Set(todas.map((r) => r.geo)).size !== todas.length) throw new Error(`${id} tiene más de un dato por fila`);
 
   const nombre = (r) => g(r)[lang] ?? r.name ?? r.geo;
+  for (const o of ocultar) {
+    const i = todas.findIndex((r) => nombre(r) === o);
+    if (i < 0) throw new Error(`«${o}», que la ficha pide ocultar, no está en ${id}`);
+    todas.splice(i, 1);
+  }
   // --destacar admite el código o el nombre («Andalucía»)
   const elegidas = destacar.map((d) => {
     const r = todas.find((q) => q.geo === d) ?? todas.find((q) => nombre(q).toLowerCase() === d.toLowerCase());
@@ -72,7 +80,7 @@ function ranking(id, cfg, chart, { lang, destacar, marcar, filas: maximo, titulo
   // Demasiadas filas para leerlas en un móvil: los dos extremos, las destacadas y las que cita el titular, y se dice
   // cuántas faltan. Las 17 comunidades con Ceuta, Melilla y España (20) caben enteras en el formato de LinkedIn, pero no en 9:16, donde la letra es mayor
   const tope = maximo ?? (barras.length > (vertical ? 14 : 22) ? 10 : barras.length);
-  const fija = (b) => b.fuerte || titulo.includes(b.nombre);
+  const fija = (b) => b.fuerte || titulo.includes(b.nombre) || dichas.includes(b.nombre);
   let visibles = barras;
   if (barras.length > tope) {
     const huecos = Math.max(2, tope - barras.filter(fija).length);
@@ -87,27 +95,32 @@ function ranking(id, cfg, chart, { lang, destacar, marcar, filas: maximo, titulo
   return { barras: visibles };
 }
 
-export async function construir(id, dir, { lang = "es", destacar = [], marcar = [], filas, sinPosicion = false, vertical = false, voz, titulo, nota } = {}) {
+export async function construir(id, dir, { lang = "es", destacar = [], marcar = [], filas, sinPosicion = false, vertical = false, voz, ficha, titulo, nota } = {}) {
   const { web, raiz, host, ruta, sitio, colores } = origen(id);
   const cfg = (await graficos(web))[id];
   if (!cfg) throw new Error(`«${id}» no es un gráfico de líneas ni un ranking. Míralos con: npm run crear -- --lista`);
   const chart = leerGrafico(id);
-  const propios = cfg.renderer === "rank" ? ranking(id, cfg, chart, { lang, destacar, marcar, filas, titulo: titulo ?? chart.title[lang], sinPosicion, vertical }) : lineas(id, cfg, chart, { lang, destacar, marcar, filas, colores });
+  // Nombres de la ficha del guion, y sin abreviar: en el vídeo hay sitio
+  const enteros = { ...ENTEROS, ...ficha?.nombres };
+  const propios = cfg.renderer === "rank" ? ranking(id, cfg, chart, { lang, destacar, marcar, filas, titulo: ficha ? "" : (titulo ?? chart.title[lang]), sinPosicion, vertical, ocultar: ficha?.ocultar, dichas: voz?.frases.map((f) => f.marca) }) : lineas(id, cfg, chart, { lang, destacar, marcar, filas, colores, solo: ficha?.series });
+  for (const q of propios.barras ?? propios.series) if (q.nombre) q.nombre = enteros[q.k] ?? enteros[q.nombre] ?? q.nombre;
   if (voz) {
+    if (voz.frases.length < 4) throw new Error(`El guion de ${id} necesita apertura, desarrollo y cierre: cuatro frases como mínimo`);
     for (const { marca } of voz.frases) {
       if (marca && !(propios.barras ? propios.barras.some((b) => b.nombre === marca) : propios.tiempos.includes(+marca))) throw new Error(`La marca [${marca}] del guion no está en el vídeo de ${id}`);
     }
     const fechas = propios.barras ? [] : voz.frases.filter((f) => f.marca).map((f) => +f.marca);
     if (fechas.some((t, i) => i && t <= fechas[i - 1])) throw new Error("Las fechas marcadas en el guion tienen que ir en orden");
   }
-  const duracion = voz ? Math.ceil((voz.fin + 1.5) * 30) / 30 : cfg.renderer === "rank"
+  const duracion = voz ? Math.ceil((voz.fin + 2) * 30) / 30 : cfg.renderer === "rank"
     // Las barras, después las destacadas una a una y, el resto del tiempo, el resultado quieto
     ? 15
     // 1 s con el gráfico vacío, 7 s de dibujo, 1,2 s de pausa en cada marca y 3,5 s con el resultado
     : 11.5 + 1.2 * propios.marcas.length;
   const datos = {
     lang, ...propios,
-    voz: voz ? { frases: voz.frases, rotulos: voz.rotulos, fin: voz.fin } : null,
+    voz: voz ? { frases: voz.frases, fin: voz.fin } : null,
+    ficha: ficha ? Object.fromEntries(Object.entries(ficha).map(([k, v]) => [k, typeof v === "string" ? unir(v) : v])) : null,
     digitos: cfg.digits ?? 1,
     porcentaje: chart.unit[lang].startsWith("%"),
     tema: tema(chart.theme, lang, raiz),
@@ -131,22 +144,24 @@ export async function construir(id, dir, { lang = "es", destacar = [], marcar = 
   }
   // «<» escapado: ningún texto de los datos puede cerrar la etiqueta <script>
   const json = JSON.stringify(datos).replaceAll("<", "\\u003c");
-  const html = readFileSync(join(AQUI, "plantilla.html"), "utf8")
+  const html = readFileSync(join(AQUI, voz ? "plantilla-corto.html" : "plantilla.html"), "utf8")
     .replaceAll("__LANG__", lang).replaceAll("__DURACION__", String(duracion))
-    .replaceAll("__VOZ__", voz ? "si" : "no").replaceAll("__ALTO__", vertical ? "1920" : "1350").replaceAll("__FORMATO__", vertical ? "vertical" : "linkedin").replace("__DATOS__", () => json);
+    .replaceAll("__ALTO__", vertical ? "1920" : "1350").replaceAll("__FORMATO__", vertical ? "vertical" : "linkedin").replace("__DATOS__", () => json);
   writeFileSync(join(dir, "index.html"), html);
   return { duracion };
 }
 
 /** Datos de un gráfico de líneas */
-function lineas(id, cfg, chart, { lang, destacar, marcar, filas: maximo, colores }) {
+function lineas(id, cfg, chart, { lang, destacar, marcar, filas: maximo, colores, solo }) {
   if (maximo) throw new Error("--filas es solo para rankings");
   if (!cfg.series) throw new Error(`${id} no dice qué series dibujar`);
   const clave = (r) => r.series ?? r.geo;
   // Igual que en la web: el año en curso, incompleto, no se dibuja
   const filas = chart.rows.filter((r) => r.value != null && r.time !== String(chart.partial_year ?? ""));
   const texto = (t) => (typeof t === "string" ? t : t?.[lang]);
-  const series = cfg.series.map((k) => {
+  const ajena = solo?.find((k) => !cfg.series.includes(k));
+  if (ajena) throw new Error(`La serie «${ajena}» no está en ${id}. Series: ${cfg.series.join(", ")}`);
+  const series = cfg.series.filter((k) => !solo?.length || solo.includes(k)).map((k) => {
     const puntos = filas.filter((r) => clave(r) === k).map((r) => [+r.time, r.value]).sort((a, b) => a[0] - b[0]);
     if (!puntos.length) throw new Error(`La serie «${k}» de ${id} no tiene datos`);
     return {

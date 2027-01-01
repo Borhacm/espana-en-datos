@@ -26,18 +26,9 @@ svg text { font-family: Texto; }
 .fuente { font-size: 21px; line-height: 1.35; color: var(--ink-3); padding-bottom: 18px; }
 .pie { height: 92px; flex: none; border-top: 2px solid var(--rule); display: flex; justify-content: space-between; align-items: center; font-size: 24px; color: var(--ink-3); }
 .pie b { font: 700 32px Titular; color: var(--ink); }
-.rotulo { flex: none; height: 104px; margin-bottom: 14px; display: flex; align-items: center; font-size: 38px; font-weight: 600; line-height: 1.25; color: var(--ink); text-wrap: balance; }
 /* 9:16 (Shorts, Reels): libre lo que tapan la barra de arriba, el texto de abajo y la columna de botones de la derecha */
 #root[data-formato="vertical"] { padding: 206px 64px 370px; }
-/* Con voz, en 9:16: el gráfico acaba antes, la marca sube a la línea del tema y los subtítulos van en su propia franja, debajo de todo */
-#root[data-formato="vertical"][data-voz="si"] { padding-bottom: 490px; }
-[data-voz="si"][data-formato="vertical"] .pie { position: absolute; top: 203px; right: 64px; height: 44px; margin: 0 !important; border: 0; }
-[data-voz="si"][data-formato="vertical"] .pie span { display: none; }
-[data-voz="si"][data-formato="vertical"] .fuente { padding-bottom: 0; }
-[data-voz="si"][data-formato="vertical"] .rotulo { position: absolute; left: 64px; right: 150px; top: 1456px; height: 200px; margin: 0 !important; justify-content: center; text-align: center; font-size: 54px; line-height: 1.42; }
-[data-voz="si"][data-formato="vertical"] .rotulo span { padding: 6px 20px 8px; border-radius: 12px; background: var(--ink); color: var(--paper); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-[data-voz="si"][data-formato="vertical"] .rotulo b { font-weight: 600; color: color-mix(in oklab, var(--focus) 55%, white); }
-/* Y letra mayor: se ve en un móvil, no en el ordenador. La del gráfico, con E */
+/* Letra mayor: se ve en un móvil, no en el ordenador. La del gráfico, con E */
 [data-formato="vertical"] .tema { font-size: 32px; }
 [data-formato="vertical"] .sub { font-size: 34px; }
 [data-formato="vertical"] .leyenda { font-size: 32px; }
@@ -45,18 +36,17 @@ svg text { font-family: Texto; }
 [data-formato="vertical"] .fuente { font-size: 24px; }
 [data-formato="vertical"] .pie { font-size: 28px; }
 [data-formato="vertical"] .pie b { font-size: 38px; }
-#root[data-formato="vertical"] > :is(#hueco, .rotulo, .fuente, .pie) { margin-right: 86px; }
+#root[data-formato="vertical"] > :is(#hueco, .fuente, .pie) { margin-right: 86px; }
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="__DURACION__" data-width="1080" data-height="__ALTO__" data-formato="__FORMATO__" data-voz="__VOZ__">
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURACION__" data-width="1080" data-height="__ALTO__" data-formato="__FORMATO__">
   <div class="tema"></div>
   <h1></h1>
   <div class="sub"></div>
   <div class="leyenda" hidden></div>
   <ol class="eventos" hidden></ol>
   <div id="hueco"></div>
-  <div class="rotulo"></div>
   <div class="fuente"></div>
   <div class="pie"><b></b><span></span></div>
 </div>
@@ -79,11 +69,9 @@ function montar() {
   $(".fuente").textContent = D.fuente;
   $(".pie b").textContent = D.sitio;
   $(".pie span").textContent = D.host;
-  $(".rotulo").style.display = D.voz ? "flex" : "none";
-  if (D.voz) $(".sub").style.fontSize = "28px";
-  // Titular: el mayor tamaño que quepa en tres líneas (cuatro en 9:16, que tiene alto de sobra, si no hay subtítulos)
-  const lineasTitular = VERTICAL && !D.voz ? 4 : 3;
-  for (let px = VERTICAL && !D.voz ? 74 : 60; px > 38; px -= 2) {
+  // Titular: el mayor tamaño que quepa en tres líneas (cuatro en 9:16, que tiene alto de sobra)
+  const lineasTitular = VERTICAL ? 4 : 3;
+  for (let px = VERTICAL ? 74 : 60; px > 38; px -= 2) {
     $("h1").style.fontSize = px + "px";
     if ($("h1").offsetHeight <= px * 1.06 * lineasTitular + 4) break;
   }
@@ -114,27 +102,6 @@ function montar() {
 
   const tl = gsap.timeline({ paused: true });
   (D.barras ? ranking : lineas)(svg, el, mide, tl);
-  // Subtítulos de la voz: como el dibujo, cuelgan de un setter para que salgan igual al saltar a cualquier fotograma
-  if (D.voz) {
-    let ahora = 0, puesto;
-    const poner = (r) => {
-      if (r === puesto) return;
-      puesto = r;
-      const s = document.createElement("span");
-      // Las cifras, en otro color
-      for (const p of r.texto.split(/(\d[\d.,]*\d(?:\u00a0%)?|\d(?:\u00a0%)?)/)) {
-        if (/^\d/.test(p)) s.append(Object.assign(document.createElement("b"), { textContent: p }));
-        else s.append(p);
-      }
-      // En un bloque, para que el fondo siga a cada línea
-      const bloque = document.createElement("div");
-      bloque.append(s);
-      $(".rotulo").replaceChildren(bloque);
-    };
-    const reloj = { get t() { return ahora; }, set t(v) { ahora = v; poner(D.voz.rotulos.findLast((r) => r.desde <= v + 1e-6) ?? D.voz.rotulos[0]); } };
-    reloj.t = 0;
-    tl.to(reloj, { t: __DURACION__ - 0.02, duration: __DURACION__ - 0.02, ease: "none" }, 0);
-  }
   tl.to({}, { duration: 0.01 }, __DURACION__ - 0.02);
   window.__timelines = window.__timelines || {};
   window.__timelines.main = tl;
@@ -208,16 +175,6 @@ function ranking(svg, el, mide, tl) {
   const resto = D.barras.filter((b) => !b.fuerte).reverse();
   // Las demás, encadenadas en 3,5 s (5,5 si no hay destacadas); luego cada destacada con su tiempo
   const tramo = finales.length ? 3.5 : 5.5;
-  if (D.voz) {
-    // Con voz: cada fila marcada en el guion sale con su frase; las grises, antes de la primera, y las demás destacadas, a continuación
-    const dicha = (b) => D.voz.frases.find((f) => f.marca === b.nombre)?.desde;
-    const primera = Math.min(...D.barras.map((b) => dicha(b) ?? Infinity), D.voz.fin);
-    const libre = Math.max(0.5, Math.min(3.5, primera - INICIO - 1));
-    const sueltas = [...resto, ...finales].filter((b) => dicha(b) === undefined);
-    sueltas.forEach((b, i) => salir(b, INICIO + (libre * i) / sueltas.length, 1));
-    for (const b of D.barras) if (dicha(b) !== undefined) salir(b, dicha(b), 0.9);
-    return;
-  }
   resto.forEach((b, i) => salir(b, INICIO + (tramo * i) / resto.length, 1));
   finales.forEach((b, i) => salir(b, INICIO + tramo + 1.2 + 1.5 * i, 1.1));
 }
@@ -359,20 +316,6 @@ function lineas(svg, el, mide, tl) {
   const cursor = { get t() { return actual; }, set t(v) { actual = v; dibujar(v); } };
   dibujar(D.t0);
   const tramo = D.t1 - D.t0;
-  if (D.voz) {
-    // Con voz: la línea llega a cada fecha marcada en el guion a mitad de su frase y espera ahí a la siguiente. Sin marcas, avanza con toda la locución
-    const paradas = D.voz.frases.filter((f) => f.marca).map((f) => ({ t: +f.marca, desde: f.desde, hasta: f.desde + (f.hasta - f.desde) * 0.6 }));
-    if (!paradas.length) paradas.push({ t: D.t1, desde: 0.5, hasta: D.voz.fin * 0.85 });
-    if (paradas.at(-1).t < D.t1) paradas.push({ t: D.t1, desde: paradas.at(-1).hasta + 0.3, hasta: Math.max(paradas.at(-1).hasta + 1.3, D.voz.fin - 0.5) });
-    let t = D.t0;
-    for (const p of paradas) {
-      tl.to(cursor, { t: p.t, duration: p.hasta - p.desde, ease: "none" }, p.desde);
-      for (const m of marcas) if (m.t >= t && m.t <= p.t && (m.t > t || t === D.t0)) tl.to(m.partes, { attr: { opacity: 1 }, duration: 0.35 }, p.desde + ((p.hasta - p.desde) * (m.t - t)) / (p.t - t || 1));
-      t = p.t;
-    }
-    tl.to(reloj, { attr: { opacity: 0 }, duration: 0.5 }, paradas.at(-1).hasta + 0.2);
-    return;
-  }
   let desde = D.t0, cuando = INICIO + 0.2;
   for (const m of [...marcas, { t: D.t1, partes: [] }]) {
     const dur = (7 * (m.t - desde)) / tramo;

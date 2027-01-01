@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { construir, graficos } from "./construir.mjs";
 import { leerGrafico } from "./origen.mjs";
-import { comprobarCifras, leerGuion, locutar } from "./voz.mjs";
+import { comprobarCifras, leerFicha, leerGuion, locutar } from "./voz.mjs";
 
 const AQUI = import.meta.dirname;
 
@@ -41,20 +41,23 @@ try {
   const salida = join(AQUI, "salida");
   rmSync(trabajo, { recursive: true, force: true });
   mkdirSync(salida, { recursive: true });
-  let voz;
+  let voz, ficha;
   if (o.voz) {
     if (o.en) throw new Error("--voz solo está en español por ahora");
+    if (!o.vertical) throw new Error("--voz va con --vertical");
     const guion = leerGuion(id);
-    comprobarCifras(guion, leerGrafico(id));
-    voz = locutar(guion, join(trabajo, "voz"));
+    ficha = leerFicha(id);
+    comprobarCifras([...guion, ...[ficha.gancho, ficha.titular, ficha.unidad, ficha.cierre, ficha.pregunta].map((texto) => ({ texto }))], leerGrafico(id));
+    voz = locutar(guion, join(trabajo, "voz"), id);
+    if (voz.borrador) console.error(`${id}: sin grabar. Sale con la voz de borrador, que no se publica`);
   }
   const { duracion } = await construir(id, trabajo, {
-    lang, filas, vertical: o.vertical, voz, sinPosicion: o["sin-posicion"], destacar: lista(o.destacar), titulo: o.titulo, nota: o.nota,
+    lang, filas, vertical: o.vertical, voz, ficha, sinPosicion: o["sin-posicion"], destacar: [...lista(o.destacar), ...(ficha?.destacar ?? [])], titulo: o.titulo, nota: o.nota,
     marcar: lista(o.marcar).map((m) => { const [serie, tiempo] = m.split(":"); return { serie, tiempo }; }),
   });
 
   const mp4 = join(salida, `${nombre}.mp4`), png = join(salida, `${nombre}.png`);
-  ejecutar(process.execPath, [join(AQUI, "node_modules/hyperframes/bin/hyperframes.mjs"), "render", trabajo, "-f", "30", "-q", "high", "-o", mp4]);
+  ejecutar(process.execPath, [join(AQUI, "node_modules/hyperframes/bin/hyperframes.mjs"), "render", trabajo, ...(voz ? ["-f", "60", "--resolution", "portrait-1440p", "--crf", "10"] : ["-f", "30", "--crf", "12"]), "-o", mp4]);
   if (voz) {
     const mudo = join(trabajo, "mudo.mp4");
     renameSync(mp4, mudo);
