@@ -4,12 +4,9 @@
 - grafico: trt1-tren-servicios
   fecha: 2026-12-27
   redes: [youtube]
-  privacidad: oculto # Primera prueba: comprobar en el móvil que entra como Short y que nada queda tapado
   titulo: "La alta velocidad casi dobla sus viajeros desde 2019"
   texto: "Los trenes de alta velocidad pasaron de 22,4 millones de viajeros en 2019 a 43,8 en 2025. En medio, la pandemia y la entrada de la competencia."
   etiquetas: [España, trenes, alta velocidad, transporte, datos]
-  publicado:
-    youtube: {fecha: 2026-12-27, enlace: https://www.youtube.com/shorts/bV7-1SfgdbI}
 
 - grafico: n11-ipv-ccaa
   fecha: 2026-12-28
@@ -18,7 +15,7 @@
   texto: "La vivienda es un 11,9 % más cara que hace un año. Entre las comunidades, la mayor subida es la de Asturias, un 15,8 %, y la menor, la del País Vasco, un 9,2 %. Datos del tercer trimestre de 2026."
   etiquetas: [España, vivienda, precio de la vivienda, comunidades autónomas, datos]
   publicado:
-    youtube: {fecha: 2027-01-01, enlace: https://app.metricool.com/planner/calendar?blogId=7149935&openWithPostUuid=1835725490238344942}
+    youtube: {fecha: 2027-01-01, enlace: https://www.youtube.com/shorts/v2oDod_buA4}
 
 - grafico: n12-poblacion-provincias
   fecha: 2027-01-01
