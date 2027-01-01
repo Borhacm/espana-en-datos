@@ -56,6 +56,7 @@ const copy = {
     privacy: "Privacidad",
     privacyText: "Medimos el uso de la web con Google Analytics: visitas, búsquedas y qué gráficos, tablas, predicciones y simulador se usan. Sin tu consentimiento solo se envían mediciones sin cookies que no te identifican; con él, también cookies de análisis. Puedes cambiarlo en «Preferencias de cookies», al pie de cada página. Si eliges una comunidad, tu navegador la recuerda para la próxima visita y la medición registra cuál se ha elegido.",
     privacyUmami: "Además contamos las visitas y el uso de los gráficos con Umami, una herramienta que no usa cookies y guarda los datos en la Unión Europea. Funciona también si rechazas las cookies. Solo la usamos para saber cuánta gente entra y qué se consulta, y no le enviamos lo que escribes en el buscador.",
+    privacyMore: "Política de privacidad",
     independent: "Independencia",
     independentText: "Este es un proyecto independiente de Bocal. No está vinculado a ningún partido, administración ni empresa demoscópica, ni a ninguna de las fuentes citadas, y no representa sus opiniones.",
     others: "Otros",
@@ -89,6 +90,7 @@ const copy = {
     privacy: "Privacy",
     privacyText: "We measure use of the site with Google Analytics: visits, searches, and which charts, tables, predictions and the simulator are used. Without your consent, only cookieless measurements that do not identify you are sent; with it, analytics cookies too. You can change this under «Cookie preferences» at the foot of every page. If you choose a region, your browser remembers it for your next visit and the measurement records which one was chosen.",
     privacyUmami: "We also count visits and chart use with Umami, a tool that uses no cookies and stores its data in the European Union. It works even if you reject cookies. We only use it to know how many people visit and what they look at, and we do not send it what you type in the search box.",
+    privacyMore: "Privacy policy",
     independent: "Independence",
     independentText: "This is an independent project by Bocal. It is not linked to any party, public body or polling company, nor to any of the sources cited, and does not represent their views.",
     others: "Others",
@@ -135,7 +137,7 @@ const copy = {
     </div>
 
     <h2>{copy.privacy}</h2>
-    <p class="prose">{copy.privacyText}</p>
+    <p class="prose">{copy.privacyText} <a href={paths.privacy[lang]}>{copy.privacyMore}</a>.</p>
     {UMAMI_ID && <p class="prose">{copy.privacyUmami}</p>}
 
     <h2>{copy.independent}</h2>
