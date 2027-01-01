@@ -348,7 +348,7 @@ piezas:
     tema: agricultura
     titulo: "Agricultura y alimentación: el campo en la economía española"
     idea: "España frente a Europa: producción y renta agraria (Eurostat aact_eaa01, comprobado el 7/12/2026 con datos hasta 2025) y peso de la agricultura en el valor añadido (nama_10_a10). Comunidades: valor añadido agrario por comunidad (INE Contabilidad Regional) y superficie de regadío (MAPA, Encuesta de Superficies y Rendimientos de Cultivos, ESYRCE, anual). En el tiempo: producción, precios percibidos y empleo agrario desde 2010. Enlazar Clima para la sequía, sin repetir sus gráficos. Descriptivo."
-    estado: pendiente
+    estado: hecha
 
   # Añadidas el 25/12/2026 (fuentes comprobadas ese día, con su último periodo disponible).
   - id: n13

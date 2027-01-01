@@ -41,6 +41,8 @@ export interface HomeCard {
 export const HOME_CARDS: HomeCard[] = [
   { theme: "igualdad", group: "economia", fig: "igt1-anual-hora", main: "anual", ref: "hora", stat: "last", digits: 1, pct: true,
     label: { es: "menos ganan las mujeres al año que los hombres en {year}; por hora, {ref}", en: "less a year earned by women than men in {year}; per hour, {ref}" } },
+  { theme: "agricultura", group: "economia", fig: "agt1-valor-precio-volumen", main: "valor", ref: "precio", stat: "change", base: 2010, digits: 1,
+    label: { es: "ha crecido el valor de lo que produce el campo desde 2010; los precios, {refChange}", en: "rise in the value of farm output since 2010; prices, {refChange}" } },
   { theme: "transporte", group: "territorio", fig: "trt1-tren-servicios", main: "alta", stat: "last", digits: 1,
     label: { es: "millones de viajeros de alta velocidad en {year}; {first} en {firstYear}", en: "million high-speed rail passengers in {year}; {first} in {firstYear}" } },
   { theme: "ciencia", group: "economia", fig: "cit1-gasto-real", main: "ESP", ref: "EU27", stat: "change", base: 2008, digits: 1,

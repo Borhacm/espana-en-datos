@@ -1,0 +1,384 @@
+{
+ "id": "agd2-comunidades-regadio",
+ "lens": "dentro",
+ "theme": "agricultura",
+ "title": {
+  "es": "Se riega el 58,7 % de la tierra de cultivo en Canarias y el 1,6 % en Galicia",
+  "en": "58.7% of cropland is irrigated in the Canary Islands and 1.6% in Galicia"
+ },
+ "subtitle": {
+  "es": "Superficie de regadío e invernadero, en % de las tierras de cultivo de cada comunidad, 2025. España: 22,3 %",
+  "en": "Irrigated and greenhouse area, as % of each region's cropland, 2025. Spain: 22.3%"
+ },
+ "unit": {
+  "es": "% de la tierra de cultivo",
+  "en": "% of cropland"
+ },
+ "source": {
+  "name": "MAPA, Encuesta sobre Superficies y Rendimientos de Cultivos (ESYRCE)",
+  "dataset": "Tabla 3.2, resultados definitivos de 2025",
+  "url": "https://www.mapa.gob.es/es/estadistica/temas/estadisticas-agrarias/agricultura/esyrce/",
+  "license": "Reutilización libre citando la fuente (Ley 37/2007)"
+ },
+ "notes": {
+  "es": [
+   "Parte de las tierras de cultivo (herbáceos, leñosos, barbechos y huertos) que se riega o está bajo invernadero. No incluye prados, pastos ni monte.",
+   "Es una encuesta por muestreo de parcelas, hecha entre mayo y agosto: mide la superficie preparada para regar, no cuánta agua se usa ni si ese año hubo agua suficiente. El MAPA no publica Ceuta y Melilla."
+  ],
+  "en": [
+   "Share of cropland (arable crops, permanent crops, fallow land and kitchen gardens) that is irrigated or under greenhouses. Meadows, pasture and woodland are excluded.",
+   "It is a sample survey of plots, carried out between May and August: it measures land set up for irrigation, not how much water is used or whether there was enough water that year. The Ministry does not publish Ceuta and Melilla."
+  ]
+ },
+ "retrieved": "2027-01-01",
+ "geos": {
+  "01": {
+   "es": "Andalucía",
+   "en": "Andalusia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "02": {
+   "es": "Aragón",
+   "en": "Aragon",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "03": {
+   "es": "Asturias",
+   "en": "Asturias",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "04": {
+   "es": "Baleares",
+   "en": "Balearic Islands",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "05": {
+   "es": "Canarias",
+   "en": "Canary Islands",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "06": {
+   "es": "Cantabria",
+   "en": "Cantabria",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "07": {
+   "es": "Castilla y León",
+   "en": "Castile and León",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "08": {
+   "es": "Castilla-La Mancha",
+   "en": "Castile-La Mancha",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "09": {
+   "es": "Cataluña",
+   "en": "Catalonia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "10": {
+   "es": "Comunidad Valenciana",
+   "en": "Valencian Community",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "11": {
+   "es": "Extremadura",
+   "en": "Extremadura",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "12": {
+   "es": "Galicia",
+   "en": "Galicia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "13": {
+   "es": "Madrid",
+   "en": "Madrid",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "14": {
+   "es": "Murcia",
+   "en": "Murcia",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "15": {
+   "es": "Navarra",
+   "en": "Navarre",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "16": {
+   "es": "País Vasco",
+   "en": "Basque Country",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "17": {
+   "es": "La Rioja",
+   "en": "La Rioja",
+   "ccaa": true,
+   "aggregate": false
+  },
+  "ES": {
+   "es": "España",
+   "en": "Spain",
+   "ccaa": false,
+   "aggregate": true
+  }
+ },
+ "hectares": {
+  "12": {
+   "secano": 354810,
+   "regadio": 5432,
+   "invernadero": 426,
+   "total": 360669
+  },
+  "03": {
+   "secano": 18966,
+   "regadio": 186,
+   "invernadero": 131,
+   "total": 19282
+  },
+  "06": {
+   "secano": 6268,
+   "regadio": 515,
+   "invernadero": 7,
+   "total": 6790
+  },
+  "16": {
+   "secano": 75395,
+   "regadio": 8459,
+   "invernadero": 164,
+   "total": 84018
+  },
+  "15": {
+   "secano": 216888,
+   "regadio": 101507,
+   "invernadero": 477,
+   "total": 318873
+  },
+  "17": {
+   "secano": 111208,
+   "regadio": 45036,
+   "invernadero": 58,
+   "total": 156302
+  },
+  "02": {
+   "secano": 1349634,
+   "regadio": 418723,
+   "invernadero": 330,
+   "total": 1768687
+  },
+  "09": {
+   "secano": 565408,
+   "regadio": 248660,
+   "invernadero": 828,
+   "total": 814895
+  },
+  "04": {
+   "secano": 137710,
+   "regadio": 20907,
+   "invernadero": 80,
+   "total": 158696
+  },
+  "07": {
+   "secano": 3124345,
+   "regadio": 405726,
+   "invernadero": 849,
+   "total": 3530920
+  },
+  "13": {
+   "secano": 185989,
+   "regadio": 17108,
+   "invernadero": 131,
+   "total": 203228
+  },
+  "08": {
+   "secano": 3095752,
+   "regadio": 582743,
+   "invernadero": 71,
+   "total": 3678566
+  },
+  "10": {
+   "secano": 348236,
+   "regadio": 268002,
+   "invernadero": 1149,
+   "total": 617387
+  },
+  "14": {
+   "secano": 290454,
+   "regadio": 165701,
+   "invernadero": 6663,
+   "total": 462818
+  },
+  "11": {
+   "secano": 704638,
+   "regadio": 271511,
+   "invernadero": 94,
+   "total": 976243
+  },
+  "01": {
+   "secano": 2372266,
+   "regadio": 1071247,
+   "invernadero": 62112,
+   "total": 3505625
+  },
+  "05": {
+   "secano": 18461,
+   "regadio": 20609,
+   "invernadero": 5576,
+   "total": 44646
+  },
+  "ES": {
+   "secano": 12976427,
+   "regadio": 3652072,
+   "invernadero": 79144,
+   "total": 16707644
+  }
+ },
+ "share_of_spain_irrigated": {
+  "12": 0.2,
+  "03": 0.0,
+  "06": 0.0,
+  "16": 0.2,
+  "15": 2.7,
+  "17": 1.2,
+  "02": 11.2,
+  "09": 6.7,
+  "04": 0.6,
+  "07": 10.9,
+  "13": 0.5,
+  "08": 15.6,
+  "10": 7.2,
+  "14": 4.6,
+  "11": 7.3,
+  "01": 30.4,
+  "05": 0.7
+ },
+ "share_of_spain_greenhouse": {
+  "12": 0.5,
+  "03": 0.2,
+  "06": 0.0,
+  "16": 0.2,
+  "15": 0.6,
+  "17": 0.1,
+  "02": 0.4,
+  "09": 1.0,
+  "04": 0.1,
+  "07": 1.1,
+  "13": 0.2,
+  "08": 0.1,
+  "10": 1.5,
+  "14": 8.4,
+  "11": 0.1,
+  "01": 78.5,
+  "05": 7.0
+ },
+ "rows": [
+  {
+   "geo": "01",
+   "time": "2025",
+   "value": 32.3
+  },
+  {
+   "geo": "02",
+   "time": "2025",
+   "value": 23.7
+  },
+  {
+   "geo": "03",
+   "time": "2025",
+   "value": 1.6
+  },
+  {
+   "geo": "04",
+   "time": "2025",
+   "value": 13.2
+  },
+  {
+   "geo": "05",
+   "time": "2025",
+   "value": 58.7
+  },
+  {
+   "geo": "06",
+   "time": "2025",
+   "value": 7.7
+  },
+  {
+   "geo": "07",
+   "time": "2025",
+   "value": 11.5
+  },
+  {
+   "geo": "08",
+   "time": "2025",
+   "value": 15.8
+  },
+  {
+   "geo": "09",
+   "time": "2025",
+   "value": 30.6
+  },
+  {
+   "geo": "10",
+   "time": "2025",
+   "value": 43.6
+  },
+  {
+   "geo": "11",
+   "time": "2025",
+   "value": 27.8
+  },
+  {
+   "geo": "12",
+   "time": "2025",
+   "value": 1.6
+  },
+  {
+   "geo": "13",
+   "time": "2025",
+   "value": 8.5
+  },
+  {
+   "geo": "14",
+   "time": "2025",
+   "value": 37.2
+  },
+  {
+   "geo": "15",
+   "time": "2025",
+   "value": 32.0
+  },
+  {
+   "geo": "16",
+   "time": "2025",
+   "value": 10.3
+  },
+  {
+   "geo": "17",
+   "time": "2025",
+   "value": 28.9
+  },
+  {
+   "geo": "ES",
+   "time": "2025",
+   "value": 22.3
+  }
+ ]
+}
