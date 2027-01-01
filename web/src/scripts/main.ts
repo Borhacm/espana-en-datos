@@ -9,9 +9,11 @@ import { renderGovTimeline } from "./charts/govtimeline";
 import { renderSpainMap } from "./charts/spainmap";
 import { renderMatrix } from "./charts/matrix";
 import { snapshot, morph, rovingFocus, focusFromUrl, focusSlug, chartStateFromUrl, chartLink, urlWithFocus, copy } from "@bocalma/ds/dataviz";
+import { track } from "@bocalma/ds/analytics/core";
 import type { StoryView } from "../lib/content-types";
 import { renderChoropleth } from "./charts/choropleth";
 import { mapKind, loadMapGeo } from "./charts/mapgeo";
+import { drop, enter, finish, markPlayed, reducedMotion, replay, setupReveals, type Scene } from "./charts/motion";
 
 const RENDERERS = {
   line: renderLine,
@@ -167,6 +169,22 @@ async function mount(fig: HTMLElement) {
   delete fromLink.view;
   Object.assign(state, fromLink);
 
+  // «Reproducir» (series temporales): vuelve a dibujar las líneas año a año; durante la reproducción, la para
+  const playBtn = fig.querySelector<HTMLButtonElement>("[data-play]");
+  const playLabel = playBtn?.querySelector<HTMLElement>("[data-play-label]");
+  let scene: Scene | undefined;
+  const setPlaying = (on: boolean) => {
+    if (!playBtn || !playLabel) return;
+    playBtn.classList.toggle("on", on);
+    playLabel.textContent = on ? playBtn.dataset.stop! : playBtn.dataset.start!;
+  };
+  playBtn?.addEventListener("click", () => {
+    if (playBtn.classList.contains("on")) { finish(plot); return; }
+    if (!scene) return;
+    replay(plot, scene, () => setPlaying(false));
+    setPlaying(true);
+  });
+
   let lastWidth = 0;
   const draw = async (animate = false) => {
     const width = Math.floor(plot.clientWidth);
@@ -180,6 +198,7 @@ async function mount(fig: HTMLElement) {
     const box = plot.getBoundingClientRect();
     const visible = animate && box.bottom > 0 && box.top < innerHeight;
     const prev = visible ? snapshot(plot.querySelector("svg.chart-svg")) : null;
+    drop(plot);
     plot.querySelectorAll("svg.chart-svg").forEach((n) => n.remove());
     plot.querySelector(".tip")?.remove();
     status?.remove();
@@ -188,8 +207,13 @@ async function mount(fig: HTMLElement) {
     const root = plot.querySelector<SVGSVGElement>("svg.chart-svg");
     if (root) {
       rovingFocus(root);
-      if (prev) morph(root, prev);
+      // Si el lector ha tocado un control, las marcas van de un estado al otro; si no, el gráfico hace su entrada.
+      // Después de rovingFocus, que toma los nombres accesibles de las cifras finales.
+      if (prev?.size) { markPlayed(plot); morph(root, prev); }
+      else if (ctx.scene) enter(plot, ctx.scene);
     }
+    scene = ctx.scene;
+    playBtn?.classList.toggle("ready", !!scene?.replay && !reducedMotion());
     plot.dataset.ready = "true";
   };
 
@@ -273,6 +297,7 @@ async function mount(fig: HTMLElement) {
     copyBtn.hidden = false;
     copyBtn.addEventListener("click", async () => {
       const ok = await copy(chartLink(id, lang, focusSlug(focusSel, focus), kind ? { ...state, view: mode } : state, kind ? { ...defaults, view: "chart" } : defaults));
+      if (ok) track("chart_link_copy", { chart_id: id });
       const msg = ok ? copyBtn.dataset.done! : copyBtn.dataset.fail!;
       labelEl.textContent = msg;
       if (copyMsg) copyMsg.textContent = msg;
@@ -288,6 +313,7 @@ async function mount(fig: HTMLElement) {
     if (!verdict) return;
     const g: { geo: string; value: number } | undefined = fig.dataset.guess ? JSON.parse(fig.dataset.guess) : undefined;
     const real = g && chart.rows.find((r) => r.geo === g.geo)?.value;
+    if (g) track("guess_submit", { chart_id: id, region: geoName(chart, g.geo, lang), guess_value: g.value, guess_error: real === undefined ? undefined : Math.round((real - g.value) * 10) / 10 });
     if (!g || real === undefined) { verdict.textContent = ""; return; }
     const form = fig.querySelector<HTMLFormElement>("form[data-guess]");
     const f = nf(lang, +(form?.dataset.digits ?? 0));
@@ -416,6 +442,7 @@ const io = new IntersectionObserver((entries) => {
   }
 }, { rootMargin: "400px 0px" });
 figures.forEach((f) => io.observe(f));
+setupReveals();
 
 // Barra de secciones: pestaña activa al hacer scroll y desplazamiento lateral cuando no caben
 const sectionNav = document.querySelector<HTMLElement>(".sectionbar nav");

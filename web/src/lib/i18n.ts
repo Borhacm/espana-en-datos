@@ -42,6 +42,7 @@ export const ui = {
       "Proyecto independiente de Bocal. No es una publicación oficial ni está vinculado a ningún partido, administración o empresa demoscópica.",
     footerData: "Datos abiertos del INE, Eurostat, el Ministerio del Interior, el Banco de España, el CIS y otras fuentes citadas en cada gráfico.",
     cookies: "Preferencias de cookies",
+    privacy: "Privacidad",
     comingSoon: "En preparación",
     seeAlso: "Ver también: ",
     vedaTitle: "Encuestas de intención de voto",
@@ -87,6 +88,7 @@ export const ui = {
       "An independent project by Bocal. Not an official publication, and not linked to any party, public body or polling company.",
     footerData: "Open data from INE (Spain's statistics office), Eurostat, the Ministry of the Interior, the Bank of Spain, the CIS and other sources cited in each chart.",
     cookies: "Cookie preferences",
+    privacy: "Privacy",
     comingSoon: "In preparation",
     seeAlso: "See also: ",
     vedaTitle: "Voting intention polls",
@@ -106,6 +108,7 @@ export const paths = {
   notes: { es: "/notas/", en: "/en/notes/" },
   lenses: { es: "/miradas/", en: "/en/lenses/" },
   method: { es: "/metodologia/", en: "/en/methodology/" },
+  privacy: { es: "/privacidad/", en: "/en/privacy/" },
   regions: { es: "/comunidades/", en: "/en/regions/" },
 } as const;
 

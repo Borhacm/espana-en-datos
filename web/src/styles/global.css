@@ -161,6 +161,12 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 .num { font-variant-numeric: tabular-nums; }
 
+/* Piezas decorativas que se descubren de izquierda a derecha: al cargar si ya están en pantalla; si no, al llegar a
+   ellas (setupReveals, en scripts/charts/motion.ts, quita .reveal-wait) */
+[data-reveal] { animation: reveal 0.9s cubic-bezier(0.22, 0.8, 0.3, 1) backwards; }
+[data-reveal].reveal-wait { animation: none; clip-path: inset(0 100% 0 0); }
+@keyframes reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

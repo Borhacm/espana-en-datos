@@ -6,6 +6,8 @@ import { ui, formatDate, type Lang } from "../lib/i18n";
 import { srcText } from "../lib/sources-en";
 import type { StoryStep, Guess } from "../lib/content-types";
 import { CCAA, CCAA_EN } from "../lib/geo";
+import { CHARTS } from "../lib/charts-config";
+import PlayButton from "./PlayButton.astro";
 
 interface Props { id: string; lang: Lang; code: string; story?: StoryStep[]; guess?: Guess }
 const { id, lang, code, story, guess } = Astro.props;
@@ -29,6 +31,8 @@ const methodNotes = foldNotes ? notes.slice(1) : [];
 // deja de ser figcaption (tiene que ser hija directa de la figura) y nombra la figura con aria-labelledby.
 const Head = story ? "div" : "figcaption";
 const headId = `${id}-title`;
+// Las historias guiadas ya avanzan paso a paso: sin «Reproducir»
+const playable = !story && CHARTS[id]?.renderer === "line";
 ---
 {veda && (
   <figure class="fig" id={id}>
@@ -83,7 +87,9 @@ const headId = `${id}-title`;
   {guess && <p class="guess-verdict" data-guess-verdict aria-live="polite"></p>}
 
   <div class="controls" data-controls></div>
-  <div class="legend" data-legend></div>
+  {playable ? (
+    <div class="legend-row"><div class="legend" data-legend></div><PlayButton lang={lang} code={code} /></div>
+  ) : <div class="legend" data-legend></div>}
   <div class="plot" data-plot role="group" aria-label={`${chart.title[lang]}. ${chart.subtitle[lang]}`}>
     <p class="plot-status" data-status>{t.loading}</p>
   </div>
@@ -177,6 +183,8 @@ const headId = `${id}-title`;
   .fig:global(.view-table) .table-view { margin-top: 1rem; }
   .controls { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
   .legend { margin-top: 1rem; }
+  .legend-row { margin-top: 1rem; }
+  .legend-row .legend { margin-top: 0; }
 
   .plot { position: relative; margin-top: 1.25rem; min-height: 16rem; }
   .plot-status { color: var(--ink-3); font-size: 0.95rem; padding-top: 5rem; text-align: center; }

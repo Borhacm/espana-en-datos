@@ -5,7 +5,7 @@
  * en .bocal.online (misma lógica que Bocalma-V0/lib/cookie-consent.ts). Con el consentimiento
  * denegado, GA solo recibe mediciones sin cookies (Consent Mode v2).
  */
-import type { Lang } from "../lib/i18n";
+import { paths, type Lang } from "../lib/i18n";
 
 interface Props {
   lang: Lang;
@@ -29,7 +29,6 @@ const copy = {
     accept: "Accept all",
   },
 }[lang];
-const privacyHref = lang === "es" ? "https://www.bocal.online/es/privacy" : "https://www.bocal.online/en/privacy";
 ---
 
 <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
@@ -61,7 +60,7 @@ const privacyHref = lang === "es" ? "https://www.bocal.online/es/privacy" : "htt
 
 <div class="consent" role="region" aria-label="Cookies" hidden data-consent-banner>
   <p>
-    {copy.message} <a href={privacyHref}>{copy.more}</a>
+    {copy.message} <a href={paths.privacy[lang]}>{copy.more}</a>
   </p>
   <div class="actions">
     <button type="button" data-consent="denied">{copy.reject}</button>
@@ -73,16 +72,23 @@ const privacyHref = lang === "es" ? "https://www.bocal.online/es/privacy" : "htt
   (function () {
     var banner = document.querySelector("[data-consent-banner]");
     if (!banner) return;
+    var resent = false;
     var decided = /(?:^|; )bocalma_consent=(granted|denied)/.test(document.cookie);
     if (!decided) banner.hidden = false;
     banner.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-consent]");
       if (!btn) return;
       var value = btn.getAttribute("data-consent");
+      var before = /(?:^|; )bocalma_consent=granted/.test(document.cookie);
       var domain = /(^|\.)bocal\.online$/.test(location.hostname) ? "; domain=.bocal.online" : "";
       document.cookie =
         "bocalma_consent=" + value + "; path=/; max-age=" + 60 * 60 * 24 * 180 + "; SameSite=Lax; Secure" + domain;
       window.gtag && window.gtag("consent", "update", { analytics_storage: value });
+      // La página vista salió sin consentimiento y GA4 no la enseña: se repite una vez al aceptar
+      if (value === "granted" && !before && !resent) {
+        resent = true;
+        window.gtag && window.gtag("event", "page_view");
+      }
       banner.hidden = true;
     });
     document.addEventListener("click", function (e) {

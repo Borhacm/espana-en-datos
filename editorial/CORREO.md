@@ -3,6 +3,14 @@
 Brevo guarda la lista, pide la confirmación y manda cada semana lo nuevo del RSS. La web solo lleva el formulario
 (`web/src/components/Signup.astro`), que no aparece hasta que su dirección está en `web/src/lib/newsletter.ts`.
 
+## Estado (1 de enero de 2027)
+
+Hecho: dominio, remitente (`no-responder@bocal.online`, sin respuestas), listas, formularios y sus direcciones en la web.
+Las campañas RSS están guardadas sin activar y en envío manual: cada semana Brevo deja un borrador y se envía a mano.
+Falta probar el alta completa en los dos idiomas y, después, activar las campañas.
+
+El texto legal está en `web/src/views/Privacy.astro`.
+
 ## Puesta en marcha
 
 1. **Cuenta y dominio.** Crea la cuenta gratuita en Brevo y verifica `bocal.online` como dominio de envío (te da unos

@@ -3,6 +3,7 @@
 import csv
 import json
 import urllib.parse
+import xml.etree.ElementTree as ET
 
 from .http import fetch
 
@@ -77,6 +78,41 @@ def worldbank(indicator: str, countries: list[str], start: int, end: int) -> lis
     ]
 
 
+
+IMF_API = "https://api.imf.org/external/sdmx/2.1/data"
+
+
+def weo(indicators: list[str], countries: list[str], start: int | None = None) -> list[dict]:
+    """Perspectivas de la economía mundial (WEO) del FMI, anual. Países en ISO3.
+
+    Indicadores: NGDP_RPCH (crecimiento del PIB real), LUR (paro), PCPIPCH (inflación media), GGXWDG_NGDP (deuda, % del PIB)...
+    'projection' es True en los años posteriores al último dato observado: son estimaciones o previsiones del FMI y hay que
+    separarlas de los datos. Es None si el FMI no dice cuál es ese año. 'edition' es la fecha de la edición (abril u octubre).
+    """
+    url = f"{IMF_API}/IMF.RES,WEO/{'+'.join(countries)}.{'+'.join(indicators)}.A"
+    if start:
+        url += f"?startPeriod={start}"
+    root = ET.fromstring(fetch(url, ".xml").read_bytes())
+    data = next(e for e in root.iter() if e.tag.endswith("DataSet"))
+    edition = data.get("PUBLICATION_DATE", "")[:10]
+    latest = {
+        (g.get("COUNTRY"), g.get("INDICATOR")): g.get("LATEST_ACTUAL_ANNUAL_DATA")
+        for g in data if g.tag.endswith("Group") and g.get("COUNTRY")
+    }
+    out = []
+    for s in data:
+        if not s.tag.endswith("Series"):
+            continue
+        last = latest.get((s.get("COUNTRY"), s.get("INDICATOR"))) or ""
+        for o in s:
+            if o.get("OBS_VALUE") in (None, "", "NaN"):
+                continue
+            year = int(o.get("TIME_PERIOD"))
+            out.append({
+                "iso3": s.get("COUNTRY"), "indicator": s.get("INDICATOR"), "year": year, "value": float(o.get("OBS_VALUE")),
+                "projection": year > int(last) if last.isdigit() else None, "edition": edition,
+            })
+    return out
 
 
 WIKI_UA = "espana-en-datos/0.2 (datos abiertos; https://espanaendatos.bocal.online)"

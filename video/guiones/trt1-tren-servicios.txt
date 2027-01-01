@@ -1,0 +1,13 @@
+gancho: La alta velocidad perdió a dos de cada tres viajeros
+titular: Viajeros de alta velocidad en España
+unidad: Millones al año
+series: alta
+cierre: Casi el doble de viajeros que antes de la pandemia
+pregunta: ¿Has cambiado el coche o el avión por el tren?
+---
+La alta velocidad perdió a dos de cada tres viajeros en un solo año. Mira lo que pasó después.
+[2019] En 2019, estos trenes movían a 22,4 millones de viajeros.
+[2020] Con la pandemia se quedaron en 7,6.
+[2021] En 2021 entró la competencia, y la línea empezó a subir.
+[2025] En 2025 ya son 43,8 millones.
+Casi el doble que antes de la pandemia. ¿Y tú, has cambiado el coche o el avión por el tren?

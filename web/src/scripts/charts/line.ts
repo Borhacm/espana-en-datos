@@ -4,6 +4,7 @@ import {
   svg, colorFor, cssVar, nf, geoName, dimLabel, slice, tooltip, tipRow, legend, niceTicks, pctSign,
   type RenderContext, type Row,
 } from "./core";
+import { easeInOut } from "./motion";
 
 interface Series { key: string; label: string; color: string; points: { x: number; y: number }[]; context: boolean }
 
@@ -119,22 +120,25 @@ export function renderLine(ctx: RenderContext) {
   // al pasar de un paso a otro su anchura se anima y la línea «se dibuja» hasta el nuevo año.
   const clipId = `clip-${chart.id}`;
   const clip = svg("clipPath", { id: clipId }, svg("defs", {}, root));
-  svg("rect", { x: m.left - 6, y: 0, width: Math.max(0, x(end) - m.left + 12), height, "data-k": "clip" }, clip);
+  const clipWidth = Math.max(0, x(end) - m.left + 12);
+  const clipRect = svg("rect", { x: m.left - 6, y: 0, width: clipWidth, height, "data-k": "clip" }, clip);
 
   // Líneas: contexto debajo, después las principales
   const path = d3line<{ x: number; y: number }>().x((p) => x(p.x)).y((p) => y(p.y));
+  const heads = new Map<string, SVGElement>();
   for (const s of shown) {
-    const g = svg("g", { class: s.context ? "series context" : "series", "clip-path": `url(#${clipId})` }, root);
-    svg("path", { d: path(s.points) ?? "", stroke: s.color, class: "line", "stroke-width": s.context ? 1.5 : 2, "data-k": `line:${s.key}` }, g);
+    const g = svg("g", { class: s.context ? "series context" : "series" }, root);
+    svg("path", { d: path(s.points) ?? "", stroke: s.color, class: "line", "clip-path": `url(#${clipId})`, "stroke-width": s.context ? 1.5 : 2, "data-k": `line:${s.key}` }, g);
     const last = lastPoint(s);
     if (!last) continue;
     if (!s.context) {
-      svg("circle", {
+      heads.set(s.key, svg("circle", {
         cx: x(last.x), cy: y(last.y), r: 4.5, fill: s.color, stroke: cssVar("--paper"), "stroke-width": 2, "data-k": `end:${s.key}`,
-      }, g);
+      }, g));
     }
   }
 
+  const endLabels: { s: Series; el: SVGElement; value: Element; x: number; y: number; v: number; /** separación actual respecto al punto */ now: number }[] = [];
   // Etiquetas directas al final (solo series principales, sin apilar etiquetas que chocan)
   {
     const labels = shown.filter((s) => !s.context && lastPoint(s)).map((s) => {
@@ -153,12 +157,15 @@ export function renderLine(ctx: RenderContext) {
       txt.innerHTML = narrow
         ? `<tspan class="end-value">${fmt(l.value)}</tspan>`
         : `<tspan class="end-name">${name}</tspan> <tspan class="end-value">${fmt(l.value)}</tspan>`;
+      endLabels.push({ s: l.s, el: txt, value: txt.querySelector(".end-value")!, x: l.x + (narrow ? 8 : 10), y: yy, v: l.value, now: NaN });
     }
   }
 
   // Anotaciones del paso: un punto marcado sobre la serie y una etiqueta corta encima (o debajo, si no cabe)
+  let ann: SVGElement | undefined;
   if (view?.marks?.length) {
-    const ann = svg("g", { class: "annotation" }, root);
+    const g = svg("g", { class: "annotation" }, root);
+    ann = g;
     const placed: DOMRect[] = [];
     const overlaps = (r: DOMRect) => placed.some((q) => r.x < q.x + q.width && q.x < r.x + r.width && r.y < q.y + q.height && q.y < r.y + r.height);
     for (const mk of view.marks) {
@@ -166,19 +173,19 @@ export function renderLine(ctx: RenderContext) {
       const p = s?.points.find((q) => q.x === mk.time);
       if (!s || !p || p.x < x0 || p.x > end) continue;
       const px = x(p.x), py = y(p.y);
-      svg("circle", { cx: px, cy: py, r: 6, fill: "none", stroke: cssVar("--ink"), "stroke-width": 1.5, "data-k": `mark:${mk.series}:${mk.time}` }, ann);
+      svg("circle", { cx: px, cy: py, r: 6, fill: "none", stroke: cssVar("--ink"), "stroke-width": 1.5, "data-k": `mark:${mk.series}:${mk.time}` }, g);
       const above = py - m.top > 34;
       const anchor = px < m.left + 60 ? "start" : px > width - m.right - 60 ? "end" : "middle";
       const t = svg("text", {
         x: px, y: above ? py - 14 : py + 24, "text-anchor": anchor, class: "annotation-label", "data-k": `mlbl:${mk.series}:${mk.time}`,
-      }, ann);
+      }, g);
       t.textContent = mk.label[lang];
       // Si choca con otra etiqueta (pasa en móvil), pasa al otro lado del punto
       if (overlaps(t.getBBox())) t.setAttribute("y", String(above ? py + 24 : py - 14));
       const bb = t.getBBox();
       placed.push(bb);
       // Fondo del color del papel: la etiqueta se lee aunque caiga sobre la rejilla o una marca del eje
-      ann.insertBefore(svg("rect", {
+      g.insertBefore(svg("rect", {
         x: bb.x - 3, y: bb.y - 1, width: bb.width + 6, height: bb.height + 2, fill: cssVar("--paper"), "data-k": `mbg:${mk.series}:${mk.time}`,
       }), t);
     }
@@ -235,4 +242,79 @@ export function renderLine(ctx: RenderContext) {
     if (e.key === "ArrowLeft") { showAt(idx - 1); e.preventDefault(); }
     if (e.key === "ArrowRight") { showAt(idx + 1); e.preventDefault(); }
   });
+
+  // Entrada y reproducción: las líneas avanzan año a año. El punto y la etiqueta de cada serie van en la punta, con el
+  // dato publicado más cercano a ese momento (nunca una cifra interpolada).
+  const drawn = [...new Set(shown.flatMap((s) => s.points.map((p) => p.x)))].filter((v) => v >= x0 && v <= end).sort((a, b) => a - b);
+  if (drawn.length < 2) return;
+  const from = drawn[0];
+  let cursor: SVGElement | undefined;
+  const leads = shown.filter((s) => !s.context && lastPoint(s));
+  ctx.scene = {
+    seconds: 1.6,
+    // El ritmo depende de cuántos años hay, con un tope de menos de cinco segundos
+    replay: drawn.length < 8 ? undefined : Math.min(4.8, 2.4 + (end - from) * 0.1),
+    at: (t) => {
+      if (t === 1) {
+        ann?.removeAttribute("visibility");
+        cursor?.remove();
+        cursor = undefined;
+        clipRect.setAttribute("width", String(clipWidth));
+        for (const s of leads) {
+          const last = lastPoint(s)!;
+          const dot = heads.get(s.key)!;
+          dot.setAttribute("cx", String(x(last.x)));
+          dot.setAttribute("cy", String(y(last.y)));
+          dot.removeAttribute("visibility");
+        }
+        for (const l of endLabels) {
+          l.el.setAttribute("x", String(l.x));
+          l.el.setAttribute("y", String(l.y + 4));
+          l.el.removeAttribute("visibility");
+          l.value.textContent = fmt(l.v);
+          l.now = NaN;
+        }
+        return;
+      }
+      ann?.setAttribute("visibility", "hidden");
+      const time = from + (end - from) * easeInOut(t);
+      const px = x(time);
+      clipRect.setAttribute("width", String(Math.max(0, px - m.left + 6)));
+      if (!cursor) {
+        cursor = svg("g", { class: "year-cursor" }, root);
+        svg("text", { y: 12, "text-anchor": "middle" }, cursor);
+      }
+      const year = cursor.firstElementChild!;
+      year.setAttribute("x", String(Math.max(px, m.left + 18)));
+      year.textContent = String(Math.floor(drawn.reduce((a, b) => (Math.abs(b - time) < Math.abs(a - time) ? b : a))));
+
+      const tips = new Map<string, { x: number; y: number; v: number }>();
+      for (const s of leads) {
+        const i = s.points.findLastIndex((p) => p.x <= time);
+        const dot = heads.get(s.key)!;
+        if (i < 0) { dot.setAttribute("visibility", "hidden"); continue; }
+        const p = s.points[i], next = s.points[i + 1];
+        const k = next && next.x <= end ? (time - p.x) / (next.x - p.x) : 0;
+        const tip = { x: x(k ? time : p.x), y: y(p.y + (k ? (next.y - p.y) * k : 0)), v: k > 0.5 ? next.y : p.y };
+        tips.set(s.key, tip);
+        dot.removeAttribute("visibility");
+        dot.setAttribute("cx", String(tip.x));
+        dot.setAttribute("cy", String(tip.y));
+      }
+      let prev = -Infinity;
+      for (const l of endLabels.filter((q) => !tips.has(q.s.key))) { l.el.setAttribute("visibility", "hidden"); l.now = NaN; }
+      for (const l of endLabels.filter((q) => tips.has(q.s.key)).sort((p, q) => tips.get(p.s.key)!.y - tips.get(q.s.key)!.y)) {
+        const tip = tips.get(l.s.key)!;
+        const target = Math.max(tip.y, prev + MIN_LABEL_GAP);
+        prev = target;
+        // Cuando dos líneas se cruzan, las etiquetas se intercambian deslizándose, no de un salto
+        const gap = target - tip.y;
+        l.now = Number.isNaN(l.now) ? gap : l.now + (gap - l.now) * 0.3;
+        l.el.removeAttribute("visibility");
+        l.el.setAttribute("x", String(tip.x + (narrow ? 8 : 10)));
+        l.el.setAttribute("y", String(tip.y + l.now + 4));
+        l.value.textContent = fmt(tip.v);
+      }
+    },
+  };
 }

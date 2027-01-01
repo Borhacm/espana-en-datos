@@ -45,7 +45,7 @@ Lee `editorial/calendario.yaml` y toma la **primera** entrada con `estado` disti
 
 Antes de abrir ninguna fuente, escribe en `editorial/registro/<id>.md` un **guion**: entre 5 y 7 preguntas que se haría un lector informado sobre el tema (no solo «cuánto» y «dónde», también «quién», «por qué», «qué ha cambiado» y «qué dice la evidencia»). Luego:
 
-- **Inventario de fuentes:** al menos 10 conjuntos de datos candidatos (INE, Eurostat, OCDE, ministerios, Banco de España...) con qué pregunta respondería cada uno. Elige los gráficos por las preguntas, no por lo primero que encuentres.
+- **Inventario de fuentes:** al menos 10 conjuntos de datos candidatos (INE, Eurostat, OCDE, ministerios, Banco de España...) con qué pregunta respondería cada uno. Elige los gráficos por las preguntas, no por lo primero que encuentres. Mira también las candidatas de [fuentes.md](fuentes.md), con sus límites y su licencia.
 - **Una pregunta, un gráfico.** Cada gráfico responde a una pregunta distinta del guion. **Un mismo hallazgo no se repite en dos miradas** (si el paro por nacionalidad está en «por dentro», no vuelve como titular en «en el tiempo»). Ningún número de un titular se repite en el titular de otro gráfico.
 - **Mínimos de un artículo** (si no se cumplen, no se publica: ver paso 8b):
   1. Seis gráficos o más, dos por mirada.
@@ -77,7 +77,7 @@ Tiene que terminar sin errores. Lo que falle, o esté en una web que no se deja 
 ## 4. Buscar y comprobar los datos
 
 - Empieza por el guion y la `idea` del calendario, pero compruébala: que la fuente existe, qué dimensiones tiene y cuál es el último periodo completo.
-- Lectores en `pipeline/lib/sources.py`: `ine_table` (API del INE: busca tablas con `https://servicios.ine.es/wstempus/js/ES/TABLAS_OPERACION/<id>`), `eurostat`, `oecd`, `worldbank`, `socrata_cat` (datos abiertos de Cataluña), `wikipedia`. Resultados electorales: `pipeline/datasets/elecciones.py` (Infoelectoral, ficheros MUNI; necesita la cabecera de navegador de `lib/http.py`). Infoelectoral no responde desde los entornos en la nube: los resultados de 2023 (`data/base/congreso-202307.json`) y la participación de todas las generales desde 1977 por provincia (`data/base/participacion.json`, dataset `participacion`) ya están guardados; léelos de ahí. Gobiernos autonómicos: `datasets/gobiernos.py`. Escaños 2026: `datasets/escanos.py`. Votaciones del Congreso (XV legislatura, voto de cada partido en cada votación nominal): `datasets/congreso.py`, con la sección `/congreso/` (`charts/congreso.py`) y su explorador de todas las legislaturas desde 2011 (`build_explorer`, `data/base/congreso-explorador.json`).
+- Lectores en `pipeline/lib/sources.py`: `ine_table` (API del INE: busca tablas con `https://servicios.ine.es/wstempus/js/ES/TABLAS_OPERACION/<id>`), `eurostat`, `oecd`, `worldbank`, `weo` (previsiones del FMI; separa siempre lo observado de lo previsto), `socrata_cat` (datos abiertos de Cataluña), `wikipedia`. Resultados electorales: `pipeline/datasets/elecciones.py` (Infoelectoral, ficheros MUNI; necesita la cabecera de navegador de `lib/http.py`). Infoelectoral no responde desde los entornos en la nube: los resultados de 2023 (`data/base/congreso-202307.json`) y la participación de todas las generales desde 1977 por provincia (`data/base/participacion.json`, dataset `participacion`) ya están guardados; léelos de ahí. Gobiernos autonómicos: `datasets/gobiernos.py`. Escaños 2026: `datasets/escanos.py`. Votaciones del Congreso (XV legislatura, voto de cada partido en cada votación nominal): `datasets/congreso.py`, con la sección `/congreso/` (`charts/congreso.py`) y su explorador de todas las legislaturas desde 2011 (`build_explorer`, `data/base/congreso-explorador.json`).
 - Geografía (`pipeline/lib/geo.py`): comunidades con código INE (`"01"`... `"19"`) y `"ES"` para el total; provincias `"01"`... `"52"`; países en ISO3 (`"ESP"`, `"DEU"`) y `"EU27"`. `geo.ccaa_table()` y `geo.country_table()` dan los nombres para el JSON.
 - Utilidades comunes en `pipeline/charts/common.py`: `ine_ccaa` (nombre del INE a código), `annual` (media anual con años completos), `pct`, `es_num`, `bi(es, en)` (texto en los dos idiomas), `dec(v, lang)` y `ordinal_en`. En `charts/legislatura.py`: `es1`/`en1` (un decimal con coma o con punto), `nm(code)` (nombre de una comunidad en inglés) y `_qlabel`/`_qlabel_en` (trimestres). En `lib/geo.py`: `ccaa_name(code, lang)` y `country_name(code, lang)`.
 
@@ -162,5 +162,7 @@ Si alguna casilla queda sin marcar y no se puede resolver en esta ejecución, **
 - `https://espanaendatos.bocal.online/elecciones-29n/` y `https://espanaendatos.bocal.online/en/general-election/` deben dar 200.
 
 ## 11. Terminar
+
+Los vídeos no son cosa de esta rutina: los hace otra, más tarde, siguiendo [VIDEOS.md](VIDEOS.md).
 
 Resumen breve en español: qué has publicado, el enlace y cualquier límite o duda que Borja deba conocer. Si no has publicado, di por qué y en qué paso te detuviste.

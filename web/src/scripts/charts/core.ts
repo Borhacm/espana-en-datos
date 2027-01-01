@@ -1,6 +1,7 @@
 import type { ChartConfig } from "../../lib/charts-config";
 import { EXTRA_DIMENSIONS } from "../../lib/charts-config";
 import type { StoryView } from "../../lib/content-types";
+import type { Scene } from "./motion";
 import { cssVar, LOCALE, type Lang } from "@bocalma/ds/dataviz";
 
 // Primitivas comunes (SVG, números, tooltip, leyenda, ticks): en @bocalma/ds/dataviz. Aquí, lo propio de España en datos.
@@ -32,6 +33,8 @@ export interface RenderContext {
   view?: StoryView;
   /** Estimación del lector (predicción antes del dato): territorio y valor */
   guess?: { geo: string; value: number };
+  /** Animación del gráfico recién dibujado: la deja el renderizador y la pone en marcha main.ts (ver motion.ts) */
+  scene?: Scene;
 }
 
 const BLOC_VAR: Record<string, string> = { ES: "--es", ESP: "--es", EU27: "--eu" };

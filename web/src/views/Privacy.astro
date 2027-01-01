@@ -1,0 +1,120 @@
+---
+// Política de privacidad. Si cambia lo que se mide (scripts/analytics.ts), las cookies (Consent.astro) o los servicios externos, cambia aquí.
+import Base from "../layouts/Base.astro";
+import { UMAMI_ID } from "../lib/umami";
+import { formUrl } from "../lib/newsletter";
+import { formatDate, paths, type Lang } from "../lib/i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const UPDATED = "2027-01-01";
+
+const a = (href: string, text: string) => `<a href="${href}">${text}</a>`;
+const MAIL = "bcalvo.dce@gmail.com";
+const mail = a(`mailto:${MAIL}`, MAIL);
+const google = `https://policies.google.com/privacy?hl=${lang}`;
+
+const copy = {
+  es: {
+    title: "Privacidad",
+    intro: "Qué datos se recogen al usar esta web, para qué y qué puedes decidir.",
+    updated: "Última actualización",
+    sections: [
+      ["Quién es responsable", [
+        `El responsable es Borja Calvo, titular del proyecto ${a("https://bocal.online", "Bocal")}, del que forma parte España en datos. Para cualquier duda sobre tus datos, escribe a ${mail}.`,
+        `La web no tiene cuentas de usuario ni formularios de contacto, no muestra publicidad y no vende datos.`,
+      ]],
+      ["Medición de uso", [
+        "Usamos Google Analytics para saber qué se lee y qué funciona. Registra las páginas vistas, las búsquedas, los gráficos, tablas y descargas que se usan, la comunidad que eliges, las predicciones que envías, los enlaces que sigues, los errores y la velocidad de la web.",
+        "Sin tu consentimiento solo se envían mediciones sin cookies. Si aceptas, se usan también cookies de análisis. Las funciones de publicidad están desactivadas en los dos casos.",
+      ]],
+      ...(UMAMI_ID ? [["Contador sin cookies", [
+        "Además contamos las visitas con Umami, que no pone cookies ni guarda nada en tu navegador. Funciona también si rechazas las cookies, y solo lo usamos para saber cuánta gente entra y qué se consulta. Los datos se guardan en la Unión Europea.",
+        "Registra la página, la web de la que vienes, el país o la ciudad aproximados, el navegador, el tipo de dispositivo y lo que usas en la web: gráficos, tablas, descargas, predicciones y la comunidad que eliges. No le enviamos lo que escribes en el buscador.",
+        `Para no contar dos veces a la misma persona, Umami calcula un código a partir de tu dirección IP y tu navegador, que cambia cada mes. La IP no se guarda con las estadísticas, aunque puede quedar en los registros técnicos y de seguridad del servicio. Más información: ${a("https://umami.is/privacy", "privacidad de Umami")}.`,
+      ]]] : []),
+      ...(formUrl("es") ? [["Correo semanal", [
+        "Si te suscribes, guardamos tu dirección de correo para enviarte las piezas nuevas, con tu consentimiento, y para nada más. Tienes que confirmar la suscripción desde tu correo. Puedes darte de baja desde cualquier envío.",
+        `La lista y los envíos los gestiona Brevo por encargo nuestro: ${a("https://www.brevo.com/es/legal/privacypolicy/", "privacidad de Brevo")}. Google Analytics y Umami registran que alguien se ha suscrito, nunca la dirección.`,
+      ]]] : []),
+      ["Cookies y datos en tu navegador", [
+        "<strong>bocalma_consent</strong>: recuerda si has aceptado o rechazado las cookies. Dura 180 días y vale para todas las webs de bocal.online.",
+        "<strong>_ga</strong> y las que empiezan por <strong>_ga_</strong>: las pone Google Analytics, solo si aceptas, para distinguir unas visitas de otras.",
+        "La comunidad que eliges se guarda en tu navegador para la próxima visita. Puedes borrarla con los datos del sitio.",
+      ]],
+      ["Servicios externos", [
+        `La web está alojada en GitHub Pages y carga las letras desde Google Fonts. Para enviarte las páginas y las letras, los dos reciben tu dirección IP. Más información: ${a("https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement", "privacidad de GitHub")} y ${a(google, "privacidad de Google")}.`,
+      ]],
+      ["Vídeos en YouTube", [
+        `Para subir nuestros vídeos al canal «en datos» usamos una herramienta propia que se conecta a los servicios de la API de YouTube. Solo la usamos nosotros: accede a nuestro canal para subir vídeos y comprobar su estado, y no lee ni guarda datos de quienes visitan esta web o ven los vídeos.`,
+        `El permiso de acceso se guarda cifrado, no se comparte y se puede retirar en los ${a("https://myaccount.google.com/permissions", "ajustes de seguridad de Google")}. Se aplican las ${a("https://www.youtube.com/t/terms", "condiciones de YouTube")} y la ${a(google, "política de privacidad de Google")}.`,
+      ]],
+      ["Qué puedes decidir", [
+        "Puedes cambiar tu elección sobre las cookies cuando quieras, en «Preferencias de cookies», al pie de cada página.",
+        `También tienes derecho a acceder a tus datos, corregirlos, borrarlos, oponerte a su uso, limitarlo y llevártelos: escribe a ${mail}. Si crees que no se respetan, puedes reclamar ante la ${a("https://www.aepd.es", "Agencia Española de Protección de Datos")}.`,
+      ]],
+    ],
+  },
+  en: {
+    title: "Privacy",
+    intro: "What data is collected when you use this site, what for, and what you can decide.",
+    updated: "Last updated",
+    sections: [
+      ["Who is responsible", [
+        `The person responsible is Borja Calvo, owner of the ${a("https://bocal.online", "Bocal")} project, which Spain in data is part of. For any question about your data, write to ${mail}.`,
+        `The site has no accounts or contact forms, shows no advertising and does not sell data.`,
+      ]],
+      ["Measuring use", [
+        "We use Google Analytics to find out what is read and what works. It records the pages viewed, searches, the charts, tables and downloads used, the region you choose, the predictions you submit, the links you follow, errors and the speed of the site.",
+        "Without your consent, only cookieless measurements are sent. If you accept, analytics cookies are used too. Advertising features are switched off in both cases.",
+      ]],
+      ...(UMAMI_ID ? [["Cookieless counter", [
+        "We also count visits with Umami, which sets no cookies and stores nothing in your browser. It works even if you reject cookies, and we only use it to know how many people visit and what they look at. The data is stored in the European Union.",
+        "It records the page, the site you come from, your approximate country or city, your browser, your type of device and what you use on the site: charts, tables, downloads, predictions and the region you choose. We do not send it what you type in the search box.",
+        `To avoid counting the same person twice, Umami works out a code from your IP address and your browser, which changes every month. The IP address is not stored with the statistics, although it may remain in the service's technical and security logs. More information: ${a("https://umami.is/privacy", "Umami privacy")}.`,
+      ]]] : []),
+      ...(formUrl("en") ? [["Weekly email", [
+        "If you subscribe, we store your email address to send you new pieces, with your consent, and for nothing else. You have to confirm the subscription from your inbox. You can unsubscribe from any issue.",
+        `Brevo manages the list and the sending on our behalf: ${a("https://www.brevo.com/legal/privacypolicy/", "Brevo privacy")}. Google Analytics and Umami record that someone has subscribed, never the address.`,
+      ]]] : []),
+      ["Cookies and data in your browser", [
+        "<strong>bocalma_consent</strong>: remembers whether you accepted or rejected cookies. It lasts 180 days and applies to every bocal.online site.",
+        "<strong>_ga</strong> and those starting with <strong>_ga_</strong>: set by Google Analytics, only if you accept, to tell visits apart.",
+        "The region you choose is saved in your browser for your next visit. You can delete it by clearing the site's data.",
+      ]],
+      ["External services", [
+        `The site is hosted on GitHub Pages and loads its fonts from Google Fonts. To send you the pages and the fonts, both receive your IP address. More information: ${a("https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement", "GitHub privacy")} and ${a(google, "Google privacy")}.`,
+      ]],
+      ["Videos on YouTube", [
+        `To upload our videos to the «en datos» channel we use our own tool, which connects to YouTube API Services. Only we use it: it accesses our channel to upload videos and check their status, and does not read or store data about people who visit this site or watch the videos.`,
+        `The access permission is stored encrypted, is not shared, and can be withdrawn in ${a("https://myaccount.google.com/permissions", "Google's security settings")}. The ${a("https://www.youtube.com/t/terms", "YouTube Terms of Service")} and the ${a(google, "Google Privacy Policy")} apply.`,
+      ]],
+      ["What you can decide", [
+        "You can change your cookie choice at any time under «Cookie preferences», at the foot of every page.",
+        `You also have the right to access, correct, delete, object to, restrict and take away your data: write to ${mail}. If you believe these rights are not respected, you can complain to the ${a("https://www.aepd.es", "Spanish Data Protection Agency")}.`,
+      ]],
+    ],
+  },
+}[lang];
+---
+<Base lang={lang} path={paths.privacy} title={copy.title} description={copy.intro}>
+  <article class="wrap privacy">
+    <h1>{copy.title}</h1>
+    <p class="dek">{copy.intro}</p>
+    {(copy.sections as [string, string[]][]).map(([heading, texts]) => (
+      <>
+        <h2>{heading}</h2>
+        {texts.map((html) => <p class="prose" set:html={html} />)}
+      </>
+    ))}
+    <p class="date">{copy.updated}: {formatDate(UPDATED, lang)}</p>
+  </article>
+</Base>
+
+<style>
+  .privacy { padding-top: clamp(3rem, 7vw, 5rem); }
+  h1 { font-size: clamp(3.2rem, 8vw, 6rem); line-height: 0.88; }
+  .dek { margin-top: 1.25rem; font-size: 1.25rem; color: var(--ink-2); max-width: 36rem; }
+  h2 { font-size: clamp(1.9rem, 3.5vw, 2.6rem); margin: 3rem 0 1rem; }
+  .date { margin-top: 3rem; color: var(--ink-3); }
+</style>

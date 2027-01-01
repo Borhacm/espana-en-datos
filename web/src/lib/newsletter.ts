@@ -5,8 +5,8 @@
 import type { Bi, Lang } from "./i18n";
 
 const FORMS: Bi = {
-  es: "",
-  en: "",
+  es: "https://c7447798.sibforms.com/serve/MUIFAEW5DGIVCT58cf5P_4Jlz_RDejyXS1KsS-3ITvdAhXPvGn36QWYfzRplN0PH_6isFAsGpSWxZT8crOYrbFJ8osmeDSmQguqSF2neq8-1x4WrGG83R-RZ_yZdNsplKp5259AB0b0RwNgKjEdqFZt23xnxkEHUGDmD3r1nkglrrrNCJBFMqtbR8-hF4gD425hiN97MEdVlI81ASg==",
+  en: "https://c7447798.sibforms.com/serve/MUIFAI3NmNdge1lo9YJ9Z4G7dUvmByvgpkb6A0AN2eor6PeiOOcvYOdjopTQd0GS_ArsxfFT6i7soNscufBUojbnomWHG-BPufRCN-UBDEryXw_fSz-aIPq3k--m5EOboCalW06tjhi0BqiDzPpDcT1uKiZuzoxlQapG0yX31KsAMmCex8MKRcNxKq-Pvc0sHAndgH2tWV-KDkSAIQ==",
 };
 
 /** Dirección del formulario, o vacío si no está configurado. NEWSLETTER_TEST_URL sirve para verlo en un build de prueba. */

@@ -1,7 +1,7 @@
 ---
+import { UMAMI_ID } from "../lib/umami";
 import Base from "../layouts/Base.astro";
 import { loadChart } from "../lib/data";
-import { formUrl } from "../lib/newsletter";
 import { inVedaAt } from "../lib/veda";
 import { NOTES, figuresOf, noteFigures, published } from "../lib/themes";
 import { notePath, paths, themePath, formatDate, type Lang } from "../lib/i18n";
@@ -54,9 +54,9 @@ const copy = {
     license: "Licencia",
     retrieved: "Descarga",
     privacy: "Privacidad",
-    mailText: "Si te suscribes al correo semanal, guardamos tu dirección para enviártelo, con tu consentimiento, y para nada más. La lista y los envíos los gestiona Brevo por encargo nuestro. Tienes que confirmar la suscripción desde tu correo y puedes darte de baja desde cualquier envío.",
-    mailMore: "Escríbenos para ver, corregir o borrar tus datos.",
-    privacyText: "Medimos el uso de la web con Google Analytics: visitas y qué gráficos, tablas y simulador se usan. Sin tu consentimiento solo se envían mediciones sin cookies que no te identifican; con él, también cookies de análisis. Puedes cambiarlo en «Preferencias de cookies», al pie de cada página. Si eliges destacar una comunidad, esa preferencia se guarda solo en tu navegador.",
+    privacyText: "Medimos el uso de la web con Google Analytics: visitas, búsquedas y qué gráficos, tablas, predicciones y simulador se usan. Sin tu consentimiento solo se envían mediciones sin cookies que no te identifican; con él, también cookies de análisis. Puedes cambiarlo en «Preferencias de cookies», al pie de cada página. Si eliges una comunidad, tu navegador la recuerda para la próxima visita y la medición registra cuál se ha elegido.",
+    privacyUmami: "Además contamos las visitas y el uso de los gráficos con Umami, una herramienta que no usa cookies y guarda los datos en la Unión Europea. Funciona también si rechazas las cookies. Solo la usamos para saber cuánta gente entra y qué se consulta, y no le enviamos lo que escribes en el buscador.",
+    privacyMore: "Política de privacidad",
     independent: "Independencia",
     independentText: "Este es un proyecto independiente de Bocal. No está vinculado a ningún partido, administración ni empresa demoscópica, ni a ninguna de las fuentes citadas, y no representa sus opiniones.",
     others: "Otros",
@@ -88,9 +88,9 @@ const copy = {
     license: "Licence",
     retrieved: "Retrieved",
     privacy: "Privacy",
-    mailText: "If you subscribe to the weekly email, we store your address to send it to you, with your consent, and for nothing else. Brevo manages the list and the sending on our behalf. You have to confirm the subscription from your inbox, and you can unsubscribe from any issue.",
-    mailMore: "Write to us to see, correct or delete your data.",
-    privacyText: "We measure use of the site with Google Analytics: visits, and which charts, tables and the simulator are used. Without your consent, only cookieless measurements that do not identify you are sent; with it, analytics cookies too. You can change this under «Cookie preferences» at the foot of every page. If you choose to highlight a region, that preference is stored only in your browser.",
+    privacyText: "We measure use of the site with Google Analytics: visits, searches, and which charts, tables, predictions and the simulator are used. Without your consent, only cookieless measurements that do not identify you are sent; with it, analytics cookies too. You can change this under «Cookie preferences» at the foot of every page. If you choose a region, your browser remembers it for your next visit and the measurement records which one was chosen.",
+    privacyUmami: "We also count visits and chart use with Umami, a tool that uses no cookies and stores its data in the European Union. It works even if you reject cookies. We only use it to know how many people visit and what they look at, and we do not send it what you type in the search box.",
+    privacyMore: "Privacy policy",
     independent: "Independence",
     independentText: "This is an independent project by Bocal. It is not linked to any party, public body or polling company, nor to any of the sources cited, and does not represent their views.",
     others: "Others",
@@ -136,9 +136,9 @@ const copy = {
       </table>
     </div>
 
-    <h2 id="privacidad">{copy.privacy}</h2>
-    <p class="prose">{copy.privacyText}</p>
-    {formUrl(lang) && <p class="prose">{copy.mailText} <a href={`https://www.bocal.online/${lang}/form`}>{copy.mailMore}</a></p>}
+    <h2>{copy.privacy}</h2>
+    <p class="prose">{copy.privacyText} <a href={paths.privacy[lang]}>{copy.privacyMore}</a>.</p>
+    {UMAMI_ID && <p class="prose">{copy.privacyUmami}</p>}
 
     <h2>{copy.independent}</h2>
     <p class="prose">{copy.independentText}</p>

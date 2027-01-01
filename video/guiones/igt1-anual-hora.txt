@@ -1,0 +1,15 @@
+gancho: La brecha salarial tiene dos cifras
+titular: Cuánto menos ganan las mujeres
+unidad: En % del salario de los hombres
+series: anual, hora
+nombre anual: Al año
+nombre hora: Por hora
+cierre: 16,1 % menos al año, 8,0 % menos por hora
+pregunta: ¿Cuál de las dos habías oído?
+---
+¿Cuánto menos ganan las mujeres que los hombres? Hay dos respuestas, y las dos son ciertas.
+[2013] En 2013 ganaban al año un 24 % menos.
+[2024] En 2024, la diferencia es del 16,1 %.
+Pero si miras lo que cobran por hora, es la mitad: un 8 %.
+¿Por qué? Sobre todo, porque ellas trabajan menos horas pagadas.
+Así que, cuando oigas una cifra, pregunta si es al año o por hora. ¿Cuál de las dos habías oído tú?
